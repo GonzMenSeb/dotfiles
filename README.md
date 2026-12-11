@@ -14,7 +14,7 @@ Matte-black was the starting point; everything here is written from scratch.
 | Windows | Islands: no border, rounding 12, gaps 7 in / 22 out | `hypr/looknfeel.lua` |
 | Focus | Amber glow (shadow in the accent) | `themes/void-amber/hyprland.lua` |
 | Surfaces | Flat, no blur, no transparency | `hypr/looknfeel.lua` |
-| Bar | Top, clear, default widgets plus media and Tailscale | `omarchy/shell.json` |
+| Bar | Top, clear; layout and own buttons in docs/decisions.md | `omarchy/shell.json` |
 | Dock | Hidden until the pointer reaches the bottom edge | `omarchy/shell.json` (`dock.visibility = "hidden"`) |
 | Popups, menus, launcher, notifications | Hairline: 1px `#3a3a3a`, amber only on the selected row | `themes/void-amber/shell.*.toml` |
 | App icons | void-line: amber strokes, one teal detail, dark tile | `omarchy/icons/void-line/` |

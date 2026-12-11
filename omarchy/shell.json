@@ -9,39 +9,89 @@
     "background": "none",
     "layout": {
       "left": [
-        { "id": "omarchy.menu" },
-        { "id": "omarchy.workspaces" },
-        { "id": "omarchy.spacer", "size": 12 },
-        { "id": "omarchy.media" }
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
       ],
       "centerBegin": [
-        { "id": "omarchy.indicators" }
+        {
+          "id": "omarchy.media"
+        }
       ],
       "center": [
         {
-          "id": "omarchy.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
+          "id": "omarchy.indicators",
+          "items": [
+            "Dnd",
+            "NightLight",
+            "StayAwake",
+            "ScreenRecording",
+            "Reminder",
+            "RemoteSession"
+          ],
+          "alwaysShow": false
         }
       ],
       "centerEnd": [
-        { "id": "omarchy.elsewhen" },
-        { "id": "omarchy.weather" },
-        { "id": "omarchy.system-update" }
+        {
+          "id": "omarchy.clock",
+          "format": "ddd d MMM  h:mm AP",
+          "formatAlt": "dddd d MMMM yyyy 'W'ww",
+          "verticalFormat": "h\n—\nmm"
+        }
       ],
       "right": [
-        { "id": "omarchy.tray" },
-        { "id": "omarchy.camera" },
-        { "id": "omarchy.keyboard-layout" },
-        { "id": "omarchy.agents" },
-        { "id": "omarchy.tailscale" },
-        { "id": "omarchy.bluetooth" },
-        { "id": "omarchy.mv7plus" },
-        { "id": "omarchy.audio" },
-        { "id": "omarchy.network" },
-        { "id": "omarchy.monitor" },
-        { "id": "omarchy.power" }
+        {
+          "id": "sysmon",
+          "type": "command",
+          "text": "",
+          "tooltip": "System monitor (right: Docker)",
+          "onClick": "omarchy-launch-or-focus-tui btop",
+          "onRightClick": "omarchy-launch-docker-tui"
+        },
+        {
+          "id": "keybindings",
+          "type": "command",
+          "text": "",
+          "tooltip": "Keybindings",
+          "onClick": "omarchy-menu-keybindings"
+        },
+        {
+          "id": "omarchy.camera"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
       ]
     }
   },
