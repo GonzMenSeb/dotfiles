@@ -1,0 +1,24 @@
+#!/bin/bash
+# Draw the void-amber wallpaper: fine film grain on black with the Omarchy
+# mark in amber, centered and smaller than the stock mark. Run on the Omarchy machine,
+# where ImageMagick and the omarchy font are installed.
+# Usage: void-amber-wallpaper [width] [height]
+set -euo pipefail
+
+w=${1:-3840}
+h=${2:-2160}
+theme=${OMARCHY_THEME_DIR:-$HOME/.config/omarchy/themes/void-amber}
+out="$theme/backgrounds/1-void-grain.jpg"
+mark_size=$(( h / 8 ))
+
+im=magick; command -v magick >/dev/null || im=convert
+mkdir -p "$theme/backgrounds"
+
+"$im" -size "${w}x${h}" xc:gray50 \
+  -seed 7 -attenuate 1.2 +noise Gaussian -colorspace Gray \
+  +level 0%,8% \
+  -font omarchy -pointsize "$mark_size" -fill '#e68e0d' \
+  -gravity center -annotate +0+0 $'' \
+  -quality 92 "$out"
+
+echo "Wrote $out"

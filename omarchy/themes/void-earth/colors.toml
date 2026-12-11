@@ -1,0 +1,40 @@
+# void-earth: Mendo's Omarchy theme, Earth variant.
+# Same void black ground and amber UI as void-amber, with the
+# gruvbox-like Earth palette for code and terminal colors.
+
+mode = "dark"
+
+accent = "#e68e0d"
+selection = "#2b1e0a"
+muted = "#3a3a3a"
+
+background = "#000000"
+dark_background = "#0a0a0a"
+darker_background = "#050505"
+lighter_background = "#161616"
+
+foreground = "#d5c4a1"
+dark_foreground = "#7c6f64"
+light_foreground = "#a89984"
+bright_foreground = "#ebdbb2"
+
+red = "#fb4934"
+yellow = "#fabd2f"
+orange = "#fe8019"
+green = "#b8bb26"
+cyan = "#8ec07c"
+blue = "#83a598"
+magenta = "#d3869b"
+brown = "#7c4a1e"
+
+bright_red = "#fc7161"
+bright_yellow = "#fbcc5d"
+bright_green = "#c8ca56"
+bright_cyan = "#a7ce99"
+bright_blue = "#9eb9af"
+bright_magenta = "#dda1b1"
+
+# App icons (custom void-line set): amber lines, sage details.
+icon_main = "#e68e0d"
+icon_mark = "#8ec07c"
+icon_edge = "#3a3a3a"

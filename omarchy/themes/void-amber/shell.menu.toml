@@ -1,0 +1,14 @@
+[menu]
+background                = "#000000"
+background-alpha          = 1.0
+text                      = "#bdbdbd"
+border                    = "#3a3a3a"
+border-alpha              = 1.0
+border-width              = 1
+scrim                     = "#000000"
+scrim-alpha               = 0.5
+selected-background       = "#e68e0d"
+selected-background-alpha = 0.08
+selected-text             = "#e68e0d"
+selected-border           = "#e68e0d"
+selected-border-alpha     = 0.35

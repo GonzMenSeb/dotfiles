@@ -1,0 +1,41 @@
+# void-amber: Mendo's Omarchy theme.
+# Void black ground, amber for structure and UI, teal for data.
+# Color discipline "amber and teal": warm keywords and functions,
+# cool strings and numbers, quiet grey comments.
+
+mode = "dark"
+
+accent = "#e68e0d"
+selection = "#2b1e0a"
+muted = "#3a3a3a"
+
+background = "#000000"
+dark_background = "#0a0a0a"
+darker_background = "#050505"
+lighter_background = "#161616"
+
+foreground = "#bdbdbd"
+dark_foreground = "#4f4f4f"
+light_foreground = "#8a8a8a"
+bright_foreground = "#ededed"
+
+red = "#d9624f"
+yellow = "#e68e0d"
+orange = "#d9a35a"
+green = "#3fb5a3"
+cyan = "#7ad1c3"
+blue = "#5f9ec7"
+magenta = "#c58f6b"
+brown = "#6b4a1a"
+
+bright_red = "#e18576"
+bright_yellow = "#eca742"
+bright_green = "#69c5b7"
+bright_cyan = "#97dbd0"
+bright_blue = "#82b3d3"
+bright_magenta = "#d2a88c"
+
+# App icons (custom void-line set): amber lines, teal details.
+icon_main = "#e68e0d"
+icon_mark = "#3fb5a3"
+icon_edge = "#3a3a3a"
