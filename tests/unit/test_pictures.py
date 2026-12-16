@@ -56,6 +56,13 @@ class Pictures(unittest.TestCase):
         self.assertEqual(picture.height, 3)
 
 
+class Aliases(unittest.TestCase):
+    def test_pixels_is_the_name_later_plans_import(self):
+        from tests.vm import pictures, pixels
+        for name in pixels.__all__:
+            self.assertIs(getattr(pixels, name), getattr(pictures, name))
+
+
 class Colours(unittest.TestCase):
     def test_channels_and_tolerance(self):
         self.assertEqual(channels("#0a141e"), [10, 20, 30])
