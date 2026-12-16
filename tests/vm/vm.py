@@ -158,7 +158,7 @@ def window_info(caption):
 
 def kwin_eval(expression, seconds=10):
     marker = f"ICHOR-{time.time_ns()} "
-    kwin_script(f'print("{marker}" + JSON.stringify({expression}));', "ichor-eval")
+    kwin_script(f'console.warn("{marker}" + JSON.stringify({expression}));', "ichor-eval")
     line = ""
 
     def printed():

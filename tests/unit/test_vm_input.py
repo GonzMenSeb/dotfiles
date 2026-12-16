@@ -92,7 +92,7 @@ class KwinEval(unittest.TestCase):
         with mock.patch.object(vm.time, "time_ns", return_value=7), mock.patch.object(vm, "kwin_script") as script, \
                 mock.patch.object(vm, "in_session", return_value=journal) as in_session:
             self.assertEqual(vm.kwin_eval("workspace.cursorPos"), '{"x":1,"y":2}')
-        self.assertIn('print("ICHOR-7 "', script.call_args.args[0])
+        self.assertIn('console.warn("ICHOR-7 "', script.call_args.args[0])
         self.assertIn("grep -F 'ICHOR-7 '", in_session.call_args.args[0])
 
     def test_cursor_reads_the_position(self):
