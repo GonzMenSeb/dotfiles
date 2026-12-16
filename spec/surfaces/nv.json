@@ -228,6 +228,35 @@
       "snippet": "const W=1240,H=940,ROWS=38;"
     },
     {
+      "key": "nv.screen.rows",
+      "value": 40,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 2285,
+      "snippet": "const W=1240,H=940,ROWS=38;",
+      "expression": "ROWS+2",
+      "bindings": {
+        "ROWS": 38
+      }
+    },
+    {
+      "key": "nv.diagnostic.virtual-text.prefix",
+      "value": "●",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2224,
+      "snippet": "  ● ${esc(dg.msg)}"
+    },
+    {
+      "key": "nv.diagnostic.virtual-text.gap",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2224,
+      "snippet": "  ●",
+      "counted": " "
+    },
+    {
       "key": "nv.terminal.row.height",
       "value": 20,
       "unit": "px",
