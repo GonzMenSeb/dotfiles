@@ -7,7 +7,7 @@
 **Architecture:**
 - **Neovim ships as a system runtime layer, not as `~/.config/nvim`.** `generate/nvimsite.py` assembles one tree, `/usr/local/share/nvim/site`, which Neovim puts on `'runtimepath'` and `'packpath'` by itself. It holds the `ichor` colour scheme, a `plugin/ichor.lua` that applies options and sets up the plugins, the pinned plugins in `pack/ichor/opt/`, four compiled tree-sitter parsers, their queries, and two generated files (`palette.lua`, `after/queries/go/highlights.scm`). The user's own `init.lua` is never read or written, runs first, and wins: Ichor sets an option or a colour scheme only when the user has not.
 - **Everything not in Fedora is a pinned file** in `lock/downloads.tsv`: ten plugin tarballs, the nvim-treesitter queries, three grammar tarballs. Parsers are compiled with `gcc` from the grammars' committed `src/parser.c`, so there is no `tree-sitter-cli`, no lazy.nvim and no network at Neovim start.
-- **Claude Code** is `GonzMenSeb/claude-code-ichor` vendored at `f489d630b1974d0b50eec96b68dcf48b55c0076b` under `vendor/claude-code-ichor/`, with the upstream installer's logic ported into `lib/claudecode.sh` so it is idempotent and loops over every config folder.
+- **Claude Code** is `GonzMenSeb/claude-code-ichor` (public) fetched at `f489d630b1974d0b50eec96b68dcf48b55c0076b` as a pinned archive through `fetch_pinned` and extracted into the Ichor cache, with the upstream installer's logic ported into `lib/claudecode.sh` so it is idempotent and loops over every config folder.
 - **Verification is by rendered cells.** `tests/render/nvimui.py` attaches to `nvim --embed` over msgpack-rpc and records what the TUI would paint, cell by cell. The same checks run on the host against a pinned Neovim 0.13.0 (`tests/run --render`, no VM) and on the VM against Fedora's Neovim. Claude Code's status line is compared cell by cell with the chart's strips.
 
 **Tech Stack:** Lua (Neovim 0.13), Python 3 stdlib plus `msgpack`, node (generator only, never at install), bash, jq, gcc.
@@ -32,7 +32,7 @@ Research: `.superpowers/research/06-neovim.md` (section numbers below point into
 ## Rulings
 
 Binding decisions from the brief that apply here:
-- **D13** `claude-code-ichor` is vendored at `f489d630b1974d0b50eec96b68dcf48b55c0076b`: `themes/ichor.json`, `statusline.sh`, `settings.ichor.json`, `LICENSE`, `test/run.sh`, and the installer's logic (ported, R10). Installing loops over every `~/.claude*` config folder. Tasks 9 to 11.
+- **D13** (amended 2026-12-17: the owner made the repo public, so nothing is vendored) `claude-code-ichor` is fetched at `f489d630b1974d0b50eec96b68dcf48b55c0076b` as a pinned archive: `lock/downloads.tsv` row `claude-code-ichor\tf489d630\thttps://github.com/GonzMenSeb/claude-code-ichor/archive/f489d630b1974d0b50eec96b68dcf48b55c0076b.tar.gz\tb3e402eb27f9cccfb942608d461007b6d7907a53c34ae8209d970ec776d9f42d`. `claude_code_ichor_dir` in `lib/claudecode.sh` fetches it with `fetch_pinned` and extracts it once into `$(ichor_cache)/claude-code-ichor-f489d630/`. The files used are `themes/ichor.json`, `statusline.sh`, `settings.ichor.json`, `LICENSE` and `test/run.sh`; the installer's logic is ported (R10). Installing loops over every `~/.claude*` config folder.
 - **D14** Neovim uses `cmdheight=0`. Task 5 sets it and Task 6 proves the chart's geometry: 1 bufferline row + 38 editor rows + 1 statusline row = 40 rows, with no row left for a command line (`nv.screen.rows`).
 - **D15** Where the chart's code and its caption disagree, the code wins. Applied in R4: the mock tokenizer's name sets (`Client`, `time.`) are implemented as written, and the disagreement is recorded in `spec/conflicts.json`. The torus part of D15 belongs to the graphs plan.
 - **D9, D10, D11, D12** do not touch this plan.
@@ -71,12 +71,12 @@ Made by this plan (each with its cost if wrong):
 - `generate/claudechart.py`: `theme_tokens() -> dict[str, str]`, `spinner_verbs() -> list[str]`, `hero_tip() -> str`, `strips() -> dict[str, list[list[list]]]`, CLI `--write`
 - `spec/nvim/chart-data.json`, `spec/claude/chart-data.json`: committed generator output, drift-tested
 - `nvim/site/`: `colors/ichor.lua`, `plugin/ichor.lua`, `lua/ichor/{init,options,diagnostics,foldtext,plugins,statusline,telescope,lsp}.lua`, `lua/lualine/themes/ichor.lua`. Generated at build time and not committed: `lua/ichor/palette.lua`, `after/queries/go/highlights.scm`.
-- `vendor/claude-code-ichor/`: `LICENSE`, `VENDORED`, `statusline.sh`, `settings.ichor.json`, `themes/ichor.json`, `test/run.sh`
+- `lock/downloads.tsv`: the `claude-code-ichor` row (D13)
 - `lib/claudecode.sh`: `claude_config_dirs`, `install_claude_dir DIR`
 - `steps/system/66-neovim.sh`, `steps/system/67-claude-code.sh`
 - `lock/downloads.tsv`: 16 rows (Task 4)
 - `tests/run` (`--render`), `tests/render/{__init__,pinned,nvimui,scene,scenes,site,ansicells}.py`, `tests/render/checks_{syntax,chrome,review}.py` (mixins shared with the VM), `tests/render/test_{rig,site,scheme,chrome,review}.py`
-- `tests/unit/test_nvim_spec.py`, `test_nvcells.py`, `test_nvimsite.py`, `test_nvimui_grid.py`, `test_neovim_step.py`, `test_claude_vendor.py`, `test_claudechart.py`, `test_claudecode.py`
+- `tests/unit/test_nvim_spec.py`, `test_nvcells.py`, `test_nvimsite.py`, `test_nvimui_grid.py`, `test_neovim_step.py`, `test_claude_pin.py`, `test_claudechart.py`, `test_claudecode.py`
 - `tests/vm/test_neovim.py`, `tests/vm/test_claude_code.py`, `tests/vm/bench.py` (seed `python3-msgpack`)
 - `tests/real-machine/neovim-claude-code.md`
 
@@ -326,31 +326,31 @@ Made by this plan (each with its cost if wrong):
 - [ ] **Step 5: Run `tests/run --vm`.** Expected: the new checks PASS. A difference between Fedora's Neovim and the host's pinned 0.13.0 is a finding, not a retry: record it under Task 7's Known differences or fix the Lua.
 - [ ] **Step 6: Commit** "Install Neovim: system site tree with pinned plugins and compiled parsers".
 
-### Task 9: Claude Code vendored and the chart's expectations
+### Task 9: Claude Code pinned and the chart's expectations
 
 **Files:**
-- Create: `vendor/claude-code-ichor/{LICENSE,VENDORED,statusline.sh,settings.ichor.json,themes/ichor.json,test/run.sh}`, `generate/claudechart.py`, `spec/claude/chart-data.json`, `tests/render/ansicells.py`, `tests/unit/test_claude_vendor.py`, `tests/unit/test_claudechart.py`
+- Modify: `lock/downloads.tsv`. Create: `lib/claudecode.sh` (`claude_code_ichor_dir` only; Task 10 adds the installer), `generate/claudechart.py`, `spec/claude/chart-data.json`, `tests/render/ansicells.py`, `tests/unit/test_claude_pin.py`, `tests/unit/test_claudechart.py`
 
 **Interfaces:**
-- Vendoring (run on a machine that can read the private repo, as its owner): `git clone git@github.com:GonzMenSeb/claude-code-ichor.git "$tmp" && git -C "$tmp" checkout f489d630b1974d0b50eec96b68dcf48b55c0076b`, then copy the six files. `VENDORED` holds the repo, the commit, the date and one `sha256  path` line per vendored file.
+- `claude_code_ichor_dir` prints the extracted directory, fetching `https://github.com/GonzMenSeb/claude-code-ichor/archive/f489d630b1974d0b50eec96b68dcf48b55c0076b.tar.gz` (sha256 `b3e402eb27f9cccfb942608d461007b6d7907a53c34ae8209d970ec776d9f42d`) through `fetch_pinned` the first time and extracting it under `$(ichor_cache)`; later calls only print it. Host unit tests point `ICHOR_CACHE` at `~/.cache/ichor-vm`, the cache the VM suite already pushes, so the archive is downloaded once.
 - `ansicells.parse(text: str) -> list[list[Cell]]` with `Cell(ch, fg, bold)`: handles SGR `0`, `1`, `22`, `38;2;r;g;b`, `39`, one line per list.
 - `claudechart.theme_tokens()`: the 27 `(name, hex)` pairs of the chart's `GROUPS` (`terminal.html:2817-2821`), resolving `K.x` from the `K` block that precedes it. `spinner_verbs()`: the chart's `VERBS` (15). `hero_tip()`: the text after `Ichor tip:` in the hero (`2762`). `strips()`: for each `<!--sl:NAME-->` strip (14 names: `mid narrow tiny fresh ctx-warm ctx-near limit-close cache-cooling cache-cold worktree beat-0 beat-1 beat-2 beat-3`) the rows as `[char, "#hex" | null, bold]` cells; `<i class="cc-g cc-g-X">` glyphs become the real characters: `dir` U+F07B, `branch` U+E0A0, `tree` U+F1BB, `up` U+21E1, `dn` U+21E3, `on` U+2501, `off` U+2500, `dot` U+25CF, `ring` U+25CB (the chart draws vector stand-ins, `terminal.html:2473-2491`; the characters are the script's, `statusline.sh`); `font-weight:600` is bold.
 - `spec/claude/chart-data.json` from `python3 -m generate.claudechart --write`.
 
-- [ ] **Step 1: Vendor the six files** and write `VENDORED` with the real sha256 lines.
+- [ ] **Step 1: Add the lock row** exactly as D13 gives it.
 - [ ] **Step 2: Write the failing tests:**
-  - `tests/unit/test_claude_vendor.py`:
-    - `test_vendored_files_are_unchanged`: every `VENDORED` hash equals the file's hash; the commit is the pinned one
+  - `tests/unit/test_claude_pin.py` (each test reads the files from `claude_code_ichor_dir`):
+    - `test_pin_is_the_charted_commit`: the lock row's URL names commit `f489d630b1974d0b50eec96b68dcf48b55c0076b`, and the extracted directory holds the five files
     - `test_theme_has_the_charts_tokens`: for every `theme_tokens()` pair, `themes/ichor.json` `overrides[name] == hex`, `base == "dark"`, `name == "Ichor"`; every override value is `#rrggbb`
     - `test_spinner_verbs_are_the_charts`: `settings.ichor.json` `spinnerVerbs.verbs == spinner_verbs()` and `mode == "replace"`
     - `test_tips_and_status_line_settings`: `spinnerTipsOverride.label == "Ichor tip"`, five tips, the first tip's `text == hero_tip()`; `theme == "custom:ichor"`; `statusLine.refreshInterval == 1`, `padding == 0`, `type == "command"`
-    - `test_every_chart_strip_is_what_the_script_prints`: copy `vendor/claude-code-ichor` to a temp directory, run `ICHOR_FIX=<temp> bash test/run.sh`, parse each `test/out/<name>.ansi` with `ansicells.parse`, and require equality with `strips()[name]` for all 14 names, comparing `ch` always, `fg` and `bold` only on non-space cells
+    - `test_every_chart_strip_is_what_the_script_prints`: copy the extracted directory to a temp directory, run `ICHOR_FIX=<temp> bash test/run.sh`, parse each `test/out/<name>.ansi` with `ansicells.parse`, and require equality with `strips()[name]` for all 14 names, comparing `ch` always, `fg` and `bold` only on non-space cells
     - `test_the_width_check_passes`: the run prints `width check:` and `all fit`
   - `tests/unit/test_claudechart.py`: `test_fixture_matches_generator`, `test_27_tokens`, `test_14_strips_each_with_two_rows_except_fresh_and_tiny_rules` (assert the real counts the generator yields and that `fresh` is shorter), `test_ansi_parser_handles_truecolor_and_bold`
-- [ ] **Step 3: Run** `python3 -m unittest tests.unit.test_claude_vendor tests.unit.test_claudechart -v`. Expected: FAIL.
-- [ ] **Step 4: Implement** `claudechart.py` and `ansicells.py`, write the fixture, add `vendor/claude-code-ichor/test/out/` to `.gitignore`.
+- [ ] **Step 3: Run** `python3 -m unittest tests.unit.test_claude_pin tests.unit.test_claudechart -v`. Expected: FAIL.
+- [ ] **Step 4: Implement** `claudechart.py` and `ansicells.py`, and `claude_code_ichor_dir`, and write the fixture.
 - [ ] **Step 5: Run** `tests/run`. Expected: OK, with the 14 strips equal to the script's output (research did this comparison by script; this makes it a gate).
-- [ ] **Step 6: Commit** "Vendor claude-code-ichor at f489d630 and gate it on the chart's strips".
+- [ ] **Step 6: Commit** "Pin claude-code-ichor at f489d630 and gate it on the chart's strips".
 
 ### Task 10: The Claude Code installer, for every config folder
 
@@ -359,7 +359,7 @@ Made by this plan (each with its cost if wrong):
 
 **Interfaces:**
 - `claude_config_dirs`: prints one folder per line in the order of R11, de-duplicated.
-- `install_claude_dir DIR`: `DIR/themes/ichor.json` (mode 644) and `DIR/ichor/statusline.sh` (mode 755) are placed by content comparison (`changed` or `ok`, never touched when equal). Then, only when the stamp `${XDG_STATE_HOME:-$HOME/.local/state}/ichor/claude/<sha256 of DIR>.applied` differs from the hash of the wanted keys (vendored `settings.ichor.json` with `statusLine.command = DIR/ichor/statusline.sh`): back up `settings.json` as `settings.json.ichor-backup-<YYYYmmdd-HHMMSS>` (only when it exists), merge with `jq -s '.[0] * .[1]'`, write through a symlink, update the stamp. Invalid JSON, a read-only file or a missing `jq` print `error "..."` naming the file, change nothing for that folder and make the step exit non-zero after the other folders are done.
+- `install_claude_dir DIR`: `DIR/themes/ichor.json` (mode 644) and `DIR/ichor/statusline.sh` (mode 755) are placed by content comparison (`changed` or `ok`, never touched when equal). Then, only when the stamp `${XDG_STATE_HOME:-$HOME/.local/state}/ichor/claude/<sha256 of DIR>.applied` differs from the hash of the wanted keys (pinned `settings.ichor.json` with `statusLine.command = DIR/ichor/statusline.sh`): back up `settings.json` as `settings.json.ichor-backup-<YYYYmmdd-HHMMSS>` (only when it exists), merge with `jq -s '.[0] * .[1]'`, write through a symlink, update the stamp. Invalid JSON, a read-only file or a missing `jq` print `error "..."` naming the file, change nothing for that folder and make the step exit non-zero after the other folders are done.
 - `steps/system/67-claude-code.sh`: `ensure_rpms jq git` then `install_claude_dir` for each folder.
 
 - [ ] **Step 1: Write the failing tests** in `tests/unit/test_claudecode.py` (real bash, jq, git on the host; `HOME`, `XDG_STATE_HOME` and `CLAUDE_CONFIG_DIR` in temp directories; `ICHOR_TALLY` read for `changed`/`ok`):
@@ -367,7 +367,7 @@ Made by this plan (each with its cost if wrong):
   - `test_second_install_changes_nothing`: `changed=0`, the files' bytes and mtimes unchanged, no backup file
   - `test_other_keys_survive_and_the_old_file_is_backed_up_once`: seed `{"permissions": {"allow": ["Bash(ls)"]}, "env": {"A": "1"}, "statusLine": {"type": "command", "command": "old"}}`; after install those keys are intact, the old `statusLine` is replaced, exactly one backup exists and it holds `"command": "old"`
   - `test_a_later_theme_choice_is_not_fought`: after install set `theme` to `dark`; a second run leaves `dark`
-  - `test_new_vendored_content_reapplies`: change the vendored `settings.ichor.json` (temp copy via `ICHOR_VENDOR_DIR`) and the keys are merged again
+  - `test_new_pinned_content_reapplies`: change the pinned `settings.ichor.json` (temp copy via `ICHOR_CLAUDE_CODE_DIR`) and the keys are merged again
   - `test_symlinked_settings_keep_their_link`: `settings.json` is a symlink into a temp repo; after install the link still points there and the target holds the merge
   - `test_invalid_json_is_refused`: the file is unchanged, the message names it, other folders were themed, the exit code is non-zero
   - `test_read_only_settings_are_refused`
@@ -386,7 +386,7 @@ Made by this plan (each with its cost if wrong):
 - Modify: `docs/superpowers/specs/2026-12-15-ichor-rice-design.md` (Known differences)
 
 **Interfaces:**
-- The VM check copies `vendor/claude-code-ichor` to a guest temp directory, runs `bash test/run.sh` with Fedora's bash 5.3 and jq 1.8 (research ran only bash 5.1 and jq 1.6), reads the `.ansi` files back with `vm.ssh("cat ...")`, and compares them with `strips()` through `ansicells.parse`.
+- The VM check copies the guest's extracted `claude-code-ichor` directory to a guest temp directory, runs `bash test/run.sh` with Fedora's bash 5.3 and jq 1.8 (research ran only bash 5.1 and jq 1.6), reads the `.ansi` files back with `vm.ssh("cat ...")`, and compares them with `strips()` through `ansicells.parse`.
 - The budget lives in `tests/vm/test_claude_code.py` as `STATUSLINE_BUDGET_MS`, set from the first measurement (median of 20 runs of `mid.json` with `ICHOR_SL_NOCACHE=1`, times 2, rounded up to a multiple of 5). The chart's "15 to 20 ms" (`terminal.html:2671`) is quoted next to it in the failure message.
 
 - [ ] **Step 1: Write the failing checks** in `tests/vm/test_claude_code.py`:

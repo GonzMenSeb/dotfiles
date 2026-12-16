@@ -141,7 +141,7 @@ Plans 05–07 decisions (made on the user's behalf):
 - D10: the lock QML ships as a Plasma/Shell package. The plan prefers the mechanism that keeps plasmashell's shell id.
 - D11: desktop.html's lock section (Strata) wins over wallpapers.html. This goes into spec/conflicts.json.
 - D12: Herdr is pinned at herdr-ichor b00501b, the commit the chart draws.
-- D13: the private claude-code-ichor repo is vendored at f489d63, because the VM holds no secrets. ASK THE USER before the first dotfiles push: it would publish this private content.
+- D13 (amended 2026-12-17: the user says claude-code-ichor is public; verified): fetched at f489d63 as a pinned archive (lock row claude-code-ichor, sha256 b3e402eb…9f42d) through fetch_pinned. Nothing is vendored, so the push question no longer involves it. Plan 06c is updated to match.
 - D14: Neovim uses cmdheight=0.
 - D15: the gnuplot rebuild stays for the braille block terminal. Where the chart's code and its labels disagree, the code wins (torus 0.44).
 
