@@ -113,6 +113,9 @@ class Cli(unittest.TestCase):
     def test_desktop_prints_the_entry(self):
         self.assertIn("Exec=herdr-app\n", self.run_cli("--desktop", "herdr-app").stdout)
 
+    def test_values_are_what_the_merges_write(self):
+        self.assertEqual(self.run_cli("--values").stdout, "updates=off\nlayout=ichor\n")
+
 
 if __name__ == "__main__":
     unittest.main()

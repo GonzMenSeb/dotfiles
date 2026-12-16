@@ -78,12 +78,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--desktop", metavar="EXECUTABLE")
+    action.add_argument("--values", action="store_true")
     action.add_argument("--merge", choices=("programs", "settings", "shared"))
     parser.add_argument("target", nargs="?")
     parser.add_argument("programs_source", nargs="?")
     args = parser.parse_args(argv)
     if args.desktop is not None:
         sys.stdout.write(desktop_entry(args.desktop))
+        return 0
+    if args.values:
+        sys.stdout.write(f"updates={UPDATES}\nlayout={SELECTED_LAYOUT}\n")
         return 0
     if not args.target or (args.merge == "programs") != bool(args.programs_source):
         parser.error("--merge needs TARGET, and PROGRAMS_SOURCE for programs only")
