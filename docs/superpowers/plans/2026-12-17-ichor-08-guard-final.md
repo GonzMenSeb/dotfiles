@@ -59,6 +59,11 @@
   - `src/core/renderloop.cpp:26`: `KWIN_LOG_PERFORMANCE_DATA=1` turns the frame log on.
   - `:166-175`: each output writes `kwin perf statistics <output>.csv` in KWin's working directory. Its columns are `target pageflip timestamp,pageflip timestamp,render start,render end,safety margin,refresh duration,vrr,tearing,predicted render time`, in steady-clock ns.
   - `plasma-kwin_wayland.service.in` is the unit that starts KWin.
+- **Add-on coupling** (`rpm -qp --requires` on the cached files):
+  - Rounded Corners requires `kwin(x86-64) = 6.8.4` and `libkwin.so.6`.
+  - Better Blur DX requires `libkwin.so.6` and no `kwin =`; it dropped the pin on 2026-12-09.
+  - Both ship `/usr/lib64/qt6/plugins/kwin/effects/plugins/<id>.so`.
+- **KWin scripts share the `[Plugins]` keys:** `python3 -m generate.bar --settings` emits `kwinrc Plugins ichor-screensEnabled true`, and that script is not an effect.
 - **Effects:** `src/org.kde.kwin.Effects.xml` exposes the properties `loadedEffects`, `listOfEffects` and `activeEffects`, and the methods `isEffectLoaded(s)` and `isEffectSupported(s)` on `/Effects`.
 - **Running KWin and decoration:** `src/org.kde.KWin.xml:21` has `supportInformation`.
   - `src/workspace.cpp:1874` writes `KWin version: <x>`.
@@ -128,6 +133,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 |---|---|---|
 | `generate/release.py` | 1 | `tested_kwin(path)`, `tested_set(path)`, `forward_targets(tested, installed)` |
 | `lib/lock.sh` | 1 | adds `follow_tested_release` |
+| `lib/session.sh` | 1 | skips the session part while the running KWin is not the installed one |
 | `generate/versionlock.py` | 1 | adds `--release-all` |
 | `steps/system/20-packages.sh` | 1 | calls `follow_tested_release` first |
 | `lock/plasma.tested` | 1 | the target Plasma release set |
@@ -138,6 +144,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 | `install`, `steps/system/90-session-unit.sh` | 2 | |
 | `tests/unit/test_guard.py`, `tests/vm/test_guard.py` | 2 | |
 | `generate/lockbump.py`, `upgrade` | 3 | |
+| `tests/bench/prebuild` | 3 | `ICHOR_PREBUILD_TESTING=1` enables `updates-testing` in the container |
 | `tests/unit/test_lockbump.py`, `tests/unit/test_upgrade.py` | 3 | |
 | `lib/common.sh` | 4 | `run_part` timing |
 | `tests/vm/bench.py` | 4 | baseline, `ICHOR_VM_UPDATE` |
@@ -154,7 +161,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 
 **Files:**
 - Create: `generate/release.py`, `lock/plasma.tested`, `tests/bench/release-set`, `tests/unit/test_release.py`, `tests/vm/test_release.py`
-- Modify: `lib/lock.sh`, `generate/versionlock.py`, `steps/system/20-packages.sh`, `tests/unit/test_versionlock.py`, `tests/unit/test_plasmoids.py` (the `kwin.tested` read at line 338)
+- Modify: `lib/lock.sh`, `lib/session.sh`, `generate/versionlock.py`, `steps/system/20-packages.sh`, `tests/unit/test_versionlock.py`, `tests/unit/test_session.py`, `tests/unit/test_plasmoids.py` (the `kwin.tested` read at line 338)
 
 **Interfaces:**
 - `generate/release.py`:
@@ -173,13 +180,15 @@ Keep those hunks small so the Task 6 merge is mechanical.
   - When the installed `kwin` VERSION-RELEASE equals `generate.release --target`: `ok "Plasma release <target>"`.
   - Otherwise, because preflight has already proven the installed KWin is an older tested one:
     1. write the `--release-all` merge
-    2. `as_root dnf5 install -y --allowerasing <forward targets>` in one transaction. `--allowerasing` lets dnf drop Ichor packages that require the old `kwin =`. The same step rebuilds and reinstalls them.
-    3. `changed "Plasma moved to <target>: log out and back in"`
-  - If the dnf transaction fails:
-    1. re-hold the installed release with `hold_plasma_release`
+    2. `as_root dnf5 remove -y` the Ichor-pinned packages whose `rpm -q --requires` mentions `kwin` (that covers `kwin(x86-64) = …` and `libkwin.so`). The same step rebuilds and reinstalls them.
+    3. `as_root dnf5 install -y <forward targets>` in one transaction, with no `--allowerasing`. A user's package that requires the old KWin therefore fails the transaction instead of being removed.
+    4. `changed "Plasma moved to <target>: log out and back in"`
+  - If the install transaction fails:
+    1. reinstall the removed Ichor packages from `ichor-local`, then re-hold the installed release with `hold_plasma_release`
     2. `error "Fedora no longer offers the tested Plasma <target>: run ./upgrade on the test bench"`
     3. return 1
 - `20-packages.sh step_main`: `follow_tested_release` runs right after `ensure_rpms`, before `hold_plasma_release`. Nothing else in the step changes.
+- `run_session_part` (`lib/session.sh`): when the running KWin (`KWin version:` from `org.kde.KWin /KWin supportInformation`) differs from the installed `kwin` VERSION, it prints `ichor: session skipped (log out and back in to load KWin <installed>)` and returns 0. Without this, the same `install` run would restart plasmashell and load add-ons built for the new KWin inside the old one. The login unit applies the session part after the re-login.
 - `lock/plasma.tested`: the output of `tests/bench/release-set 6.8.4`. It must list `kwin 6.8.4-2.fc45`, which is what the VM runs today.
 
 - [ ] **Step 1: Write the failing tests.**
@@ -187,10 +196,11 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - `test_target_is_the_last_line` (a two-line fixture)
     - `test_forward_targets_skip_names_not_installed_and_equal_evrs`
     - `test_follow_is_ok_at_the_target`: bash with fake `rpm`, `dnf5` and `sudo` on `PATH`, `ICHOR_VERSIONLOCK` pointing at a temp file. No dnf call; the output says `ok`.
-    - `test_follow_moves_an_older_tested_release`: the fake `rpm -qa` reports 6.8.3. One `dnf5 install -y --allowerasing` call with exactly the differing NEVRs. The Ichor entries are gone from the versionlock file, and other entries survive.
+    - `test_follow_moves_an_older_tested_release`: the fake `rpm -qa` reports 6.8.3. One `dnf5 remove` of exactly the KWin-coupled Ichor names, then one `dnf5 install -y` with exactly the differing NEVRs and no `--allowerasing`. The Ichor entries are gone from the versionlock file, and other entries survive.
     - `test_follow_failure_rehold_and_message`: fake `dnf5` exits 1. Expect return 1, stderr naming `./upgrade`, and a versionlock that holds the installed release again.
     - `test_plasma_tested_holds_the_tested_kwin`: `tested_set()["kwin"] == tested_kwin()`.
   - `test_versionlock.py`: `test_release_all_keeps_foreign_entries`.
+  - `test_session.py`: `test_session_part_waits_for_a_relogin_after_a_kwin_move` (the fake `busctl` reports `KWin version: 6.8.3`, the fake `rpm` reports 6.8.4; no step runs).
 - [ ] **Step 2:** Run `tests/run`. Expected: FAIL.
 - [ ] **Step 3:** Implement `generate/release.py`, `--release-all`, `follow_tested_release` and the one-line change to `20-packages.sh`. Then:
   - Write `tests/bench/release-set` and generate `lock/plasma.tested` with it.
@@ -218,6 +228,8 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - `available`: `listOfEffects`
     - `supported`: the `isEffectSupported` answers for the enabled ones
     - `loaded`: `loadedEffects`
+    - `shipped`: the effect ids Ichor ships, i.e. the `<id>.so` basenames under `qt6/plugins/kwin/effects/plugins/` in `rpm -qlp /var/lib/ichor/repo/*.rpm`
+    - `newest`: the newest `kwin` EVR in dnf's cached metadata (`dnf5 repoquery -C -q --latest-limit 1 --qf '%{evr}' kwin`), or empty when there is no cache
     - `widget_style`: kdeglobals `[KDE] widgetStyle`
   - `expected` keys:
     - `tested`: all of `kwin.tested`
@@ -229,14 +241,17 @@ Keep those hunks small so the Task 6 merge is mechanical.
     3. installed KWin older than the target ("run ./install")
     4. running KWin version different from the installed one ("log out and back in")
     5. an effect that is enabled, available and supported but not loaded (named)
-    6. the decoration plugin is not the expected one
-    7. the widget style is not the expected one
+    6. a shipped effect that is enabled but missing from `listOfEffects` (named). Enabled keys that are neither available nor shipped are KWin scripts such as `ichor-screens`, or the user's own, and are ignored.
+    7. the decoration plugin is not the expected one
+    8. the widget style is not the expected one
+    9. a newer KWin than the installed one is available and held ("KWin <newest> is held until the bench tests it: run ./upgrade on the test bench"). This covers the anti-goal "KWin held back without explanation".
   - `collect() -> dict` gathers the facts with `busctl --user -j` calls:
     - `org.kde.KWin /Effects org.kde.kwin.Effects` for the properties and `isEffectSupported`
     - `org.kde.KWin /KWin org.kde.KWin supportInformation`
     - `rpm -q --qf '%{VERSION}-%{RELEASE}' kwin`
     - the config files
   - `notify(lines) -> int`: one `org.freedesktop.Notifications.Notify` call through `busctl --user`. App name `Ichor`, icon `dialog-warning`, summary "Ichor: the desktop is off its tested state", body = the lines, timeout 0 (stays). It returns the notification id.
+  - Finding 9 alone notifies once per held EVR. The last notified EVR is kept in `${XDG_STATE_HOME:-~/.local/state}/ichor/held.notified`. Every other finding notifies at every login until it is fixed.
   - CLI `python3 -m generate.guard [--notify]`:
     - prints each finding, or `ichor: guard ok`
     - exit 0 when there are none, 1 otherwise
@@ -263,7 +278,9 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - `test_running_differs_says_relogin`
     - `test_enabled_effect_not_loaded_is_named`
     - `test_enabled_but_unsupported_effect_is_ignored`
-    - `test_enabled_but_unavailable_effect_is_reported` (the plugin file is gone)
+    - `test_shipped_effect_missing_from_kwin_is_reported` (the plugin file is gone)
+    - `test_enabled_script_key_is_ignored` (`ichor-screensEnabled=true`, not available, not shipped)
+    - `test_held_kwin_notifies_once_per_evr` (two runs with the same `newest`: one `Notify`; a new `newest`: a second one)
     - `test_wrong_decoration`
     - `test_wrong_widget_style`
     - `test_expected_values_come_from_look_rows`
@@ -293,6 +310,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 
 **Files:**
 - Create: `generate/lockbump.py`, `upgrade` (executable), `tests/unit/test_lockbump.py`, `tests/unit/test_upgrade.py`
+- Modify: `tests/bench/prebuild` (the `ICHOR_PREBUILD_TESTING` switch)
 
 **Interfaces:**
 - `generate/lockbump.py` (pure functions, plus a CLI the script calls):
@@ -302,7 +320,8 @@ Keep those hunks small so the Task 6 merge is mechanical.
   - `fedora_sha512(sources_text, file_name) -> str | None`: parses Fedora dist-git `sources` lines of the form `SHA512 (<file>) = <hex>`.
   - `copr_project(url) -> tuple[str, str] | None`: `(owner, project)` from `https://download.copr.fedorainfracloud.org/results/<owner>/<project>/…`.
   - `bumped_copr(row, location, sha256) -> row`: the version is the RPM file's `%{VERSION}-%{RELEASE}`.
-  - `requires_kwin(requires_lines, version) -> bool | None`: `None` when the RPM does not require `kwin`; otherwise whether every `kwin` requirement is satisfied by `version`.
+  - `kwin_coupled(requires_lines) -> bool`: true when a requirement names `kwin(` / `kwin =` or `libkwin.so`.
+  - `pins_other_kwin(requires_lines, version) -> bool`: true when an exact `kwin… = <v>` requirement names a `<v>` other than `version`.
 - `upgrade [--testing] [--dry-run]`:
   1. **Refuse** when `git status --porcelain lock packages` is not empty.
   2. **Target.** `new` is the newest `kwin` EVR from `dnf5 repoquery` in `fedora:45`, with `updates-testing` when `--testing` is given.
@@ -317,13 +336,13 @@ Keep those hunks small so the Task 6 merge is mechanical.
        4. `bumped_source` with the computed sha256
      - `*-rpm` rows with a COPR URL, in the container:
        1. `dnf5 copr enable -y <owner>/<project>`, then `dnf5 repoquery --latest-limit 1 --location` and `--requires` for the row's package name
-       2. if `requires_kwin` is `None`, the row is left alone (for example Ghostty)
-       3. if it is `False`, stop: `COPR <owner>/<project> has no build for KWin <new> yet`
-       4. otherwise download, hash, then `bumped_copr`
+       2. a row is KWin-coupled when `kwin_coupled` holds for its cached RPM (`rpm -qp --requires`). Other rows are left alone (for example Ghostty).
+       3. a coupled row always takes the newest build. If that build `pins_other_kwin`, stop: `COPR <owner>/<project> has no build for KWin <new> yet`. Better Blur DX has no pin, so the VM gate's effects-loaded checks decide for it.
+       4. download, hash, then `bumped_copr`
      - Append `new` to `lock/kwin.tested`.
      - Write `lock/plasma.tested` from `tests/bench/release-set <VERSION> [--testing]`.
   4. **Gate**, one command after another, never holding the heavy lock itself:
-     1. `tests/bench/prebuild`
+     1. `tests/bench/prebuild`, with `ICHOR_PREBUILD_TESTING=1` under `--testing` (`prebuild` then adds `--enablerepo=updates-testing` to its container `dnf` install of `abi.tested`)
      2. `tests/run`
      3. `ICHOR_VM_UPDATE=<stable|testing> tests/run --vm-full`
   5. **Outcome:**
@@ -338,6 +357,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - `test_non_plasma_rows_untouched`: klassy, darkly and the fonts keep their rows
     - `test_ghostty_like_rpm_without_kwin_is_left`
     - `test_roundcorners_like_rpm_for_old_kwin_stops`
+    - `test_better_blur_like_rpm_without_pin_is_coupled_and_bumped` (requires only `libkwin.so.6()(64bit)`)
   - `test_upgrade.py` (bash, with a fake `docker` and `curl` on `PATH` and a temp git clone of the repo):
     - `test_dirty_lock_is_refused`
     - `test_already_tested_is_a_no_op`
@@ -378,6 +398,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
     2. `vm.reboot()` (one reboot also serves the update)
     3. `perf.measure()` into the module global `BASELINE`, which `bench.baseline()` returns
   - The reuse path never records a baseline.
+  - This reboot happens before `install`, so Plasma Login Manager's autologin still logs in. `vm.reboot()` must not wait for an SDDM greeter here; check this against Plan 05's `vm.reboot()` at the Task 6 merge.
 - **`tests/vm/test_timing.py`.** It sorts after `test_reliability.py` and reboots itself (Plan 05 R17).
   - `setUpClass`: `first_install()`, then `vm.reboot()`, then `perf.measure()`.
   - Constants, `None` until Task 6: `FRAMES_RATIO`, `SHELL_CPU_RATIO`, `SHELL_RSS_RATIO`, `LOGIN_RATIO`, `NOOP_INSTALL_S`.
@@ -422,7 +443,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 - **Role tasks:** the connection user is the desktop user, and `install` refuses root.
   1. `ansible.builtin.dnf: name=git state=present`, with `become: true`.
   2. `ansible.builtin.git`: `repo`, `version`, `dest: "{{ ichor_dir }}"`, `update: true`, `force: false`, `become: false`. Local edits fail the play rather than being overwritten.
-  3. A `block` with `become: true` places `/etc/sudoers.d/90-ichor-install` containing `{{ ansible_user_id }} ALL=(ALL) NOPASSWD: ALL`, mode `0440`, `validate: visudo -cf %s`. Then, with `become: false`, `ansible.builtin.command: "{{ ichor_dir }}/install"` is registered as `ichor`, with:
+  3. Before the drop-in exists, a root task runs `systemd-run --on-active=2h --unit=ichor-install-sudo-expiry rm -f /etc/sudoers.d/90-ichor-install`, so an interrupted play cannot leave it behind. Then a `block` with `become: true` places `/etc/sudoers.d/90-ichor-install` containing `{{ ansible_user_id }} ALL=(ALL) NOPASSWD: ALL`, mode `0440`, `validate: visudo -cf %s`. Then, with `become: false`, `ansible.builtin.command: "{{ ichor_dir }}/install"` is registered as `ichor`, with:
      - `changed_when: ichor.stdout is search('ichor: (system|session) changed=[1-9]')`
      - `failed_when: ichor.rc != 0`
 
@@ -464,14 +485,17 @@ Keep those hunks small so the Task 6 merge is mechanical.
   - `--vm` is unchanged.
 - **`tests/gate.py`:**
   - Runs `unittest` discovery over `tests/vm`, verbose, with a result class that keeps every skip as `(test id, reason)`.
-  - `tests/vm/skips.allowed` holds tab-separated `test id glob` and `reason substring` pairs.
+  - `tests/vm/skips.allowed` holds tab-separated rows: `test id glob`, `reason substring`, and the checklist path or `known difference` that justifies it.
   - The process exits non-zero when any test fails or errors, or when any skip matches no allowlist row. The unlisted skips are printed.
   - At the end it prints the real-machine checklists to work through: `tests/real-machine/*.md`, by path.
+- **`skips.allowed` admission rule:** a row is added only when its reason names a `tests/real-machine/*.md` item or a Known difference. A unit test in `test_runner.py` enforces this by checking that each row's third column is an existing checklist path or the literal `known difference`.
 - **`skips.allowed`** starts with only these rows:
-  - `tests.vm.test_reliability.Reliability.test_7_*` with `no pending upgrade to hold`
-  - `tests.vm.test_guard.*.test_packagekit_*` with `no pending upgrade to hold`
+  - `tests.vm.test_reliability.Reliability.test_7_*`, `no pending upgrade to hold`, `known difference`
+  - `tests.vm.test_guard.*.test_packagekit_*`, `no pending upgrade to hold`, `known difference`
 - **`test_coverage.py`:**
-  - `test_every_surface_is_checked`: every `spec/surfaces/<id>.json` id appears as a whole word in at least one file under `tests/` outside `tests/unit` (VM modules, `tests/term`, `tests/render`, `tests/real-machine`).
+  - `test_every_surface_is_checked`: every `spec/surfaces/<id>.json` id has an explicit reference in at least one file under `tests/` outside `tests/unit` (VM modules, `tests/term`, `tests/render`, `tests/real-machine`).
+    - An explicit reference is `load_surface("<id>")`, `surfaces/<id>.json`, or a quoted spec key that starts with `<id>.`.
+    - A bare word does not count. Ids such as `type`, `icons`, `palette`, `windows`, `menus`, `geometry` and `wallpapers` are ordinary words.
   - The exceptions live in one dict in the test, `{id: reason}`. They start empty and get an entry only when the reason is that the surface is not a desktop surface (the chart's own page chrome). Every entry is printed when the test runs.
 
 - [ ] **Step 1: Write the failing tests.**
@@ -495,6 +519,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
   3. `tests/run --vm-full`
   4. `./upgrade --dry-run --testing`, but only if `dnf5 repoquery --enablerepo=updates-testing` in `fedora:45` shows a KWin newer than the target. Otherwise record that none exists.
   - Expected the first time: only the `None` constants of `test_timing.py` fail, each printing its measurement.
+  - The `--testing` dry run also passes when it stops cleanly at the COPR step with the lock restored: COPR chroots build against stable, so a testing KWin usually has no add-on build yet. Record which outcome happened.
 - [ ] **Step 5: Fix and record.**
   - Write each `None` constant as the measurement plus 50 % headroom, rounded up.
   - Fix any other failure in the files of the plan that owns it.
