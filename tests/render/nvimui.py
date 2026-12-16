@@ -69,7 +69,7 @@ class Grid:
                 handler(*args)
 
     def on_default_colors_set(self, rgb_fg, rgb_bg, *_):
-        self.defaults = {"fg": to_hex(rgb_fg), "bg": to_hex(rgb_bg)}
+        self.defaults = {"fg": to_hex(rgb_fg or None), "bg": to_hex(rgb_bg or None)}
 
     def on_hl_attr_define(self, hl_id, rgb_attr, *_):
         self.attrs[hl_id] = rgb_attr

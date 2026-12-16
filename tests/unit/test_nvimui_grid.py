@@ -41,6 +41,12 @@ class GridEvents(unittest.TestCase):
                          ("grid_line", [1, 0, 0, [["x", 0]], False])))
         self.assertEqual(grid.cell(0, 0), Cell("x", None, None, None, False, False, False, False, False))
 
+    def test_black_default_means_normal_is_unset(self):
+        grid = Grid()
+        grid.apply(batch(("default_colors_set", [BONE, 0, 0xff0000, 0, 0]), ("grid_resize", [1, 2, 1]),
+                         ("grid_line", [1, 0, 0, [["x", 0]], False])))
+        self.assertEqual(grid.cell(0, 0), Cell("x", "#d9cfcf", None, None, False, False, False, False, False))
+
     def test_runs_merge_equal_attributes(self):
         grid = self.grid(1, 5)
         grid.apply(batch(

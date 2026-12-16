@@ -25,6 +25,7 @@ for (let n = HERO_FIRST; n < HERO_FIRST + HERO_ROWS && n <= GO.length; n++) {
 process.stdout.write(JSON.stringify({
   go: GO, go_overrides: GOOV, tree: TREE, hero, columns,
   sets: {mods: [...L.go.mods].sort(), types: [...L.go.types].sort()},
+  state: {first: heroEd.first, rows: heroEd.rows, cursor: heroEd.cur, diagnostics: heroEd.diag, git: heroEd.git, scope: heroEd.scope},
   syntax: SYNTAX, diff_rows: DIFF, grep_rows: GREP,
 }));
 """
@@ -84,6 +85,7 @@ def chart_data():
         declaration(text, "GO"),
         declaration(text, "GOOV"),
         declaration(text, "TREE"),
+        declaration(text, "heroEd"),
         re.search(r"^L\.go\.mods\.add\('[^']*'\);", text, re.M).group(),
         declaration(text, "R", after_diff).replace("const R=", "const DIFF=", 1),
         declaration(text, "RES", after_diff).replace("const RES=", "const GREP=", 1),
@@ -99,6 +101,7 @@ def chart_data():
         "hero_cells": [[[ch, colours[cls]] for ch, cls in line] for line in reported["hero"]],
         "hero_columns": reported["columns"],
         "sets": reported["sets"],
+        "hero_state": reported["state"],
         "syntax_rows": syntax_rows(reported["syntax"]),
         "diff_rows": reported["diff_rows"],
         "grep_rows": reported["grep_rows"],

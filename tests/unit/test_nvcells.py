@@ -50,6 +50,12 @@ class Fixture(unittest.TestCase):
         self.assertEqual(rows[("Cursor",)], "#d42a35")
         self.assertEqual(len(rows), 15)
 
+    def test_hero_state_holds_cursor_diagnostics_and_git_marks(self):
+        state = self.data["hero_state"]
+        self.assertEqual((state["first"], state["rows"], state["cursor"]), (4, 38, [23, 27]))
+        self.assertEqual({number: item["sev"] for number, item in state["diagnostics"].items()}, {"33": "w", "38": "e"})
+        self.assertEqual(state["git"], {"18": "a", "28": "c", "29": "c", "36": "d", "38": "a"})
+
     def test_tree_and_grep_data(self):
         self.assertEqual(len(self.data["grep_rows"]), 7)
         self.assertEqual(self.data["grep_rows"][-1][:2], ["internal/proxy/health.go", "23"])

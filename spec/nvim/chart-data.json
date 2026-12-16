@@ -148,6 +148,7 @@
 [0]
 ],
 "sets":{"mods":["context","errors","fmt","http","sort","sync","time"],"types":["CancelFunc","Checker","Client","Context","Duration","Pool","RWMutex","Time","Upstream"]},
+"hero_state":{"first":4,"rows":38,"cursor":[23,27],"diagnostics":{"33":{"sev":"w","at":"c.Client.Do(req)","msg":"bodyclose: response body must be closed"},"38":{"sev":"e","at":"sleepCtx","msg":"undefined: sleepCtx"}},"git":{"18":"a","28":"c","29":"c","36":"d","38":"a"},"scope":[23,40,0]},
 "syntax_rows":[
 {"groups":["@keyword","Keyword"],"hex":"#b46b9e"},
 {"groups":["@function","@function.call","@function.method"],"hex":"#7b86a8"},

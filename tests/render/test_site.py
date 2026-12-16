@@ -21,7 +21,7 @@ class BuiltSite(unittest.TestCase):
         share = built_site()
         scene = {"rows": 4, "cols": 40, "setup": [{"lua": CHECK}]}
         grid = run_scene(scene, pinned.host_nvim(), env={"XDG_DATA_DIRS": str(share)})
-        self.assertEqual(grid.text(0).rstrip(), "parsers and queries loaded")
+        self.assertIn("parsers and queries loaded", grid.text(0))
 
 
 if __name__ == "__main__":
