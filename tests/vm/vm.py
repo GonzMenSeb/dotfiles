@@ -1,6 +1,7 @@
 import json
 import os
 import shlex
+import string
 import subprocess
 import time
 from pathlib import Path
@@ -16,6 +17,8 @@ CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
 MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
+TYPED_KEYS = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
+TILDE = ("shift", "grave_accent")
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -122,6 +125,29 @@ def chord(*qcodes):
     key("tap", last)
     if held:
         key("up", *reversed(held))
+
+
+def typed_code(char):
+    if char in string.ascii_lowercase + string.digits:
+        return char
+    if char in TYPED_KEYS:
+        return TYPED_KEYS[char]
+    raise ValueError(f"cannot type {char!r}")
+
+
+def type_text(text):
+    codes = [None if char == "~" else typed_code(char) for char in text]
+    pending = []
+    for code in codes:
+        if code is None:
+            if pending:
+                key("tap", *pending)
+                pending = []
+            chord(*TILDE)
+        else:
+            pending.append(code)
+    if pending:
+        key("tap", *pending)
 
 
 def pointer(x, y, click=False, seconds=10):
