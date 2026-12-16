@@ -22,14 +22,7 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 
 - [x] **01 Test bench and install skeleton**: done. Final review fixes are in dotfiles 9818232 and fce38ba, and pc-setup 8ccda97 and 3795233 (pushed). VM suite 5/5 green.
 - [x] **02 Spec**: done in 3a620c0, review fixes in 0fcf846. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), and 9 real contradictions in `spec/conflicts.json`, each side cited by line. Icons are in `icons/ichor/`. `generate.chart.load_surface(id)` returns `{key: value}` from entries only.
-- [ ] **03 Packages and lock** (`docs/superpowers/plans/2026-12-15-ichor-03-packages-and-lock.md`, ledger `.superpowers/sdd/2026-12-15-ichor-03-packages-and-lock/progress.md`)
-  - [x] Task 1, builder (3f1f758)
-  - [x] Task 2, `tests/bench/prebuild` (b86fa5a). This is a fedora:45 container with 2 CPUs and the guard. The host cache is `~/.cache/ichor-vm/{downloads,rpms}`.
-  - [x] Task 3, Klassy (5720fb8). Keys: `ShadowCss*`, `ButtonOutlineWidth`, `TitleBarHeightFromButtons`.
-  - [x] Task 4, Darkly (28b5484). Keys: `ControlRadius`, `CheckBoxRadius`, `Menu*`, `ShadowCss*`.
-  - [x] Task 5, the local repo, installs and versionlock (016be3c). `tests/run` now uses the newest Python 3.
-  - [x] Task 6: `20-packages` step (2d52513). VM suite 10/10 in 123 s, with cached builds and a lock dnf honours.
-  - Final review came back "with fixes": the Release now carries the cache key, Plasma is held before builddep, the key is recomputed after builddep, `lock/abi.tested` pins the bench, the prebuild guard and cleanup are hardened, and the repo stamp heals. These are uncommitted: the rebuild was running (log: scratchpad `prebuild-both.log`). Then run the VM suite and commit; that also closes Plan 03.
+- [x] **03 Packages and lock**: done. Tasks 3f1f758..2d52513, review fixes in the commit after 0fc3780. VM verified: cached builds with the key in their Release, Plasma held before builddep, 92 packages locked, a second run makes no change.
 - [ ] **03b Desktop look** (`docs/superpowers/plans/2026-12-15-ichor-03b-desktop-look.md`, ledger `.superpowers/sdd/2026-12-15-ichor-03b-desktop-look/progress.md`)
   - [x] Task 1, kconfig writer
   - [x] Task 2, `generate/look.py`
@@ -76,6 +69,27 @@ Plans 01 and 02. The full ledgers are deleted; these lines are the record.
     - chart-page styling entries
     - misleading Herdr ANSI keys
     - `line_of` unused
+
+Plan 03 decisions:
+- Better Blur DX and Rounded Corners come from pinned RPM files (url and sha256) in the local repo, not from enabled COPRs.
+- The lock holds every installed package whose VERSION equals kwin's, plus the Ichor RPMs. Plasma is held before builddep.
+- Builds are Qt6 only. Patches add keys with stock defaults, and Plan 03b writes the values.
+- gnuplot moves to Plan 06.
+- Darkly's CSS shadow keys are `ShadowCss*` in `[Common]` and apply to every Darkly popup.
+- `tests/run` uses the newest available Python 3.
+- Deferred minors from Plan 03:
+  - the lock set matches by exact VERSION
+  - a missing kwin is not caught inside `ichor_lock_set`
+  - an empty cache entry passes a literal `*.rpm`
+  - old cache keys are never pruned
+  - the merge drops TOML comments
+  - `tee` is not atomic
+  - the shadow radius setting has no visible effect
+  - a large offsetY gives negative padding
+  - Klassy `ShadowSize=None` still disables the CSS shadow
+  - the ring width skips GTK CSD buttons
+  - `fetch_pinned` ignores the copy already in the local repo
+  - Two more go to 03b Task 6: checkable menu items, and `MenuPressedColor`.
 
 - **`pc-setup` (pushed):**
   - 09f6ca5: thermal guard, 2 CPUs, Fedora OVMF
