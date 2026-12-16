@@ -2,6 +2,7 @@ import colorsys
 import contextlib
 import json
 import math
+import re
 import string
 import unittest
 
@@ -260,6 +261,20 @@ class ManyWindows(unittest.TestCase):
         rows = runs(picture, [(column, y) for y in range(band(self.output)[1], band(self.output)[3])],
                     lambda pixel: any(close_to(pixel, swatch(index), SWATCH_TOLERANCE) for index in range(self.COUNT)))
         self.assertEqual(len(rows), 2)
+
+
+class WrapUp(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install(outputs=OUTPUTS)
+
+    def test_no_cores_and_no_qml_errors(self):
+        cores = vm.ssh('sudo coredumpctl list --no-legend --no-pager --since "$(uptime -s)" 2>/dev/null', check=False).stdout
+        self.assertNotIn("kwin_wayland", cores)
+        ours = re.compile(rf"ichor[_./]overview|{re.escape(switcher.package_id())}")
+        faulty = [line for line in vm.in_session("journalctl --user -b -o cat --no-pager").splitlines()
+                  if ours.search(line) and "Error" in line]
+        self.assertEqual(faulty, [])
 
 
 if __name__ == "__main__":

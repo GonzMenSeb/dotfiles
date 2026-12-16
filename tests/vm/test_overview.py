@@ -1,5 +1,6 @@
 import json
 import math
+import re
 import unittest
 
 from generate import overview
@@ -45,6 +46,10 @@ class Fork(unittest.TestCase):
         journal = vm.in_session("journalctl --user -b -t kwin_wayland --no-pager")
         self.assertNotIn("Failed to load overview", journal)
 
+    def test_a_kwin_mismatch_refuses_the_fork(self):
+        kwin = vm.ssh("rpm -q --qf '%{EVR}' kwin").stdout.strip()
+        self.assertIn(f"kwin = {kwin}", vm.ssh("rpm -q --requires ichor-overview").stdout.splitlines())
+
 
 def primary_centre():
     output = next(o for o in vm.outputs() if o["primary"])
@@ -80,10 +85,39 @@ class Handover(unittest.TestCase):
         vm.key("tap", "esc")
         settle(lambda: not opened(), "the overview closing")
 
-    def test_second_install_changes_nothing(self):
+    def test_second_install_rebuilds_nothing(self):
         output = run_install()
         self.assertEqual(exit_code(output), 0, output)
+        self.assertRegex(output, r"ichor: system changed=0 ok=\d+")
         self.assertIn("ichor: session changed=0", output)
+        self.assertIn("ichor-overview (cached)", output)
+        self.assertNotIn("built ichor-overview", output)
+
+
+class Hotplug(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install(outputs=OUTPUTS)
+
+    def restore(self, output):
+        vm.kscreen(f"output.{output['name']}.enable")
+        vm.kscreen(f"output.{output['name']}.position.{output['x']},{output['y']}")
+        settle(lambda: len(vm.outputs()) == OUTPUTS, "the output coming back")
+
+    def test_unplugging_an_output_in_the_overview_does_not_crash(self):
+        third = max((o for o in vm.outputs() if not o["primary"]), key=lambda o: o["x"])
+        pid = vm.ssh("pgrep -x kwin_wayland").stdout.strip()
+        opened = overview_watch()
+        vm.invoke_shortcut("Overview")
+        settle(opened, "the overview opening")
+        self.addCleanup(lambda: settle(lambda: not opened(), "the overview closing"))
+        self.addCleanup(lambda: vm.key("tap", "esc"))
+        self.addCleanup(self.restore, third)
+        vm.kscreen(f"output.{third['name']}.disable")
+        settle(lambda: len(vm.outputs()) == OUTPUTS - 1, "the output going away")
+        vm.wait_until(lambda: False, 3)
+        self.assertEqual(vm.ssh("pgrep -x kwin_wayland").stdout.strip(), pid)
+        self.assertEqual(vm.in_session(EFFECTS + "ichor_overview"), "b true")
 
 
 METRICS = overview.metrics()
