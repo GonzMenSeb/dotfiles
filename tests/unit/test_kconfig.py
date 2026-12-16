@@ -21,12 +21,16 @@ while args:
     elif arg == "--type": args.pop(0)
     elif arg == "--default": default = args.pop(0)
     elif arg == "--notify": pass
+    elif arg == "--delete": value = None
     elif arg == "--": value = args.pop(0)
     elif arg.startswith("-"): sys.exit(f"kwriteconfig6: Unknown options: {{arg}}")
     else: value = arg
 slot = "|".join([file, *groups, key])
 if sys.argv[0].endswith("kwriteconfig6"):
-    data[slot] = value
+    if "--delete" in sys.argv:
+        data.pop(slot, None)
+    else:
+        data[slot] = value
     json.dump(data, open(store, "w"))
     open(os.path.join(os.environ["FAKES"], "writes"), "a").write(slot + "\\n")
 else:

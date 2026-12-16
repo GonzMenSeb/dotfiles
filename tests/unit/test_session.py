@@ -58,3 +58,24 @@ class CallerSession(unittest.TestCase):
             process.kill()
             process.wait()
         self.assertIn("ichor: session skipped (no Plasma session)", r.stdout)
+
+
+class SessionEnvironment(unittest.TestCase):
+    def run_session_env(self, caller_env):
+        fakes = Path(tempfile.mkdtemp())
+        (fakes / "pgrep").write_text("#!/bin/sh\nexit 0\n")
+        (fakes / "systemctl").write_text("#!/bin/sh\nprintf 'DISPLAY=:0\\nXAUTHORITY=/run/user/1000/xauth_abc\\nLANG=C.UTF-8\\n'\n")
+        runtime = Path(tempfile.mkdtemp())
+        (runtime / "wayland-0").touch()
+        for tool in fakes.iterdir():
+            tool.chmod(0o755)
+        script = f'source "{REPO}/lib/session.sh"; set -e; session_env || true; echo "DISPLAY=${{DISPLAY:-}} XAUTHORITY=${{XAUTHORITY:-}}"'
+        env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY")}
+        env.update({"PATH": f"{fakes}:{os.environ['PATH']}", "XDG_RUNTIME_DIR": str(runtime), "WAYLAND_DISPLAY": "wayland-0", **caller_env})
+        return subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=30).stdout.strip()
+
+    def test_x_display_comes_from_the_session(self):
+        self.assertEqual(self.run_session_env({}), "DISPLAY=:0 XAUTHORITY=/run/user/1000/xauth_abc")
+
+    def test_the_callers_display_wins(self):
+        self.assertEqual(self.run_session_env({"DISPLAY": ":5"}), "DISPLAY=:5 XAUTHORITY=/run/user/1000/xauth_abc")

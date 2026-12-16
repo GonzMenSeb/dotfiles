@@ -177,6 +177,25 @@ class Geometry(unittest.TestCase):
         beside = [(-d, height // 2) for d in (4, 12)]
         self.assert_shadow(self.inactive, self.windows["windows.frame.shadow.inactive"], below + beside)
 
+    def test_title_text_is_bone_when_active_and_mute_when_inactive(self):
+        for picture, state in ((self.active, "active"), (self.inactive, "inactive")):
+            text = [picture.pixel(x, y) for x in range(PLACE[0] + 300, PLACE[0] + 500) for y in range(PLACE[1] + 8, PLACE[1] + 26)]
+            brightest = max(text, key=luminance)
+            self.assertTrue(close_to(brightest, self.windows[f"windows.title.color.{state}"], 12), f"{state}: {brightest}")
+
+    def test_window_corners_are_circles_of_the_chart_radius_without_outlines(self):
+        radius = self.windows["windows.frame.corner_radius"]
+        right, bottom = PLACE[0] + CLIENT[0] - 1, PLACE[1] + self.size[1] - 1
+        swatch = channels(self.menu["swatch"])
+        level = lambda dx, dy: luminance(self.active.pixel(right - dx, bottom - dy))
+        self.assertTrue(all(near(channels(self.active.pixel(right, bottom - dy)), swatch, 4) for dy in range(30, 60)), "an outline runs along the right edge")
+        self.assertTrue(all(near(channels(self.active.pixel(right - dx, bottom)), swatch, 4) for dx in range(30, 60)), "an outline runs along the bottom edge")
+        outside, inside = level(0, 0), sum(swatch) / 3
+        block = [(dx, dy) for dx in range(radius + 4) for dy in range(radius + 4)]
+        seen = {p: (level(*p) - outside) / (inside - outside) for p in block}
+        errors = {r: sum(abs(seen[p] - coverage(*p, 0, 0, r)) for p in block) for r in range(4, 21)}
+        self.assertLessEqual(abs(min(errors, key=errors.get) - radius), 1, errors)
+
     def test_menu_rows_separator_and_frame_follow_the_chart(self):
         rows = [row for row in self.menu["rows"] if not row["separator"]]
         separators = [row for row in self.menu["rows"] if row["separator"]]

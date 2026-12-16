@@ -257,6 +257,7 @@ def settings():
         Setting("kdeglobals", "General", "XftSubPixel", "none" if "greyscale" in fonts["rendering"] else "rgb"),
         Setting("kdeglobals", "KDE", "widgetStyle", "Darkly"),
         Setting("kdeglobals", "Icons", "Theme", "Ichor"),
+        Setting("kdeglobals", "General", "accentColorFromWallpaper", "false"),
         Setting("kdeglobals", "Colors:Header/Inactive", "ForegroundNormal", rgb(windows["windows.title.color.inactive"])),
         Setting("kwinrc", "org.kde.kdecoration2", "library", "org.kde.klassy"),
         Setting("kwinrc", "org.kde.kdecoration2", "theme", "Klassy"),

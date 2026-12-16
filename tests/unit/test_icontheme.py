@@ -1,4 +1,5 @@
 import filecmp
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -58,6 +59,13 @@ class IconTheme(unittest.TestCase):
         self.assertIn("inherited/Papirus/22x22/apps", directories)
         self.assertEqual(index["inherited/Papirus/48x48/apps"]["Size"], "48")
         self.assertTrue((self.out / "inherited/Papirus/22x22/apps/preferences-system-network.svg").exists())
+
+    def test_guard_links_keep_the_parent_theme_alias(self):
+        papirus = self.root / "Papirus" / "22x22" / "apps"
+        (papirus / "spotify-tray.svg").symlink_to("spotify-indicator.svg")
+        self.build()
+        link = self.out / "inherited/Papirus/22x22/apps/spotify-tray.svg"
+        self.assertEqual(os.readlink(link), str(papirus / "spotify-tray.svg"))
 
     def test_index_theme_inherits_papirus_dark(self):
         self.build()

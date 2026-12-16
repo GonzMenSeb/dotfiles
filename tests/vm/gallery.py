@@ -59,6 +59,8 @@ class Gallery(QMainWindow):
         self.menuBar().addMenu(menu(self)).setText("File")
         body = QWidget()
         column = QVBoxLayout(body)
+        margins = column.contentsMargins()
+        column.setContentsMargins(margins.left(), margins.top(), 0, 0)
         buttons = QHBoxLayout()
         self.cancel, self.apply = QPushButton("Cancel"), QPushButton("Apply")
         self.apply.setDefault(True)

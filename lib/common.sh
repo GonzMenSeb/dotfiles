@@ -71,16 +71,19 @@ ensure_rpms() {
 }
 
 SYNCED=0
-sync_dir_as_root() {
-  local source=$1 target=$2 label=$3
+sync_dir_with() {
+  local run=$1 source=$2 target=$3 label=$4
   if diff -rq "$source" "$target" >/dev/null 2>&1; then
     ok "$label"
     return 0
   fi
-  as_root rm -rf "$target"
-  as_root install -d -m 755 "$target"
-  as_root cp -r --no-preserve=ownership "$source"/. "$target"/
-  as_root chmod -R a+rX "$target"
+  $run rm -rf "$target"
+  $run install -d -m 755 "$target"
+  $run cp -r --no-preserve=ownership "$source"/. "$target"/
+  $run chmod -R a+rX "$target"
   changed "$label"
   SYNCED=1
 }
+
+sync_dir() { sync_dir_with "" "$@"; }
+sync_dir_as_root() { sync_dir_with as_root "$@"; }

@@ -23,14 +23,14 @@ step_main() {
   (cd "$ICHOR_REPO" && python3 -m generate.icontheme "$LOOK_WORK/Ichor")
 
   place_file "$LOOK_WORK/Ichor.colors" "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/Ichor.colors"
-  place_file "$LOOK_WORK/fonts.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/fonts.conf"
+  place_file "$LOOK_WORK/fonts.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/conf.d/90-ichor.conf"
   apply_settings "$LOOK_WORK/settings.tsv"
 
   local cursor
   cursor=$(fetch_pinned bibata-modern-classic)
   mkdir -p "$LOOK_WORK/cursor"
   tar -xJf "$cursor" -C "$LOOK_WORK/cursor"
-  sync_dir_as_root "$LOOK_WORK/cursor/Bibata-Modern-Classic" /usr/local/share/icons/Bibata-Modern-Classic "Bibata Modern Classic cursor"
+  sync_dir "$LOOK_WORK/cursor/Bibata-Modern-Classic" "$HOME/.icons/Bibata-Modern-Classic" "Bibata Modern Classic cursor"
   sync_dir_as_root "$LOOK_WORK/Ichor" /usr/local/share/icons/Ichor "Ichor icon theme"
 
   mkdir -p "$LOOK_STATE"

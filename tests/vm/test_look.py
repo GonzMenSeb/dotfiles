@@ -1,7 +1,9 @@
 import unittest
 
 from tests.vm import vm
-from tests.vm.bench import exit_code, first_install, run_install
+import json
+
+from tests.vm.bench import USER_FONTCONFIG, exit_code, first_install, run_install
 
 EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
 
@@ -38,6 +40,24 @@ class Look(unittest.TestCase):
         network = session("kiconfinder6 preferences-system-network")
         self.assertTrue(network, "preferences-system-network did not resolve")
         self.assertNotIn("/apps/scalable/", network)
+
+    def test_kwin_cursor_is_the_charts_theme(self):
+        info = session("busctl --user call org.kde.KWin /KWin org.kde.KWin supportInformation")
+        self.assertIn("themeName: Bibata-Modern-Classic", info)
+        self.assertIn("themeSize: 24", info)
+
+    def test_an_app_running_before_install_follows_the_look(self):
+        probe = json.loads(session("cat /tmp/ichor-probe.json"))
+        self.assertEqual(probe, {"icons": "Ichor", "highlight": "#3d0c12"})
+
+    def test_the_users_fontconfig_survives_and_ichor_rendering_applies(self):
+        self.assertEqual(session("cat ~/.config/fontconfig/fonts.conf") + "\n", USER_FONTCONFIG)
+        rendering = session("fc-match -v Geist | grep -E '^\\s+(hintstyle|rgba):'")
+        self.assertRegex(rendering, r"hintstyle: 1\(i\)")
+        self.assertRegex(rendering, r"rgba: 5\(i\)")
+
+    def test_a_users_accent_colour_is_gone(self):
+        self.assertEqual(session("kreadconfig6 --file kdeglobals --group General --key AccentColor"), "")
 
     def test_second_install_reapplies_nothing(self):
         again = run_install()

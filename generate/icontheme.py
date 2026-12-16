@@ -96,7 +96,7 @@ def build(target, icons, base, roots):
         for directory, file in sorted(files.items()):
             mirror = f"inherited/{theme}/{directory}"
             (target / mirror).mkdir(parents=True, exist_ok=True)
-            os.symlink(file.resolve(), target / mirror / file.name)
+            os.symlink(file, target / mirror / file.name)
             sections[mirror] = dict(index[directory]) if index.has_section(directory) else {}
 
     lines = ["[Icon Theme]", "Name=Ichor", "Comment=Ichor app tiles over Papirus-Dark", f"Inherits={base},hicolor",

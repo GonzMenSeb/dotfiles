@@ -9,7 +9,17 @@ session_env() {
       [[ -S $socket ]] && export WAYLAND_DISPLAY=${socket##*/} && break
     done
   fi
+  import_session_variables DISPLAY XAUTHORITY
   [[ -n ${WAYLAND_DISPLAY:-} ]]
+}
+
+import_session_variables() {
+  local name value
+  while IFS='=' read -r name value; do
+    if [[ " $* " == *" $name "* && -z ${!name:-} ]]; then
+      export "$name=$value"
+    fi
+  done < <(systemctl --user show-environment 2>/dev/null)
 }
 
 run_session_part() {

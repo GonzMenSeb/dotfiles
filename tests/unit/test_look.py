@@ -57,6 +57,9 @@ class Settings(unittest.TestCase):
         self.assertEqual(inactive["OutlineNormal"], [46, 41, 47])
         self.assertEqual(self.t[("klassy/klassyrc", "Windeco", "ButtonOutlineWidth")], "1.5")
 
+    def test_the_wallpaper_cannot_drive_the_accent(self):
+        self.assertEqual(self.t[("kdeglobals", "General", "accentColorFromWallpaper")], "false")
+
     def test_darkly_controls_follow_the_chart_widgets(self):
         style = lambda *keys: tuple(self.t[("darklyrc", "Style", key)] for key in keys)
         self.assertEqual(style("ButtonBackgroundColor", "ButtonBorderColor", "ButtonHoverColor"), ("26,23,27", "46,41,47", "37,33,38"))
