@@ -6,10 +6,8 @@ from generate.chart import js_object
 
 ICONS = Path(__file__).resolve().parents[1] / "icons" / "ichor"
 TILE = 48
-CANVAS = f'width="64" height="64" viewBox="-8 -6 64 64"'
-RADIUS = TILE * 0.24
-BEAD = max(4, TILE * 0.09)
-BEAD_INSET = TILE * 0.16
+CANVAS_ORIGIN = (-8, -6)
+CANVAS_MARGIN = 16
 ART = js_object("desktop.html", "P")["art"]
 BONE = js_object("desktop.html", "P")["bone"]
 
@@ -30,25 +28,33 @@ def symbolic(paths):
             f"{paths}</svg>\n")
 
 
-def tile(paths, top, bottom, colour, stroke, bead):
+def tile_stroke(size):
+    return "1.6" if 1.5 * 24 / (size * 0.5) > 1.9 else "1.5"
+
+
+def tile(paths, top, bottom, colour, stroke, bead, size=TILE):
     line = " ".join(f'{k}="{number(v)}"' for k, v in css_gradient_line(160).items())
-    glyph_size = round(TILE * 0.5)
-    offset = number((TILE - glyph_size) / 2)
-    bead_mark = (f'<circle cx="{number(TILE - BEAD_INSET - BEAD / 2)}" cy="{number(BEAD_INSET + BEAD / 2)}" '
-                 f'r="{number(BEAD / 2)}" fill="{ART}"/>') if bead else ""
+    radius = size * 0.24
+    bead_size = max(4, size * 0.09)
+    bead_inset = size * 0.16
+    glyph_size = round(size * 0.5)
+    offset = number((size - glyph_size) / 2)
+    canvas = size + CANVAS_MARGIN
+    bead_mark = (f'<circle cx="{number(size - bead_inset - bead_size / 2)}" cy="{number(bead_inset + bead_size / 2)}" '
+                 f'r="{number(bead_size / 2)}" fill="{ART}"/>') if bead else ""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" {CANVAS}>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{canvas}" viewBox="{CANVAS_ORIGIN[0]} {CANVAS_ORIGIN[1]} {canvas} {canvas}">'
         "<defs>"
         f'<linearGradient id="face" {line}><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
         '<filter id="drop" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>'
-        f'<clipPath id="shape"><rect width="{TILE}" height="{TILE}" rx="{number(RADIUS)}"/></clipPath>'
-        f'<mask id="highlight"><rect x="-1" y="-1" width="{TILE + 2}" height="{TILE + 2}" fill="#fff"/>'
-        f'<rect y="1" width="{TILE}" height="{TILE}" rx="{number(RADIUS)}" fill="#000"/></mask>'
+        f'<clipPath id="shape"><rect width="{size}" height="{size}" rx="{number(radius)}"/></clipPath>'
+        f'<mask id="highlight"><rect x="-1" y="-1" width="{size + 2}" height="{size + 2}" fill="#fff"/>'
+        f'<rect y="1" width="{size}" height="{size}" rx="{number(radius)}" fill="#000"/></mask>'
         "</defs>"
-        f'<rect y="4" width="{TILE}" height="{TILE}" rx="{number(RADIUS)}" fill="#000" fill-opacity=".5" filter="url(#drop)"/>'
-        f'<rect x="-1" y="-1" width="{TILE + 2}" height="{TILE + 2}" rx="{number(RADIUS + 1)}" fill="#000" fill-opacity=".6"/>'
-        f'<rect width="{TILE}" height="{TILE}" rx="{number(RADIUS)}" fill="url(#face)"/>'
-        f'<rect width="{TILE}" height="{TILE}" fill="#fff" fill-opacity=".06" clip-path="url(#shape)" mask="url(#highlight)"/>'
+        f'<rect y="4" width="{size}" height="{size}" rx="{number(radius)}" fill="#000" fill-opacity=".5" filter="url(#drop)"/>'
+        f'<rect x="-1" y="-1" width="{size + 2}" height="{size + 2}" rx="{number(radius + 1)}" fill="#000" fill-opacity=".6"/>'
+        f'<rect width="{size}" height="{size}" rx="{number(radius)}" fill="url(#face)"/>'
+        f'<rect width="{size}" height="{size}" fill="#fff" fill-opacity=".06" clip-path="url(#shape)" mask="url(#highlight)"/>'
         f'<svg x="{offset}" y="{offset}" width="{glyph_size}" height="{glyph_size}" viewBox="0 0 24 24" fill="none" '
         f'color="{colour}" stroke="{colour}" stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
         f"{bead_mark}</svg>\n"

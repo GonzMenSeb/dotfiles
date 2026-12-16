@@ -1427,6 +1427,143 @@
       "file": "desktop.html",
       "line": 656,
       "snippet": "<div class=\"row\" style=\"border-top:1px solid var(--gline);margin-top:12px;padding-top:12px\">"
+    },
+    {
+      "key": "launcher.krunner.group.applications",
+      "value": "Applications",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 660,
+      "snippet": "<div class=\"sec\" style=\"margin:4px 10px 4px\">Applications</div>"
+    },
+    {
+      "key": "launcher.krunner.group.files",
+      "value": "Files",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 663,
+      "snippet": "<div class=\"sec\" style=\"margin:10px 10px 4px\">Files</div>"
+    },
+    {
+      "key": "launcher.krunner.group.settings",
+      "value": "Settings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 666,
+      "snippet": "<div class=\"sec\" style=\"margin:10px 10px 4px\">Settings</div>"
+    },
+    {
+      "key": "launcher.krunner.footer.hint.01",
+      "value": "↑↓ move",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span>↑↓ move</span>"
+    },
+    {
+      "key": "launcher.krunner.footer.hint.02",
+      "value": "Enter open",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span>Enter open</span>"
+    },
+    {
+      "key": "launcher.krunner.footer.hint.03",
+      "value": "Tab next group",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span>Tab next group</span>"
+    },
+    {
+      "key": "launcher.krunner.footer.hint.04",
+      "value": "KRunner",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span style=\"margin-left:auto\">KRunner</span>"
+    },
+    {
+      "key": "launcher.kickoff.footer.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 203,
+      "snippet": ".row{display:flex;align-items:center;gap:10px}"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.ring.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "box-shadow:0 0 0 1.5px var(--ox);display:flex;align-items:center;justify-content:center;color:var(--bone)\">"
+    },
+    {
+      "key": "launcher.kickoff.power.01.icon",
+      "value": "lock",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.kickoff.power.02.icon",
+      "value": "moon",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.kickoff.power.03.icon",
+      "value": "restart",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.kickoff.power.04.icon",
+      "value": "power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.tile.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "${ic(n,Math.round(s*.5),'currentColor',",
+      "expression": "Math.round(s*.5)",
+      "bindings": {
+        "s": 44
+      }
+    },
+    {
+      "key": "launcher.tile.bead.offset",
+      "value": 7.04,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16",
+      "bindings": {
+        "s": 44
+      }
+    },
+    {
+      "key": "launcher.kickoff.recent.count",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "${[['doc','ichor.colors','~/dotfiles/kde · 2 min ago'],['image','strata-panorama.png','~/dotfiles/wallpaper · 30 min ago'],['doc','main.qml','~/code/ichor-vitals · 1 h ago']].map(",
+      "counted": " ago'"
     }
   ],
   "behaviours": [
@@ -1523,24 +1660,6 @@
   ],
   "derived": [
     {
-      "key": "launcher.tile.icon.size",
-      "value": 22,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "${ic(n,Math.round(s*.5),'currentColor',",
-      "expression": "Math.round(s*.5)"
-    },
-    {
-      "key": "launcher.tile.bead.offset",
-      "value": 7.04,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "right:${s*.16}px;top:${s*.16}px",
-      "expression": "s*.16"
-    },
-    {
       "key": "launcher.kickoff.shortcut",
       "value": "Mark click",
       "unit": "text",
@@ -1571,14 +1690,6 @@
       "file": "desktop.html",
       "line": 648,
       "snippet": "['sliders','Settings']];"
-    },
-    {
-      "key": "launcher.kickoff.recent.count",
-      "value": 3,
-      "unit": "count",
-      "file": "desktop.html",
-      "line": 655,
-      "snippet": "['doc','ichor.colors','~/dotfiles/kde · 2 min ago']"
     },
     {
       "key": "launcher.kickoff.recent.sub.format",
