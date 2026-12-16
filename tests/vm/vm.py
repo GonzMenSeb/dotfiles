@@ -104,3 +104,23 @@ def halt():
     if not wait_until(lambda: not running(), 120):
         fedora_vm("kill", check=False)
         wait_until(lambda: not running(), 30)
+
+
+SESSION_ENV = ("export $(systemctl --user show-environment | "
+               "grep -E '^(DBUS_SESSION_BUS_ADDRESS|WAYLAND_DISPLAY|XDG_RUNTIME_DIR)=');")
+
+
+def in_session(command, check=False):
+    return ssh(f"{SESSION_ENV} {command}", check=check).stdout.strip()
+
+
+def kwin_script(source, marker):
+    path = f"/tmp/{marker}.js"
+    ssh(f"cat > {path} <<'JS'\n{source}\nJS")
+    since = in_session("date +%s.%N")
+    script_id = in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss {path} {marker}").split()[-1]
+    in_session(f"busctl --user call org.kde.KWin /Scripting/Script{script_id} org.kde.kwin.Script run")
+    time.sleep(1)
+    in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s {marker}")
+    log = in_session(f"journalctl --user -b --no-pager -o cat --since @{since}")
+    return [line.split(f"{marker}: ", 1)[1] for line in log.splitlines() if f"{marker}: " in line]
