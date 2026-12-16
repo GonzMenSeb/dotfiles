@@ -1,0 +1,30 @@
+--- /dev/null
++++ b/applets/notifications/ichor/CMakeLists.txt
+@@ -0,0 +1,27 @@
++cmake_minimum_required(VERSION 3.16)
++
++project(ichor-notifications VERSION 6.8.4)
++
++set(CMAKE_CXX_STANDARD 23)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++find_package(ECM 6.30.0 REQUIRED NO_MODULE)
++set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
++
++include(KDEInstallDirs)
++include(KDECMakeSettings)
++include(KDECompilerSettings NO_POLICY_SCOPE)
++include(ECMQtDeclareLoggingCategory)
++include(ECMQmlModule)
++
++find_package(Qt6 6.11.0 CONFIG REQUIRED COMPONENTS Gui Quick WaylandClient)
++find_package(Qt6GuiPrivate REQUIRED NO_MODULE)
++find_package(Qt6WaylandClientPrivate REQUIRED NO_MODULE)
++find_package(KF6 6.30.0 REQUIRED COMPONENTS Config CoreAddons GlobalAccel I18n KIO Notifications Service WindowSystem)
++find_package(Plasma 6.8.0 REQUIRED)
++find_package(PlasmaQuick 6.8.0 REQUIRED)
++find_package(LibNotificationManager REQUIRED)
++find_package(PlasmaWaylandProtocols 1.23.0 REQUIRED)
++find_package(Wayland REQUIRED COMPONENTS Client)
++
++add_subdirectory(.. ${CMAKE_CURRENT_BINARY_DIR}/applet)

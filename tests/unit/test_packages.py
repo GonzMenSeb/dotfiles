@@ -7,6 +7,7 @@ import tomllib
 import unittest
 from pathlib import Path
 
+from generate import bar
 from generate.versionlock import merge
 from tests.unit.helpers import REPO
 
@@ -19,7 +20,12 @@ case $1 in
         echo 6.8.4
       elif [ "$2" = --qf ]; then
         shift 3
-        for p; do echo "$p-$(cat "$FAKES/evr-$p" 2>/dev/null || echo 1.0-1)"; done
+        status=0
+        for p; do
+          case $p in *-devel) [ -e "$FAKES/evr-$p" ] || { echo "package $p is not installed"; status=1; continue; } ;; esac
+          echo "$p-$(cat "$FAKES/evr-$p" 2>/dev/null || echo 1.0-1)"
+        done
+        exit $status
       else
         grep -qx "$2" "$FAKES/installed" 2>/dev/null
       fi ;;
@@ -36,6 +42,7 @@ while [ $# -gt 0 ]; do
   case $1 in --define) case $2 in _topdir*) topdir=${2#_topdir } ;; esac; shift 2 ;; *) shift ;; esac
 done
 mkdir -p "$topdir/RPMS/x86_64"
+ls "$topdir/SOURCES" > "$FAKES/sources"
 : > "$topdir/RPMS/x86_64/demo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debuginfo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debugsource-1-1.x86_64.rpm"
@@ -43,6 +50,7 @@ mkdir -p "$topdir/RPMS/x86_64"
     "dnf5": """#!/bin/sh
 echo "$*" >> "$FAKES/log-dnf5"
 [ "$1" = builddep ] && [ -e "$FAKES/builddep-moves-qt" ] && echo 6.12.2-1.fc45 > "$FAKES/evr-qt6-qtbase"
+[ "$1" = builddep ] && [ -e "$FAKES/builddep-installs-devel" ] && echo 6.8.4-2.fc45 | tee "$FAKES/evr-libplasma-devel" > "$FAKES/evr-plasma-workspace-devel"
 exit 0
 """,
     "sudo": """#!/bin/sh
@@ -174,6 +182,55 @@ class PackageBuilder(unittest.TestCase):
         second = self.bench.build()
         self.assertEqual(self.built_dir(first), self.built_dir(second))
         self.assertEqual(len(self.bench.log("rpmbuild")), 1)
+
+    def listed_abi(self, text="libplasma plasma-workspace-libs\n"):
+        (self.bench.package / "abi.rpms").write_text(text)
+
+    def test_package_key_includes_listed_abi_rpms(self):
+        self.listed_abi()
+        before = self.bench.key()
+        (self.bench.fakes / "evr-libplasma").write_text("6.8.5-1.fc45")
+        self.assertNotEqual(self.bench.key(), before)
+        (self.bench.fakes / "evr-libplasma").unlink()
+        (self.bench.fakes / "evr-plasma-workspace-libs").write_text("6.8.5-1.fc45")
+        self.assertNotEqual(self.bench.key(), before)
+
+    def test_package_key_unchanged_for_packages_without_abi_list(self):
+        before = self.bench.key()
+        (self.bench.fakes / "evr-libplasma").write_text("6.8.5-1.fc45")
+        self.assertEqual(self.bench.key(), before)
+        for name in ("klassy", "darkly"):
+            self.assertFalse((REPO / "packages" / name / "abi.rpms").exists())
+
+    def test_package_key_is_the_same_before_and_after_builddep(self):
+        self.listed_abi()
+        (self.bench.fakes / "builddep-installs-devel").touch()
+        first = self.bench.build()
+        second = self.bench.build()
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(self.built_dir(first), self.built_dir(second))
+        self.assertEqual(len(self.bench.log("rpmbuild")), 1)
+        self.assertIn("(cached)", second.stdout)
+
+    def test_the_bell_lists_only_runtime_libraries_as_abi(self):
+        listed = (REPO / "packages/ichor-notifications/abi.rpms").read_text().split()
+        self.assertEqual(listed, ["libplasma", "plasma-workspace-libs"])
+        tested = (REPO / "lock/abi.tested").read_text().split()
+        for name in listed:
+            self.assertTrue(any(row.startswith(name + "-") for row in tested), name)
+
+    def test_non_spec_files_reach_sources(self):
+        (self.bench.package / "extra.qml").write_text("Item {}\n")
+        (self.bench.package / "abi.rpms").write_text("libplasma\n")
+        self.assertEqual(self.bench.build().returncode, 0)
+        shipped = (self.bench.fakes / "sources").read_text().split()
+        self.assertEqual(sorted(shipped), ["abi.rpms", "demo-1.tar.gz", "extra.qml", "ichor.patch"])
+
+    def test_packaged_qml_matches_the_generated_constants(self):
+        package = REPO / "packages/ichor-notifications"
+        self.assertEqual((package / "ichor.js").read_text(), bar.qml_constants())
+        for name in ("IchorGlyph.qml", "main.xml"):
+            self.assertEqual((package / name).read_bytes(), (REPO / "plasmoids/common" / name).read_bytes())
 
     def test_build_jobs_are_capped(self):
         self.bench.build(ICHOR_BUILD_JOBS="2")

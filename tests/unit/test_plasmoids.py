@@ -3,6 +3,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -227,6 +229,74 @@ class Forks(PackageChecks, unittest.TestCase):
     def test_the_stock_popups_are_untouched(self):
         for name in plasmoids.FORKS:
             self.assertIn("fullRepresentation:", self.source(name))
+
+
+BELL = REPO / "packages/ichor-notifications"
+BELL_PATCHES = ("ichor-standalone.patch", "ichor-plugin-id.patch", "ichor-compact.patch")
+BELL_SOURCES = {"IchorGlyph.qml": "ui", "ichor.js": "code", "main.xml": "."}
+
+
+def bell_tree(tarball):
+    root = Path(tempfile.mkdtemp())
+    with tarfile.open(tarball) as archive:
+        top = archive.getmembers()[0].name.split("/")[0]
+        prefix = f"{top}/applets/notifications/"
+        for member in archive.getmembers():
+            if member.isfile() and member.name.startswith(prefix):
+                target = root / member.name.removeprefix(f"{top}/")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.extractfile(member).read())
+    applet = root / "applets/notifications"
+    for name, directory in BELL_SOURCES.items():
+        (applet / directory).mkdir(exist_ok=True)
+        shutil.copy(BELL / name, applet / directory / name)
+    for patch in BELL_PATCHES:
+        subprocess.run(["patch", "-p1", "--forward", "--batch", "--no-backup-if-mismatch", "-s", "-i", str(BELL / patch)], cwd=root, check=True)
+    return applet
+
+
+@unittest.skipUnless(pinned("ichor-notifications-source"), "the pinned plasma-workspace source is not in ichor_cache")
+class Bell(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.applet = bell_tree(pinned("ichor-notifications-source"))
+
+    def read(self, relative):
+        return (self.applet / relative).read_text()
+
+    def test_the_bell_is_a_plugin_of_its_own(self):
+        metadata = json.loads(self.read("metadata.json"))
+        self.assertEqual(metadata["KPlugin"]["Id"], bar.WRAPPERS["notifications"])
+        for key in plasmoids.DROPPED_METADATA:
+            self.assertNotIn(key, json.dumps(metadata))
+        cmake = self.read("CMakeLists.txt")
+        self.assertIn(f"plasma_add_applet({bar.WRAPPERS['notifications']} ", cmake)
+        stock = [line for line in cmake.splitlines() if "org.kde.plasma.notifications" in line]
+        self.assertEqual(len(stock), 2)
+        for line in stock:
+            self.assertRegex(line, "TRANSLATION_DOMAIN|CATEGORY_NAME")
+
+    def test_no_qml_imports_the_stock_module(self):
+        for file in qml_files(self.applet):
+            self.assertNotIn("plasma.applet.org.kde.plasma.notifications", file.read_text(), file.name)
+
+    def test_the_glyph_and_the_constants_resolve_where_they_are_packaged(self):
+        for file in qml_files(self.applet):
+            for relative in IMPORT.findall(file.read_text()):
+                self.assertTrue((file.parent / relative).exists(), f"{file.name} imports {relative}")
+
+    def test_the_standalone_project_wraps_the_applet(self):
+        self.assertIn("add_subdirectory(..", self.read("ichor/CMakeLists.txt"))
+
+    def test_the_compact_representation_is_the_ichor_glyph_with_the_tray_names(self):
+        compact = self.read("CompactRepresentation.qml")
+        self.assertIn("IchorGlyph {", compact)
+        self.assertIn("badge: compactRoot.unreadCount > 0", compact)
+        self.assertIn("Ichor.trayIcons.notifications", compact)
+        for state in ("idle", "unread", "dnd"):
+            self.assertIn(f"icons.{state}", compact)
+            self.assertIn(state, bar.TRAY_ICONS["notifications"])
+        self.assertIn("Plasmoid.status: PlasmaCore.Types.ActiveStatus", self.read("main.qml"))
 
 
 class ForkLayout(unittest.TestCase):

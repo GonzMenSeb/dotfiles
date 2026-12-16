@@ -1,9 +1,13 @@
 package_key() {
-  local name=$1
+  local name=$1 abi
   {
     (cd "$ICHOR_REPO/packages/$name" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)
     awk -F'\t' -v row="$name-source" '$1 == row' "${ICHOR_DOWNLOADS_LOCK:-$ICHOR_REPO/lock/downloads.tsv}"
     rpm -q --qf '%{NAME}-%{EVR}\n' kwin kdecoration qt6-qtbase kf6-kconfig
+    if [[ -f $ICHOR_REPO/packages/$name/abi.rpms ]]; then
+      read -ra abi <"$ICHOR_REPO/packages/$name/abi.rpms"
+      rpm -q --qf '%{NAME}-%{EVR}\n' "${abi[@]}"
+    fi
   } | sha256sum | cut -c1-16
 }
 
@@ -30,7 +34,7 @@ build_package() {
   BUILT_DIR=$(ichor_cache)/rpms/$name-$key
   mkdir -p "$PACKAGE_WORK/SOURCES"
   cp "$source" "$PACKAGE_WORK/SOURCES/"
-  find "$package" -maxdepth 1 -name '*.patch' -exec cp -t "$PACKAGE_WORK/SOURCES/" {} +
+  find "$package" -maxdepth 1 -type f ! -name '*.spec' -exec cp -t "$PACKAGE_WORK/SOURCES/" {} +
 
   if ! rpmbuild -bb --define "_topdir $PACKAGE_WORK" --define "_smp_ncpus_max ${ICHOR_BUILD_JOBS:-$(nproc)}" --define "ichor_key $key" \
     "$package/$name.spec" >"$PACKAGE_WORK/build.log" 2>&1; then

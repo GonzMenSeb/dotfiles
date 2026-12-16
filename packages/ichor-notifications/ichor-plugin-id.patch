@@ -1,0 +1,221 @@
+--- a/applets/notifications/CMakeLists.txt
++++ b/applets/notifications/CMakeLists.txt
+@@ -19,11 +19,11 @@
+     thumbnailer.h
+ )
+ 
+-plasma_add_applet(org.kde.plasma.notifications QML_ARGS DEPENDENCIES QtCore QtQuick org.kde.plasma.core)
++plasma_add_applet(org.ichor.notifications QML_ARGS DEPENDENCIES QtCore QtQuick org.kde.plasma.core)
+ 
+-target_sources(org.kde.plasma.notifications PRIVATE ${notificationapplet_SRCS})
++target_sources(org.ichor.notifications PRIVATE ${notificationapplet_SRCS})
+ 
+-ecm_target_qml_sources(org.kde.plasma.notifications SOURCES
++ecm_target_qml_sources(org.ichor.notifications SOURCES
+     components/ActionContainer.qml
+     components/Body.qml
+     components/DraggableFileArea.qml
+@@ -43,7 +43,7 @@
+     PATH components
+ )
+ 
+-ecm_target_qml_sources(org.kde.plasma.notifications SOURCES
++ecm_target_qml_sources(org.ichor.notifications SOURCES
+     delegates/BaseDelegate.qml
+     delegates/DelegateHistoryGrouped.qml
+     delegates/DelegateHistory.qml
+@@ -53,13 +53,13 @@
+ 
+ set_source_files_properties(global/Globals.qml PROPERTIES QT_QML_SINGLETON_TYPE ON)
+ 
+-ecm_target_qml_sources(org.kde.plasma.notifications SOURCES
++ecm_target_qml_sources(org.ichor.notifications SOURCES
+     global/Globals.qml
+     global/PulseAudio.qml
+     PATH global
+ )
+ 
+-ecm_target_qml_sources(org.kde.plasma.notifications SOURCES
++ecm_target_qml_sources(org.ichor.notifications SOURCES
+     CompactRepresentation.qml
+     DraggableDelegate.qml
+     FullRepresentation.qml
+@@ -67,14 +67,14 @@
+     NotificationPopup.qml
+ )
+ 
+-qt_generate_wayland_protocol_client_sources(org.kde.plasma.notifications
++qt_generate_wayland_protocol_client_sources(org.ichor.notifications
+     PRIVATE_CODE
+     FILES
+         "${PLASMA_WAYLAND_PROTOCOLS_DIR}/plasma-shell.xml"
+         "${Wayland_DATADIR}/wayland.xml"
+ )
+ 
+-target_link_libraries(org.kde.plasma.notifications PRIVATE
++target_link_libraries(org.ichor.notifications PRIVATE
+                       Qt::Gui
+                       Qt::Quick # for QQmlParserStatus
+                       KF6::ConfigGui # for KStandardActions
+@@ -91,7 +91,7 @@
+                       Wayland::Client
+                       )
+ 
+-ecm_qt_declare_logging_category(org.kde.plasma.notifications
++ecm_qt_declare_logging_category(org.ichor.notifications
+     HEADER notifications_debug.h
+     IDENTIFIER PLASMA_APPLET_NOTIFICATIONS_DEBUG
+     CATEGORY_NAME org.kde.plasma.notifications
+--- a/applets/notifications/CompactRepresentation.qml
++++ b/applets/notifications/CompactRepresentation.qml
+@@ -13,7 +13,7 @@
+ import org.kde.kirigami as Kirigami
+ import org.kde.quickcharts as Charts
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ MouseArea {
+     id: compactRoot
+--- a/applets/notifications/components/DraggableFileArea.qml
++++ b/applets/notifications/components/DraggableFileArea.qml
+@@ -8,7 +8,7 @@
+ 
+ import org.kde.kirigami as Kirigami
+ 
+-import plasma.applet.org.kde.plasma.notifications as NotificationsApplet
++import plasma.applet.org.ichor.notifications as NotificationsApplet
+ 
+ Item {
+     id: area
+--- a/applets/notifications/components/HeadingButtons.qml
++++ b/applets/notifications/components/HeadingButtons.qml
+@@ -16,7 +16,7 @@
+ 
+ import org.kde.coreaddons as KCoreAddons
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ RowLayout {
+     id: headingButtons
+--- a/applets/notifications/components/JobIconItem.qml
++++ b/applets/notifications/components/JobIconItem.qml
+@@ -12,7 +12,7 @@
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ // This item is parented to the NotificationItem iconContainer
+ Item {
+--- a/applets/notifications/components/JobItem.qml
++++ b/applets/notifications/components/JobItem.qml
+@@ -16,7 +16,7 @@
+ 
+ import org.kde.notificationmanager as NotificationManager
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ ColumnLayout {
+     id: jobItem
+--- a/applets/notifications/components/NotificationReplyField.qml
++++ b/applets/notifications/components/NotificationReplyField.qml
+@@ -10,7 +10,7 @@
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ RowLayout {
+     id: replyRow
+--- a/applets/notifications/components/ThumbnailStrip.qml
++++ b/applets/notifications/components/ThumbnailStrip.qml
+@@ -15,7 +15,7 @@
+ 
+ import org.kde.kquickcontrolsaddons as KQCAddons
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ Item {
+     id: thumbnailArea
+--- a/applets/notifications/delegates/DelegatePopup.qml
++++ b/applets/notifications/delegates/DelegatePopup.qml
+@@ -14,7 +14,7 @@
+ import org.kde.kquickcontrolsaddons as KQuickControlsAddons
+ 
+ import org.kde.notificationmanager as NotificationManager
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ import "../components" as Components
+ 
+--- a/applets/notifications/FullRepresentation.qml
++++ b/applets/notifications/FullRepresentation.qml
+@@ -19,7 +19,7 @@
+ import org.kde.coreaddons as KCoreAddons
+ 
+ import org.kde.notificationmanager as NotificationManager
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ import "delegates" as Delegates
+ import "components" as Components
+--- a/applets/notifications/global/Globals.qml
++++ b/applets/notifications/global/Globals.qml
+@@ -17,7 +17,7 @@
+ import org.kde.notificationmanager as NotificationManager
+ import org.kde.taskmanager as TaskManager
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ import ".."
+ 
+--- a/applets/notifications/main.qml
++++ b/applets/notifications/main.qml
+@@ -19,7 +19,7 @@
+ 
+ import org.kde.notificationmanager as NotificationManager
+ 
+-import plasma.applet.org.kde.plasma.notifications as Notifications
++import plasma.applet.org.ichor.notifications as Notifications
+ 
+ PlasmoidItem {
+     id: root
+--- a/applets/notifications/metadata.json
++++ b/applets/notifications/metadata.json
+@@ -125,6 +125,7 @@
+             "desktop"
+         ],
+         "Icon": "preferences-desktop-notification-bell",
++        "Id": "org.ichor.notifications",
+         "License": "GPL-2.0+",
+         "Name": "Notifications",
+         "Name[ar]": "إشعارات",
+@@ -221,9 +222,5 @@
+         "Website": "https://kde.org/plasma-desktop/"
+     },
+     "X-KDE-ParentApp": "org.kde.plasmashell",
+-    "X-Plasma-API-Minimum-Version": "6.0",
+-    "X-Plasma-NotificationAreaCategory": "SystemServices",
+-    "X-Plasma-Provides": [
+-        "org.kde.plasma.notifications"
+-    ]
++    "X-Plasma-API-Minimum-Version": "6.0"
+ }
+--- a/applets/notifications/NotificationPopup.qml
++++ b/applets/notifications/NotificationPopup.qml
+@@ -11,7 +11,7 @@
+ import org.kde.kirigami as Kirigami
+ 
+ import org.kde.notificationmanager as NotificationManager
+-import plasma.applet.org.kde.plasma.notifications as NotificationsApplet
++import plasma.applet.org.ichor.notifications as NotificationsApplet
+ 
+ import "delegates" as Delegates
+ 

@@ -2,3 +2,7 @@ kwin-6.8.4-2.fc45
 kdecoration-6.8.4-1.fc45
 qt6-qtbase-6.12.1-1.fc45
 kf6-kconfig-6.33.0-1.fc45
+libplasma-6.8.4-2.fc45
+plasma-workspace-libs-6.8.4-2.fc45
+libplasma-devel-6.8.4-2.fc45
+plasma-workspace-devel-6.8.4-2.fc45

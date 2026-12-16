@@ -8,7 +8,7 @@ step_main() {
   hold_plasma_release
 
   local name file rpms=()
-  for name in klassy darkly; do
+  for name in klassy darkly ichor-notifications; do
     build_package "$name"
     rpms+=("$BUILT_DIR"/*.rpm)
   done
