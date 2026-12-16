@@ -1,4 +1,6 @@
+import copy
 import math
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -6,11 +8,21 @@ from pathlib import Path
 from tests.vm import vm
 
 
+PPM_HEADER = re.compile(rb"P6\s+(\d+)\s+(\d+)\s+255\s")
+
+
 class Picture:
     def __init__(self, path):
         data = subprocess.run(["convert", str(path), "ppm:-"], capture_output=True, check=True).stdout
-        _, width, _, _, self.pixels = data.split(maxsplit=4)
-        self.width = int(width)
+        header = PPM_HEADER.match(data)
+        self.width, self.height = int(header.group(1)), int(header.group(2))
+        self.pixels = data[header.end():]
+
+    def crop_rows(self, top, bottom):
+        part = copy.copy(self)
+        part.height = bottom - top
+        part.pixels = self.pixels[3 * top * self.width:3 * bottom * self.width]
+        return part
 
     def pixel(self, x, y):
         offset = 3 * (y * self.width + x)

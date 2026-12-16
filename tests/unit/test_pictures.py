@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from tests.vm.pictures import channels, close_to, css_alpha, css_shadow, runs
+from tests.vm.pictures import Picture, channels, close_to, css_alpha, css_shadow, runs
 
 
 class Row:
@@ -29,6 +31,29 @@ class Runs(unittest.TestCase):
 
     def test_points_may_run_down_a_column(self):
         self.assertEqual(runs(Row("x.x"), [(2, 5), (1, 9), (0, 3)], LIT), [(0, 1), (2, 1)])
+
+
+def ppm(width, pixels):
+    rows = [pixels[i:i + width] for i in range(0, len(pixels), width)]
+    header = f"P6\n{width} {len(rows)}\n255\n".encode()
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "picture.ppm"
+        path.write_bytes(header + b"".join(bytes.fromhex(colour.lstrip("#")) for colour in pixels))
+        return Picture(path)
+
+
+class Pictures(unittest.TestCase):
+    def test_pixels_whose_first_byte_is_whitespace_are_not_swallowed(self):
+        picture = ppm(2, ["#0b0a0c", "#202020", "#ffffff", "#000000"])
+        self.assertEqual([picture.pixel(x, y) for y in range(2) for x in range(2)], ["#0b0a0c", "#202020", "#ffffff", "#000000"])
+        self.assertEqual((picture.width, picture.height), (2, 2))
+
+    def test_crop_rows_keeps_only_those_rows(self):
+        picture = ppm(2, ["#010101", "#020202", "#030303", "#040404", "#050505", "#060606"])
+        part = picture.crop_rows(1, 3)
+        self.assertEqual((part.width, part.height), (2, 2))
+        self.assertEqual([part.pixel(x, y) for y in range(2) for x in range(2)], ["#030303", "#040404", "#050505", "#060606"])
+        self.assertEqual(picture.height, 3)
 
 
 class Colours(unittest.TestCase):

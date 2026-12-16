@@ -171,6 +171,12 @@ def kwin_eval(expression, seconds=10):
     return line.split(marker, 1)[1]
 
 
+def plasma_eval(js):
+    reply = in_session(f"busctl --user -j call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s {shlex.quote(js)}",
+                       check=True)
+    return json.loads(reply)["data"][0]
+
+
 def cursor():
     position = json.loads(kwin_eval("({x: workspace.cursorPos.x, y: workspace.cursorPos.y})"))
     return position["x"], position["y"]

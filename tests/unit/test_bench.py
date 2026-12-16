@@ -26,13 +26,13 @@ class FirstInstall(unittest.TestCase):
     def test_one_boot_serves_every_module_with_the_same_count(self):
         bench.first_install()
         bench.first_install()
-        self.assertEqual(self.boots(), [(1,)])
+        self.assertEqual(self.boots(), [(2,)])
 
     def test_asking_for_more_outputs_boots_again(self):
         bench.first_install()
         self.vm.running.return_value = True
         bench.first_install(outputs=3)
-        self.assertEqual(self.boots(), [(1,), (3,)])
+        self.assertEqual(self.boots(), [(2,), (3,)])
         self.vm.pull_cache.assert_called_once()
         self.vm.halt.assert_called_once()
 

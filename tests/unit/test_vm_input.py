@@ -86,6 +86,16 @@ class Pointer(unittest.TestCase):
                 vm.pointer(1000, 300)
 
 
+class PlasmaEval(unittest.TestCase):
+    def test_returns_the_script_result_with_the_script_quoted(self):
+        reply = json.dumps({"type": "s", "data": ["panel 1"]})
+        with mock.patch.object(vm, "in_session", return_value=reply) as in_session:
+            self.assertEqual(vm.plasma_eval("print('a b'); 'panel 1'"), "panel 1")
+        command = in_session.call_args.args[0]
+        self.assertIn("org.kde.PlasmaShell evaluateScript s 'print('\"'\"'a b'\"'\"'); ", command)
+        self.assertTrue(in_session.call_args.kwargs["check"])
+
+
 class KwinEval(unittest.TestCase):
     def test_returns_the_payload_printed_under_this_calls_marker(self):
         journal = 'js: ICHOR-7 {"x":1,"y":2}'

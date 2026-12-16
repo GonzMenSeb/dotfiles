@@ -5,6 +5,7 @@ import re
 from tests.vm import vm
 
 INSTALL = "~/dotfiles/install"
+OUTPUTS = 2
 _first = None
 _outputs = None
 _halt_at_exit = False
@@ -19,7 +20,7 @@ def exit_code(output):
     return int(re.search(r"EXIT=(\d+)\s*$", output).group(1))
 
 
-def first_install(outputs=1):
+def first_install(outputs=OUTPUTS):
     global _first
     if _first is not None and _outputs < outputs:
         _release()
