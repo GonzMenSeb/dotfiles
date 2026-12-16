@@ -22,10 +22,22 @@ import_session_variables() {
   done < <(systemctl --user show-environment 2>/dev/null)
 }
 
+running_kwin() {
+  busctl --user call org.kde.KWin /KWin org.kde.KWin supportInformation 2>/dev/null |
+    sed -n 's/.*KWin version: \([^\\"]*\).*/\1/p'
+}
+
 run_session_part() {
-  if session_env; then
-    run_part session
-  else
+  if ! session_env; then
     say "ichor: session skipped (no Plasma session)"
+    return 0
   fi
+  local running installed
+  running=$(running_kwin)
+  installed=$(rpm -q --qf '%{VERSION}' kwin 2>/dev/null || true)
+  if [[ -n $running && -n $installed && $running != "$installed" ]]; then
+    say "ichor: session skipped (log out and back in to load KWin $installed)"
+    return 0
+  fi
+  run_part session
 }

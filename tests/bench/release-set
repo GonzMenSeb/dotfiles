@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+version=${1:?usage: release-set VERSION [--testing]}
+extra=()
+[[ ${2:-} == --testing ]] && extra=(--enablerepo=updates-testing)
+
+docker run --rm fedora:45 dnf5 repoquery -q --latest-limit 1 "${extra[@]}" --qf '%{version} %{name} %{evr}\n' |
+  awk -v version="$version" '$1 == version { print $2, $3 }' |
+  LC_ALL=C sort -u

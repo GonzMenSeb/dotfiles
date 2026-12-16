@@ -15,6 +15,7 @@ from pathlib import Path
 
 from generate import bar, plasmoids
 from generate.look import Setting
+from generate.release import tested_kwin
 from tests.unit.helpers import REPO, run_install
 from tests.unit.test_bar import constants
 from tests.unit.test_kconfig import FAKE
@@ -335,7 +336,7 @@ class ForkLayout(unittest.TestCase):
         self.assertEqual(taken, ["contents/code/ichor.js", "contents/config/main.xml", "contents/ui/IchorGlyph.qml", "contents/ui/main.qml", "metadata.json"])
 
     def test_fork_sources_match_the_tested_plasma(self):
-        version = (REPO / "lock/kwin.tested").read_text().split("-")[0]
+        version = tested_kwin().split("-")[0]
         rows = [line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines()]
         for fork in plasmoids.FORKS.values():
             self.assertEqual([row[1] for row in rows if row[0] == fork.source], [version])

@@ -39,9 +39,12 @@ def main():
     parser.add_argument("--merge", type=Path, required=True)
     parser.add_argument("--release", nargs="+", metavar="NAME")
     parser.add_argument("--hold", action="store_true", help="add the stdin pins, keep the other Ichor pins")
+    parser.add_argument("--release-all", action="store_true", help="drop every Ichor pin")
     args = parser.parse_args()
     current = args.merge.read_text() if args.merge.exists() else ""
-    if args.release:
+    if args.release_all:
+        ours = []
+    elif args.release:
         ours = [pin for pin in ichor_pins(current) if pin[0] not in args.release]
     else:
         ours = [tuple(line.split()) for line in sys.stdin if line.strip()]

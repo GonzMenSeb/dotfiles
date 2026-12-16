@@ -5,6 +5,7 @@ source "$ICHOR_REPO/lib/lock.sh"
 step_main() {
   ensure_rpms rpm-build createrepo_c dnf5-plugins python3
 
+  follow_tested_release
   hold_plasma_release
   ensure_rpms sddm kde-settings-sddm "sddm-wayland-plasma-$(rpm -q --qf '%{EVR}' plasma-workspace)"
 
