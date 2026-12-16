@@ -167,6 +167,14 @@ class Shortcuts(unittest.TestCase):
         self.assertEqual(launcher.parse_busctl_keys(text), [[16777250, 0, 0, 0], [150994992, 0, 0, 0]])
         self.assertEqual(launcher.parse_busctl_keys("a(ai) 0\n"), [])
 
+    def test_settled_needs_the_chart_keys_on_krunner_and_none_of_them_on_plasmashell(self):
+        stripped, both = "a(ai) 1 4 150994992 0 0 0", "a(ai) 2 4 16777250 0 0 0 4 150994992 0 0 0"
+        chart = "a(ai) 2 4 134217760 0 0 0 4 16777250 0 0 0"
+        self.assertTrue(launcher.settled(stripped, chart))
+        self.assertFalse(launcher.settled(both, chart))
+        self.assertFalse(launcher.settled(stripped, "a(ai) 1 4 16777250 0 0 0"))
+        self.assertFalse(launcher.settled(stripped, "a(ai) 0"))
+
 
 if __name__ == "__main__":
     unittest.main()

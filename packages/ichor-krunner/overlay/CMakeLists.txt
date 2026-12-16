@@ -30,7 +30,21 @@ qt_add_dbus_adaptor(krunner_SRCS dbus/org.kde.krunner.App.xml view.h View)
 
 add_executable(ichor-krunner ${krunner_SRCS})
 
-ecm_add_qml_module(ichor-krunner URI "org.kde.krunner.private.view" QML_FILES qml/RunCommand.qml DEPENDENCIES org.kde.plasma.core)
+set_source_files_properties(qml/Chart.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+file(GLOB ichor_images RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS qml/images/*.svg)
+
+ecm_add_qml_module(ichor-krunner URI "org.kde.krunner.private.view"
+    QML_FILES
+        qml/Chart.qml
+        qml/GroupHeader.qml
+        qml/HintFooter.qml
+        qml/ResultRow.qml
+        qml/ResultsList.qml
+        qml/RunCommand.qml
+        qml/rows.js
+    RESOURCES ${ichor_images}
+    DEPENDENCIES org.kde.plasma.core
+)
 
 target_link_libraries(ichor-krunner PRIVATE
     Qt::Quick
