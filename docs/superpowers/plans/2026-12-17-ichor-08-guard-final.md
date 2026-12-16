@@ -153,6 +153,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 | `tests/vm/test_handoff.py` | 5 | |
 | `tests/run`, `tests/gate.py`, `tests/vm/skips.allowed` | 6 | |
 | `tests/unit/test_coverage.py`, `tests/unit/test_runner.py` | 6 | |
+| `tests/vm/test_wallpapers.py` | 6 | the `wallpapers` surface's explicit reference; `generate/wallpapers.py` and `steps/system/50-wallpapers.sh` are already delivered |
 | `docs/superpowers/checklist.md` | 6 | ticks line 08 |
 
 ---
@@ -475,7 +476,7 @@ Keep those hunks small so the Task 6 merge is mechanical.
 ### Task 6: The look gate and the final run from reset
 
 **Files:**
-- Create: `tests/gate.py`, `tests/vm/skips.allowed`, `tests/unit/test_coverage.py`
+- Create: `tests/gate.py`, `tests/vm/skips.allowed`, `tests/unit/test_coverage.py`, `tests/vm/test_wallpapers.py`
 - Modify: `tests/run`, `tests/unit/test_runner.py`, the `None` constants in `tests/vm/test_timing.py`, `docs/superpowers/checklist.md`
 
 **Interfaces:**
@@ -497,6 +498,9 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - An explicit reference is `load_surface("<id>")`, `surfaces/<id>.json`, or a quoted spec key that starts with `<id>.`.
     - A bare word does not count. Ids such as `type`, `icons`, `palette`, `windows`, `menus`, `geometry` and `wallpapers` are ordinary words.
   - The exceptions live in one dict in the test, `{id: reason}`. They start empty and get an entry only when the reason is that the surface is not a desktop surface (the chart's own page chrome). Every entry is printed when the test runs.
+  - **`wallpapers` is delivered, so it is covered, not an exception.**
+    - `steps/system/50-wallpapers.sh` runs `generate.wallpapers`, which turns each `wallpapers/ichor-<id>-3840x2160.jpg` into the Plasma wallpaper package `ichor-<id>` (`metadata.json` with `KPlugin.Name` from `wallpapers.wallpaper.<id>.name`, `contents/images/3840x2160.jpg`). The step places each one with `sync_dir_as_root` at `/usr/local/share/wallpapers/ichor-<id>`.
+    - `tests/vm/test_wallpapers.py` is its explicit reference. It calls `load_surface("wallpapers")` and checks in the guest, after `first_install()`, that each of the 19 `ichor-<id>` packages is placed and that its `metadata.json` `Name` equals the spec value.
 
 - [ ] **Step 1: Write the failing tests.**
   - `test_runner.py`:
@@ -507,12 +511,13 @@ Keep those hunks small so the Task 6 merge is mechanical.
     - `test_listed_skip_passes`
     - `test_failure_fails_the_gate`, each over a temp `tests/vm`-like package
   - `test_coverage.py`.
+  - `tests/vm/test_wallpapers.py`, run only in Step 4.
 - [ ] **Step 2:** Run `tests/run`. Expected: FAIL. Implement until `test_runner` passes. `test_coverage` may stay red until Step 3.
 - [ ] **Step 3: Merge.**
   - Wait until checklist lines 04c to 07 are ticked and their branches are merged into `ichor`.
   - Then merge `ichor` into `ichor-plan08`, resolving the small hunks listed under Parallel lanes.
   - Run `tests/run`. Expected: OK, `test_coverage` included.
-  - If a surface has no check anywhere, `test_coverage` fails. If no plan owns that surface, stop and report it as an open decision. Do not allowlist a desktop surface to make the gate pass.
+  - If a surface has no check anywhere, `test_coverage` fails. If no plan owns that surface, stop and report it as an open decision. Do not allowlist a desktop surface to make the gate pass. `wallpapers` is owned by `50-wallpapers.sh` and checked by `test_wallpapers.py`, so it is never that decision.
 - [ ] **Step 4: The final run.**
   1. `tests/bench/prebuild` (foreground; it waits on the shared lock)
   2. `tests/run`
