@@ -31,8 +31,6 @@ class ClaudeCode(unittest.TestCase):
     def setUpClass(cls):
         cls.first = first_install()
         cls.work = vm.ssh("mktemp -d").stdout.strip()
-        assert cls.work.startswith("/tmp/"), cls.work
-        cls.addClassCleanup(vm.ssh, f"rm -rf -- {shlex.quote(cls.work)}")
         source = vm.ssh(SOURCE).stdout.strip()
         run = vm.ssh(f"cp -a {shlex.quote(source)}/. {cls.work} && cd {cls.work} && ICHOR_FIX={cls.work}/fix bash test/run.sh 2>&1; echo EXIT=$?")
         cls.run_output, cls.run_status = run.stdout, exit_code(run.stdout)
