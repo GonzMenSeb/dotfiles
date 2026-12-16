@@ -1,0 +1,286 @@
+--- a/krunner/qml/RunCommand.qml
++++ b/krunner/qml/RunCommand.qml
+@@ -27,6 +27,12 @@
+     property string priorSearch: ""
+     property alias runnerManager: results.runnerManager
+ 
++    readonly property bool listing: results.count > 0 || historyScrollView.visible
++    readonly property real marginLeft: Math.max(0, Chart.padding - runnerWindow.leftPadding)
++    readonly property real marginRight: Math.max(0, Chart.padding - runnerWindow.rightPadding)
++    readonly property real marginTop: Math.max(0, Chart.padding - runnerWindow.topPadding)
++    readonly property real marginBottom: Math.max(0, Chart.padding - runnerWindow.bottomPadding)
++
+     LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+     LayoutMirroring.childrenInherit: true
+ 
+@@ -99,25 +105,13 @@
+     
+     RowLayout {
+         Layout.alignment: Qt.AlignTop
++        Layout.topMargin: root.marginTop
++        Layout.leftMargin: root.marginLeft
++        Layout.rightMargin: root.marginRight
+ 
+         Keys.onEscapePressed: root.runnerWindow.visible = false
+ 
+         PlasmaComponents3.ToolButton {
+-            id: usageHelpButton
+-            visible: root.runnerWindow.helpEnabled
+-            checkable: true
+-            checked: root.query.startsWith("?")
+-            // Reset if out quers starts with "?", otherwise set it to "?"
+-            onClicked: root.query = root.query.startsWith("?") ? "" : "?"
+-            icon.name: "question"
+-            Accessible.name: i18n("Show Usage Help")
+-            Accessible.description: i18n("Show Usage Help")
+-            KeyNavigation.down: queryField.activeListView
+-            PlasmaComponents3.ToolTip {
+-                text: i18n("Show Usage Help")
+-            }
+-        }
+-        PlasmaComponents3.ToolButton {
+             visible: !!root.singleRunner
+             icon.name: results.singleRunnerMetaData.iconName
+             onClicked: () => {
+@@ -132,10 +126,10 @@
+                 text: parent.Accessible.description
+             }
+         }
+-        PlasmaExtras.SearchField {
++        PlasmaComponents3.TextField {
+             id: queryField
+             property bool allowCompletion: false
+-            readonly property ListView activeListView: historyScrollView.visible ? listView : results
++            readonly property var activeListView: historyScrollView.visible ? listView : results
+ 
+             Layout.minimumWidth: Kirigami.Units.gridUnit * 25
+             Layout.maximumWidth: Kirigami.Units.gridUnit * 25
+@@ -144,15 +138,34 @@
+             placeholderText: results.singleRunner ? i18nc("Textfield placeholder text, query specific KRunner plugin",
+                                                     "Search '%1'…", results.singleRunnerMetaData.name)
+                                                 : i18nc("Textfield placeholder text", "Search…")
+-            background.z: -2 // The fadedTextCompletion has -1, so it appears over the background
++            background: null
++            color: Chart.inputColor
++            font.pointSize: Chart.inputPointSize
++            implicitHeight: Chart.inputHeight
++            leftPadding: Chart.inputPadding + Chart.inputIconSize + Chart.inputGap
++
++            cursorDelegate: Rectangle {
++                width: Chart.caretWidth
++                height: Chart.caretHeight
++                color: Chart.caretColor
++                visible: queryField.cursorVisible
++            }
+ 
+             KeyNavigation.up: activeListView
+             KeyNavigation.down: activeListView
+-            KeyNavigation.left: usageHelpButton
+-            KeyNavigation.right: configureButton
++
++            Image {
++                x: Chart.inputPadding
++                anchors.verticalCenter: parent.verticalCenter
++                width: Chart.inputIconSize
++                height: Chart.inputIconSize
++                sourceSize: Qt.size(width, height)
++                source: Qt.resolvedUrl("images/glyph-search-fog.svg")
++            }
+ 
+             QQC2.Label {
+                 id: fadedTextCompletion
++                font: parent.font
+                 leftPadding: parent.leftPadding
+                 topPadding: parent.topPadding
+                 rightPadding: parent.rightPadding
+@@ -309,79 +322,49 @@
+                 }
+             }
+         }
+-        PlasmaComponents3.ToolButton {
+-            id: configureButton
+-            icon.name: "configure"
+-            onClicked: {
+-                root.runnerWindow.visible = false
+-                KCMLauncher.open("plasma/kcms/desktop/kcm_krunnersettings")
+-            }
+-            Accessible.name: i18n("Configure")
+-            Accessible.description: i18n("Configure KRunner Behavior")
+-            visible: KAuthorized.authorizeControlModule("kcm_krunnersettings")
+-            KeyNavigation.right: pinButton
+-            KeyNavigation.down: queryField.activeListView
+-            PlasmaComponents3.ToolTip {
+-                text: i18n("Configure KRunner…")
+-            }
+-        }
+-        PlasmaComponents3.ToolButton {
+-            id: pinButton
+-            checkable: true
+-            checked: root.runnerWindow.pinned
+-            onToggled: root.runnerWindow.pinned = checked
+-            icon.name: "window-pin"
+-            Accessible.name: i18n("Pin")
+-            Accessible.description: i18n("Pin Search")
+-            KeyNavigation.down: queryField.activeListView
+-            PlasmaComponents3.ToolTip {
+-                text: i18n("Keep Open")
+-            }
+-        }
+     }
+ 
+-    PlasmaComponents3.ScrollView {
+-        visible: results.count > 0
++    Rectangle {
++        visible: root.listing
++        Layout.fillWidth: true
++        Layout.preferredHeight: Chart.dividerHeight
++        Layout.leftMargin: root.marginLeft + Chart.dividerMargins[1]
++        Layout.rightMargin: root.marginRight + Chart.dividerMargins[1]
++        Layout.topMargin: Chart.dividerMargins[0]
++        Layout.bottomMargin: Chart.dividerMargins[2]
++        color: Chart.dividerColor
++    }
++
++    ResultsList {
++        id: results
++        visible: count > 0
+         enabled: visible
+         Layout.fillWidth: true
+         Layout.fillHeight: true
+-        Layout.maximumHeight: Math.max(listView.contentHeight, results.contentHeight)
+-        // This replaces the ColumnLayout spacing
+-        Layout.topMargin: Kirigami.Units.smallSpacing
+-
+-        // vim bindings for moving out of ResultsView need to be handled here, it already has its
+-        // own Keys.onPressed handler
+-        Keys.onPressed: event => {
+-            if (event.modifiers & Qt.ControlModifier && (event.key == Qt.Key_J || event.key == Qt.Key_K)) {
+-                queryField.forceActiveFocus(event.key == Qt.Key_J ? Qt.TabFocusReason : Qt.BacktabFocusReason)
+-                event.accepted = true;
+-            }
+-        }
++        Layout.maximumHeight: implicitHeight
++        Layout.leftMargin: root.marginLeft
++        Layout.rightMargin: root.marginRight
++
++        queryString: root.query
++        queryField: queryField
++        singleRunner: root.singleRunner
+ 
+-        Milou.ResultsView {
+-            id: results
+-            queryString: root.query
+-            queryField: queryField
+-            singleRunner: root.singleRunner
++        Keys.onEscapePressed: {
++            root.runnerWindow.visible = false
++        }
++        KeyNavigation.up: queryField
++        KeyNavigation.down: queryField
+ 
+-            keyNavigationWraps: false
+-            Keys.onEscapePressed: {
++        onActivated: {
++            if (!root.runnerWindow.pinned) {
+                 root.runnerWindow.visible = false
+             }
+-            KeyNavigation.up: queryField
+-            KeyNavigation.down: queryField
+-
+-            onActivated: {
+-                if (!root.runnerWindow.pinned) {
+-                    root.runnerWindow.visible = false
+-                }
+-            }
++        }
+ 
+-            onUpdateQueryString: (text, cursorPosition) => {
+-                queryField.text = text
+-                queryField.select(cursorPosition, root.query.length)
+-                queryField.focus = true;
+-            }
++        onUpdateQueryString: (text, cursorPosition) => {
++            queryField.text = text
++            queryField.select(cursorPosition, root.query.length)
++            queryField.focus = true;
+         }
+     }
+ 
+@@ -390,8 +373,8 @@
+         Layout.fillWidth: true
+         Layout.fillHeight: true
+         Layout.maximumHeight: listView.contentHeight
+-        // This replaces the ColumnLayout spacing
+-        Layout.topMargin: Kirigami.Units.smallSpacing
++        Layout.leftMargin: root.marginLeft
++        Layout.rightMargin: root.marginRight
+         visible: root.query.length === 0 && listView.count > 0
+         // don't accept keyboard input when not visible so the keys propagate to the other list
+         enabled: visible
+@@ -399,24 +382,42 @@
+         ListView {
+             id: listView // needs this id so the delegate can access it
+             keyNavigationWraps: false
+-            highlight: PlasmaExtras.Highlight {}
+             highlightMoveDuration: 0
+             activeFocusOnTab: true
+             model: []
+             reuseItems: true
+-            delegate: Milou.ResultDelegate {
+-                id: resultDelegate
++            delegate: Column {
++                id: entry
+ 
++                required property int index
+                 required property var modelData
+ 
+-                width: listView.width
+-                typeText: index === 0 ? i18n("Recent Queries") : ""
+-                displayText: modelData
+-                actions: [{
++                readonly property var actions: [{
+                     iconSource: "list-remove-symbolic",
+                     text: i18n("Remove")
+                 }]
++
++                width: listView.width
+                 Accessible.description: i18n("Recent Queries")
++
++                GroupHeader {
++                    visible: entry.index === 0
++                    width: parent.width
++                    first: true
++                    text: i18n("Recent Queries")
++                }
++
++                ResultRow {
++                    width: parent.width
++                    kind: "history"
++                    current: entry.ListView.isCurrentItem
++                    title: entry.modelData
++                    onHovered: listView.currentIndex = entry.index
++                    onActivated: {
++                        listView.currentIndex = entry.index
++                        listView.runCurrentIndex()
++                    }
++                }
+             }
+ 
+             onActiveFocusChanged: {
+@@ -496,8 +497,16 @@
+ 
+     }
+ 
++    HintFooter {
++        visible: root.listing
++        Layout.fillWidth: true
++        Layout.leftMargin: root.marginLeft
++        Layout.rightMargin: root.marginRight
++    }
++
+     // to align the layout to the top of any pending space in the view
+     Item {
+         Layout.fillHeight: true
++        Layout.preferredHeight: root.marginBottom
+     }
+ }
