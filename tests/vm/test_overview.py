@@ -4,13 +4,18 @@ import re
 import unittest
 
 from generate import overview
-from generate.look import channels as css_channels
+from generate.chart import load_surface
+from generate.look import channels as css_channels, css_shadow, px
 from tests.vm import vm
 from tests.vm.bench import exit_code, first_install, run_install
 from tests.vm.pictures import box_of, close_to, css_alpha, luminance, runs, settle, shot
 
 OUTPUTS = 3
 OPENED = 3
+OVERVIEW = load_surface("overview")
+WINDOWS = load_surface("windows")
+GEOMETRY = load_surface("geometry")
+HOT_CORNERS = {"top-left": (0, 0)}
 EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
 
 
@@ -63,7 +68,7 @@ class Handover(unittest.TestCase):
         first_install(outputs=OUTPUTS)
 
     def test_meta_w_belongs_to_the_fork(self):
-        self.assertEqual(vm.owner_of("Meta+W"), "Overview")
+        self.assertEqual(vm.owner_of(OVERVIEW["overview.shortcut"]), "Overview")
         opened = overview_watch()
         vm.invoke_shortcut("Overview")
         settle(opened, "the overview opening")
@@ -72,7 +77,7 @@ class Handover(unittest.TestCase):
 
     def test_top_left_corner_opens_the_overview(self):
         opened = overview_watch()
-        vm.pointer(0, 0)
+        vm.pointer(*HOT_CORNERS[OVERVIEW["overview.hot_corner"]])
         settle(opened, "the overview opening from the corner")
         vm.key("tap", "esc")
         settle(lambda: not opened(), "the overview closing")
@@ -112,10 +117,9 @@ class Hotplug(unittest.TestCase):
         self.assertEqual(vm.in_session(EFFECTS + "ichor_overview"), "b true")
 
 
-METRICS = overview.metrics()
-FLOOR, _ = css_channels(METRICS["floor"])
-SHADE, SHADE_ALPHA = css_channels(METRICS["shade"])
-WALLPAPER_OPACITY = METRICS["wallpaperOpacity"]
+FLOOR, _ = css_channels(GEOMETRY["geometry.wallpaper.backing_fill"])
+SHADE, SHADE_ALPHA = css_channels(OVERVIEW["overview.shade.color"])
+WALLPAPER_OPACITY = OVERVIEW["overview.wallpaper.opacity.main"]
 PATCH = 12
 INSET = 10
 TOLERANCE = 4
@@ -217,13 +221,13 @@ class Wallpaper(unittest.TestCase):
                 self.assertAlmostEqual(deviation(self.overview, x, y) / (base * scale), 1, delta=0.15)
 
 
-SPEC = overview.spec()
-TITLEBAR = SPEC["windows.titlebar.height"]
+TITLEBAR = WINDOWS["windows.titlebar.height"]
 PANE_WIDTH = 640
-RING = METRICS["ringColor"]
+RING = OVERVIEW["overview.window.hover.ring_color"]
 RING_TOLERANCE = 6
-LABEL_ROW = METRICS["labelIconSize"]
-DROP = {"y": METRICS["shadowOffsetY"], "blur": METRICS["shadowBlur"], "spread": METRICS["shadowSpread"], "alpha": METRICS["shadowAlpha"]}
+RING_RADIUS = WINDOWS["windows.frame.corner_radius"] + OVERVIEW["overview.window.hover.ring_width"]
+LABEL_ROW = OVERVIEW["overview.window.label.icon.size"]
+DROP = css_shadow(overview.shadow_layers(OVERVIEW["overview.window.shadow"])[1])
 
 
 class Frame:
@@ -238,14 +242,14 @@ class Frame:
         return (self.left + self.right) // 2, (self.top + self.bottom) // 2
 
     def ring_runs(self, picture, side):
-        reach = range(1, METRICS["ringWidth"] + 8)
+        reach = range(1, OVERVIEW["overview.window.hover.ring_width"] + 8)
         mid_x, mid_y = (self.left + self.right) // 2, (self.top + self.bottom) // 2
         points = {"top": [(mid_x, self.top - k) for k in reach], "bottom": [(mid_x, self.bottom + k - 1) for k in reach],
                   "left": [(self.left - k, mid_y) for k in reach], "right": [(self.right + k - 1, mid_y) for k in reach]}[side]
         return runs(picture, points, lambda colour: close_to(colour, RING, RING_TOLERANCE))
 
     def ring_outer_radius(self, picture):
-        radius, width = METRICS["ringRadius"], METRICS["ringWidth"]
+        radius, width = RING_RADIUS, OVERVIEW["overview.window.hover.ring_width"]
         centre = (self.left - width + radius, self.top - width + radius)
         reach = radius + 5
         while reach > 0:
@@ -291,29 +295,29 @@ class Windows(unittest.TestCase):
             found = self.first.ring_runs(self.hovered, side)
             self.assertTrue(found, side)
             self.assertLessEqual(found[0][0], 1, side)
-            self.assertAlmostEqual(found[0][1], METRICS["ringWidth"], delta=1, msg=side)
-        self.assertAlmostEqual(self.first.ring_outer_radius(self.hovered), METRICS["ringRadius"], delta=1.5)
+            self.assertAlmostEqual(found[0][1], OVERVIEW["overview.window.hover.ring_width"], delta=1, msg=side)
+        self.assertAlmostEqual(self.first.ring_outer_radius(self.hovered), RING_RADIUS, delta=1.5)
 
     def test_unhovered_windows_have_no_ring(self):
         self.assertEqual(self.second.ring_runs(self.hovered, "top"), [])
 
     def test_label_colours(self):
-        for frame, picture, colour in ((self.first, self.hovered, METRICS["labelColorHover"]), (self.second, self.hovered, METRICS["labelColorRest"])):
-            top = frame.bottom + METRICS["labelMarginTop"]
+        for frame, picture, colour in ((self.first, self.hovered, OVERVIEW["overview.window.label.color.hover"]), (self.second, self.hovered, OVERVIEW["overview.window.label.color.rest"])):
+            top = frame.bottom + OVERVIEW["overview.window.label.margin_top"]
             centre = (frame.left + frame.right) // 2
             pixels = [picture.pixel(x, y) for x in range(centre - 20, centre + 40) for y in range(top, top + LABEL_ROW)]
             self.assertTrue(close_to(max(pixels, key=luminance), colour, 12), colour)
 
     def test_label_row_geometry(self):
         frame = self.second
-        top = frame.bottom + METRICS["labelMarginTop"]
+        top = frame.bottom + OVERVIEW["overview.window.label.margin_top"]
         found = lit_runs([any(abs(luminance(self.hovered.pixel(x, y)) - luminance(self.hovered.pixel(frame.left, y))) > 20 for y in range(top, top + LABEL_ROW))
                            for x in range(frame.left, frame.right)])
         icon, caption = found[0], next(run for run in found[1:] if run[0] >= found[0][0] + LABEL_ROW)
-        self.assertAlmostEqual(caption[0] - icon[0], METRICS["labelIconSize"] + METRICS["labelGap"], delta=2)
+        self.assertAlmostEqual(caption[0] - icon[0], OVERVIEW["overview.window.label.icon.size"] + OVERVIEW["overview.window.label.gap"], delta=2)
         rows = [y for y in range(top - 4, top + LABEL_ROW + 4)
                 if any(abs(luminance(self.hovered.pixel(frame.left + icon[0] + dx, y)) - luminance(self.hovered.pixel(frame.left, y))) > 20 for dx in range(icon[1]))]
-        self.assertAlmostEqual(max(rows) - min(rows) + 1, METRICS["labelIconSize"], delta=1)
+        self.assertAlmostEqual(max(rows) - min(rows) + 1, OVERVIEW["overview.window.label.icon.size"], delta=1)
 
     def test_card_shadow_follows_the_chart_css(self):
         frame = self.second
@@ -333,13 +337,15 @@ class Windows(unittest.TestCase):
 
 
 DESKTOPS = 4
-ACTIVE = METRICS["stripActiveRingColor"]
-SEARCH_FILL, SEARCH_FILL_ALPHA = css_channels(METRICS["searchBackground"])
+ACTIVE = OVERVIEW["overview.strip.active.ring_color"]
+SEARCH_FILL, SEARCH_FILL_ALPHA = css_channels(OVERVIEW["overview.search.background"])
 LIT = 8
+SEARCH_GAP = OVERVIEW["overview.search.y"] - (OVERVIEW["overview.screen.main.strip.y"] + OVERVIEW["overview.strip.thumb.height"])
+SEARCH_PADDING = px(OVERVIEW["overview.search.padding"])[1]
 
 
 def unit(output):
-    return METRICS["portraitStripScale"] if output["height"] > output["width"] else 1
+    return OVERVIEW["overview.screen.right.strip.scale"] if output["height"] > output["width"] else 1
 
 
 def scaled(value, output):
@@ -347,7 +353,7 @@ def scaled(value, output):
 
 
 def row_of(output):
-    return output["y"] + METRICS["stripTop"] + scaled(METRICS["stripThumbHeight"], output) // 2
+    return output["y"] + OVERVIEW["overview.screen.main.strip.y"] + scaled(OVERVIEW["overview.strip.thumb.height"], output) // 2
 
 
 def backdrop(picture, output, row):
@@ -370,10 +376,10 @@ class Strip:
         self.right = self.active[1][0] if len(self.active) > 1 else None
 
     def tile_right(self):
-        top = self.output["y"] + METRICS["stripTop"] - 3
-        height = scaled(METRICS["stripThumbHeight"], self.output) + 6
-        width, gap = self.right - self.left, scaled(METRICS["stripGap"], self.output)
-        edge = self.left + DESKTOPS * (width + gap) + scaled(METRICS["stripAddSize"], self.output) + 10
+        top = self.output["y"] + OVERVIEW["overview.screen.main.strip.y"] - 3
+        height = scaled(OVERVIEW["overview.strip.thumb.height"], self.output) + 6
+        width, gap = self.right - self.left, scaled(OVERVIEW["overview.strip.gap"], self.output)
+        edge = self.left + DESKTOPS * (width + gap) + scaled(OVERVIEW["overview.strip.add.width"], self.output) + 10
         for x in range(edge, self.left, -1):
             if any(lit(self.picture, x, y, self.reference) for y in range(top, top + height)):
                 return x + 1
@@ -412,8 +418,8 @@ class Chrome(unittest.TestCase):
     def test_the_strip_is_on_every_monitor(self):
         for output in self.outputs:
             strip = self.strips[output["name"]]
-            width, gap = scaled(METRICS["stripThumbWidth"], output), scaled(METRICS["stripGap"], output)
-            self.assertEqual([length for _, length in strip.active], [METRICS["stripActiveRingWidth"]] * 2, output["name"])
+            width, gap = scaled(OVERVIEW["overview.strip.thumb.width"], output), scaled(OVERVIEW["overview.strip.gap"], output)
+            self.assertEqual([length for _, length in strip.active], [OVERVIEW["overview.strip.active.ring_width"]] * 2, output["name"])
             self.assertAlmostEqual(strip.right - strip.left, width, delta=1, msg=output["name"])
             for index in range(1, DESKTOPS):
                 ring = strip.left + index * (width + gap) - 1
@@ -423,9 +429,9 @@ class Chrome(unittest.TestCase):
     def test_the_strip_is_centred_and_spaced(self):
         for output in self.outputs:
             strip = self.strips[output["name"]]
-            first = next(x for x in range(strip.right + METRICS["stripActiveRingWidth"], output["x"] + output["width"])
+            first = next(x for x in range(strip.right + OVERVIEW["overview.strip.active.ring_width"], output["x"] + output["width"])
                          if lit(self.overview, x, strip.row, strip.reference))
-            self.assertAlmostEqual(first + 1 - strip.right, scaled(METRICS["stripGap"], output), delta=1, msg=output["name"])
+            self.assertAlmostEqual(first + 1 - strip.right, scaled(OVERVIEW["overview.strip.gap"], output), delta=1, msg=output["name"])
             margins = (strip.left - output["x"], output["x"] + output["width"] - strip.tile_right())
             self.assertLessEqual(abs(margins[0] - margins[1]), 2, f"{output['name']}: {margins}")
 
@@ -433,10 +439,10 @@ class Chrome(unittest.TestCase):
         for output in self.outputs:
             strip = self.strips[output["name"]]
             right = strip.tile_right()
-            size = scaled(METRICS["stripAddSize"], output)
+            size = scaled(OVERVIEW["overview.strip.add.width"], output)
             left = right - size
-            self.assertAlmostEqual(left - (strip.left + DESKTOPS * (strip.right - strip.left) + DESKTOPS * scaled(METRICS["stripGap"], output)), 0, delta=2)
-            top = output["y"] + METRICS["stripTop"]
+            self.assertAlmostEqual(left - (strip.left + DESKTOPS * (strip.right - strip.left) + DESKTOPS * scaled(OVERVIEW["overview.strip.gap"], output)), 0, delta=2)
+            top = output["y"] + OVERVIEW["overview.screen.main.strip.y"]
             edge = [lit(self.overview, x, top, strip.reference) for x in range(left + 8, right - 8)]
             changes = sum(1 for before, after in zip(edge, edge[1:]) if before != after)
             self.assertGreaterEqual(changes, 2, f"{output['name']}: the top border is not dashed")
@@ -444,22 +450,22 @@ class Chrome(unittest.TestCase):
 
     def test_search_is_only_on_the_main_monitor(self):
         for output in self.outputs:
-            top = output["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
+            top = output["y"] + OVERVIEW["overview.screen.main.strip.y"] + OVERVIEW["overview.strip.thumb.height"] + SEARCH_GAP
             centre = output["x"] + output["width"] // 2
-            changed = [(x, y) for y in range(top - 4, top + METRICS["searchHeight"] + 4) for x in range(centre - 160, centre + 160, 2)
+            changed = [(x, y) for y in range(top - 4, top + OVERVIEW["overview.search.height"] + 4) for x in range(centre - 160, centre + 160, 2)
                        if any(abs(a - b) > 4 for a, b in zip(channels_of(self.overview, x, y), chart_dimmed(self.baseline.mean(x, y, 1, 1))))]
             if output is not self.main:
                 self.assertEqual(changed, [], output["name"])
                 continue
             xs, ys = [x for x, _ in changed], [y for _, y in changed]
-            self.assertAlmostEqual(max(xs) - min(xs) + 2, METRICS["searchWidth"], delta=3)
-            self.assertAlmostEqual(max(ys) - min(ys) + 1, METRICS["searchHeight"], delta=1)
+            self.assertAlmostEqual(max(xs) - min(xs) + 2, OVERVIEW["overview.search.width"], delta=3)
+            self.assertAlmostEqual(max(ys) - min(ys) + 1, OVERVIEW["overview.search.height"], delta=1)
             self.assertAlmostEqual((max(xs) + min(xs)) / 2, centre, delta=2)
             self.assertAlmostEqual(min(ys), top, delta=1)
 
     def test_search_box_uses_the_chart_background(self):
-        top = self.main["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
-        x, y = self.main["x"] + self.main["width"] // 2 - METRICS["searchWidth"] // 2 + METRICS["searchPadding"] // 2, top + METRICS["searchHeight"] // 2
+        top = self.main["y"] + OVERVIEW["overview.screen.main.strip.y"] + OVERVIEW["overview.strip.thumb.height"] + SEARCH_GAP
+        x, y = self.main["x"] + self.main["width"] // 2 - OVERVIEW["overview.search.width"] // 2 + SEARCH_PADDING // 2, top + OVERVIEW["overview.search.height"] // 2
         base = chart_dimmed(self.baseline.mean(x, y, 1, 1))
         want = [SEARCH_FILL_ALPHA * SEARCH_FILL[i] + (1 - SEARCH_FILL_ALPHA) * base[i] for i in range(3)]
         for channel, (expected, got) in enumerate(zip(want, channels_of(self.overview, x, y))):
@@ -502,8 +508,8 @@ class Typing(unittest.TestCase):
         settle(lambda: not any(self.shown(shot("filtering"), colour) for title, colour in PANES if title != keep[0]), "the filter")
         picture = shot("filtered")
         self.assertTrue(self.shown(picture, keep[1]))
-        top = self.main["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
-        field = (self.main["x"] + self.main["width"] // 2 - METRICS["searchWidth"] // 2, top, METRICS["searchWidth"], METRICS["searchHeight"])
+        top = self.main["y"] + OVERVIEW["overview.screen.main.strip.y"] + OVERVIEW["overview.strip.thumb.height"] + SEARCH_GAP
+        field = (self.main["x"] + self.main["width"] // 2 - OVERVIEW["overview.search.width"] // 2, top, OVERVIEW["overview.search.width"], OVERVIEW["overview.search.height"])
         typed = [picture.pixel(x, y) for x in range(field[0] + 34, field[0] + 100) for y in range(field[1] + 4, field[1] + field[3] - 4)]
-        self.assertTrue(any(close_to(colour, METRICS["searchTextColor"], 40) for colour in typed))
-        self.assertFalse(any(close_to(colour, METRICS["searchPlaceholderColor"], 6) for colour in typed))
+        self.assertTrue(any(close_to(colour, OVERVIEW["overview.token.ivory"], 40) for colour in typed))
+        self.assertFalse(any(close_to(colour, OVERVIEW["overview.search.placeholder.color"], 6) for colour in typed))
