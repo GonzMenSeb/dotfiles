@@ -37,7 +37,9 @@ step_main() {
   done
 
   {
-    content_hash "$BAR_STATE/build"
+    for plasmoid in "${built[@]}"; do
+      content_hash "$BAR_STATE/build/$plasmoid"
+    done
     rpm -q --qf '%{NAME}-%{EVR}\n' ichor-notifications 2>/dev/null || true
   } | sha256sum | cut -d' ' -f1 >"$work/bar.wanted"
   place_file "$work/bar.wanted" "$BAR_STATE/bar.wanted"

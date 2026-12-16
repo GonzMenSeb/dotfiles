@@ -246,7 +246,7 @@ class KRunnerLook(unittest.TestCase):
 
     @classmethod
     def show_first_result(cls):
-        vm.in_session(f"{KRUNNER_APP} query {FIXTURE_QUERY}", check=True)
+        vm.in_session(f"{KRUNNER_APP} query s {FIXTURE_QUERY}", check=True)
         settle(cls.first_result_shown, "the first result")
 
     @classmethod
