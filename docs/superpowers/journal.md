@@ -23,11 +23,19 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 - [ ] **01 Test bench and install skeleton**
   - Tasks 1–6 are done.
   - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
-  - Final review: an Opus reviewer is running in the background over dotfiles 6bd8eb0..df2c9c6 and pc-setup 6b8a917..caa8835. Next: re-grade, one fix pass with TDD, ledger the minors, then finishing-a-development-branch. Keep the branch; don't push dotfiles.
+  - Final review done ("with fixes"). Fix pass in progress:
+    - pc-setup: guard and unlock fixes committed as 8ccda97 (NOT yet pushed; push after the VM suite passes).
+    - dotfiles, to do (failing tests already written):
+      - `.pyc` purge from history, plus `.gitignore`
+      - lock fd leak: `) 9>&-`
+      - lock path from `id -u` when `XDG_RUNTIME_DIR` is unset
+      - test helper strips `WAYLAND_DISPLAY` and `DBUS`
+      - `vm.py` unpaused deadlines, `halt` falls back to `kill`, `addClassCleanup`
+    - Then re-run the VM suite and push pc-setup.
 - [x] **02 Spec**: done in 3a620c0. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), `spec/conflicts.json`, and icons in `icons/ichor/`. Read surfaces with `generate.chart.load_surface(id)`.
-  - Final review: an Opus reviewer is running in the background, also checking transcription accuracy and completeness. Then one TDD fix pass and ledger the minors.
+  - Final review done ("with fixes"): 2 critical and 5 important findings, listed in `.superpowers/sdd/2026-12-15-ichor-02-spec/progress.md`. Do the fix pass after Plan 01's.
 - [ ] 03 Desktop core: `packages/` (Klassy, Darkly, gnuplot), COPR add-ons, versionlock, colours, Plasma style, decoration, effects, cursor, icons, fonts
-  - Research Workflow `w310zhxa3` (run `wf_ea04fcf5-aef`) is finding the Klassy, Darkly and gnuplot patch points and the dnf5 versionlock and local-repo recipe. Results go in its journal; write the Plan 03 doc from them.
+  - Research is done. Results are in `.superpowers/research/packages.json`; draft patches (Klassy shadow, title-bar height, ring; Darkly radii; gnuplot spec) are in `.superpowers/research/files/`. Write the Plan 03 doc from these.
 - [ ] 04 Shell surfaces: plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs, Neovim
