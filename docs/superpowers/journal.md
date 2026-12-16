@@ -44,12 +44,13 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - The ledger is `.superpowers/sdd/2026-12-16-ichor-04a-plasma-style/progress.md`. Lines reading `Task N: complete` mark finished tasks.
     - If it stops early, resume with Workflow resumeFromRunId, or start the next task the ledger lacks.
     - After task 6: run review-package, then the Opus final reviewer, then one fix pass, then copy the rulings and minors here.
-- [ ] 05–07: workflow wf_7900ac4c-15e (background) is drafting these plans. Review each before executing; they run after Plan 04.
-  - `2026-12-17-ichor-05-lock-login-splash.md`
-  - `…06a-ghostty-shell.md`
+- [ ] 05–07: all five plans are drafted and committed. They execute after Plan 04, in this order: 05, 06a, 06b, 06c, 07.
+  - `2026-12-17-ichor-05-lock-login-splash.md` (10 tasks). Its Task 2 must land before SDDM is enabled: it adds the pc-setup `greeter` and `login` helpers.
+  - `…06a-ghostty-shell.md` (12 tasks)
   - `…06b-monitors-graphs.md`
-  - `…06c-neovim-claude.md`
-  - `…07-apps.md`
+  - `…06c-neovim-claude.md` (11 tasks)
+  - `…07-apps.md` (10 tasks)
+  - Cross-plan: `vm.type_text` is defined by both 05 and 06a. Whichever runs first creates it, and the other checks with `git grep` first.
 - [ ] 08 Guard, upgrade, performance, look gate, Ansible handoff
 
 ## State
