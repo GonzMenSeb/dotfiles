@@ -49,6 +49,20 @@ if "evaluateScript" in args:
         reply("s", [json.dumps({{"applied": int(re.search(r"applied: (\\d+)", script).group(1))}})])
     sys.exit(0)
 
+loaded = os.path.join(fakes, "loaded")
+if "isScriptLoaded" in args:
+    print("b true" if os.path.exists(loaded) else "b false")
+    sys.exit(0)
+if "unloadScript" in args:
+    log.write("unload\\n")
+    os.path.exists(loaded) and os.remove(loaded)
+    sys.exit(0)
+if "start" in args:
+    log.write("start\\n")
+    if not os.path.exists(os.path.join(fakes, "deaf")):
+        open(loaded, "w").close()
+    sys.exit(0)
+
 desktops = stored("desktops.json", {{"ids": ["d0", "d1", "d2", "d3"], "rows": 1}})
 if "get-property" in args:
     name = args[-1]
@@ -157,6 +171,43 @@ class SessionBar(unittest.TestCase):
 
     def desktops(self):
         return json.loads((self.fakes / "desktops.json").read_text())
+
+    def stamp_script(self, wanted="new\n", applied=None, loaded=False):
+        (self.state / "screens.wanted").write_text(wanted)
+        if applied is not None:
+            (self.state / "screens.applied").write_text(applied)
+        if loaded:
+            (self.fakes / "loaded").touch()
+
+    def test_the_screens_script_is_started_when_kwin_does_not_have_it(self):
+        self.queue(self.steady())
+        self.stamp_script()
+        result = self.run_step()
+        self.assertEqual(self.calls()[0], "start")
+        self.assertEqual((self.state / "screens.applied").read_text(), "new\n")
+        self.assertIn("  changed  screens script loaded", result.stdout)
+
+    def test_a_loaded_current_script_is_left_alone(self):
+        self.queue(self.steady())
+        self.stamp_script(applied="new\n", loaded=True)
+        result = self.run_step()
+        self.assertEqual(self.calls(), ["dump", "dump"])
+        self.assertIn("  ok       screens script", result.stdout)
+
+    def test_a_changed_script_is_unloaded_then_started_again(self):
+        self.queue(self.steady())
+        self.stamp_script(wanted="new\n", applied="old\n", loaded=True)
+        self.run_step()
+        self.assertEqual(self.calls()[:2], ["unload", "start"])
+        self.assertEqual((self.state / "screens.applied").read_text(), "new\n")
+
+    def test_a_script_kwin_will_not_load_stops_the_step(self):
+        self.queue(self.steady())
+        self.stamp_script()
+        (self.fakes / "deaf").touch()
+        result = self.run_step(expect=1)
+        self.assertIn("KWin did not load the ichor-screens script", result.stderr)
+        self.assertFalse((self.state / "screens.applied").exists())
 
     def test_waits_until_every_screen_has_a_desktop(self):
         self.queue(self.half_loaded(), self.half_loaded(), self.with_panel({"height": 44}), self.with_panel({"height": 44}), self.steady())
