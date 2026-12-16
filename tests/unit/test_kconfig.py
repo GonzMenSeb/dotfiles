@@ -12,13 +12,14 @@ FAKE = """#!{python}
 import json, os, sys
 store = os.path.join(os.environ["FAKES"], "kconfig.json")
 data = json.load(open(store)) if os.path.exists(store) else {{}}
-args, groups, file, key, value = sys.argv[1:], [], None, None, None
+args, groups, file, key, value, default = sys.argv[1:], [], None, None, None, ""
 while args:
     arg = args.pop(0)
     if arg == "--file": file = args.pop(0)
     elif arg == "--group": groups.append(args.pop(0))
     elif arg == "--key": key = args.pop(0)
-    elif arg in ("--type", "--default"): args.pop(0)
+    elif arg == "--type": args.pop(0)
+    elif arg == "--default": default = args.pop(0)
     elif arg == "--notify": pass
     else: value = arg
 slot = "|".join([file, *groups, key])
@@ -27,7 +28,7 @@ if sys.argv[0].endswith("kwriteconfig6"):
     json.dump(data, open(store, "w"))
     open(os.path.join(os.environ["FAKES"], "writes"), "a").write(slot + "\\n")
 else:
-    print(data.get(slot, ""))
+    print(data.get(slot, default))
 """
 
 
@@ -75,6 +76,10 @@ class KConfig(unittest.TestCase):
         self.assertEqual(len(self.writes()), 2)
         self.assertIn("KCONFIG_CHANGED=0", second.stdout)
         self.assertNotIn("changed", second.stdout.replace("KCONFIG_CHANGED", ""))
+
+    def test_an_empty_value_is_written_when_the_key_is_missing(self):
+        self.run_bash(f"apply_settings {self.table([('kwinrc', 'org.kde.kdecoration2', 'ButtonsOnLeft', '')])}")
+        self.assertEqual(self.store(), {"kwinrc|org.kde.kdecoration2|ButtonsOnLeft": ""})
 
     def test_values_with_spaces_and_commas_survive(self):
         font = "Geist,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0"

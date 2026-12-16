@@ -157,5 +157,23 @@
         "says": "thread bars and the load icon turn copper above 50%"
       }
     ]
+  },
+  {
+    "topic": "ui font size",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 309,
+        "snippet": "<td>General</td><td>Geist 10 pt</td>",
+        "says": "the KDE font table sets Geist 10 pt (13.33 px at 96 dpi)"
+      },
+      {
+        "file": "desktop.html",
+        "line": 144,
+        "snippet": "font-weight:500;font-size:12.5px",
+        "says": "the window mock draws the title at 12.5 px"
+      }
+    ],
+    "ruling": "the KDE font table wins: it is the chart's own instruction for KDE; the title bar height does not depend on the font (TitleBarHeightFromButtons)"
   }
 ]

@@ -361,6 +361,30 @@
       "file": "desktop.html",
       "line": 127,
       "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "concept.stack.cursor.theme",
+      "value": "Bibata Modern Classic",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 453,
+      "snippet": "Papirus-Dark, the Bibata Modern Classic cursor (24 px) and SDDM"
+    },
+    {
+      "key": "concept.stack.cursor.size",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 453,
+      "snippet": "Papirus-Dark, the Bibata Modern Classic cursor (24 px) and SDDM"
+    },
+    {
+      "key": "concept.stack.icons.inherits",
+      "value": "Papirus-Dark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 453,
+      "snippet": "Papirus-Dark, the Bibata Modern Classic cursor (24 px) and SDDM"
     }
   ],
   "behaviours": [
