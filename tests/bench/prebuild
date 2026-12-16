@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)
+host_cache=${ICHOR_HOST_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/ichor-vm}
+pc_setup=${PC_SETUP:-$repo/../pc-setup}
+container=ichor-prebuild-$$
+guard_log=$host_cache/prebuild-guard.log
+
+names=("$@")
+if ((${#names[@]} == 0)); then
+  for dir in "$repo"/packages/*/; do names+=("$(basename "$dir")"); done
+fi
+
+guard_container() {
+  source "$pc_setup/vm/fedora-vm" --source-only
+  local paused=0 temp
+  echo "$(date +%T) guarding $container: pause at $GUARD_LIMIT C, resume at $GUARD_RESUME C" >>"$guard_log"
+  while sleep 2; do
+    temp=$(read_cpu_temp) || temp=""
+    case $(guard_decision "$temp" "$paused" "$GUARD_LIMIT" "$GUARD_RESUME") in
+      pause) docker pause "$container" >/dev/null 2>&1 && paused=1 && echo "$(date +%T) paused at $temp C" >>"$guard_log" ;;
+      resume) docker unpause "$container" >/dev/null 2>&1 && paused=0 && echo "$(date +%T) resumed at $temp C" >>"$guard_log" ;;
+    esac
+  done
+}
+
+inside=$(cat <<'INSIDE'
+set -euo pipefail
+dnf -y --setopt=keepcache=1 install kwin kdecoration qt6-qtbase kf6-kconfig rpm-build dnf5-plugins findutils >/tmp/dnf.log 2>&1 ||
+  { tail -n 20 /tmp/dnf.log >&2; exit 1; }
+kwin=$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)
+grep -qxF "$kwin" /ichor/lock/kwin.tested || { echo "prebuild: container kwin $kwin is not in lock/kwin.tested" >&2; exit 3; }
+cd /ichor
+source lib/common.sh
+source lib/download.sh
+source lib/packages.sh
+ICHOR_TALLY=$(mktemp)
+for name; do
+  build_package "$name"
+  echo "prebuild: $name -> ${BUILT_DIR#/cache/}"
+done
+chown -R "$HOST_UID:$HOST_GID" /cache
+INSIDE
+)
+
+[[ -x $pc_setup/vm/fedora-vm ]] || { echo "prebuild: no thermal guard: $pc_setup/vm/fedora-vm not found (set PC_SETUP)" >&2; exit 2; }
+mkdir -p "$host_cache"
+guard_container &
+guard=$!
+trap 'kill "$guard" 2>/dev/null || true' EXIT
+
+docker run --rm --name "$container" --cpus 2 \
+  -v "$repo:/ichor:ro" -v "$host_cache:/cache" -v ichor-prebuild-dnf:/var/cache/libdnf5 \
+  -e ICHOR_REPO=/ichor -e ICHOR_CACHE=/cache -e ICHOR_BUILD_JOBS=2 -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+  fedora:45 bash -c "$inside" prebuild "${names[@]}"

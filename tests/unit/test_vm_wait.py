@@ -1,3 +1,4 @@
+import os
 import tempfile
 import threading
 import time
@@ -44,6 +45,45 @@ class FedoraVmErrors(unittest.TestCase):
         with mock.patch.object(vm, "FEDORA_VM", fake):
             with self.assertRaisesRegex(RuntimeError, "session.*No SSH after 300 s"):
                 vm.fedora_vm("session")
+
+
+FAKE_FEDORA_VM = """#!/bin/bash
+case $1 in
+  push) rm -rf "$FAKE_GUEST/$3" && mkdir -p "$FAKE_GUEST/$3" && tar -C "$2" -cf - . | tar -C "$FAKE_GUEST/$3" -xf - ;;
+  ssh) HOME=$FAKE_GUEST bash -c "$2" ;;
+esac
+"""
+
+
+class CacheSync(unittest.TestCase):
+    def setUp(self):
+        root = Path(tempfile.mkdtemp())
+        self.host, self.guest = root / "host", root / "guest"
+        self.guest.mkdir()
+        fake = root / "fedora-vm"
+        fake.write_text(FAKE_FEDORA_VM)
+        fake.chmod(0o755)
+        self.patches = [mock.patch.object(vm, "FEDORA_VM", fake), mock.patch.object(vm, "HOST_CACHE", self.host),
+                        mock.patch.dict(os.environ, {"FAKE_GUEST": str(self.guest)})]
+        for patch in self.patches:
+            patch.start()
+        self.addCleanup(lambda: [patch.stop() for patch in self.patches])
+
+    def test_push_cache_sends_downloads_and_rpms(self):
+        for relative in ("downloads/font-v1/font.zip", "rpms/klassy-0123/klassy.rpm"):
+            (self.host / relative).parent.mkdir(parents=True)
+            (self.host / relative).write_text(relative)
+        vm.push_cache()
+        for relative in ("downloads/font-v1/font.zip", "rpms/klassy-0123/klassy.rpm"):
+            self.assertEqual((self.guest / ".cache/ichor" / relative).read_text(), relative)
+
+    def test_pull_cache_brings_back_what_the_guest_built(self):
+        vm.push_cache()
+        built = self.guest / ".cache/ichor/rpms/darkly-4567/darkly.rpm"
+        built.parent.mkdir(parents=True)
+        built.write_text("built in the guest")
+        vm.pull_cache()
+        self.assertEqual((self.host / "rpms/darkly-4567/darkly.rpm").read_text(), "built in the guest")
 
 
 if __name__ == "__main__":

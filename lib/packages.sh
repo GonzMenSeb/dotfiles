@@ -19,9 +19,13 @@ build_package() {
   fi
 
   source=$(fetch_pinned "$name-source")
-  as_root dnf5 builddep -y -q "$package/$name.spec"
   PACKAGE_WORK=$(mktemp -d)
-  trap 'rm -rf "$PACKAGE_WORK"' EXIT
+  if ! as_root dnf5 builddep -y "$package/$name.spec" >"$PACKAGE_WORK/builddep.log" 2>&1; then
+    tail -n 20 "$PACKAGE_WORK/builddep.log" >&2
+    rm -rf "$PACKAGE_WORK"
+    error "could not install the build dependencies of $name"
+    return 1
+  fi
   mkdir -p "$PACKAGE_WORK/SOURCES"
   cp "$source" "$PACKAGE_WORK/SOURCES/"
   find "$package" -maxdepth 1 -name '*.patch' -exec cp -t "$PACKAGE_WORK/SOURCES/" {} +

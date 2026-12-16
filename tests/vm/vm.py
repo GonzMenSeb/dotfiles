@@ -9,7 +9,8 @@ FEDORA_VM = PC_SETUP / "vm" / "fedora-vm"
 STATE = PC_SETUP / "vm" / "state"
 HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
                                  Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ichor-vm"))
-GUEST_DOWNLOADS = ".cache/ichor/downloads"
+GUEST_CACHE = ".cache/ichor"
+CACHED = ("downloads", "rpms")
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -70,16 +71,18 @@ def push(path, dest=None):
 
 
 def push_cache():
-    (HOST_CACHE / "downloads").mkdir(parents=True, exist_ok=True)
-    push(HOST_CACHE / "downloads", GUEST_DOWNLOADS)
+    for part in CACHED:
+        (HOST_CACHE / part).mkdir(parents=True, exist_ok=True)
+        push(HOST_CACHE / part, f"{GUEST_CACHE}/{part}")
 
 
 def pull_cache():
-    target = HOST_CACHE / "downloads"
-    target.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.run([str(FEDORA_VM), "ssh", f"tar -C ~/{GUEST_DOWNLOADS} -cf - ."],
-                             check=True, capture_output=True).stdout
-    subprocess.run(["tar", "-C", str(target), "-xf", "-"], input=archive, check=True)
+    for part in CACHED:
+        target = HOST_CACHE / part
+        target.mkdir(parents=True, exist_ok=True)
+        archive = subprocess.run([str(FEDORA_VM), "ssh", f"mkdir -p ~/{GUEST_CACHE}/{part} && tar -C ~/{GUEST_CACHE}/{part} -cf - ."],
+                                 check=True, capture_output=True).stdout
+        subprocess.run(["tar", "-C", str(target), "-xf", "-"], input=archive, check=True)
 
 
 def reboot():

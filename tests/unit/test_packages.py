@@ -116,6 +116,17 @@ class PackageBuilder(unittest.TestCase):
         rpms = self.bench.cache / "rpms"
         self.assertEqual(list(rpms.iterdir()) if rpms.exists() else [], [])
 
+    def test_failed_builddep_stops_before_rpmbuild(self):
+        (self.bench.fakes / "dnf5").write_text("#!/bin/sh\necho 'No match for argument: kwin-devel'\nexit 1\n")
+        r = self.bench.build()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("No match for argument: kwin-devel", r.stderr)
+        self.assertEqual(self.bench.log("rpmbuild"), [])
+
+    def test_build_leaves_the_callers_exit_trap_alone(self):
+        r = self.bench.run('trap "echo caller-trap-ran" EXIT; build_package demo')
+        self.assertIn("caller-trap-ran", r.stdout)
+
     def test_build_jobs_are_capped(self):
         self.bench.build(ICHOR_BUILD_JOBS="2")
         self.assertIn("_smp_ncpus_max 2", self.bench.log("rpmbuild")[0])
