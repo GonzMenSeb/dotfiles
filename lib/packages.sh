@@ -99,3 +99,15 @@ install_local_rpms() {
   as_root dnf5 install -y -q "${missing[@]}"
   changed "installed ${missing[*]}"
 }
+
+rpms_to_install() {
+  local dir=$1 rpm name
+  shift
+  for rpm in "$dir"/*.rpm; do
+    [[ -e $rpm && $rpm != */*-debuginfo-* && $rpm != */*-debugsource-* ]] || continue
+    name=$(rpm -qp --qf '%{NAME}' "$rpm")
+    if [[ " $* " == *" $name "* ]] || rpm -q "$name" >/dev/null 2>&1; then
+      printf '%s\n' "$rpm"
+    fi
+  done
+}
