@@ -11,6 +11,8 @@ CLIENT_CLASSES_1_2_95 = {
     "active": "TiaWL1ubrITBXdmD",
     "playingIcon": "POVCTaiu08g8SWXr",
     "card": "_kx6PbIX2n8MJzEV",
+    "nowPlaying": "D6h5CmuWxAEBIDN9",
+    "chipSelected": "e-10451-legacy-chip__inner--selected",
 }
 COLOR_KEYS = tuple(match[1] for key in load_surface("spbuild") if (match := re.fullmatch(r"spbuild\.colorini\.([a-z-]+)\.hex", key)))
 FONT_SELECTORS = ["body", "button", "input", "select", "textarea"]
@@ -39,6 +41,8 @@ def user_css() -> str:
         return build[f"spbuild.usercss.{name}"]
 
     radius = f"{usercss('corner.radius')}px"
+    card = f".{CLIENT_CLASSES_1_2_95['card']}"
+    active_chip = f".{CLIENT_CLASSES_1_2_95['chipSelected']}"
     fade = f"linear-gradient({usercss('actionbar.gradient.from')}, transparent {usercss('actionbar.gradient.length')}px) !important"
     outline = f"{usercss('focus.outline.width')}px solid var(--spice-button-active)"
     return "\n".join([
@@ -47,8 +51,14 @@ def user_css() -> str:
                          ("--encore-body-font-stack", usercss("font.body.stack"))]),
         rule(FONT_SELECTORS, [("font-family", usercss("font.important"))]),
         rule([usercss("frame.selector"), ".Root__now-playing-bar"], [("background", usercss("frame.background"))]),
-        rule([".Root__nav-bar", ".Root__main-view", f".{CLIENT_CLASSES_1_2_95['card']}", ".main-card-imageContainer img"],
+        rule([".Root__nav-bar", ".Root__main-view", f".{CLIENT_CLASSES_1_2_95['nowPlaying']}", card, ".main-card-imageContainer img"],
              [("border-radius", radius)]),
+        rule([f".{CLIENT_CLASSES_1_2_95['nowPlaying']}"], [("background-color", sp["sp.nowplaying.background.crypt"])]),
+        rule([card], [("background", "transparent")]),
+        rule([f"{card}:hover", f"{card}:focus-within", f"{card}[data-context-menu-open=true]"],
+             [("background", sp["sp.card.hover.fill"])]),
+        rule([active_chip], [*((name, sp["sp.chip.active.background.seam"]) for name in ("--background-base", "--background-highlight", "--background-press")),
+                             ("--text-base", sp["sp.chip.active.colour.ivory"])]),
         rule([usercss("header.selector")], [("background", usercss("header.gradient"))]),
         rule([usercss("header.overlay.selector")], [("background", usercss("header.overlay.background"))]),
         rule([usercss("actionbar.selector")], [("background", fade)]),

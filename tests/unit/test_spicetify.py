@@ -27,6 +27,10 @@ def block_with(selector):
     return next(body for name, body in blocks(user_css()).items() if selector in name.split(",\n"))
 
 
+def declared(selector):
+    return "\n".join(body for name, body in blocks(user_css()).items() if selector in name.split(",\n"))
+
+
 class ColorIni(unittest.TestCase):
     def test_color_ini_has_18_keys_in_chart_order_with_bare_hex(self):
         lines = color_ini().splitlines()
@@ -96,6 +100,27 @@ class UserCss(unittest.TestCase):
         bar = block_with(".playback-bar .progress-bar")
         self.assertIn("--fg-color: var(--spice-text);", bar)
         self.assertIn("--is-active-fg-color: var(--spice-text);", bar)
+
+    def test_now_playing_panel_takes_the_panel_radius(self):
+        self.assertEqual(BUILD["spbuild.usercss.corner.radius"], SP["sp.panel.radius"])
+        panel = declared(f".{CLIENT_CLASSES_1_2_95['nowPlaying']}")
+        self.assertIn(f"border-radius: {SP['sp.panel.radius']}px;", panel)
+        self.assertIn(f"background-color: {SP['sp.nowplaying.background.crypt']};", panel)
+
+    def test_cards_are_clear_at_rest_and_ash_on_hover_focus_and_open_menu(self):
+        card = f".{CLIENT_CLASSES_1_2_95['card']}"
+        self.assertIn("background: transparent;", declared(card))
+        self.assertEqual(SP["sp.card.hover.fill"], PALETTE["ash"])
+        for state in (f"{card}:hover", f"{card}:focus-within", f"{card}[data-context-menu-open=true]"):
+            with self.subTest(state=state):
+                self.assertEqual(declared(state), f"background: {SP['sp.card.hover.fill']};")
+        self.assertIn(f"border-radius: {SP['sp.card.radius']}px;", declared(card))
+
+    def test_active_chip_is_seam_with_ivory_text_in_every_state(self):
+        body = declared(f".{CLIENT_CLASSES_1_2_95['chipSelected']}")
+        for name in ("--background-base", "--background-highlight", "--background-press"):
+            self.assertIn(f"{name}: {SP['sp.chip.active.background.seam']};", body)
+        self.assertIn(f"--text-base: {SP['sp.chip.active.colour.ivory']};", body)
 
     def test_hooks_list_every_selected_class(self):
         selectors = " ".join(blocks(user_css()))

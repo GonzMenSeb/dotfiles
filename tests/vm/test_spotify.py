@@ -63,6 +63,13 @@ def stop_client():
         vm.in_session("pkill -u $(id -u) -x spotify")
 
 
+def start_client():
+    vm.in_session(f"(nohup flatpak run {REF} --remote-debugging-port={DEBUG_PORT} '--remote-allow-origins=*' "
+                  ">/tmp/spotify.log 2>&1 </dev/null &)")
+    if not vm.wait_until(pages, CLIENT_SECONDS):
+        raise RuntimeError(f"Spotify listed no page in {CLIENT_SECONDS} s: {guest('tail -n 20 /tmp/spotify.log')}")
+
+
 class Applied(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -80,10 +87,10 @@ class Applied(unittest.TestCase):
     def test_client_starts_and_stays_up_logged_out(self):
         self.addCleanup(stop_client)
         since = guest("uptime -s")
-        vm.in_session(f"(nohup flatpak run {REF} --remote-debugging-port={DEBUG_PORT} '--remote-allow-origins=*' "
-                      ">/tmp/spotify.log 2>&1 </dev/null &)")
-        if not vm.wait_until(pages, CLIENT_SECONDS):
-            self.fail(f"Spotify listed no page in {CLIENT_SECONDS} s: {guest('tail -n 20 /tmp/spotify.log')}")
+        try:
+            start_client()
+        except RuntimeError as error:
+            self.fail(str(error))
         time.sleep(SETTLE_SECONDS)
         self.assertTrue(pages(), "the client went away")
         self.assertEqual(guest(f"coredumpctl list --no-pager --since '{since}' 2>&1 | grep -ciE 'spotify|cef' || true"), "0")
