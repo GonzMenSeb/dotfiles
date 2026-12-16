@@ -10,8 +10,10 @@ GUEST_REPO = "~/dotfiles"
 TERMINAL_ENV = {"LANG": "C.UTF-8", "TERM": "xterm-ghostty"}
 
 
-def capture(argv, cols, rows, env=None, sends=(), snapshots=(), timeout=20, fifo=None):
+def capture(argv, cols, rows, env=None, sends=(), snapshots=(), timeout=20, fifo=None, cwd=None):
     options = [f"--cols {cols}", f"--rows {rows}", f"--timeout {timeout}"]
+    if cwd:
+        options.append(f"--cwd {shlex.quote(cwd)}")
     options += [f"--env {shlex.quote(f'{name}={value}')}" for name, value in {**TERMINAL_ENV, **(env or {})}.items()]
     options += [f"--send {shlex.quote(f'{at}:{text}')}" for at, text in sends]
     options += [f"--snapshot {at}" for at in snapshots]

@@ -1,0 +1,87 @@
+import re
+import unittest
+
+from generate import graphs
+from generate.chart import load_surface
+from generate.termchart import committed
+
+GR = load_surface("gr")
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def setting(text, prefix):
+    found = [line for line in text.splitlines() if line.startswith(prefix)]
+    assert len(found) == 1, (prefix, found)
+    return found[0]
+
+
+class IchorGp(unittest.TestCase):
+    def setUp(self):
+        self.text = graphs.ichor_gp()
+
+    def test_terminal_line(self):
+        self.assertEqual(setting(self.text, "set terminal"),
+                         'set terminal kittycairo scroll size 900,560 enhanced font "MonaspiceNe Nerd Font,9" background rgb "#0b0a0c"')
+        self.assertEqual(GR["gr.latency.background"], "#0b0a0c")
+
+    def test_palette_is_the_charts_six_stops(self):
+        stops = re.findall(r'([\d.]+) "(#[0-9a-f]{6})"', setting(self.text, "set palette defined"))
+        wanted = [(GR[f"gr.latency.palette.{name}.position"], GR[f"gr.latency.palette.{name}.color"])
+                  for name in ("ash", "mute", "fog", "bone", "blood", "arterial")]
+        self.assertEqual([(float(position), colour) for position, colour in stops], [(float(p), c) for p, c in wanted])
+
+    def test_line_colours(self):
+        for prefix, key in (("set border", "floor"), ("set grid", "grid"), ("set pm3d border", "facets"),
+                            ("set xtics", "ticks"), ("set ytics", "ticks"), ("set ztics", "ticks"), ("set cbtics", "ticks")):
+            self.assertIn(f'rgb "{GR[f"gr.latency.{key}.color"]}"', setting(self.text, prefix), prefix)
+
+    def test_every_colour_comes_from_the_spec(self):
+        spec = {value.lower() for value in GR.values() if isinstance(value, str)}
+        for text in (self.text, graphs.latency_gp()):
+            self.assertLessEqual({colour.lower() for colour in HEX.findall(text)}, spec)
+
+
+class LatencyGp(unittest.TestCase):
+    def setUp(self):
+        self.text = graphs.latency_gp()
+
+    def test_red_starts_at_215(self):
+        low, high = map(int, re.search(r"set cbrange \[(\d+):(\d+)\]", self.text).groups())
+        self.assertAlmostEqual(low + GR["gr.latency.palette.blood.position"] * (high - low), GR["gr.latency.image.red-threshold"], delta=0.5)
+
+    def test_view_follows_the_mesh(self):
+        self.assertEqual(setting(self.text, "set view"), "set view 60, 34")
+
+    def test_the_peak_is_labelled_where_the_data_has_it(self):
+        label = setting(self.text, "set label 3")
+        self.assertIn('"Wed 10:00  233 ms" at 10,2,233', label)
+        self.assertIn(f'rgb "{GR["gr.latency.peak.color"]}"', label)
+
+    def test_the_sample_reads_the_installed_data_file(self):
+        self.assertIn("splot 'p95.dat'", self.text)
+
+    def test_contours_are_one_colour_on_the_floor_colour(self):
+        self.assertIn("set cntrlabel onecolor", self.text)
+        self.assertRegex(setting(self.text, "splot"), rf'nocontours.*linecolor rgb "{GR["gr.latency.floor.color"]}" nosurface')
+
+
+class P95Dat(unittest.TestCase):
+    def setUp(self):
+        self.blocks = [block.splitlines() for block in graphs.p95_dat().strip("\n").split("\n\n")]
+
+    def test_p95_dat_shape_and_peak(self):
+        self.assertEqual(len(self.blocks), 24)
+        self.assertTrue(all(len(block) == 7 for block in self.blocks))
+        rows = [tuple(map(float, line.split())) for block in self.blocks for line in block]
+        hour, day, value = max(rows, key=lambda row: row[2])
+        self.assertEqual((hour, day, round(value)), (10, 2, 233))
+
+    def test_values_are_the_charts_to_two_decimals(self):
+        lat = committed()["graphs"]["lat"]
+        for hour, block in enumerate(self.blocks):
+            for day, line in enumerate(block):
+                self.assertEqual(line, f"{hour} {day} {lat[hour][day]:.2f}")
+
+
+if __name__ == "__main__":
+    unittest.main()
