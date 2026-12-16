@@ -10,6 +10,7 @@ from generate.look import Setting, css_shadow, palette
 from generate.qmlmetrics import singleton
 
 MAX_WIDTH_SHARE = 0.9
+MAX_HEIGHT_SHARE = 0.7
 PACKAGE_STRUCTURE = "KWin/WindowSwitcher"
 
 DIRECT = {
@@ -40,9 +41,186 @@ COMPUTED = (
 SPEC_KEYS = (*DIRECT.values(), *COMPUTED)
 
 MAIN_QML = """import QtQuick
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kwin as KWin
+import org.kde.kirigami as Kirigami
 
 KWin.TabBoxSwitcher {
+    id: tabBox
+
+    Instantiator {
+        active: tabBox.visible
+        delegate: PlasmaCore.Dialog {
+            id: dialog
+
+            location: PlasmaCore.Types.Floating
+            visible: true
+            flags: Qt.ToolTip | Qt.X11BypassWindowManagerHint
+            x: tabBox.screenGeometry.x + (tabBox.screenGeometry.width - dialogMainItem.width - dialog.margins.left - dialog.margins.right) * 0.5
+            y: tabBox.screenGeometry.y + (tabBox.screenGeometry.height - dialogMainItem.height - dialog.margins.top - dialog.margins.bottom) * 0.5
+
+            mainItem: FocusScope {
+                id: dialogMainItem
+
+                focus: true
+
+                readonly property real chrome: Metrics.glassPadding + Metrics.glassBorder
+                readonly property real insetLeft: chrome - dialog.margins.left
+                readonly property real insetTop: chrome - dialog.margins.top
+                readonly property real insetRight: chrome - dialog.margins.right
+                readonly property real insetBottom: chrome - dialog.margins.bottom
+                readonly property real cellWidth: Metrics.cardWidth + Metrics.glassGap
+                readonly property real labelHeight: Math.max(Metrics.labelIconSize, labelMetrics.height)
+                readonly property real cardHeight: Metrics.cardPadding * 2 + Metrics.thumbHeight + Metrics.labelMarginTop + labelHeight
+                readonly property real cellHeight: cardHeight + Metrics.glassGap
+                readonly property int columns: Math.max(1, Math.min(thumbnailGridView.count,
+                    Math.floor((tabBox.screenGeometry.width * Metrics.maxWidthShare - chrome * 2 + Metrics.glassGap) / cellWidth)))
+                readonly property int rows: Math.max(1, Math.ceil(thumbnailGridView.count / columns))
+                readonly property real gridHeight: Math.min(rows * cellHeight - Metrics.glassGap,
+                    tabBox.screenGeometry.height * Metrics.maxHeightShare - chrome * 2)
+
+                width: columns * cellWidth - Metrics.glassGap + insetLeft + insetRight
+                height: gridHeight + insetTop + insetBottom
+
+                FontMetrics {
+                    id: labelMetrics
+                    font.pixelSize: Metrics.labelFontSize
+                }
+
+                GridView {
+                    id: thumbnailGridView
+
+                    x: dialogMainItem.insetLeft
+                    y: dialogMainItem.insetTop
+                    width: dialogMainItem.columns * dialogMainItem.cellWidth
+                    height: dialogMainItem.gridHeight
+                    clip: true
+                    focus: true
+                    model: tabBox.model
+                    currentIndex: tabBox.currentIndex
+                    cellWidth: dialogMainItem.cellWidth
+                    cellHeight: dialogMainItem.cellHeight
+                    keyNavigationWraps: true
+                    highlightMoveDuration: 0
+
+                    delegate: MouseArea {
+                        id: thumbnailGridItem
+
+                        readonly property bool selected: GridView.isCurrentItem
+
+                        width: thumbnailGridView.cellWidth
+                        height: thumbnailGridView.cellHeight
+                        focus: GridView.isCurrentItem
+
+                        Accessible.name: model.caption
+                        Accessible.role: Accessible.ListItem
+
+                        onClicked: {
+                            tabBox.model.activate(index);
+                        }
+
+                        Rectangle {
+                            id: card
+
+                            width: Metrics.cardWidth
+                            height: dialogMainItem.cardHeight
+                            radius: Metrics.cardRadius
+                            color: thumbnailGridItem.selected ? Metrics.selectedBackground : "transparent"
+
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: parent.radius
+                                color: "transparent"
+                                border.width: Metrics.selectedRingWidth
+                                border.color: Metrics.selectedRingColor
+                                visible: thumbnailGridItem.selected
+                            }
+
+                            Item {
+                                x: Metrics.cardPadding
+                                y: Metrics.cardPadding
+                                width: card.width - Metrics.cardPadding * 2
+                                height: Metrics.thumbHeight
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: -Metrics.thumbOutline
+                                    radius: Metrics.thumbRadius + Metrics.thumbOutline
+                                    color: Qt.rgba(0, 0, 0, Metrics.thumbOutlineAlpha)
+                                }
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    radius: Metrics.thumbRadius
+                                    color: Metrics.thumbBackground
+                                }
+
+                                KWin.WindowThumbnail {
+                                    anchors.fill: parent
+                                    wId: windowId
+                                }
+                            }
+
+                            Item {
+                                x: Metrics.cardPadding
+                                y: Metrics.cardPadding + Metrics.thumbHeight + Metrics.labelMarginTop
+                                width: card.width - Metrics.cardPadding * 2
+                                height: dialogMainItem.labelHeight
+
+                                Kirigami.Icon {
+                                    y: (parent.height - height) * 0.5
+                                    width: Metrics.labelIconSize
+                                    height: Metrics.labelIconSize
+                                    source: model.icon
+                                }
+
+                                PlasmaComponents3.Label {
+                                    x: Metrics.labelIconSize + Metrics.labelGap
+                                    width: parent.width - x
+                                    height: parent.height
+                                    text: model.caption
+                                    textFormat: Text.PlainText
+                                    elide: Text.ElideRight
+                                    verticalAlignment: Text.AlignVCenter
+                                    font.pixelSize: Metrics.labelFontSize
+                                    color: thumbnailGridItem.selected ? Metrics.labelColorSelected : Metrics.labelColorRest
+                                }
+                            }
+                        }
+                    }
+
+                    onCurrentIndexChanged: tabBox.currentIndex = thumbnailGridView.currentIndex
+                }
+
+                Kirigami.PlaceholderMessage {
+                    anchors.centerIn: parent
+                    width: parent.width - Kirigami.Units.largeSpacing * 2
+                    icon.source: "edit-none"
+                    text: i18ndc("kwin", "@info:placeholder no entries in the task switcher", "No open windows")
+                    visible: thumbnailGridView.count === 0
+                }
+
+                Keys.onPressed: event => {
+                    if (event.key == Qt.Key_Left) {
+                        thumbnailGridView.moveCurrentIndexLeft();
+                    } else if (event.key == Qt.Key_Right) {
+                        thumbnailGridView.moveCurrentIndexRight();
+                    } else if (event.key == Qt.Key_Up) {
+                        thumbnailGridView.moveCurrentIndexUp();
+                    } else if (event.key == Qt.Key_Down) {
+                        thumbnailGridView.moveCurrentIndexDown();
+                    } else {
+                        return;
+                    }
+
+                    thumbnailGridView.currentIndexChanged(thumbnailGridView.currentIndex);
+                }
+            }
+
+            onSceneGraphError: () => {}
+        }
+    }
 }
 """
 QMLDIR = "singleton Metrics 1.0 Metrics.qml\n"
@@ -63,6 +241,7 @@ def metrics():
         "backdropColor": palette()["abyss"],
         "backdropAlpha": round(1 - s["switcher.wallpaper.dim"], 4),
         "maxWidthShare": MAX_WIDTH_SHARE,
+        "maxHeightShare": MAX_HEIGHT_SHARE,
     }
 
 

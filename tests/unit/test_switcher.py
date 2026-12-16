@@ -1,6 +1,8 @@
 import inspect
 import json
+import os
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +10,8 @@ from unittest import mock
 
 from generate import switcher
 from generate.chart import load_surface
-from tests.unit.helpers import REPO
+from tests.unit.helpers import REPO, run_install
+from tests.unit.test_launcher_steps import calls, fake_tools, kconfig_tools, logging_tools
 
 SPEC = load_surface("switcher")
 
@@ -67,6 +70,108 @@ class Package(unittest.TestCase):
             ("kwinrc", "TabBox", "MultiScreenMode"): "0", ("kwinrc", "TabBox", "ShowScreenMode"): "0",
             ("kwinrc", "TabBox", "HighlightWindows"): "false",
         })
+
+
+STRUCTURAL_NUMBERS = {"0", "1", "0.5", "2"}
+NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])")
+
+
+class MainQml(unittest.TestCase):
+    def setUp(self):
+        self.text = (built() / "contents/ui/main.qml").read_text()
+
+    def test_main_qml_uses_only_metrics_for_numbers(self):
+        self.assertEqual(sorted(set(NUMBER.findall(self.text)) - STRUCTURAL_NUMBERS), [])
+
+    def test_main_qml_reads_every_card_metric_it_draws(self):
+        for name in ("cardWidth", "cardPadding", "cardRadius", "selectedBackground", "selectedRingWidth", "selectedRingColor",
+                     "thumbHeight", "thumbRadius", "thumbBackground", "thumbOutline", "labelMarginTop", "labelGap",
+                     "labelFontSize", "labelIconSize", "labelColorSelected", "labelColorRest", "glassPadding", "glassGap",
+                     "glassBorder", "maxWidthShare"):
+            self.assertIn(f"Metrics.{name}", self.text)
+
+    def test_no_close_button_in_the_switcher(self):
+        for word in ("Button", "window-close", ".close("):
+            self.assertNotIn(word, self.text)
+
+    def test_the_grid_is_the_dialog_kwin_finds_first(self):
+        self.assertEqual(self.text.count("PlasmaCore.Dialog {"), 1)
+        self.assertIn("Qt.ToolTip | Qt.X11BypassWindowManagerHint", self.text)
+
+
+class SystemStep(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.fakes = fake_tools(kconfig_tools())
+        self.root = self.home / ".local/share/kwin/tabbox"
+
+    def install(self):
+        env = {"HOME": str(self.home), "XDG_DATA_HOME": str(self.home / ".local/share"), "FAKES": str(self.fakes),
+               "PATH": f"{self.fakes}:{os.environ['PATH']}"}
+        steps = {"system/41-switcher.sh": 'source "$ICHOR_REPO/steps/system/41-switcher.sh"'}
+        result = run_install("--system", steps=steps, env=env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def packages(self):
+        return sorted(path.name for path in self.root.iterdir())
+
+    def test_step_syncs_one_package_and_prunes_old_ones(self):
+        stale = self.root / "ichor-deadbeef"
+        stale.mkdir(parents=True)
+        (stale / "metadata.json").write_text("{}")
+        (self.root / "thumbnail_grid").mkdir()
+        self.install()
+        self.assertEqual(self.packages(), sorted(["thumbnail_grid", switcher.package_id()]))
+        current = self.root / switcher.package_id()
+        self.assertEqual((current / "contents/ui/main.qml").read_text(), (built() / "contents/ui/main.qml").read_text())
+        self.assertIn("ichor: system changed=0", self.install())
+        self.assertEqual(self.packages(), sorted(["thumbnail_grid", switcher.package_id()]))
+
+    def test_the_package_is_replaced_not_merged(self):
+        current = self.root / switcher.package_id()
+        current.mkdir(parents=True)
+        (current / "leftover.qml").write_text("")
+        self.install()
+        self.assertFalse((current / "leftover.qml").exists())
+
+    def test_settings_are_written_once(self):
+        self.install()
+        writes = (self.fakes / "writes").read_text().splitlines()
+        self.assertEqual(sorted(writes), sorted(f"{s.file}|{s.group}|{s.key}" for s in switcher.settings()))
+        self.install()
+        self.assertEqual((self.fakes / "writes").read_text().splitlines(), writes)
+
+
+class SessionStep(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.state = self.home / ".local/state/ichor"
+        self.fakes = fake_tools({**kconfig_tools(), **logging_tools("busctl")})
+        (self.fakes / "kconfig.json").write_text(json.dumps({"kwinrc|TabBox|LayoutName": "ichor-00000001"}))
+
+    def run_step(self):
+        script = (f'source "{REPO}/lib/common.sh"; source "{REPO}/steps/session/41-switcher.sh"; set -eu; '
+                  'ICHOR_TALLY=$(mktemp); step_main')
+        env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes), "HOME": str(self.home),
+               "XDG_STATE_HOME": str(self.home / ".local/state")}
+        result = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result.stdout
+
+    def test_a_new_layout_reconfigures_kwin_once(self):
+        self.assertIn("changed  switcher applied to this session", self.run_step())
+        self.assertEqual(calls(self.fakes), ["busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure"])
+        self.assertEqual((self.state / "switcher.applied").read_text(), "ichor-00000001\n")
+        self.assertIn("ok       switcher already applied", self.run_step())
+        self.assertEqual(len(calls(self.fakes)), 1)
+
+    def test_a_changed_layout_reconfigures_again(self):
+        self.run_step()
+        (self.fakes / "kconfig.json").write_text(json.dumps({"kwinrc|TabBox|LayoutName": "ichor-00000002"}))
+        self.assertIn("changed  switcher applied", self.run_step())
+        self.assertEqual(len(calls(self.fakes)), 2)
+        self.assertEqual((self.state / "switcher.applied").read_text(), "ichor-00000002\n")
 
 
 if __name__ == "__main__":
