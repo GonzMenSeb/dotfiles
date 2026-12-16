@@ -62,7 +62,7 @@ Item {
         function onLoginFailed() {
             const shown = root.message
             input.text = ""
-            root.message = shown || "Login failed"
+            root.message = shown || Metrics.loginFailed
             shake.start()
         }
 
@@ -157,7 +157,7 @@ Item {
                     visible: username.text.length === 0
                     x: Metrics.fieldPaddingLeft
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Username"
+                    text: Metrics.usernamePlaceholder
                     color: Metrics.placeholderColour
                     cssSize: Metrics.placeholderSize
                 }

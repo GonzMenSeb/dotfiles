@@ -15,6 +15,7 @@ from generate.panorama import PANORAMA, Screen, canvas_rect, slice_svg
 from generate.shadow import BoxShadow, Margins
 
 QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm"}
+LOGIN_TEXT = {"usernamePlaceholder": "Username", "loginFailed": "Login failed"}
 GREETERS = Path(__file__).resolve().parents[1] / "greeters"
 FALLBACK_SHELL = "org.kde.plasma.desktop"
 
@@ -369,6 +370,7 @@ def login_metrics() -> dict:
         "avatarShadowTop": avatar.top,
         "dateFormat": QT_DATE_FORMATS["login"],
         "alarm": palette()["alarm"],
+        **LOGIN_TEXT,
     }
 
 

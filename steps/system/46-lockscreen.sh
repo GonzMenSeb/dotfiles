@@ -2,19 +2,21 @@ source "$ICHOR_REPO/lib/kconfig.sh"
 source "$ICHOR_REPO/lib/greeters.sh"
 
 LOCK_SHELL=org.ichor.lockscreen
+LOCK_STATE=${XDG_STATE_HOME:-$HOME/.local/state}/ichor
+LOCK_BUILD=$LOCK_STATE/build/$LOCK_SHELL
 LOCAL_SHELLS=${ICHOR_LOCAL_SHELLS:-/usr/local/share/plasma/shells}
 KWIN_DROPINS=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/plasma-kwin_wayland.service.d
 
 step_main() {
   local work dropin=$KWIN_DROPINS/ichor-lockscreen.conf reload=0
   work=$(mktemp -d)
-  (cd "$ICHOR_REPO" && python3 -m generate.greeter --lockscreen "$work/$LOCK_SHELL" --shell-id "$LOCK_SHELL")
-  render_grain "$work/$LOCK_SHELL/contents/lockscreen/images/grain.png"
+  (cd "$ICHOR_REPO" && python3 -m generate.greeter --lockscreen "$LOCK_BUILD" --shell-id "$LOCK_SHELL")
+  render_grain "$LOCK_BUILD/contents/lockscreen/images/grain.png"
   printf '[Service]\nEnvironment=PLASMA_DEFAULT_SHELL=%s\n' "$LOCK_SHELL" >"$work/ichor-lockscreen.conf"
   (cd "$ICHOR_REPO" && python3 -m generate.greeter --lock-settings) >"$work/lock-settings.tsv"
 
   SYNCED=0
-  sync_dir_as_root "$work/$LOCK_SHELL" "$LOCAL_SHELLS/$LOCK_SHELL" "lock screen package $LOCK_SHELL"
+  sync_dir_as_root "$LOCK_BUILD" "$LOCAL_SHELLS/$LOCK_SHELL" "lock screen package $LOCK_SHELL"
   if ((SYNCED)); then restore_labels "$LOCAL_SHELLS/$LOCK_SHELL"; fi
 
   cmp -s "$work/ichor-lockscreen.conf" "$dropin" || reload=1
@@ -22,5 +24,5 @@ step_main() {
   if ((reload)); then systemctl --user daemon-reload || say "lock screen: the user manager was not reachable; the drop-in applies at the next login"; fi
 
   apply_settings "$work/lock-settings.tsv"
-  find "$work" -delete
+  discard_work "$work"
 }

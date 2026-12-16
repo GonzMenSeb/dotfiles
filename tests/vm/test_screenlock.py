@@ -44,7 +44,7 @@ class ScreenLock(unittest.TestCase):
         plasmashell = "$(pgrep -u $(id -u) -x plasmashell | head -n 1)"
         self.assertEqual(guest(f"tr '\\0' '\\n' </proc/{plasmashell}/environ | grep -c '^PLASMA_DEFAULT_SHELL='"), "0")
         self.assertEqual(guest("ls ~/.config/plasma-*-appletsrc | xargs -n1 basename").split(), ["plasma-org.kde.plasma.desktop-appletsrc"])
-        self.assertEqual(vm.plasma_eval("print(panels().length)"), str(len(vm.outputs())))
+        self.assertEqual(int(vm.plasma_eval("print(panels().length)")), len(vm.outputs()))
 
     def test_13_second_install_changes_nothing(self):
         second = run_install()

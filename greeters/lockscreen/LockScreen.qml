@@ -74,7 +74,7 @@ Item {
     }
 
     GlassPill {
-        visible: activeScreen.active
+        opacity: activeScreen.active ? 1 : 0
         x: (root.width - width) / 2
         y: Metrics.passwordTop
         width: Metrics.passwordWidth
@@ -99,10 +99,6 @@ Item {
             font.letterSpacing: Metrics.maskSpacing
 
             Component.onCompleted: forceActiveFocus()
-            onVisibleChanged: {
-                if (visible)
-                    forceActiveFocus()
-            }
 
             Keys.onReturnPressed: root.submit()
             Keys.onEnterPressed: root.submit()

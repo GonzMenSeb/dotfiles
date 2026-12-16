@@ -57,6 +57,12 @@ class Package(unittest.TestCase):
                        "authenticator.stopAuthenticating()", "Qt.quit()", "onSucceeded", "onFailed(kind)"):
             self.assertIn(needle, text, needle)
 
+    def test_the_pill_stays_focusable_on_screens_the_pointer_has_not_entered(self):
+        text = (self.lockscreen / "LockScreen.qml").read_text()
+        pill = text[text.index("GlassPill {"):text.index("TextInput {")]
+        self.assertIn("opacity: activeScreen.active", pill)
+        self.assertNotIn("visible:", pill)
+
     def test_a_failed_noninteractive_authenticator_does_not_clear_the_password(self):
         text = (self.lockscreen / "LockScreen.qml").read_text()
         failed = text[text.index("function onFailed(kind)"):text.index("function onSucceeded()")]
@@ -125,6 +131,7 @@ class Steps(unittest.TestCase):
         self.shells, self.config, self.proc = self.root / "shells", self.root / "config", self.root / "proc"
         self.env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "ICHOR_REPO": str(REPO), "CALLS": str(self.calls),
                     "FAKES": str(self.fakes), "HOME": str(self.root / "home"), "XDG_CONFIG_HOME": str(self.config),
+                    "XDG_STATE_HOME": str(self.root / "state"),
                     "ICHOR_LOCAL_SHELLS": str(self.shells), "ICHOR_PROC": str(self.proc)}
 
     def run_step(self, part, env=None):
@@ -162,6 +169,11 @@ class Steps(unittest.TestCase):
         self.assertEqual(store["kscreenlockerrc|Greeter|WallpaperPlugin"], "org.kde.color")
         self.assertEqual(store["kscreenlockerrc|Greeter|Wallpaper|org.kde.color|General|Color"], "6,5,6")
         self.assertIn(f"changed  lock screen package {SHELL}", output)
+
+    def test_the_build_is_staged_in_the_state_directory(self):
+        self.run_step("system")
+        staged = self.root / "state" / "ichor" / "build" / SHELL
+        self.assertEqual(tree(staged), tree(self.shells / SHELL))
 
     def test_the_package_never_replaces_the_desktop_shell(self):
         self.run_step("system")
