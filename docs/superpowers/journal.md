@@ -29,6 +29,22 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - [x] Task 3, `generate/icontheme.py`
   - [x] Task 4, steps and look checks. The VM suite passes 15/15.
   - [x] Task 5, measured geometry. `tests/vm/test_geometry.py` passes 8/8 live: title bar, rings, both shadows match the CSS Gaussian to within 0.006, menu rows, and the 90% tint. pc-setup `session` now quiets the test session (wallet via ksecretd, dimming, blanking, autolock). A full `tests/run --vm` from reset is running (log in scratchpad `vm-suite.log`).
+  - [ ] Task 6, Darkly controls. Workflow wf_fd168256-8ff (background) has an Opus agent writing scratch Darkly commit "ichor controls" on bd82e57 → `packages/darkly/ichor-controls.patch`, spec Patch2, Release 1.ichor2, and a container build. It owns only `packages/darkly/` and the scratch tree; no VM. The key names are fixed in the brief, all in darklyrc [Style]:
+    - Button*
+    - FocusRing*
+    - Input*
+    - CheckBox*
+    - CheckMark*
+    - RadioCheckedColor
+    - RadioDotInset
+    - Progress*
+    - Slider*
+    - ScrollBar*
+    - ToolTip* (with its own shadow)
+    - The checkable-menu indicator fix is part of the same patch.
+    - Ruling: no MenuPressedColor, because the chart has no pressed menu row.
+    - My part: the `generate/look.py` rows, the gallery checks (focus states driven by a command file), then VM runs.
+  - The same workflow runs 5 Sonnet investigators for Plan 04 (bar-monitors, launcher, tray-notify, overview-switcher, plasma-style-icons). Each writes `.superpowers/research/04-<topic>.md`.
 - [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
