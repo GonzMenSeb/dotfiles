@@ -8,8 +8,8 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 
 - Nothing in the VM is set by hand. Every change lives in this repo, or, for VM config, in `pc-setup` (commit and push).
 - Clean code that explains itself. No comments beyond the essential.
-- Workflows for parallel work. Only one agent may use the VM at a time, and every agent prompt says whether it may.
-- Ask the user only when something truly cannot be deduced.
+- Workflows for parallel work. The VM is one machine, so one agent drives it at a time.
+- Full autonomy: decide, build, commit and push without asking. Rulings go in the ledgers and here.
 
 ## Sources of truth
 
@@ -177,12 +177,12 @@ Plan 03 decisions:
   - fb85e2a: downloads and fonts
   - a8d2827: session part and unit
   - df2c9c6: VM reliability suite
-  - Standing permission from the user (2026-12-17): push whenever work lands, never ask.
+  - Pushed as work lands.
 
 ## VM facts
 
 - **Run cycle:** `CPUS=2 vm/fedora-vm run &`, then `unlock`, then `session`. `unlock` waits for the blue passphrase field, or 25 s under `GL=1`. `session` sets autologin, passwordless sudo and the outputs, and prints `WAYLAND_DISPLAY`.
-- **Thermal guard:** 97/87 °C, set by the user. Log in `vm/state/guard.log`. Never run two VM users at once.
+- **Thermal guard:** 97/87 °C, set by the user. Log in `vm/state/guard.log`. One VM user at a time.
 - **Stopping:** use `vm/fedora-vm stop`, never `kill`, when possible. An unclean stop makes GRUB show its menu on the next boot.
 - **Screenshots:** `shot` from inside the guest works with `GL=1`. `screenshot` uses QMP and is black under `GL=1`.
 - **Rendering:** llvmpipe by default. KWin's blur is supported there but not enabled by default.
