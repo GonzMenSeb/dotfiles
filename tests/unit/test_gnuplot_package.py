@@ -43,9 +43,11 @@ class GnuplotPackage(unittest.TestCase):
         self.assertIn("gcc", wanted)
         self.assertIn("gcc-c++", wanted)
 
-    def test_the_latex_style_path_needs_no_texlive_macro(self):
+    def test_the_latex_files_need_no_tex_toolchain(self):
         self.assertNotIn("_texmf_vendor", SPEC)
         self.assertIn("%{texdir}/", SPEC.split("%files latex")[1])
+        self.assertEqual(SPEC.count("--without-latex"), 1)
+        self.assertIn("make -C qt/share/LaTeX install DESTDIR=$RPM_BUILD_ROOT", SPEC.split("%install")[1].split("%post")[0])
 
     def test_patches_are_present_and_applied(self):
         declared = re.findall(r"^Patch(\d+):\s*(\S+)", SPEC, re.M)

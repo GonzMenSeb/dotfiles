@@ -150,7 +150,7 @@ rm -rf demo/plugin/*.so demo/plugin/*.o
 %global _configure ../configure
 %global texdir /usr/share/texlive/texmf-dist/tex/latex/gnuplot
 %global configure_opts --with-readline=builtin \\\
- --enable-history-file --with-bitmap-terminals --with-texdir=%{texdir}
+ --enable-history-file --with-bitmap-terminals --without-latex --with-texdir=%{texdir}
 
 # at first create minimal version of gnuplot for server SIG purposes
 mkdir minimal
@@ -189,6 +189,8 @@ mv $RPM_BUILD_ROOT%{_bindir}/gnuplot $RPM_BUILD_ROOT%{_bindir}/gnuplot-wx
 
 # install qt
 make -C qt install DESTDIR=$RPM_BUILD_ROOT INSTALL='install -p'
+# configure skips the LaTeX files without a TeX toolchain, which this build no longer has
+make -C qt/share/LaTeX install DESTDIR=$RPM_BUILD_ROOT INSTALL='install -p'
 # rename binary
 mv $RPM_BUILD_ROOT%{_bindir}/gnuplot $RPM_BUILD_ROOT%{_bindir}/gnuplot-qt
 
@@ -289,7 +291,7 @@ fi
 * Wed Dec 16 2026 Ichor <ichor@localhost> - 6.0.4-3.ichor1
 - Fedora's 6.0.4-3: configure with --with-bitmap-terminals (the block braille terminal)
 - Drop the doc subpackage, the info manual and the TeX toolchain that built them
-- BuildRequire gcc and gcc-c++; spell the LaTeX style directory out
+- BuildRequire gcc and gcc-c++; install the LaTeX style files explicitly into a spelled-out directory
 
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 6.0.4-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
