@@ -300,8 +300,9 @@ def avatar_image():
         f'<circle cx="{middle}" cy="{middle}" r="{icons.number(size / 2 + ring / 2)}" fill="none" '
         f'stroke="{s["launcher.kickoff.user.avatar.ring.colour.ox"]}" stroke-width="{icons.number(ring)}"/>'
         f'<circle cx="{middle}" cy="{middle}" r="{middle}" fill="url(#face)"/>'
-        f'<svg x="{icons.number((size - glyph) / 2)}" y="{icons.number((size - glyph) / 2)}" width="{glyph}" height="{glyph}" viewBox="0 0 24 24" '
-        f'fill="none" stroke="{bone}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{chart_glyphs()["user"]}</svg></svg>\n'
+        + icons.placed(chart_glyphs()["user"], icons.number((size - glyph) / 2), glyph,
+                       f'stroke="{bone}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"')
+        + "</svg>\n"
     )
 
 

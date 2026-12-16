@@ -10,6 +10,7 @@ from tests.vm.bench import exit_code, first_install, run_install
 from tests.vm.pictures import box_of, close_to, css_alpha, luminance, runs, settle, shot
 
 OUTPUTS = 3
+OPENED = 3
 EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
 
 
@@ -51,18 +52,9 @@ class Fork(unittest.TestCase):
         self.assertIn(f"kwin = {kwin}", vm.ssh("rpm -q --requires ichor-overview").stdout.splitlines())
 
 
-def primary_centre():
-    output = next(o for o in vm.outputs() if o["primary"])
-    return output["x"] + output["width"] // 2, output["y"] + output["height"] // 2
-
-
-def centre_grey():
-    return luminance(shot("centre").pixel(*primary_centre()))
-
-
 def overview_watch():
-    before = centre_grey()
-    return lambda: abs(centre_grey() - before) > 8
+    before = shot("before")
+    return lambda: before.drift(shot("now")) > OPENED
 
 
 class Handover(unittest.TestCase):
@@ -172,13 +164,13 @@ def deviation(picture, x, y):
     return math.sqrt(sum((value - mean) ** 2 for value in values) / len(values))
 
 
-def open_overview(probe, before):
+def open_overview(baseline):
     seen = []
 
     def steady():
-        value = luminance(shot("steady").pixel(*probe))
-        done = bool(seen) and abs(value - seen[-1]) < 1 and abs(value - before) > 8
-        seen.append(value)
+        drift = baseline.drift(shot("steady"))
+        done = bool(seen) and abs(drift - seen[-1]) < 0.3 and drift > OPENED
+        seen.append(drift)
         return done
 
     vm.invoke_shortcut("Overview")
@@ -193,8 +185,7 @@ class Wallpaper(unittest.TestCase):
         place_panes()
         cls.outputs = vm.outputs()
         cls.baseline = shot("baseline")
-        probe = patches(cls.outputs[0])[0]
-        cls.overview = open_overview(probe, luminance(cls.baseline.pixel(*probe)))
+        cls.overview = open_overview(cls.baseline)
 
     @classmethod
     def tearDownClass(cls):
@@ -284,8 +275,7 @@ class Windows(unittest.TestCase):
         cls.clean = shot("clean")
         place_panes()
         vm.pointer(cls.output["x"] + cls.output["width"] - 30, cls.output["y"] + cls.output["height"] - 30)
-        probe = patches(cls.output)[0]
-        cls.resting = open_overview(probe, luminance(cls.clean.pixel(*probe)))
+        cls.resting = open_overview(cls.clean)
         cls.first, cls.second = (Frame(cls.resting, cls.output, colour) for _, colour in PANES[:2])
         vm.pointer(*cls.first.centre())
         settle(lambda: cls.first.ring_runs(shot("hover"), "top"), "the hover ring")
@@ -411,8 +401,7 @@ class Chrome(unittest.TestCase):
         cls.main = next(o for o in cls.outputs if o["primary"])
         vm.pointer(cls.main["x"] + cls.main["width"] - 30, cls.main["y"] + cls.main["height"] - 30)
         cls.baseline = shot("baseline")
-        probe = patches(cls.outputs[0])[0]
-        cls.overview = open_overview(probe, luminance(cls.baseline.pixel(*probe)))
+        cls.overview = open_overview(cls.baseline)
         cls.strips = {o["name"]: Strip(cls.overview, o) for o in cls.outputs}
 
     @classmethod
@@ -495,8 +484,7 @@ class Typing(unittest.TestCase):
         cls.other = next(o for o in cls.outputs if o["x"] <= x < o["x"] + o["width"] and o["y"] <= y < o["y"] + o["height"])
         vm.kwin_script(f"for (const w of workspace.windowList()) if (w.caption === '{title}') workspace.activeWindow = w;", "ichor-activate")
         vm.pointer(cls.other["x"] + cls.other["width"] // 2, cls.other["y"] + cls.other["height"] // 2)
-        probe = patches(cls.outputs[0])[0]
-        open_overview(probe, luminance(baseline.pixel(*probe)))
+        open_overview(baseline)
 
     @classmethod
     def tearDownClass(cls):

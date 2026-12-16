@@ -260,8 +260,9 @@ class DumpScript(unittest.TestCase):
                       "general", "geometry", "index", "lastScreen"):
             self.assertIn(field, reconcile.DUMP_SCRIPT)
 
-    def test_dump_reads_panels_only_once_every_panel_has_a_screen(self):
-        self.assertIn("Math.max(foundPanels[p].screen, 0) < screenCount", reconcile.DUMP_SCRIPT)
+    def test_dump_does_not_read_view_properties_of_a_panel_whose_screen_is_gone(self):
+        self.assertIn("var seen = Math.max(panel.screen, 0) < screenCount;", reconcile.DUMP_SCRIPT)
+        self.assertEqual(reconcile.DUMP_SCRIPT.count("seen ?"), 6)
 
     def test_dump_flag_prints_the_script(self):
         result = subprocess.run([sys.executable, "-m", "generate.reconcile", "--dump"], cwd=REPO, capture_output=True, text=True)

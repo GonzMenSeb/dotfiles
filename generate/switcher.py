@@ -88,14 +88,18 @@ KWin.TabBoxSwitcher {
                     font.pixelSize: Metrics.labelFontSize
                 }
 
-                GridView {
-                    id: thumbnailGridView
-
+                Item {
                     x: dialogMainItem.insetLeft
                     y: dialogMainItem.insetTop
                     width: dialogMainItem.columns * dialogMainItem.cellWidth
                     height: dialogMainItem.gridHeight
                     clip: true
+
+                GridView {
+                    id: thumbnailGridView
+
+                    width: parent.width
+                    height: parent.height + Metrics.glassGap
                     focus: true
                     model: tabBox.model
                     currentIndex: tabBox.currentIndex
@@ -191,6 +195,7 @@ KWin.TabBoxSwitcher {
                     }
 
                     onCurrentIndexChanged: tabBox.currentIndex = thumbnailGridView.currentIndex
+                }
                 }
 
                 Kirigami.PlaceholderMessage {
