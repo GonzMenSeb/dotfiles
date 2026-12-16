@@ -115,6 +115,15 @@ def key(action, *qcodes):
     fedora_vm("key", action, *qcodes)
 
 
+def chord(*qcodes):
+    *held, last = qcodes
+    if held:
+        key("down", *held)
+    key("tap", last)
+    if held:
+        key("up", *reversed(held))
+
+
 def pointer(x, y, click=False, seconds=10):
     fedora_vm("pointer", str(x), str(y), *(["click"] if click else []))
     if not wait_until(lambda: cursor() == (x, y), seconds):

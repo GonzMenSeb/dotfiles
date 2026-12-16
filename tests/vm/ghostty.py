@@ -1,0 +1,241 @@
+import math
+import re
+import shlex
+import time
+
+from generate import ghostty as chart
+from generate.shadow import alpha, padding, parse
+from tests.vm import vm
+from tests.vm.pictures import channels, close_to, luminance, settle
+
+ORIGIN = (80, 60)
+APP_CLASS = "com.mitchellh.ghostty"
+PROBE_CAPTION = "ichor-probe"
+BACKDROP_CAPTION = "ichor-backdrop"
+BACKDROP_STRIPES = "stripes"
+NEW_TAB_SETTLE = 0.5
+RENDER_SETTLE = 1.5
+PARK_GAP = 150
+BACKDROP_GAP = 300
+LAYER_BREAK = re.compile(r",(?![^()]*\))")
+
+BLOCK = "█"
+WHITE_ROW, BOLD_ROW, ANSI_ROW = 0, 1, 2
+CURSOR_ROW = ANSI_ROW + 8
+WHITE_RUN = 20
+SWATCH_RUN = 4
+GO_FILE = "/tmp/ichor-cells-go"
+SIZE_FILE = "/tmp/ichor-size"
+
+
+def spec(name):
+    return chart.lookup(name)
+
+
+def ansi(number):
+    return next(value for key, value in chart.spec().items() if key.startswith(f"ghostty.ansi.{number}."))
+
+
+def pixels(text):
+    return int(text.removesuffix("px"))
+
+
+def on_windows(condition, body):
+    return f"for (const w of workspace.windowList()) {{ if ({condition}) {{ {body} }} }}"
+
+
+def launch_command(caption, cwd=None, command=None):
+    argv = ["systemd-run", "--user", "--collect", "ghostty", "--gtk-single-instance=false"]
+    if caption is not None:
+        argv.append(f"--title={shlex.quote(caption)}")
+    if cwd is not None:
+        argv.append(f"--working-directory={shlex.quote(cwd)}")
+    line = " ".join(argv)
+    return f"{line} -e {command}" if command else line
+
+
+def frame_of(window_id):
+    found = vm.windows_where(f'String(w.internalId) === "{window_id}"')
+    return {key: found[0][key] for key in ("x", "y", "width", "height")} if found else None
+
+
+def open_window(caption, size, tabs=1, cwd=None, command=None):
+    condition = f'w.caption === "{caption}"' if caption is not None else f'w.resourceClass === "{APP_CLASS}"'
+    known = {w["id"] for w in vm.windows_where(condition)}
+    vm.in_session(launch_command(caption, cwd, command), check=True)
+    fresh = []
+
+    def appeared():
+        nonlocal fresh
+        fresh = [w for w in vm.windows_where(condition) if w["id"] not in known]
+        return bool(fresh)
+
+    settle(appeared, "the Ghostty window")
+    window_id = fresh[0]["id"]
+    wanted = {"x": ORIGIN[0], "y": ORIGIN[1], "width": size[0], "height": size[1]}
+    place = f"w.frameGeometry = {{x: {wanted['x']}, y: {wanted['y']}, width: {wanted['width']}, height: {wanted['height']}}}; workspace.activeWindow = w;"
+    vm.kwin_script(on_windows(f'String(w.internalId) === "{window_id}"', place), "ichor-ghostty-place")
+    settle(lambda: frame_of(window_id) == wanted, f"the Ghostty window at {wanted}")
+    for _ in range(tabs - 1):
+        vm.chord("ctrl", "shift", "t")
+        time.sleep(NEW_TAB_SETTLE)
+    if command and tabs > 1:
+        vm.chord("alt", "1")
+    time.sleep(RENDER_SETTLE)
+    return frame_of(window_id)
+
+
+def close_all():
+    vm.in_session("pkill -x ghostty")
+    vm.wait_until(lambda: not vm.windows_where(f'w.resourceClass === "{APP_CLASS}"'), 15)
+
+
+def defocus():
+    vm.kwin_script(on_windows("w.desktopWindow", "workspace.activeWindow = w;"), "ichor-defocus")
+
+
+def hide_probe(hidden=True):
+    vm.kwin_script(on_windows(f'w.caption === "{PROBE_CAPTION}"', f"w.minimized = {str(hidden).lower()};"), "ichor-probe-toggle")
+
+
+def output_at(x, y):
+    return next(o for o in vm.outputs() if o["x"] <= x < o["x"] + o["width"] and o["y"] <= y < o["y"] + o["height"])
+
+
+def stop_backdrop():
+    vm.in_session("pkill -f '[b]ackdrop.py'")
+    vm.wait_until(lambda: not vm.windows_where(f'w.caption === "{BACKDROP_CAPTION}"'), 10)
+
+
+def start_backdrop(split=None):
+    stop_backdrop()
+    output = output_at(*ORIGIN)
+    argument = BACKDROP_STRIPES if split is None else split - output["x"]
+    vm.in_session(f"(nohup python3 ~/dotfiles/tests/vm/backdrop.py {argument} >/tmp/backdrop.log 2>&1 &)")
+    settle(lambda: vm.windows_where(f'w.caption === "{BACKDROP_CAPTION}"'), "the backdrop window")
+    rectangle = f"{{x: {output['x']}, y: {output['y']}, width: {output['width']}, height: {output['height']}}}"
+    body = f"w.keepBelow = true; if (w.setMaximize) {{ w.setMaximize(false, false); }} w.frameGeometry = {rectangle};"
+    vm.kwin_script(on_windows(f'w.caption === "{BACKDROP_CAPTION}"', body), "ichor-backdrop-place")
+    time.sleep(RENDER_SETTLE)
+
+
+def park(frame):
+    return frame["x"] + frame["width"] + PARK_GAP, frame["y"] + frame["height"] // 2
+
+
+def content_origin(frame, tabs):
+    top = spec("gc.header.height") + (spec("gc.tabbar.height") if tabs > 1 else 0)
+    return frame["x"], frame["y"] + top
+
+
+def backdrop_grey(picture, frame):
+    colour = channels(picture.pixel(frame["x"] + frame["width"] + BACKDROP_GAP, frame["y"] + frame["height"] // 2))
+    if len(set(colour)) != 1:
+        raise RuntimeError(f"the probe's grey is not under the window: {colour}")
+    return colour
+
+
+def as_channels(colour):
+    return channels(colour) if isinstance(colour, str) else list(colour)
+
+
+def brightness(colour):
+    return sum(as_channels(colour)) / 3
+
+
+def blend(top, opacity, bottom):
+    return [opacity * t + (1 - opacity) * b for t, b in zip(as_channels(top), as_channels(bottom))]
+
+
+def near(seen, want, tolerance):
+    return all(abs(a - b) <= tolerance for a, b in zip(as_channels(seen), as_channels(want)))
+
+
+def clusters(values, gap):
+    groups = []
+    for value in sorted(values):
+        if groups and value - groups[-1][-1] <= gap:
+            groups[-1].append(value)
+        else:
+            groups.append([value])
+    return groups
+
+
+def measure_run(picture, x, y, dx, dy, colour, tolerance):
+    length = 0
+    while 0 <= x < picture.width and 0 <= y < picture.height and close_to(picture.pixel(x, y), colour, tolerance):
+        length += 1
+        x, y = x + dx, y + dy
+    return length
+
+
+def band_width(values, window=8, threshold=6):
+    for start in range(len(values) - window):
+        if all(abs(values[i + 1] - values[i]) < threshold for i in range(start, start + window)):
+            return start
+    return len(values)
+
+
+def blurred_layers(css):
+    layers = [parse(layer) for layer in LAYER_BREAK.split(css) if "inset" not in layer]
+    return [layer for layer in layers if layer.blur > 0]
+
+
+def shadow_alpha(css, box, radius, x, y):
+    clear = 1.0
+    for layer in blurred_layers(css):
+        clear *= 1 - alpha(layer, box, radius, x, y)
+    return 1 - clear
+
+
+def shadow_margin(css):
+    return max(padding(layer).left for layer in blurred_layers(css))
+
+
+def first_dark(picture, x, y, dx, dy, midpoint, limit=60):
+    for _ in range(limit):
+        if luminance(picture.pixel(x, y)) <= midpoint:
+            return x, y
+        x, y = x + dx, y + dy
+    raise RuntimeError(f"no dark pixel within {limit} px of {(x, y)}")
+
+
+def corner_offset(radius, row):
+    if row >= radius:
+        return 0
+    return radius - math.sqrt(radius * radius - (radius - row - 0.5) ** 2)
+
+
+def corner_radius(picture, frame, outside, inside, side, candidates=range(4, 21)):
+    midpoint = (brightness(outside) + brightness(inside)) / 2
+    direction = 1 if side == "left" else -1
+    start = frame["x"] - 6 if side == "left" else frame["x"] + frame["width"] + 5
+    row = frame["y"] + 40
+    edge = first_dark(picture, start, row, direction, 0, midpoint)[0]
+    top = first_dark(picture, frame["x"] + frame["width"] // 2, frame["y"] - 6, 0, 1, midpoint)[1]
+    reach = max(candidates) + 2
+    seen = [abs(first_dark(picture, edge, top + k, direction, 0, midpoint)[0] - edge) for k in range(reach)]
+    errors = {r: sum(abs(seen[k] - corner_offset(r, k)) for k in range(reach)) for r in candidates}
+    return min(errors, key=errors.get)
+
+
+def fixture_lines():
+    reset = "\\033[0m"
+    return [f"\\033[97m{BLOCK * WHITE_RUN}{reset}",
+            f"\\033[1;31mB{reset}",
+            *[f"\\033[{30 + n}m{BLOCK * SWATCH_RUN}{reset}" for n in range(8)]]
+
+
+def fixture_command():
+    lines = " ".join(shlex.quote(line) for line in fixture_lines())
+    script = f"until [ -e {GO_FILE} ]; do sleep 0.2; done; stty size > {SIZE_FILE}; printf '%b\\n' {lines}; exec sleep 600"
+    return f"sh -c {shlex.quote(script)}"
+
+
+def grid_origin(picture, frame, tabs, search=48):
+    left, top = content_origin(frame, tabs)
+    bright = ansi(15)
+    hits = [(x, y) for x in range(left, left + search) for y in range(top, top + search) if close_to(picture.pixel(x, y), bright, 2)]
+    if not hits:
+        raise RuntimeError(f"no bright block within {search} px of the terminal's top-left {(left, top)}")
+    return min(x for x, _ in hits), min(y for _, y in hits)
