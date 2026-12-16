@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate import greeter
+from generate import greeter, png
 from generate.chart import load_surface
 from tests.unit.helpers import REPO
 from tests.unit.test_kconfig import FAKE
@@ -90,6 +90,14 @@ class Package(unittest.TestCase):
 
     def test_the_pill_chevron_is_baked_in_the_chart_colour(self):
         self.assertIn(f'stroke="{LOCK["lock.password.submit.color.ivory"]}"', (self.lockscreen / "glyphs" / "chev.svg").read_text())
+
+    def test_the_clock_images_ship_with_the_glow_and_the_pill_shadow_sized_by_the_metrics(self):
+        metrics = greeter.lock_metrics()
+        width, height, _ = png.decode((self.lockscreen / "images" / "colon-dot.png").read_bytes())
+        self.assertEqual((width, height), (metrics["colonDot"] + 2 * metrics["colonGlow"],) * 2)
+        width, height, _ = png.decode((self.lockscreen / "images" / "pill-shadow.png").read_bytes())
+        self.assertEqual(width, metrics["pillWidth"] + 2 * metrics["pillShadowLeft"])
+        self.assertGreater(height, metrics["pillHeight"] + metrics["pillShadowTop"])
 
     def test_lock_settings_floor_is_abyss(self):
         rows = [(row.file, row.group, row.key, row.value) for row in greeter.lock_settings()]

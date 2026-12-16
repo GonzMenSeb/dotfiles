@@ -189,6 +189,41 @@ class LoginMetrics(unittest.TestCase):
             self.assertAlmostEqual(alpha_at(data, x, y), round(255 * shadow.alpha(layer, box, size / 2, x + 0.5, y + 0.5)), delta=1, msg=(x, y))
 
 
+class LockMetrics(unittest.TestCase):
+    def test_lock_metrics_are_the_charts(self):
+        metrics = greeter.lock_metrics()
+        self.assertAlmostEqual(metrics["digitTracking"], -4.34, delta=0.001)
+        self.assertAlmostEqual(metrics["dateTracking"], 4.08, delta=0.001)
+        self.assertEqual((metrics["colonPeriod"], metrics["colonFrom"], metrics["colonTo"]), (1000, 1.0, 0.45))
+        self.assertEqual((metrics["hairlineWidth"], metrics["pillFill"]), (170, "rgba(18,16,20,.7)"))
+
+    def test_gradient_stops_follow_the_css_and_the_flat_colour_is_the_middle(self):
+        metrics = greeter.lock_metrics()
+        self.assertEqual(metrics["hoursStops"], [(0.0, "#f2ebe9"), (0.5, "#e4dad9"), (1.0, "#9a8f93")])
+        self.assertEqual(metrics["minutesStops"], [(0.0, "#a99ea2"), (1.0, "#6a6166")])
+        self.assertEqual(metrics["hoursFlat"], "#e4dad9")
+        self.assertEqual(metrics["minutesFlat"], "#8a8084")
+
+    def test_gradient_at_interpolates_between_the_surrounding_stops(self):
+        stops = greeter.gradient_stops("linear-gradient(180deg,#000000 0%,#646464 50%,#ffffff 100%)")
+        self.assertEqual(greeter.gradient_at(stops, 0.25), "#323232")
+        self.assertEqual(greeter.gradient_at(stops, 1.0), "#ffffff")
+
+    def test_the_hairline_fades_to_its_own_colour_at_zero_alpha(self):
+        self.assertEqual(greeter.lock_metrics()["hairlineEdge"], "rgba(212,42,53,0)")
+
+    def test_the_hint_names_the_methods_the_chart_names(self):
+        metrics = greeter.lock_metrics()
+        self.assertEqual(metrics["hintMethods"], "fingerprint or password")
+        self.assertEqual(metrics["hintPasswordOnly"], "password")
+
+    def test_the_glow_and_pill_shadow_margins_match_their_images(self):
+        metrics = greeter.lock_metrics()
+        _, glow = greeter.colon_glow()
+        _, pill = greeter.lock_pill_shadow()
+        self.assertEqual((metrics["colonGlow"], metrics["pillShadowLeft"], metrics["pillShadowTop"]), (glow.left, pill.left, pill.top))
+
+
 class CommonQml(unittest.TestCase):
     def test_common_qml_uses_only_metrics_the_generator_provides(self):
         used = {key for qml in (REPO / "greeters" / "common").glob("*.qml") for key in re.findall(r"\bMetrics\.(\w+)", qml.read_text())}

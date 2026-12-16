@@ -14,8 +14,10 @@ from generate.look import Setting, byte, channels, palette
 from generate.panorama import PANORAMA, Screen, canvas_rect, slice_svg
 from generate.shadow import BoxShadow, Margins
 
-QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm"}
+QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm", "hours": "HH", "minutes": "mm"}
 LOGIN_TEXT = {"usernamePlaceholder": "Username", "loginFailed": "Login failed"}
+LOCK_TEXT = {"unlockFailed": "Unlocking failed"}
+HINT_SEPARATOR = " · "
 GREETERS = Path(__file__).resolve().parents[1] / "greeters"
 FALLBACK_SHELL = "org.kde.plasma.desktop"
 
@@ -88,21 +90,43 @@ LOGIN_ENTRIES = {
 PASSWORD_ENTRIES = {
     "overlay": "lock.lockscreen.overlay.background",
     "wallpaperOpacity": "lock.lockscreen.wallpaper.opacity",
-    "passwordTop": "lock.password.top",
-    "passwordWidth": "lock.password.width",
-    "fieldHeight": "lock.password.field.height",
-    "fieldRadius": "lock.password.field.radius",
-    "fieldGap": "lock.password.field.gap",
-    "fieldFill": "lock.password.field.background",
-    "passwordColour": "lock.password.text.color.bone",
+    "pillTop": "lock.password.top",
+    "pillWidth": "lock.password.width",
+    "pillHeight": "lock.password.field.height",
+    "pillRadius": "lock.password.field.radius",
+    "pillGap": "lock.password.field.gap",
+    "pillFill": "lock.password.field.background",
+    "maskColour": "lock.password.text.color.bone",
     "maskGlyph": "lock.password.text.mask_glyph",
     "maskSize": "lock.password.text.font_size",
-    "maskSpacing": "lock.password.text.letter_spacing",
+    "maskTracking": "lock.password.text.letter_spacing",
     "submitSize": "lock.password.submit.size",
-    "submitFill": "lock.password.submit.background.blood",
+    "submitColour": "lock.password.submit.background.blood",
     "submitIconSize": "lock.password.submit.icon_size",
+    "hintMarginTop": "lock.password.hint.margin_top",
+    "hintSize": "lock.password.hint.font_size",
+    "hintColour": "lock.password.hint.color.fog",
+    "hintMethods": "lock.password.hint.methods",
+}
+CLOCK_ENTRIES = {
+    "clockTop": "lock.clock.top",
+    "dateSize": "lock.clock.date.font_size",
+    "dateWeight": "lock.clock.date.font_weight",
+    "dateColour": "lock.clock.date.color.fog",
+    "digitsGap": "lock.clock.digits.gap",
+    "digitsMarginTop": "lock.clock.digits.margin_top",
+    "digitSize": "lock.clock.hours.font_size",
+    "digitWeight": "lock.clock.digits.font_weight",
+    "digitLineHeight": "lock.clock.digits.line_height",
+    "colonGap": "lock.clock.colon.gap",
+    "colonDot": "lock.clock.colon.dot_size",
+    "hairlineWidth": "lock.clock.hairline.width",
+    "hairlineHeight": "lock.clock.hairline.height",
+    "hairlineMarginTop": "lock.clock.hairline.margin_top",
+    "hairlinePeak": "lock.clock.hairline.peak_color",
 }
 GRADIENT = re.compile(r"circle at ([\d.]+)% ([\d.]+)%,\s*#\w+,\s*#\w+ ([\d.]+)%")
+STOP = re.compile(r"(#[0-9a-fA-F]{6}) ([\d.]+)%")
 
 COMMON_ENTRIES = {
     "floor": ("lock", "lock.wallpaper.floor_fill"),
@@ -210,6 +234,19 @@ def network_glyph(connection_icon: str) -> str:
         return OFFLINE
     level = int(strength.group(1))
     return "wifi" if level >= 80 else "wifi2" if level >= 40 else "wifi1"
+
+
+def gradient_stops(css: str) -> list[tuple[float, str]]:
+    return [(float(position) / 100, colour) for colour, position in STOP.findall(css)]
+
+
+def gradient_at(stops: list[tuple[float, str]], along: float) -> str:
+    for (start, first), (end, second) in zip(stops, stops[1:]):
+        if along <= end:
+            fraction = (along - start) / (end - start)
+            low, high = channels(first)[0], channels(second)[0]
+            return "#" + "".join(f"{int(a + (b - a) * fraction + 0.5):02x}" for a, b in zip(low, high))
+    return stops[-1][1]
 
 
 def split_list(css):
@@ -374,12 +411,46 @@ def login_metrics() -> dict:
     }
 
 
+def lock_pill_shadow() -> tuple[bytes, Margins]:
+    return box_shadow_png(lock()["lock.password.width"], lock()["lock.password.field.height"],
+                          lock()["lock.password.field.radius"], lock()["lock.glass.shadow"])
+
+
+def colon_glow() -> tuple[bytes, Margins]:
+    size = lock()["lock.clock.colon.dot_size"]
+    return box_shadow_png(size, size, size / 2, lock()["lock.clock.colon.dot_glow"], lock()["lock.clock.colon.dot_color"])
+
+
 def lock_metrics() -> dict:
     spec = lock()
     field = padding_of(spec["lock.password.field.padding"])
-    return common_metrics() | {key: spec[entry] for key, entry in PASSWORD_ENTRIES.items()} | {
-        "fieldPaddingLeft": field.left,
-        "fieldPaddingRight": field.right,
+    hours, minutes = gradient_stops(spec["lock.clock.hours.gradient"]), gradient_stops(spec["lock.clock.minutes.gradient"])
+    peak = channels(spec["lock.clock.hairline.peak_color"])[0]
+    motion = surface("geometry")
+    pill, glow = shadow_margins(spec["lock.glass.shadow"]), shadow_margins(spec["lock.clock.colon.dot_glow"])
+    return common_metrics() | {key: spec[entry] for key, entry in (PASSWORD_ENTRIES | CLOCK_ENTRIES).items()} | {
+        "pillPaddingLeft": field.left,
+        "pillPaddingRight": field.right,
+        "pillShadowLeft": pill.left,
+        "pillShadowTop": pill.top,
+        "dateTracking": round(spec["lock.clock.date.letter_spacing"] * spec["lock.clock.date.font_size"], 4),
+        "digitTracking": round(spec["lock.clock.digits.letter_spacing"] * spec["lock.clock.hours.font_size"], 4),
+        "dateFormat": QT_DATE_FORMATS["lock"],
+        "hoursFormat": QT_DATE_FORMATS["hours"],
+        "minutesFormat": QT_DATE_FORMATS["minutes"],
+        "hoursStops": hours,
+        "minutesStops": minutes,
+        "hoursFlat": gradient_at(hours, 0.5),
+        "minutesFlat": gradient_at(minutes, 0.5),
+        "colonGlow": glow.left,
+        "colonFrom": motion["geometry.motion.lock_colon.opacity_from"] / 100,
+        "colonTo": motion["geometry.motion.lock_colon.opacity_to"] / 100,
+        "colonPeriod": round(motion["geometry.motion.lock_colon.period"] * 1000),
+        "hairlineEdge": f"rgba({peak[0]},{peak[1]},{peak[2]},0)",
+        "hintSeparator": HINT_SEPARATOR,
+        "hintPasswordOnly": spec["lock.password.hint.methods"].rsplit(" or ", 1)[-1],
+        "alarm": palette()["alarm"],
+        **LOCK_TEXT,
     }
 
 
@@ -402,6 +473,10 @@ def lock_metadata(shell_id: str) -> str:
                        "X-Plasma-APIVersion": "2", "X-Plasma-FallbackPackage": FALLBACK_SHELL}, indent=2) + "\n"
 
 
+def lock_glyphs() -> dict[str, str]:
+    return {"chev": glyph("chev", lock()["lock.password.submit.color.ivory"])}
+
+
 def build_lockscreen(target: Path, shell_id: str) -> None:
     shutil.rmtree(target, ignore_errors=True)
     package = target / "contents" / "lockscreen"
@@ -409,10 +484,12 @@ def build_lockscreen(target: Path, shell_id: str) -> None:
     files = {"metadata.json": lock_metadata(shell_id), "contents/lockscreen/qmldir": qmldir(types),
              "contents/lockscreen/Metrics.qml": qmlmetrics.singleton("Metrics", lock_metrics()),
              "contents/lockscreen/images/grain.svg": grain_svg(),
-             "contents/lockscreen/glyphs/chev.svg": glyph("chev", lock()["lock.password.submit.color.ivory"])}
-    for relative, text in files.items():
+             "contents/lockscreen/images/pill-shadow.png": lock_pill_shadow()[0],
+             "contents/lockscreen/images/colon-dot.png": colon_glow()[0],
+             **{f"contents/lockscreen/glyphs/{name}.svg": svg for name, svg in lock_glyphs().items()}}
+    for relative, content in files.items():
         (target / relative).parent.mkdir(parents=True, exist_ok=True)
-        (target / relative).write_text(text)
+        (target / relative).write_bytes(content if isinstance(content, bytes) else content.encode())
     sources = (*(GREETERS / "common").glob("*.qml"), *(GREETERS / "lockscreen").glob("*.qml"), PANORAMA)
     for source in sources:
         shutil.copyfile(source, package / source.name)
