@@ -51,6 +51,10 @@ class Bench(unittest.TestCase):
     def htoprc(self):
         return self.home / ".config" / "htop" / "htoprc"
 
+    @property
+    def btop(self):
+        return self.home / ".config" / "btop"
+
 
 class Htop(Bench):
     def test_first_run_places_htoprc(self):
@@ -77,6 +81,38 @@ class Htop(Bench):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("3.5.0", result.stderr)
         self.assertFalse(self.htoprc.exists())
+
+
+class Btop(Bench):
+    def test_step_places_both_btop_files(self):
+        output = self.succeed()
+        self.assertEqual((self.btop / "btop.conf").read_text(), monitors.btop_conf())
+        self.assertEqual((self.btop / "themes" / "ichor.theme").read_text(), monitors.btop_theme())
+        self.assertIn("changed  ~/.config/btop/btop.conf", output)
+        self.assertIn("changed  ~/.config/btop/themes/ichor.theme", output)
+
+    def test_second_run_changes_nothing(self):
+        self.succeed()
+        again = self.succeed()
+        self.assertIn("changed=0", again)
+        self.assertIn("ok       ~/.config/btop/btop.conf", again)
+        self.assertIn("ok       ~/.config/btop/themes/ichor.theme", again)
+
+    def test_a_btop_the_user_edited_is_kept(self):
+        self.succeed()
+        (self.btop / "btop.conf").write_text("update_ms = 500\n")
+        self.assertIn("changed=0", self.succeed())
+        self.assertEqual((self.btop / "btop.conf").read_text(), "update_ms = 500\n")
+
+    def test_btop_is_installed_with_htop(self):
+        (self.fakes / "rpm").write_text("#!/bin/sh\nexit 1\n")
+        self.succeed()
+        self.assertIn("dnf install -y -q htop btop", (self.fakes / "calls").read_text())
+
+    def test_old_htop_leaves_btop_alone_too(self):
+        (self.fakes / "htop-version").write_text("3.4.1\n")
+        self.run_step()
+        self.assertFalse(self.btop.exists())
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
 import argparse
+import math
 import re
 from functools import cache
+from pathlib import Path
 
 from generate.chart import load_surface
 from generate.termchart import committed
@@ -17,11 +19,25 @@ HTOP_RULINGS = {
     "show_cpu_temperature": 0, "show_cached_memory": 1, "account_guest_in_cpu_meter": 0,
 }
 HTOP_SCREEN_RULINGS = {"tree_view_always_by_pid": 0}
+BTOP_GRADIENTS = ("cpu", "temp", "used", "available", "cached", "free", "download", "upload", "process")
+UNCHARTED_THEME_TOKENS = {"proc_pause_bg": "smoke", "proc_follow_bg": "smoke", "proc_banner_bg": "smoke",
+                          "followed_bg": "smoke", "proc_banner_fg": "ivory", "followed_fg": "ivory"}
+BTOP_RULINGS = {
+    "theme_background": False, "truecolor": True, "graph_symbol": "braille", "rounded_corners": True,
+    "clock_format": "%H:%M:%S", "cpu_single_graph": True, "show_swap": False, "swap_disk": False,
+    "show_io_stat": False, "io_mode": False, "show_battery": False, "show_cpu_watts": False,
+    "save_config_on_exit": False,
+}
 
 
 @cache
 def htop():
     return load_surface("htop")
+
+
+@cache
+def btop():
+    return load_surface("btop")
 
 
 def meters(column):
@@ -72,17 +88,61 @@ def htoprc() -> str:
     return "\n".join(lines) + "\n"
 
 
+def channels(colour):
+    return [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def btop_gradient(stops: list[str]) -> list[str]:
+    start, mid, end = map(channels, stops)
+    steps = btop()["btop.gradient.interp.mid_pct"]
+    gradient = []
+    for step in range(btop()["btop.gradient.interp.steps"] + 1):
+        low, high, offset = (start, mid, 0) if step <= steps else (mid, end, steps)
+        gradient.append("#" + "".join(f"{a + math.trunc((step - offset) * (b - a) / steps):02x}" for a, b in zip(low, high)))
+    return gradient
+
+
+def theme_line(key, colour):
+    return f'theme[{key}]="{colour}"'
+
+
+def btop_theme() -> str:
+    plain = sorted((key.removeprefix("btop.theme.") for key in btop() if key.startswith("btop.theme.")), key=lambda key: key != "main_bg")
+    lines = [theme_line(key, btop()[f"btop.theme.{key}"]) for key in plain]
+    for name in BTOP_GRADIENTS:
+        for position, part in enumerate(("start", "mid", "end")):
+            lines.append(theme_line(f"{name}_{part}", btop()[f"btop.gradient.{name}.stop{position}"]))
+    lines += [theme_line(key, btop()[f"btop.token.{token}"]) for key, token in UNCHARTED_THEME_TOKENS.items()]
+    return "\n".join(lines) + "\n"
+
+
+def conf_value(value):
+    return str(value).lower() if isinstance(value, bool) else f'"{value}"' if isinstance(value, str) else str(value)
+
+
+def btop_conf() -> str:
+    settings = {"color_theme": Path(btop()["btop.files.theme"]).stem, **BTOP_RULINGS,
+                "update_ms": btop()["btop.cpu.title.interval.ms"]}
+    return "".join(f"{key} = {conf_value(value)}\n" for key, value in settings.items())
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate the htop and btop configuration from the spec")
     parser.add_argument("--htoprc", action="store_true")
     parser.add_argument("--htop-floor", action="store_true")
+    parser.add_argument("--btop-conf", action="store_true")
+    parser.add_argument("--btop-theme", action="store_true")
     arguments = parser.parse_args()
     if arguments.htoprc:
         print(htoprc(), end="")
     elif arguments.htop_floor:
         print(htop()["htop.files.htop.min_version"])
+    elif arguments.btop_conf:
+        print(btop_conf(), end="")
+    elif arguments.btop_theme:
+        print(btop_theme(), end="")
     else:
-        parser.error("give --htoprc or --htop-floor")
+        parser.error("give --htoprc, --htop-floor, --btop-conf or --btop-theme")
 
 
 if __name__ == "__main__":
