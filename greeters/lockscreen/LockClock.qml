@@ -22,6 +22,7 @@ Item {
         CssText {
             id: label
 
+            visible: GraphicsInfo.api === GraphicsInfo.Software
             color: digits.flat
             cssSize: Metrics.digitSize
             cssWeight: Metrics.digitWeight

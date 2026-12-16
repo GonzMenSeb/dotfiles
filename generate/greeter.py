@@ -17,7 +17,6 @@ from generate.shadow import BoxShadow, Margins
 QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm", "hours": "HH", "minutes": "mm"}
 LOGIN_TEXT = {"usernamePlaceholder": "Username", "loginFailed": "Login failed"}
 LOCK_TEXT = {"unlockFailed": "Unlocking failed", "restartLabel": "Restart", "shutdownLabel": "Shut down"}
-HINT_SEPARATOR = " · "
 NETWORK_ICONS = ("network-wired-activated", *(f"network-wireless-{level}" for level in range(0, 101, 20)), "network-mobile-")
 GREETERS = Path(__file__).resolve().parents[1] / "greeters"
 FALLBACK_SHELL = "org.kde.plasma.desktop"
@@ -465,7 +464,7 @@ def lock_metrics() -> dict:
         "colonTo": motion["geometry.motion.lock_colon.opacity_to"] / 100,
         "colonPeriod": round(motion["geometry.motion.lock_colon.period"] * 1000),
         "hairlineEdge": f"rgba({peak[0]},{peak[1]},{peak[2]},0)",
-        "hintSeparator": HINT_SEPARATOR,
+        "hintSeparator": spec["lock.login.corner_left.separator"],
         "hintPasswordOnly": spec["lock.password.hint.methods"].rsplit(" or ", 1)[-1],
         "networkGlyphs": network_table(),
         "networkOffline": OFFLINE,

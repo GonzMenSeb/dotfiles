@@ -1,10 +1,11 @@
 import base64
+import subprocess
 import tempfile
 import time
 import unittest
 from pathlib import Path
 
-from generate import greeter, png
+from generate import greeter
 from generate.chart import load_surface
 from tests.vm import greeters, vm
 from tests.vm.bench import exit_code, first_install, run_install
@@ -53,7 +54,8 @@ def corner_boxes(width, height):
 def rendered_glyph(name, colour, size):
     command = (f"cd ~/dotfiles && python3 -c \"from generate import greeter; print(greeter.glyph('{name}', '{colour}'))\" "
                f"| rsvg-convert -w {size} -h {size} -f png | base64 -w0")
-    return png.decode(base64.b64decode(guest(command)))
+    pixels = subprocess.run(["convert", "png:-", "-depth", "8", "rgba:-"], input=base64.b64decode(guest(command)), capture_output=True, check=True).stdout
+    return size, size, pixels
 
 
 def glyph_difference(picture, reference, left, top, drawn, colour_rgb):
@@ -147,7 +149,7 @@ class ScreenLock(unittest.TestCase):
         reds = []
         for _ in range(8):
             reds.append(channels(self.snapshot().pixel(x, y))[0])
-            time.sleep(0.25)
+            time.sleep(0.13)
         self.assertGreaterEqual(max(reds) - min(reds), (full - low) / 2, reds)
         self.assertLessEqual(abs(max(reds) - full), 6, reds)
 
@@ -312,6 +314,7 @@ class ScreenLock(unittest.TestCase):
         region = self.menu_region()
         vm.click(region[2] - 40, region[1] + METRICS["menuPadding"] + METRICS["menuRowHeight"] // 2)
         self.assertTrue(vm.wait_until(lambda: vm.ssh("true", check=False).returncode != 0, 120), "the guest did not go down")
+        vm.fedora_vm("unlock")
         vm.greeter()
         vm.login()
         self.assertTrue(vm.wait_until(lambda: vm.ssh("pgrep -x plasmashell", check=False).returncode == 0, 120), "no session after the restart")
