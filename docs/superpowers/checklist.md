@@ -19,4 +19,4 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [ ] Wallpapers: the chart's 19, installed under their chart names (built on ichor-plan08; VM check pending)
 - [ ] 08 Upgrade guard, final run from reset
 
-Running: `ichor-lanes-resume` (run wf_4ac59c8e-cd2): VM check 04b-04d, merge lanes, VM check 05-07 + wallpapers, merge plan08, final full run with Plan 08 Task 6 steps 4-6. Plan 08 coverage in `ichor-08-coverage` (run wf_be5b218d-6f9, no VM). Resume with resumeFromRunId.
+Running: `ichor-lanes-resume` (run wf_4ac59c8e-cd2): VM check 04b-04d, merge lanes, VM check 05-07 + wallpapers, merge plan08, final full run with Plan 08 Task 6 steps 4-6. Plan 08 is fully built on ichor-plan08 (coverage green, VM claim lock). Resume with resumeFromRunId.
