@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ${1:-} == --vm ]]; then
+  exec python3 -m unittest discover -s tests/vm -t . -v
+fi
+exec python3 -m unittest discover -s tests/unit -t .

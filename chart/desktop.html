@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>@font-face{font-family:"Geist";src:url(fonts/Geist-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}</style><style>html{scrollbar-color:#2e292f #060506}::-webkit-scrollbar{width:10px;height:10px;background:#060506}::-webkit-scrollbar-thumb{background:#2e292f;border-radius:5px;border:2px solid #060506}::-webkit-scrollbar-thumb:hover{background:#5c5459}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ichor KDE design chart</title>
+<meta name="claude:search" content="A complete design chart for a dark KDE Plasma 6 desktop theme on Fedora, called Ichor: near-black void surfaces with blood-red accents and subtle frosted glass. It shows the palette with contrast checks, a 16-colour terminal palette, type, spacing and blur rules, a drawn icon set, and rendered mockups of every desktop surface from the hidden top bar to the login screen. Similar to a design system document or a Linux rice showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>@font-face{font-family:"Monaspace Neon";src:url(fonts/monaspace-neon-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Monaspace Neon";src:url(fonts/monaspace-neon-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"Monaspace Neon";src:url(fonts/monaspace-neon-latin-700-normal.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--abyss:#060506;--void:#0b0a0c;--crypt:#121014;--ash:#1a171b;--smoke:#252126;--seam:#2e292f;--mute:#5c5459;--fog:#8f8589;--bone:#d9cfcf;--ivory:#f2ebe9;
+--clot:#3d0c12;--ox:#6e0f17;--blood:#a3121f;--art:#d42a35;--alarm:#ff4545;
+--del:#d23f48;--plum:#b46b9e;--dusk:#7b86a8;--lichen:#7f9a6a;--ember:#c4876a;--copper:#c46a3c;--amber:#c9a46b;--teal:#6f9a99;--label:#6e6469;
+--gbar:rgba(11,10,12,.55);--gpop:rgba(18,16,20,.80);--gmenu:rgba(18,16,20,.90);--gline:rgba(242,235,233,.08);
+--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"JetBrains Mono",monospace;--term:"Monaspace Neon","Geist Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--abyss)}
+body{margin:0;background:var(--abyss);color:var(--bone);font:16px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ivory);text-decoration-color:var(--art);text-underline-offset:3px}
+h1,h2,h3{color:var(--ivory);font-weight:500;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(56px,9vw,128px);font-weight:200;line-height:.95;letter-spacing:-.05em}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:400;max-width:56ch}
+h3{font-size:16px;line-height:1.3;margin-top:22px}
+p{margin:12px 0;max-width:68ch}
+code,pre{font-family:var(--mono);font-size:.88em}
+code{color:var(--ivory);background:var(--ash);padding:1px 5px;border-radius:4px}
+.band{padding-block:clamp(28px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid #151216}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--bone);max-width:60ch}
+.sub{color:var(--fog);font-size:14px}
+.small{font-size:13px;color:var(--fog)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.card{background:var(--void);border:1px solid #1d191e;border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}
+.cap{font-size:13px;color:var(--fog);margin-top:10px;max-width:none}
+
+/* header */
+header.band{border:0;padding-top:clamp(28px,4vw,56px);background:radial-gradient(120% 70% at 70% 0%,#1a0a0e 0%,var(--abyss) 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hrow{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+.hrow .lede{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-size:14px;color:var(--fog)}
+.facts b{color:var(--ivory);font-weight:500}
+nav.scroll{scrollbar-width:none;display:flex;gap:6px;padding:12px max(5vw,16px);background:rgba(6,5,6,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #151216;border-bottom:1px solid #151216;white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:20}}
+nav a{flex:none;color:var(--fog);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:var(--ivory);background:var(--ash);outline:none}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;margin-top:18px;border-radius:14px;overflow:hidden}
+.prin div{background:var(--void);padding:14px 18px}
+.prin b{display:block;color:var(--ivory);font-weight:500;font-size:15px;margin-bottom:4px}
+.prin p{margin:0;font-size:15px;color:var(--bone)}
+
+/* palette */
+.ramp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px;margin-top:12px}
+.sw{border-radius:12px;overflow:hidden;background:var(--void);border:1px solid #1d191e}
+.sw .chip{height:56px;display:flex;align-items:flex-end;padding:10px;font:500 12px var(--mono)}
+.sw .meta{padding:8px 10px 10px;font-size:12px;line-height:1.4}
+.sw .meta b{display:block;color:var(--ivory);font-weight:500;font-size:14px}
+.sw .meta span{color:var(--fog);font-family:var(--mono);font-size:12px}
+.sw .meta em{font-style:normal;color:var(--bone);display:block;margin-top:4px}
+.share{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:12px}
+.share div{height:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--fog);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--seam)}
+td{padding:10px 12px;border-bottom:1px solid #1b181c;vertical-align:top}
+td code{white-space:nowrap}
+.pass{color:var(--lichen)}.warn{color:var(--copper)}.fail{color:var(--alarm)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:8px;border:1px solid rgba(255,255,255,.08)}
+
+/* ansi */
+.ansi{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:12px}
+.ansi div{border-radius:6px;height:58px;padding:5px 6px;font:500 10px/1.3 var(--mono);display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:600px){.ansi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* type */
+.spec{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:20px}
+.spec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid #1b181c}
+.spec small{color:var(--fog);font-size:13px;font-family:var(--mono)}
+.big{font:200 clamp(64px,10vw,140px)/1 var(--ui);color:var(--ivory);letter-spacing:-.05em}
+.monoblk{font-family:var(--mono);font-size:15px;color:var(--bone);line-height:1.7}
+
+/* geometry */
+.geo{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:16px}
+.geo div{background:var(--ash);border:1px solid var(--seam);display:flex;align-items:center;justify-content:center;color:var(--fog);font:12px var(--mono)}
+.sp{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:16px}
+.sp>div{display:flex;flex-direction:column;align-items:center;min-width:28px}
+.sp>div>div{background:var(--mute);border-radius:3px}
+.sp span{font:12px var(--mono);color:var(--fog);display:block;text-align:center;margin-top:6px}
+.glass-demo{position:relative;height:150px;border-radius:14px;overflow:hidden;margin-top:16px}
+.glass-demo .gl{position:absolute;top:18px;bottom:18px;width:28%;border-radius:12px;border:1px solid var(--gline);display:flex;align-items:flex-end;padding:10px;font:12px/1.4 var(--mono);color:var(--bone);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
+
+/* icons sheet */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:12px}
+.icons div{background:var(--void);border:1px solid #1d191e;border-radius:10px;padding:10px 4px 6px;text-align:center;color:var(--bone);font-size:12px}
+.icons div span{display:block;color:var(--fog);margin-top:8px}
+.anat{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+@media(max-width:700px){.anat{grid-template-columns:minmax(0,1fr)}}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:12px}
+.apps div{text-align:center;font-size:12px;color:var(--fog)}
+
+/* mockup stage */
+.fit{position:relative;overflow:auto;border-radius:14px;background:var(--abyss);margin-top:16px;border:1px solid #1a171b}
+.fit.on{overflow:hidden}
+.fit.on>.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}
+.stage *{letter-spacing:0}
+.mk{margin-top:56px}
+.mk:first-child{margin-top:28px}
+.mk>p{margin-top:8px}
+
+/* ===== KIT: the desktop itself ===== */
+.wall{position:absolute;inset:0}
+.wall svg{display:block;width:100%;height:100%}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ic{display:inline-block;vertical-align:middle;flex:none}
+.glass{background:var(--gpop);border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7);backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}
+.menu.glass{background:var(--gmenu);border-radius:10px}
+/* bar */
+.bar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;padding:0 10px;background:var(--gbar);border-bottom:1px solid rgba(242,235,233,.06);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5;color:var(--bone)}
+.bar .l,.bar .r{flex:1;display:flex;align-items:center;gap:12px}
+.bar .r{justify-content:flex-end;gap:14px}
+.bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}
+.bar .c span{color:var(--fog);font-weight:400;margin-right:8px}
+.pg{display:flex;gap:6px;align-items:center}
+.pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}
+.pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}
+.pg i.a{width:16px;background:var(--art);border-color:var(--art)}
+.hot{position:relative}
+.hot::after{content:"";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}
+.bdg{position:relative}
+.bdg::before{content:"";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%;background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}
+/* windows */
+.win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85);display:flex;flex-direction:column}
+.win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}
+.tb{height:34px;flex:none;display:flex;align-items:center;padding:0 12px;background:var(--crypt);position:relative}
+.tb .tt{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none}
+.win.dim .tt{color:var(--mute)}
+.tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+.wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog);display:flex;align-items:center;justify-content:center;color:transparent}
+.win.dim .wb i{border-color:var(--seam)}
+.wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}
+.wb i.x.hv{background:var(--blood);border-color:var(--blood)}
+.wb i.pr{background:var(--ox);border-color:var(--ox);color:var(--ivory)}
+/* Ghostty windows draw their own header bar, styled to match Klassy: new-tab split button at left, tab overview and menu at right */
+.win.gh .tb{padding:0 12px 0 10px}
+.win.gh .tb::before{content:"";flex:none;width:44px;height:22px;border-radius:6px;position:relative;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 6px 50%/14px no-repeat,linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235c5459' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") 31px 50%/10px no-repeat}
+.win.gh .tb .wb::before{content:"";flex:none;width:52px;height:22px;margin-right:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3C/svg%3E") 6px 50%/14px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") 32px 50%/14px no-repeat}
+.win.gh.dim .tb::before,.win.gh.dim .tb .wb::before{opacity:.45}
+.wc{flex:1;position:relative;overflow:hidden;min-height:0}
+/* terminal */
+.term{background:rgba(11,10,12,.94);font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px;white-space:pre;height:100%;overflow:hidden}
+.term.big{font-size:14px}
+.a0{color:#121014}.a1{color:#d23f48}.a2{color:#7f9a6a}.a3{color:#c9a46b}.a4{color:#6f7fa8}.a5{color:#b46b9e}.a6{color:#6f9a99}.a7{color:#c9bfbf}
+.a8{color:#6e6469}.a9{color:#ff5c63}.a10{color:#9fb889}.a11{color:#e0c08d}.a12{color:#929fc6}.a13{color:#d08cbc}.a14{color:#8fbab8}.a15{color:#f2ebe9}
+.bb{font-weight:600}.it{font-style:italic}
+.cur{background:#d42a35;color:#0b0a0c}
+.selx{background:#3d0c12;color:#f2ebe9}
+/* Ghostty tab bar: libadwaita tabs restyled (spec: GHOSTTY-CHROME.md from the terminal chart) */
+.tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b;position:relative;overflow:hidden}
+.tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px;display:flex;align-items:center;gap:7px;font:400 12px var(--ui);color:var(--fog);position:relative;white-space:nowrap;border-radius:7px 7px 0 0}
+.tabs>div>svg:first-child{display:none}
+.tabs>div:not(.on):not(.hv)+div:not(.on):not(.hv)::before{content:"";position:absolute;left:0;top:9px;width:1px;height:14px;background:var(--seam)}
+.tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}
+.tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}
+.tabs>div.on::after{content:"";position:absolute;left:10px;right:10px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--art)}
+.tabs>div.on::before,.tabs>div.hv::before{content:"";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E") 50% 50%/10px no-repeat}
+.win.dim .tabs>div.on{color:var(--bone)}
+.win.dim .tabs>div.on::after{background:var(--mute)}
+.tabs .zm{display:inline-flex;color:var(--fog)}
+/* generic ui */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px;border-radius:6px;background:var(--ash);border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}
+.btn.p{background:var(--blood);border-color:var(--blood);color:var(--ivory)}
+.btn.p.hv{background:#b81a27}
+.btn.g{background:transparent;border-color:transparent;color:var(--fog)}
+.btn.d{background:transparent;border-color:var(--ox);color:var(--alarm)}
+.btn.f{box-shadow:0 0 0 2px var(--void),0 0 0 4px var(--art)}
+.btn.x{opacity:.4}
+.inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px}
+.inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}
+.inp.e{border-color:var(--alarm)}
+.tg{width:34px;height:18px;border-radius:9px;background:var(--smoke);border:1px solid var(--seam);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fog)}
+.tg.on{background:var(--blood);border-color:var(--blood)}
+.tg.on::after{left:18px;background:var(--ivory)}
+.chk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--fog);display:flex;align-items:center;justify-content:center;flex:none}
+.chk.on{background:var(--blood);border-color:var(--blood)}
+.rad{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--fog);flex:none;position:relative}
+.rad.on{border-color:var(--art)}
+.rad.on::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--art)}
+.sl{height:4px;border-radius:2px;background:var(--smoke);position:relative;flex:1}
+.sl b{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--bone)}
+.sl i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ivory);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}
+.meter b{display:block;height:100%;border-radius:3px;background:var(--bone)}
+.row{display:flex;align-items:center;gap:10px}
+.lab{font-size:11.5px;color:var(--fog)}
+.sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}
+.mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}
+.mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}
+.mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}
+.mi.h kbd{color:var(--fog)}
+.mi.dz{color:var(--alarm)}
+.mi .ic{color:var(--fog)}
+.mi.h .ic{color:var(--ivory)}
+.msep{height:1px;background:var(--gline);margin:5px 4px}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:24%;background:linear-gradient(160deg,#211d22,#121014);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}
+.tile .ad{position:absolute;border-radius:50%;background:var(--art)}
+.tip{position:absolute;padding:6px 10px;border-radius:6px;background:rgba(26,23,27,.96);border:1px solid var(--gline);font-size:12px;color:var(--bone);white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}
+.callout b{color:var(--ivory);font-weight:500}
+.callout::before{content:"";position:absolute;background:var(--fog);opacity:.5}
+.cl-up::before{left:0;top:-18px;width:1px;height:14px}
+.cl-dn::before{left:0;bottom:-18px;width:1px;height:14px}
+.cl-r::before{left:auto;right:0}
+.cw{display:inline-block;width:1ch;font-style:normal;text-align:center;overflow:visible}
+.big{font-size:20px}
+.spark{display:block}
+.lkd{font-weight:200;line-height:.9;font-family:var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.035em;background:linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lkd.m{background:linear-gradient(180deg,#a99ea2 0%,#6a6166 100%);-webkit-background-clip:text;background-clip:text}
+.lks{display:flex;flex-direction:column}
+.lks i{display:block;border-radius:50%;background:#d42a35;box-shadow:0 0 14px rgba(212,42,53,.75),0 0 3px #ff4545}
+/* scrollbar mock */
+.sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}
+.sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}
+.sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}
+@media (prefers-reduced-motion:no-preference){nav a{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hgrid">
+  <div class="hrow">
+   <div>
+    <h1>Ichor</h1>
+   </div>
+   <p class="lede">A dark desktop for KDE Plasma 6.8 on Fedora 45. Surfaces are warm near-black; red marks only selection, focus, live state and what needs you. Floating windows, a hidden top bar, frosted glass at the edges.</p>
+  </div>
+  <div class="fit" data-w="1600" data-h="900"><div class="stage" style="width:1600px;height:900px" data-m="hero"></div></div>
+  <p class="cap">Bar revealed, vitals hovered, Ghostty and Dolphin over the Strata wallpaper. Mockups are drawn at 1× and scaled to fit; names and numbers in them are samples.</p>
+  <div class="facts"><span><b>Plasma 6.8</b> on Fedora 45</span><span><b>Geist</b> and <b>Monaspace Neon</b></span><span><b>24</b> colour tokens</span><span><b>1.5 px</b> line icons</span><span><b>Blur</b> on shell surfaces only</span></div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#concept">Rules</a><a href="#palette">Palette</a><a href="#type">Type</a><a href="#geometry">Shape, focus, motion</a><a href="#icons">Icons</a><a href="#bar">Bar</a><a href="#launcher">Launcher</a><a href="#menus">Menus</a><a href="#tray">Tray popups</a><a href="#notify">Notifications</a><a href="#windows">Windows</a><a href="#overview">Overview</a><a href="#switcher">Task switcher</a><a href="#lock">Lock, login, splash</a><a href="#apps">Dolphin</a><a href="#widgets">Controls</a><a href="#monitors">Multi-monitor</a>
+</nav>
+
+<section class="band" id="concept"><div class="in">
+ <h2>Greys carry everything at rest; red marks state</h2>
+ <p class="small">This tab holds the shared tokens, type, shape, motion and icon rules for every Ichor surface: the desktop, Ghostty, Herdr and Claude Code.</p>
+ <div class="prin">
+  <div><b>Void first</b><p>About 90% of a screen is the five darkest neutrals, tinted faintly red (hue 300 to 350).</p></div>
+  <div><b>Values neutral, states red</b><p>Greys show levels: volume, bar length, counts. Red shows selected, live, needs you, deleted.</p></div>
+  <div><b>One red per meaning</b><p>Brighter as the need gets more urgent. Alarm is the only red that means act now.</p></div>
+  <div><b>Supports never warn</b><p>They colour values and categories, and none is brighter than arterial.</p></div>
+  <div><b>Glass only at the edges</b><p>Bar, popups, menus, launcher and OSD frost. Content stays solid.</p></div>
+  <div><b>One stroke, one ladder</b><p>1.5 px strokes, one radius ladder, a 4 px grid. Only live or waiting things move.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="palette"><div class="in">
+ <h2>24 tokens: 10 neutrals, 5 reds plus deletion, 7 supports and label</h2>
+ <p class="small">Ratios are WCAG 2 against void, computed on this page.</p>
+ <h3>Neutrals</h3>
+ <div class="ramp" id="rampN"></div>
+ <h3>Reds, dimmest to most urgent, then deletion</h3>
+ <div class="ramp" id="rampR"></div>
+ <h3>Supports and label</h3>
+ <div class="ramp" id="rampS"></div>
+ <div class="grid2" style="margin-top:24px">
+  <div><h3 style="margin-top:0">Share of a typical screen</h3>
+   <div class="share" id="share"></div>
+   <p class="small">Neutrals about 92%, text about 6%, reds under 2%. A redder screenshot means something is decorating.</p></div>
+  <div><h3 style="margin-top:0">Pairs off void</h3>
+   <div class="scroll"><table class="stack" id="ctab"><thead><tr><th>Pair</th><th>Ratio</th><th>Result</th><th>Use</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+ <h3 id="ansi-ref">Terminal ANSI 16</h3>
+ <div class="ansi" id="ansi"></div>
+ <p class="small">Background void, foreground bone, cursor arterial block, selection clot with ivory text. Bright black is held near 3.5:1 for comments. Ghostty and Claude Code are on the Terminal tab, Herdr on the Apps tab.</p>
+</div></section>
+
+<section class="band" id="type"><div class="in">
+ <h2>Geist for the interface, Monaspace Neon where characters line up</h2>
+ <p class="small">Both SIL Open Font License. Terminals use the MonaspiceNe Nerd Font build, so prompt and file glyphs come from the same font. Figures are tabular wherever numbers change in place.</p>
+ <div class="grid2" style="margin-top:20px">
+  <div class="card">
+   <div class="spec" style="margin-top:0">
+    <div><small>Clock 200</small><span style="font:200 44px/1 var(--ui);color:var(--ivory);font-variant-numeric:tabular-nums">22<span style="color:var(--art)">:</span><span style="color:var(--fog)">40</span></span></div>
+    <div><small>Title 24</small><span style="font:500 24px var(--ui);color:var(--ivory)">Colors and Themes</span></div>
+    <div><small>Heading 15</small><span style="font:600 15px var(--ui);color:var(--ivory)">Recent files</span></div>
+    <div><small>Body 13</small><span style="font:400 13px var(--ui)">Ichor applies to Qt and GTK apps.</span></div>
+    <div><small>Window 12.5</small><span style="font:500 12.5px var(--ui)">dotfiles — Dolphin</span></div>
+    <div><small>Label 12</small><span style="font:400 12px var(--ui)">main · 3 changed</span></div>
+    <div><small>Small 11.5</small><span style="font:400 11.5px var(--ui);color:var(--fog)">Modified 2 hours ago</span></div>
+    <div><small>Caps 11</small><span style="font:500 11px var(--ui);color:var(--fog);letter-spacing:.08em;text-transform:uppercase">Recent</span></div>
+   </div>
+   <p class="small">Weights 400 and 500; 200 only for the lock-screen clock.</p></div>
+  <div class="card"><h3 style="margin-top:0">Font settings</h3>
+   <div class="scroll"><table><tbody>
+    <tr><td>General</td><td>Geist 10 pt</td></tr>
+    <tr><td>Fixed width</td><td>Monaspace Neon 10 pt</td></tr>
+    <tr><td>Small</td><td>Geist 9 pt</td></tr>
+    <tr><td>Toolbar, Menu</td><td>Geist 10 pt</td></tr>
+    <tr><td>Window title</td><td>Geist Medium 10 pt</td></tr>
+    <tr><td>Ghostty</td><td>MonaspiceNe Nerd Font 10 pt, adjust-cell-height 4: 8 × 20 px cells at 96 dpi</td></tr>
+    <tr><td>Rendering</td><td>Anti-aliasing on, slight hinting, greyscale (RGB sub-pixel fringes red on dark)</td></tr>
+   </tbody></table></div>
+   <p class="monoblk" style="margin-top:16px;font-family:var(--term)">0O 1lI {}[]() =&gt; != &amp;&amp; ~/dotfiles</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="geometry"><div class="in">
+ <h2>Shape, glass, focus and motion</h2>
+ <div class="grid2" style="margin-top:20px">
+  <div class="card"><h3>Radius ladder</h3>
+   <div class="geo"><div style="width:44px;height:44px;border-radius:4px">4</div><div style="width:64px;height:44px;border-radius:6px">6</div><div style="width:80px;height:54px;border-radius:8px">8</div><div style="width:96px;height:64px;border-radius:10px">10</div><div style="width:120px;height:80px;border-radius:14px">14</div><div style="width:64px;height:28px;border-radius:14px">pill</div></div>
+   <p class="small">4 checkboxes, chips, scrollbar thumbs. 6 buttons, inputs, menu rows. 8 Herdr's one layout radius. 10 windows, menus, switcher cards. 14 popups, launcher, notifications, OSD. Pill toggles, pager, sliders.</p></div>
+  <div class="card"><h3>Spacing on a 4 px grid</h3>
+   <div class="sp" id="spacing"></div>
+   <p class="small">Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12.</p></div>
+  <div class="card"><h3>Lines and shadows</h3>
+   <div class="scroll"><table><tbody>
+    <tr><td>Solid surfaces</td><td>1 px seam <code>#2e292f</code></td></tr>
+    <tr><td>Glass</td><td>1 px ivory at 8% plus a 4% top highlight</td></tr>
+    <tr><td>Strokes</td><td>1.5 px, round caps and joins</td></tr>
+    <tr><td>Windows</td><td>No border: 1 px black outline and a shadow</td></tr>
+    <tr><td>Active window</td><td><code>0 28 70 −14 #000 85%</code></td></tr>
+    <tr><td>Inactive window</td><td><code>0 14 36 −14 #000 70%</code></td></tr>
+    <tr><td>Popup, menu</td><td><code>0 18 44 −8 #000 70%</code></td></tr>
+   </tbody></table></div></div>
+  <div class="card"><h3>Glass</h3>
+   <div class="glass-demo" id="glassdemo"></div>
+   <p class="small">Better Blur DX, strength 4 of 15, noise 3. Tint over the blur: bar 55%, popups and launcher 80%, menus 90%. Content windows, Herdr included, stay solid; Ghostty's terminal at 94% is the one exception.</p></div>
+  <div class="card"><h3>Focus and selection</h3>
+   <div class="scroll"><table><tbody>
+    <tr><td>Desktop controls</td><td>2 px arterial ring plus 3 px arterial at 22%</td></tr>
+    <tr><td>Herdr</td><td>Focused pane: 1 px arterial outline. Selected row: smoke</td></tr>
+    <tr><td>Ghostty</td><td>No focus border; unfocused splits dim</td></tr>
+    <tr><td>Selection</td><td>Clot fill, ivory text</td></tr>
+   </tbody></table></div></div>
+  <div class="card"><h3>Motion: only live or waiting things move</h3>
+   <div class="scroll"><table><tbody>
+    <tr><td>Claude Code spinner</td><td>Its own shimmer: verb arterial, shimmer bone</td></tr>
+    <tr><td>Status-line bars</td><td>One arterial cell glints along the oxblood fill, one cell a second; never lighter than arterial</td></tr>
+    <tr><td>Herdr agent logo</td><td>Beats to 136% every 1.1 s while the agent needs you</td></tr>
+    <tr><td>Lock-screen colon</td><td>Two arterial dots fade 100 to 45% once a second</td></tr>
+    <tr><td>Shell slides</td><td>Plasma's global speed, one step faster than default</td></tr>
+   </tbody></table></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="icons"><div class="in">
+ <h2>Icons: one 1.5 px line on a 24 grid, coloured only by state</h2>
+ <div class="anat">
+  <div class="card" style="text-align:center"><div id="anatomy"></div></div>
+  <div><p style="margin-top:0">24 px grid, 2 px safe margin, 1.5 px stroke at 16 px, round caps and joins, corner radius 2.5. Bone at rest, fog when off, arterial when live (mic in use, recording), alarm with a dot when it needs you. The state colours are drawn into the icon files. Nothing is filled except status dots.</p>
+   <p>The mark, a drop with one arterial bead, is the launcher button and the only coloured icon at rest.</p></div>
+ </div>
+ <h3>The symbolic set</h3>
+ <div class="icons" id="iconset"></div>
+ <h3>App icons</h3>
+ <p class="small">Monochrome tiles over Papirus-Dark: dark squircle, glyph in bone, one arterial bead. Folders are oxblood tiles with a bone line. Apps not drawn fall back to Papirus-Dark.</p>
+ <div class="apps" id="apptiles"></div>
+</div></section>
+
+<section class="band" id="bar"><div class="in">
+ <h2>The bar: hidden, 30 px, one icon for machine load</h2>
+ <p class="small">Top of every monitor, auto-hide, slides in over 55% void glass. Left: the mark and the pager. Centre: date and time. Right: vitals and four tray icons. No task list.</p>
+ <div class="fit" data-w="1400" data-h="380"><div class="stage" style="width:1400px;height:380px" data-m="barstates"></div></div>
+ <div class="fit" data-w="1100" data-h="640"><div class="stage" style="width:1100px;height:640px" data-m="vitals"></div></div>
+</div></section>
+
+<section class="band" id="launcher"><div class="in">
+ <h2>The mark opens Kickoff; Meta opens KRunner</h2>
+ <p class="small">Kickoff for browsing: pinned tiles, recent files, power. KRunner (Meta or Alt+Space) for searching, centred on the active monitor.</p>
+ <div class="fit" data-w="1400" data-h="760"><div class="stage" style="width:1400px;height:760px" data-m="launch"></div></div>
+</div></section>
+
+<section class="band" id="menus"><div class="in">
+ <h2>Menus: compact glass, the current row in translucent blood</h2>
+ <p class="small">28 px rows, 6 px radius, shortcuts in mute. Darkly draws the rows, Better Blur DX the frost. Qt cannot mark a destructive item, so Move to Trash is a plain row.</p>
+ <div class="fit" data-w="1300" data-h="520"><div class="stage" style="width:1300px;height:520px" data-m="menus"></div></div>
+</div></section>
+
+<section class="band" id="tray"><div class="in">
+ <h2>Tray popups: one glass, red only for what is on or selected</h2>
+ <p class="small">Same glass, corners and slider; the layout inside each popup is Plasma's own. Levels such as volume and brightness stay bone.</p>
+ <div class="fit" data-w="1200" data-h="930"><div class="stage" style="width:1200px;height:930px" data-m="tray"></div></div>
+</div></section>
+
+<section class="band" id="notify"><div class="in">
+ <h2>Notifications and OSD</h2>
+ <div class="fit" data-w="1300" data-h="470"><div class="stage" style="width:1300px;height:470px" data-m="notify"></div></div>
+</div></section>
+
+<section class="band" id="windows"><div class="in">
+ <h2>Windows: one surface from title to toolbar, three ring buttons</h2>
+ <p class="small">Klassy draws the frame; KDE Rounded Corners clips app content to the same 10 px corners. Ghostty draws its own header to match (Terminal tab).</p>
+ <div class="fit" data-w="1300" data-h="430"><div class="stage" style="width:1300px;height:430px" data-m="deco"></div></div>
+</div></section>
+
+<section class="band" id="overview"><div class="in">
+ <h2>Overview opens on every monitor at once</h2>
+ <p class="small">Meta+W or the top-left corner. Each screen shows its windows over its own wallpaper, dimmed (Plasma does not blur it). Typing filters all screens. The hovered window takes the accent, blood.</p>
+ <div class="fit" data-w="1880" data-h="620"><div class="stage" style="width:1880px;height:620px" data-m="overview"></div></div>
+</div></section>
+
+<section class="band" id="switcher"><div class="in">
+ <h2>Alt+Tab is a thumbnail grid on the active monitor</h2>
+ <div class="fit" data-w="1300" data-h="400"><div class="stage" style="width:1300px;height:400px" data-m="alttab"></div></div>
+</div></section>
+
+<section class="band" id="lock"><div class="in">
+ <h2>Lock, login and splash: the same room with the lights lower</h2>
+ <div class="grid2" style="margin-top:20px">
+  <div><div class="fit" data-w="1280" data-h="720" style="margin-top:0"><div class="stage" style="width:1280px;height:720px" data-m="lockscr"></div></div><p class="cap">Lock: hours ivory, minutes fog, Geist 200 with tabular figures; the colon breathes once a second. Our own file inside the Ichor Global Theme.</p></div>
+  <div><div class="fit" data-w="1280" data-h="720" style="margin-top:0"><div class="stage" style="width:1280px;height:720px" data-m="sddm"></div></div><p class="cap">Login: Fedora 45 defaults to Plasma Login Manager, which shows only Breeze, so Ichor switches back to SDDM with its own theme.</p></div>
+  <div><div class="fit" data-w="1280" data-h="400" style="margin-top:0"><div class="stage" style="width:1280px;height:400px" data-m="splash"></div></div></div>
+  <div><p class="small" style="margin-top:0">Lock and login sit on Strata darkened to 60%. The splash is plain abyss with the mark and one arterial hairline.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="apps"><div class="in">
+ <h2>Dolphin: solid surfaces, clot for the current place and selection</h2>
+ <div class="fit" data-w="1240" data-h="720"><div class="stage" style="width:1240px;height:720px" data-m="dolphin"></div></div>
+</div></section>
+
+<section class="band" id="widgets"><div class="in">
+ <h2>Controls: every state of every widget</h2>
+ <div class="fit" data-w="1300" data-h="660"><div class="stage" style="width:1300px;height:660px" data-m="controls"></div></div>
+</div></section>
+
+<section class="band" id="monitors"><div class="in">
+ <h2>Multi-monitor: one wallpaper across all screens, a bar on each, the tray once</h2>
+ <div class="fit" data-w="1880" data-h="620"><div class="stage" style="width:1880px;height:620px" data-m="monitors"></div></div>
+ <div class="grid3" style="margin-top:20px">
+  <div class="card"><h3>Bars</h3><p class="small">Each monitor has its own hidden 30 px bar. The primary has the full set; the others show the pager and clock only.</p></div>
+  <div class="card"><h3>Wallpaper</h3><p class="small">One panorama cut into a slice per monitor at your layout's pixel offsets, so Strata's contours carry across the bezels.</p></div>
+  <div class="card"><h3>Where things appear</h3><p class="small">Launcher, KRunner, Alt+Tab, OSD and new windows open on the monitor under the pointer. Notifications on the primary. Overview on all.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in"><p class="small">Ichor design chart v5 · KDE Plasma 6.8 on Fedora 45 · Dec 15, 2026. Built on Klassy, Darkly, Better Blur DX, KDE Rounded Corners, Papirus-Dark, the Bibata Modern Classic cursor (24 px) and SDDM. Better Blur DX, Klassy and KDE Rounded Corners are built per KWin version and can lag a Plasma update.</p></div></footer>
+
+<script>
+{
+const P={abyss:'#060506',void:'#0b0a0c',crypt:'#121014',ash:'#1a171b',smoke:'#252126',seam:'#2e292f',mute:'#5c5459',fog:'#8f8589',bone:'#d9cfcf',ivory:'#f2ebe9',clot:'#3d0c12',ox:'#6e0f17',blood:'#a3121f',art:'#d42a35',alarm:'#ff4545',del:'#d23f48',plum:'#b46b9e',dusk:'#7b86a8',lichen:'#7f9a6a',ember:'#c4876a',copper:'#c46a3c',amber:'#c9a46b',teal:'#6f9a99',label:'#6e6469'};
+
+/* ---------- icons ---------- */
+const F='fill="currentColor" stroke="none"';
+const I={
+mark:'<path d="M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z"/><circle cx="12" cy="14.6" r="1.9" fill="#d42a35" stroke="none"/>',
+pulse:'<path d="M2.5 12.5h4.2l2.1-4.8 3.6 9.6 2.6-7 1.6 2.2h4.9"/>',
+search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+sliders:'<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
+sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>',
+moon:'<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/>',
+wifi:'<path d="M2.8 9a13.5 13.5 0 0 1 18.4 0M5.8 12.4a9.2 9.2 0 0 1 12.4 0M8.9 15.8a4.6 4.6 0 0 1 6.2 0"/><circle cx="12" cy="19" r="1.1" '+F+'/>',
+wifi2:'<path d="M5.8 12.4a9.2 9.2 0 0 1 12.4 0M8.9 15.8a4.6 4.6 0 0 1 6.2 0"/><path d="M2.8 9a13.5 13.5 0 0 1 18.4 0" opacity=".3"/><circle cx="12" cy="19" r="1.1" '+F+'/>',
+wifi1:'<path d="M8.9 15.8a4.6 4.6 0 0 1 6.2 0"/><path d="M2.8 9a13.5 13.5 0 0 1 18.4 0M5.8 12.4a9.2 9.2 0 0 1 12.4 0" opacity=".3"/><circle cx="12" cy="19" r="1.1" '+F+'/>',
+net:'<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-2.5h12V16"/>',
+vol:'<path d="M4 9.5h3.4L12 6v12l-4.6-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
+mute:'<path d="M4 9.5h3.4L12 6v12l-4.6-3.5H4z"/><path d="M16 10l4 4M20 10l-4 4"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+bt:'<path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"/>',
+batt:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21.5 10.5v3"/><rect x="5.5" y="9.5" width="7.5" height="5" rx="1" '+F+'/>',
+power:'<path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+belloff:'<path d="M6 16v-5a6 6 0 0 1 9.6-4.8M18 11v5l1.5 2H9"/><path d="M10 20.5a2 2 0 0 0 4 0M4 4l16 16"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+term:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15.5h4"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+display:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+kbd:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M8 14h8"/>',
+close:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+min:'<path d="M6 12h12"/>',
+max:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
+chev:'<path d="M9.5 6l6 6-6 6"/>',
+chevd:'<path d="M6 9.5l6 6 6-6"/>',
+back:'<path d="M14.5 6l-6 6 6 6"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+home:'<path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',
+image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
+music:'<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+doc:'<path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 16h6"/>',
+down:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
+cpu:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/>',
+ram:'<rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 10.5v3M11 10.5v3M15 10.5v3M6 17v2.5M18 17v2.5"/>',
+gpu:'<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="9" cy="12" r="2.8"/><path d="M15 10h3M15 14h3M5 17.5v2"/>',
+temp:'<path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v6.5"/>',
+disk:'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M7 14h.01M10.5 14h6"/>',
+up:'<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>',
+dn:'<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+logout:'<path d="M14 4.5h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/>',
+restart:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5V8H16"/>',
+head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.4 5.6 3.4 8.5s-1 5.9-3.4 8.5c-2.4-2.6-3.4-5.6-3.4-8.5s1-5.9 3.4-8.5z"/>',
+code:'<path d="M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5M13.2 5.5l-2.4 13"/>',
+hash:'<path d="M9.5 4l-2 16M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>',
+waves:'<circle cx="12" cy="12" r="8.5"/><path d="M7.5 10c3-1 6.5-.8 9.3.8M8.2 13.2c2.4-.7 5.1-.5 7.3.7M9 16.1c1.8-.4 3.6-.3 5.2.5"/>',
+pad:'<path d="M7 8.5h10a4 4 0 0 1 3.9 4.8l-.6 3a2.5 2.5 0 0 1-4.4 1l-1.4-1.8h-5l-1.4 1.8a2.5 2.5 0 0 1-4.4-1l-.6-3A4 4 0 0 1 7 8.5z"/><path d="M8 11v3.5M6.25 12.75h3.5"/><circle cx="15.5" cy="12" r=".9" '+F+'/><circle cx="17.3" cy="13.8" r=".9" '+F+'/>',
+chat:'<path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3.5v-3.5a2 2 0 0 1-2-2z"/>',
+gem:'<path d="M7 4h10l3.5 5L12 20 3.5 9z"/><path d="M3.5 9h17M9.5 9L12 20l2.5-11"/>',
+crop:'<path d="M7 3v14h14M3 7h14v14"/>',
+pen:'<path d="M14.5 5l4.5 4.5L9 19.5H4.5V15z"/><path d="M12.5 7l4.5 4.5"/>',
+star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+scissors:'<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4L19 17M8.6 15.6L19 7"/>',
+ext:'<path d="M13.5 4.5h6v6M19.5 4.5l-8 8M17 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.01"/>',
+alert:'<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17v.01"/>',
+play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+pause:'<path d="M9 5.5v13M15 5.5v13"/>',
+skip:'<path d="M6 5.5v13l9-6.5zM18 5.5v13"/>',
+list:'<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
+icons:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+split:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/>',
+palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-1 1.4-2.1-.6-1.3.2-2.6 1.6-2.6h1.8a3.7 3.7 0 0 0 3.7-3.7C20.5 7.3 16.7 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.1" '+F+'/><circle cx="11.5" cy="7.5" r="1.1" '+F+'/><circle cx="15.5" cy="8.5" r="1.1" '+F+'/>',
+cursor:'<path d="M6 3.5l12 7.5-5.2 1.3 3 6.2-2.5 1.2-3-6.2L6 17.3z"/>',
+wand:'<path d="M5 19L15 9M14 4v2.5M19.5 9.5H17M17.9 5.6l-1.8 1.8M10.5 5.5l1 1M18.5 13.5l-1-1"/>',
+shield:'<path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.3z"/>',
+leaf:'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c3-4 6-6.5 9.5-8.5"/>',
+bolt:'<path d="M13 3L5.5 13.5H12l-1 7.5 7.5-10.5H12z"/>',
+};
+const ic=(n,s=16,c='currentColor',w=1.5)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
+const tile=(n,s=48,bead=true)=>`<div class="tile" style="width:${s}px;height:${s}px">${ic(n,Math.round(s*.5),'currentColor',1.5*24/(s*.5)>1.9?1.6:1.5)}${bead?`<i class="ad" style="width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px;right:${s*.16}px;top:${s*.16}px"></i>`:''}</div>`;
+const ftile=(s=40)=>`<div class="tile" style="width:${s}px;height:${s}px;background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9">${ic('folder',Math.round(s*.5),'currentColor',1.6)}</div>`;
+
+/* ---------- wallpaper: panorama 5760x1080 ---------- */
+let uid=0;
+const wall=(x,y,w,h,dim=1,blur=0)=>{const id='w'+(uid++);return `<div class="wall grain"><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><filter id="${id}b"><feGaussianBlur stdDeviation="${blur?14:0}"/></filter></defs><rect x="-200" y="-200" width="6200" height="2400" fill="#060506"/><image href="img/strata-pano.jpg" x="0" y="0" width="5760" height="1920" preserveAspectRatio="none" opacity="${dim}" ${blur?`filter="url(#${id}b)"`:''}/></svg></div>`;};
+/* screen slice helpers: center monitor is x 1920..3840 */
+const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h; return wall(2880-vw/2,0,vw,vh,dim,blur);};
+
+/* ---------- shared pieces ---------- */
+const bar=(o={})=>{const p=o.primary!==false;return `<div class="bar" style="${o.style||''}"><div class="l"><span class="${o.hm?'hot':''}" style="color:var(--bone)">${ic('mark',17)}</span><span class="pg"><i class="a"></i><i class="o"></i><i class="o"></i><i></i></span></div><div class="c"><span>Mon 14 Dec</span>22:40</div><div class="r">${p?`<span class="${o.hv?'hot':''}" style="color:${o.load||'var(--bone)'}">${ic('pulse',16)}</span><span style="width:1px;height:14px;background:rgba(242,235,233,.12)"></span>${o.micon?`<span style="color:var(--art)">${ic('mic',15)}</span>`:''}<span class="${o.hn?'hot':''}">${ic('wifi',16)}</span><span class="${o.ha?'hot':''}">${ic('vol',16)}</span><span class="${o.hp?'hot':''}">${ic('bolt',16)}</span><span class="bdg ${o.hb?'hot':''}">${ic('bell',16)}</span>`:''}</div></div>`;};
+const win=(t,body,o)=>`<div class="win ${o.dim?'dim':''} ${/— Ghostty$/.test(t)?'gh':''}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;${o.st||''}"><div class="tb" style="${o.tb||''}">${o.left||''}<span class="tt">${t}</span><span class="wb"><i class="${o.bh==='m'?'hv':''}">${ic('min',9,'currentColor',2)}</i><i class="${o.bh==='M'?'hv':''}">${ic('max',9,'currentColor',2)}</i><i class="x ${o.bh==='x'?'hv':''}">${ic('close',9,'currentColor',2)}</i></span></div><div class="wc">${body}</div></div>`;
+const spark=(w,h,pts,col,fill)=>{const n=pts.length,mx=100;const d=pts.map((v,i)=>`${(i/(n-1)*w).toFixed(1)},${(h-v/mx*h).toFixed(1)}`).join(' ');return `<svg class="spark" width="${w}" height="${h}"><polygon points="0,${h} ${d} ${w},${h}" fill="${fill}"/><polyline points="${d}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;};
+const cpuHist=[22,25,31,28,34,40,36,30,29,44,52,47,39,35,33,38,41,36,30,27,31,34,29,33,38,45,41,37,34,34];
+const sl=(v,o='')=>`<div class="sl" style="${o}"><b style="width:${v}%"></b><i style="left:${v}%"></i></div>`;
+const meter=(v,c='var(--bone)')=>`<div class="meter"><b style="width:${v}%;background:${c}"></b></div>`;
+const hdr=(t,right='')=>`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span style="font:600 13px var(--ui);color:var(--ivory)">${t}</span>${right}</div>`;
+
+/* terminal contents */
+const PR=(cmd,dir='~/dotfiles',br='main')=>`<span class="a7">${dir}</span> <span class="a5">${br}</span> <span class="a3">?1 ~2</span> <span style="color:#d42a35">❯</span> ${cmd}`;
+const T1=`${PR('ls -la')}
+<span class="a4 bb">drwxr-xr-x</span>  mendo  4.0K Dec 14 21:02 <span class="a12 bb">.</span>
+<span class="a4 bb">drwxr-xr-x</span>  mendo  4.0K Dec 14 20:47 <span class="a12 bb">.git</span>
+<span class="a8">-rw-r--r--</span>  mendo   312 Dec 14 18:20 .gitignore
+<span class="a4 bb">drwxr-xr-x</span>  mendo  4.0K Dec 14 19:55 <span class="a12 bb">kde</span>
+<span class="a6">lrwxrwxrwx</span>  mendo    22 Dec 14 19:56 <span class="a14">ghostty</span> <span class="a8">→</span> kde/ghostty
+<span class="a2">-rwxr-xr-x</span>  mendo  1.7K Dec 14 21:01 <span class="a10 bb">install.sh</span>
+<span class="a8">-rw-r--r--</span>  mendo  2.8K Dec 14 20:33 README.md
+${PR('git diff kde/ichor.colors')}
+<span class="bb">diff --git a/kde/ichor.colors b/kde/ichor.colors</span>
+<span class="a6">@@ -12,7 +12,8 @@</span> <span class="a8">[Colors:Window]</span>
+ BackgroundNormal=18,16,20
+<span class="a1">-DecorationFocus=196,30,42</span>
+<span class="a2">+DecorationFocus=212,42,53</span>
+<span class="a2">+DecorationHover=110,15,23</span>
+ ForegroundNormal=217,207,207
+${PR('systemctl --user status plasma-kwin_wayland --no-pager | head -2')}
+<span class="a2">●</span> plasma-kwin_wayland.service - KDE Window Manager
+     Active: <span class="a10 bb">active (running)</span> since Mon 2026-12-14 08:12:03 -05; 14h ago
+${PR('kwriteconfig6 --file kwinrc --group Plugins --key blurEnabld true')}
+<span class="a1 bb">error:</span> unknown key <span class="a3">'blurEnabld'</span> <span class="a8">(did you mean 'blurEnabled'?)</span>
+${PR('<span class="cur"> </span>')}`;
+
+const NV=`<span class="a8"> 1</span>  <span class="a5">import</span> <span class="a6">QtQuick</span>
+<span class="a8"> 2</span>  <span class="a5">import</span> <span class="a6">org.kde.plasma.plasmoid</span>
+<span class="a8"> 3</span>  <span class="a5">import</span> <span class="a6">org.kde.ksysguard.sensors</span> <span class="a5">as</span> <span class="a6">Sensors</span>
+<span class="a8"> 4</span>
+<span class="a8"> 5</span>  <span class="a6">PlasmoidItem</span> {
+<span class="a8"> 6</span>      <span class="a6">id</span>: root
+<span class="a8"> 7</span>      <span class="a8 it">// the pulse is tinted by load</span>
+<span class="a8"> 8</span>      <span class="a5">readonly property</span> <span class="a6">real</span> load: cpu.value <span class="a7">/</span> <span class="a3">100</span>
+<span class="a8"> 9</span>      <span class="a5">property</span> <span class="a6">color</span> tint: load <span class="a7">&gt;</span> <span class="a3">0.85</span> <span class="a7">?</span> <span class="a2">"#d42a35"</span>
+<span class="a8">10</span>                        <span class="a7">:</span> load <span class="a7">&gt;</span> <span class="a3">0.5</span>  <span class="a7">?</span> <span class="a2">"#c46a3c"</span> <span class="a7">:</span> <span class="a2">"#d9cfcf"</span>
+<span class="a8">11</span>
+<span class="selx"><span class="a8">12</span>      <span class="a6">Sensors.Sensor</span> {</span>
+<span class="a8">13</span>          <span class="a6">id</span>: cpu
+<span class="a8">14</span>          <span class="a6">sensorId</span>: <span class="a2">"cpu/all/usage"</span>
+<span class="a8">15</span>          <span class="a6">updateRateLimit</span>: <span class="a3">1000</span>
+<span class="a8">16</span>      }
+<span class="a8">17</span>
+<span class="a8">18</span>      <span class="a6">compactRepresentation</span>: <span class="a6">Kirigami.Icon</span> {
+<span class="a8">19</span>          <span class="a6">source</span>: <span class="a2">"ichor-pulse-symbolic"</span>
+<span class="a8">20</span>          <span class="a6">color</span>: root.tint<span class="cur"> </span>
+<span class="a8">21</span>      }
+<span class="a8">22</span>      <span class="a6">toolTipItem</span>: <span class="a4">VitalsCard</span> {}
+<span class="a8">23</span>  }
+<span class="a8"> ~</span>
+<span class="a8"> ~</span>`;
+const nvStatus=`<div style="position:absolute;left:0;right:0;bottom:0;height:24px;background:#121014;display:flex;align-items:center;font:12px var(--term);gap:0"><span style="background:#a3121f;color:#f2ebe9;padding:0 10px;height:100%;display:flex;align-items:center;font-weight:600">NORMAL</span><span style="padding:0 12px;color:#b46b9e"> main</span><span style="color:#d9cfcf">main.qml</span><span style="color:#c9a46b;margin-left:6px">[+]</span><span style="margin-left:auto;color:#8f8589;padding:0 12px">qml · utf-8 · 20:28</span></div>`;
+/* dolphin body */
+const files=[['folder','.git','—','21:02',1],['folder','kde','6 items','19:55',1],['folder','wallpaper','3 items','20:10',1],['doc','.gitignore','312 B','18:20'],['term','install.sh','1.7 KB','21:01'],['doc','ichor.colors','4.2 KB','21:02'],['image','strata-panorama.png','8.4 MB','20:12'],['doc','README.md','2.8 KB','20:33']];
+const dolphinBody=(w,h,sel=5)=>`<div style="display:flex;flex-direction:column;height:100%"><div style="height:42px;flex:none;background:var(--crypt);display:flex;align-items:center;gap:8px;padding:0 10px"><span class="btn g" style="height:28px;padding:0 6px">${ic('back',16)}</span><span class="btn g" style="height:28px;padding:0 6px;opacity:.4">${ic('chev',16)}</span><div class="inp" style="flex:1;height:28px;background:rgba(242,235,233,.04);border-color:transparent">${ic('home',14)} <span style="color:var(--fog)">mendo</span> ${ic('chev',12)} <span style="color:var(--ivory)">dotfiles</span></div><span class="btn g" style="height:28px;padding:0 6px;color:var(--bone)">${ic('icons',16)}</span><span class="btn g" style="height:28px;padding:0 6px;color:var(--ivory);background:var(--ash)">${ic('list',16)}</span><span class="btn g" style="height:28px;padding:0 6px">${ic('split',16)}</span><span class="btn g" style="height:28px;padding:0 6px">${ic('search',16)}</span></div><div style="flex:1;display:flex;min-height:0"><div style="width:${Math.round(w*.24)}px;background:var(--crypt);padding:8px 8px;flex:none">${[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash'],['Remote'],['net','Network'],['Devices'],['disk','nvme0 · 931 GB'],['disk','Backup']].map(r=>r.length===1?`<div class="sec" style="margin:12px 8px 4px">${r[0]}</div>`:`<div class="mi" style="${r[2]?'background:var(--clot);color:var(--ivory)':''}">${ic(r[0],15)}<span>${r[1]}</span></div>`).join('')}</div><div style="flex:1;background:var(--void);position:relative;padding:6px 10px">${'<div class="row" style="height:30px;font-size:11.5px;color:var(--fog);border-bottom:1px solid #1d191e;padding:0 8px"><span style="flex:1">Name</span><span style="width:90px">Size</span><span style="width:90px">Modified</span></div>'}${files.map((f,i)=>`<div class="row" style="height:34px;padding:0 8px;border-radius:6px;margin-top:2px;${i===sel?'background:var(--clot);color:var(--ivory)':''}">${f[4]?ftile(22):`<span style="color:${i===sel?'var(--ivory)':'var(--fog)'};width:22px;display:flex;justify-content:center">${ic(f[0],17)}</span>`}<span style="flex:1;font-size:12.5px">${f[1]}</span><span style="width:90px;font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}">${f[2]}</span><span style="width:90px;font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}">${f[3]}</span></div>`).join('')}<div class="sb"><b style="top:0;height:40%"></b></div></div></div><div style="height:26px;flex:none;background:var(--crypt);display:flex;align-items:center;padding:0 14px;font-size:11.5px;color:var(--fog);gap:16px"><span>3 folders, 5 files</span><span style="color:var(--bone)">ichor.colors selected (4.2 KB)</span><span style="margin-left:auto;display:flex;align-items:center;gap:8px">412 GB free <span style="width:80px">${meter(56,'var(--fog)')}</span></span></div></div>`;
+
+const vitalsCard=()=>`<div class="glass" style="width:340px;padding:16px">${hdr('Vitals','<span class="lab">up 14 h 28 m</span>')}
+ <div class="row" style="align-items:flex-end;gap:14px"><div><div class="lab">CPU</div><div style="font:300 34px/1 var(--ui);color:var(--ivory)">34<span style="font-size:16px;color:var(--fog)">%</span></div></div><div style="flex:1">${spark(190,44,cpuHist,'#d9cfcf','rgba(217,207,207,.08)')}</div></div>
+ <div style="display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0 14px;height:22px;align-items:end">${[38,47,66,91,19,27,12,22,30,41,18,25,33,29,15,40].map(v=>`<i style="display:block;height:${Math.max(10,v)}%;border-radius:2px;background:${v>85?'#d42a35':v>50?'#c46a3c':'rgba(217,207,207,.55)'}"></i>`).join('')}</div>
+ ${[['ram','Memory','11.2 / 32 GB',35],['gpu','GPU · RX 7700 XT','18% · 3.1 / 12 GB',18],['temp','CPU temperature','61 °C',61],['disk','nvme0 · /','519 / 931 GB',56]].map(r=>`<div style="margin-bottom:11px"><div class="row" style="margin-bottom:5px"><span style="color:var(--fog)">${ic(r[0],14)}</span><span style="font-size:12px">${r[1]}</span><span class="lab" style="margin-left:auto;color:var(--bone)">${r[2]}</span></div>${meter(r[3],r[3]>85?'#d42a35':r[3]>58?'#c46a3c':'var(--bone)')}</div>`).join('')}
+ <div class="row" style="gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px"><span class="row" style="gap:5px"><span style="color:var(--lichen)">${ic('dn',13)}</span>2.4 MB/s</span><span class="row" style="gap:5px"><span style="color:var(--plum)">${ic('up',13)}</span>180 KB/s</span><span class="lab" style="margin-left:auto">enp6s0</span></div>
+ ${[['firefox','4.8%','1.9 GB'],['kwin_wayland','6.2%','412 MB'],['plasmashell','2.1%','388 MB']].map(r=>`<div class="row" style="height:22px;font-size:12px"><span style="flex:1">${r[0]}</span><span class="lab" style="width:48px;text-align:right">${r[1]}</span><span class="lab" style="width:60px;text-align:right">${r[2]}</span></div>`).join('')}
+ <div class="lab" style="margin-top:10px;display:flex;align-items:center;gap:6px">Click for System Monitor ${ic('ext',12)}</div></div>`;
+
+const lkClock=(sc=1)=>`<div style="font:500 ${12*sc}px var(--ui);letter-spacing:.34em;color:var(--fog);text-transform:uppercase;padding-left:.34em">Monday · 14 December</div><div style="display:flex;align-items:center;gap:${24*sc}px;margin-top:${20*sc}px"><span class="lkd" style="font-size:${124*sc}px">22</span><span class="lks" style="gap:${22*sc}px"><i style="width:${7*sc}px;height:${7*sc}px"></i><i style="width:${7*sc}px;height:${7*sc}px"></i></span><span class="lkd m" style="font-size:${124*sc}px">40</span></div><div style="width:${170*sc}px;height:1px;margin-top:${24*sc}px;background:linear-gradient(90deg,transparent,rgba(212,42,53,.85),transparent)"></div>`;
+const M={};
+M.hero=()=>`${wallC(1600,900)}${bar({hv:1})}
+${win('dotfiles — Ghostty',`<div class="tabs"><div class="on">${ic('term',13)} dotfiles</div><div>${ic('term',13)} btop</div></div><div class="term" style="height:calc(100% - 32px)">${T1}</div>`,{x:70,y:96,w:760,h:560,dim:1})}
+${win('dotfiles — Dolphin',dolphinBody(720,470),{x:640,y:300,w:720,h:470})}
+<div style="position:absolute;right:120px;top:38px;z-index:6">${vitalsCard()}</div>`;
+
+M.barstates=()=>`${wallC(1400,380,.9)}
+<div style="position:absolute;left:0;right:0;top:0;height:110px;border-bottom:1px dashed rgba(242,235,233,.1)"><div class="callout" style="left:40px;top:40px"><b>Hidden</b> · nothing drawn. The top 1 px of the screen is a live edge (drawn here as a faint red line).</div><div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,42,53,.45) 20%,rgba(212,42,53,.45) 80%,transparent)"></div></div>
+<div style="position:absolute;left:0;right:0;top:120px;height:120px"><div style="position:absolute;left:0;right:0;top:0;height:30px;transform:translateY(-14px);opacity:.55">${bar({style:'position:absolute'})}</div><div class="callout" style="left:40px;top:44px"><b>Revealing</b> · pointer touches the edge, the bar slides down 30 px at the global animation speed.</div></div>
+<div style="position:absolute;left:0;right:0;top:250px;height:130px"><div style="position:relative;height:30px">${bar({style:'position:absolute'})}</div>
+<div class="callout cl-up" style="left:12px;top:52px"><b>Mark</b> · Kickoff</div>
+<div class="callout cl-up" style="left:40px;top:84px"><b>Pager</b> · current desktop is the long red pill, occupied desktops are filled dots</div>
+<div class="callout cl-up" style="left:640px;top:52px"><b>Clock</b> · Geist Medium 12.5, date in fog</div>
+<div class="callout cl-up cl-r" style="right:150px;top:84px"><b>Vitals</b> · hover for the card</div>
+<div class="callout cl-up cl-r" style="right:18px;top:52px"><b>Tray</b> · network, audio, power, notifications</div></div>`;
+
+M.vitals=()=>`${wallC(1100,640,.8)}<div style="position:absolute;left:0;right:0;top:0;height:30px">${bar({hv:1})}</div>
+<div style="position:absolute;left:640px;top:38px">${vitalsCard()}</div>
+<div style="position:absolute;left:60px;top:90px;width:520px">
+ <div style="font:500 15px var(--ui);color:var(--ivory);margin-bottom:14px">The icon changes before you need to look</div>
+ ${[['var(--bone)','Under 50% CPU','Bone, same as every other icon.'],['#c46a3c','50 to 85%','Copper. Something is working hard.'],['#d42a35','Over 85%, or any sensor over its limit','Arterial. The only time the bar shows red at rest.']].map(r=>`<div class="glass" style="display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;border-radius:12px"><div style="width:120px;height:30px;border-radius:8px;background:var(--gbar);display:flex;align-items:center;justify-content:center;gap:14px;border:1px solid var(--gline)"><span style="color:${r[0]}">${ic('pulse',16)}</span><span style="width:1px;height:14px;background:rgba(242,235,233,.12)"></span>${ic('wifi',16)}</div><div><div style="color:var(--ivory);font-weight:500">${r[1]}</div><div class="lab" style="font-size:12px">${r[2]}</div></div></div>`).join('')}
+ <div class="lab" style="font-size:12px;margin-top:16px;line-height:1.6">Card order is fixed so your eye learns it: CPU with a 60 s graph and one bar per thread, then memory, GPU, temperature, disk, network, top three processes.</div>
+ <div style="margin-top:22px">${[['Hover 300 ms','the card opens under the icon'],['Pointer leaves','the card fades out in 150 ms'],['Click','opens System Monitor'],['Middle-click','opens btop in Ghostty']].map(r=>`<div class="row" style="height:32px;border-bottom:1px solid var(--gline);font-size:12.5px"><span style="width:130px;color:var(--ivory)">${r[0]}</span><span class="lab" style="font-size:12px">${r[1]}</span></div>`).join('')}</div></div>`;
+
+const pinned=[['globe','Firefox'],['term','Ghostty'],['folder','Dolphin'],['code','Code'],['hash','Slack'],['chat','Discord'],['waves','Spotify'],['pad','Steam'],['gem','Obsidian'],['pen','Kate'],['pulse','Monitor'],['sliders','Settings']];
+M.launch=()=>`${wallC(1400,760,.8)}<div style="position:absolute;left:0;right:0;top:0;height:30px">${bar({hm:1})}</div>
+<div class="glass" style="position:absolute;left:10px;top:38px;width:540px;padding:16px">
+ <div class="inp f" style="height:38px;font-size:14px">${ic('search',16)}<span style="color:var(--mute)">Search apps, files, settings…</span></div>
+ <div class="row" style="justify-content:space-between;margin:18px 2px 10px"><span class="sec" style="margin:0">Pinned</span><span class="lab">All apps ${ic('chev',12)}</span></div>
+ <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px 4px">${pinned.map((p,i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:10px;${i===1?'background:rgba(163,18,31,.28)':''}">${tile(p[0],44,i===1)}<span style="font-size:11.5px;color:${i===1?'var(--ivory)':'var(--bone)'}">${p[1]}</span></div>`).join('')}</div>
+ <div class="sec" style="margin:18px 2px 8px">Recent</div>
+ ${[['doc','ichor.colors','~/dotfiles/kde · 2 min ago'],['image','strata-panorama.png','~/dotfiles/wallpaper · 30 min ago'],['doc','main.qml','~/code/ichor-vitals · 1 h ago']].map(r=>`<div class="mi" style="height:44px"><span style="color:var(--fog)">${ic(r[0],18)}</span><div><div style="font-size:12.5px">${r[1]}</div><div class="lab">${r[2]}</div></div></div>`).join('')}
+ <div class="row" style="border-top:1px solid var(--gline);margin-top:12px;padding-top:12px"><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#4a0b12,#1a171b);box-shadow:0 0 0 1.5px var(--ox);display:flex;align-items:center;justify-content:center;color:var(--bone)">${ic('user',16)}</div><span style="font-size:12.5px">mendo</span><span style="margin-left:auto;display:flex;gap:4px">${['lock','moon','restart','power'].map(n=>`<span class="btn g" style="width:32px;padding:0;color:var(--bone)">${ic(n,16)}</span>`).join('')}</span></div></div>
+<div class="glass" style="position:absolute;left:720px;top:150px;width:620px;padding:10px">
+ <div class="inp" style="height:44px;font-size:16px;background:transparent;border-color:transparent;color:var(--ivory)">${ic('search',18,'var(--fog)')}<span>fir<span style="display:inline-block;width:1.5px;height:18px;background:var(--art);vertical-align:-3px;margin-left:1px"></span></span></div>
+ <div style="height:1px;background:var(--gline);margin:6px 0 8px"></div>
+ <div class="sec" style="margin:4px 10px 4px">Applications</div>
+ <div class="mi h" style="height:48px">${tile('globe',30,0)}<div><div>Firefox</div><div class="lab" style="color:var(--bone)">Web browser</div></div><kbd>Enter</kbd></div>
+ <div class="mi" style="height:40px">${tile('globe',26,0)}<span>Firefox — New private window</span></div>
+ <div class="sec" style="margin:10px 10px 4px">Files</div>
+ <div class="mi" style="height:36px">${ic('doc',16)}<span>firewall-rules.md</span><kbd>~/notes</kbd></div>
+ <div class="mi" style="height:36px">${ic('folder',16)}<span>firefox-profile</span><kbd>~/.mozilla</kbd></div>
+ <div class="sec" style="margin:10px 10px 4px">Settings</div>
+ <div class="mi" style="height:36px">${ic('shield',16)}<span>Firewall</span><kbd>System Settings</kbd></div>
+ <div class="row" style="padding:10px 10px 4px;gap:16px;font-size:11px;color:var(--mute)"><span>↑↓ move</span><span>Enter open</span><span>Tab next group</span><span style="margin-left:auto">KRunner</span></div></div>
+<div class="callout" style="left:12px;top:740px"><b>Kickoff</b> · from the mark, 540 px</div><div class="callout" style="left:720px;top:118px"><b>KRunner</b> · Meta, Center position, Plasma sets the width</div>`;
+
+const menu=(rows,w,x,y)=>`<div class="glass menu" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;padding:5px">${rows.map(r=>r==='-'?'<div class="msep"></div>':`<div class="mi ${r[3]||''}">${r[0]?ic(r[0],15):'<span style="width:15px"></span>'}<span>${r[1]}</span>${r[2]?`<kbd>${r[2]}</kbd>`:''}</div>`).join('')}</div>`;
+M.menus=()=>`${wallC(1300,520,.8)}
+${menu([['term','Open Ghostty here',''],['plus','Add widgets…',''],['image','Configure desktop and wallpaper…',''],'-',['display','Display configuration',''],['palette','Appearance…','','h'],'-',['lock','Lock screen','Meta+L'],['logout','Leave…','']],270,60,60)}
+${win('dotfiles — Dolphin',`<div style="background:var(--crypt);height:30px;display:flex;align-items:center;gap:2px;padding:0 6px;font-size:12.5px">${['File','Edit','View','Go','Tools','Settings','Help'].map((m,i)=>`<span style="padding:4px 10px;border-radius:6px;${i===1?'background:rgba(163,18,31,.32);color:var(--ivory)':''}">${m}</span>`).join('')}</div><div style="background:var(--void);height:100%"></div>`,{x:390,y:40,w:860,h:440,dim:0})}
+${menu([['back','Undo','Ctrl+Z'],['restart','Redo','Ctrl+Shift+Z'],'-',['scissors','Cut','Ctrl+X'],['copy','Copy','Ctrl+C','h'],['','Paste','Ctrl+V'],'-',['','Select all','Ctrl+A'],['','Invert selection','Ctrl+Shift+A']],250,450,104)}
+${menu([['ext','Open with Kate',''],['','Open with',''],'-',['copy','Copy location','Ctrl+Alt+C'],['pen','Rename…','F2'],['star','Add to Places',''],'-',['trash','Move to Trash','Del'],'-',['info','Properties','Alt+Enter']],270,880,150)}
+<div class="callout" style="left:60px;top:470px"><b>Desktop</b> context menu</div><div class="callout" style="left:450px;top:420px"><b>App menu</b> (Edit), keyboard-hovered row</div><div class="callout" style="left:880px;top:470px"><b>File</b> context menu, destructive item</div>`;
+
+const days=()=>{let s='';for(let i=0;i<1;i++)s+='<span></span>';for(let d=1;d<=31;d++){const t=d===14,ev=[3,9,17,22].includes(d);s+=`<span style="height:30px;display:flex;align-items:center;justify-content:center;border-radius:15px;font-size:12px;position:relative;${t?'background:var(--blood);color:var(--ivory);font-weight:600':''}">${d}${ev&&!t?'<i style="position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:var(--art)"></i>':''}</span>`;}return s;};
+M.tray=()=>`${wallC(1200,930,.7)}<div style="position:absolute;left:0;right:0;top:0;height:30px">${bar({ha:1})}</div>
+<div class="glass" style="position:absolute;left:20px;top:44px;width:360px;padding:16px">${hdr('Audio','<span class="tg on"></span>')}
+ <div class="row" style="gap:12px"><span style="color:var(--bone)">${ic('vol',18)}</span>${sl(64)}<span style="font:500 12px var(--ui);width:34px;text-align:right">64%</span></div>
+ <div class="sec" style="margin-top:16px">Output</div>
+ <div class="mi" style="background:var(--clot);color:var(--ivory)">${ic('display',15)}<span>Speakers · HDMI (LG 27GP850)</span>${ic('check',14)}</div>
+ <div class="mi">${ic('head',15)}<span>Headphones · USB</span></div>
+ <div class="sec" style="margin-top:14px">Apps</div>
+ ${[['waves','Spotify',72],['globe','Firefox',40],['chat','Discord',55]].map(a=>`<div class="row" style="height:34px;gap:10px">${tile(a[0],22,0)}<span style="width:62px;font-size:12px">${a[1]}</span>${sl(a[2])}</div>`).join('')}
+ <div class="sec" style="margin-top:14px">Input</div>
+ <div class="row" style="gap:12px"><span style="color:var(--fog)">${ic('mic',16)}</span>${sl(80)}<span class="lab" style="width:34px;text-align:right">80%</span></div></div>
+<div class="glass" style="position:absolute;left:410px;top:44px;width:360px;padding:16px">${hdr('Network','<span class="tg on"></span>')}
+ <div class="mi" style="height:52px;background:var(--clot);color:var(--ivory)"><span>${ic('net',18)}</span><div><div>Wired · enp6s0</div><div class="lab" style="color:var(--bone)">Connected · 1 Gb/s · 192.168.1.40</div></div></div>
+ <div class="sec" style="margin-top:14px">Wi-Fi</div>
+ ${[['wifi','Casa-5G','Saved',1],['wifi2','Casa-2.4','Saved'],['wifi2','Oficina','Secured'],['wifi1','Vecinos','Secured']].map(n=>`<div class="mi" style="height:38px">${ic(n[0],16)}<span>${n[1]}</span><kbd>${n[2]}</kbd></div>`).join('')}
+ <div class="sec" style="margin-top:14px">VPN</div>
+ <div class="mi" style="height:38px">${ic('shield',16)}<span>Tailscale</span><span class="tg on" style="margin-left:auto"></span></div>
+ <div class="row" style="margin-top:12px"><span class="btn" style="flex:1">${ic('sliders',14)} Network settings</span></div></div>
+<div class="glass" style="position:absolute;left:800px;top:44px;width:360px;padding:16px">${hdr('Power')}
+ <div class="sec">Power profile</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ash);padding:3px;border-radius:8px">${[['leaf','Saver'],['bolt','Balanced',1],['pulse','Performance']].map(p=>`<div style="height:54px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;${p[2]?'background:var(--blood);color:var(--ivory)':'color:var(--fog)'}">${ic(p[0],16)}${p[1]}</div>`).join('')}</div>
+ <div class="sec" style="margin-top:16px">Screen brightness</div>
+ ${[['LG 27GP850',70],['Dell P2422H',55],['Dell P2422H · portrait',55]].map(m=>`<div style="margin-bottom:10px"><div class="lab" style="margin-bottom:6px">${m[0]}</div><div class="row">${ic('sun',15,'var(--fog)')}${sl(m[1])}</div></div>`).join('')}
+ <div class="row" style="justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--gline)"><span style="font-size:12.5px">Keep awake</span><span class="tg"></span></div>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><span style="font-size:12.5px">Night light · 3400 K after sunset</span><span class="tg on"></span></div></div>
+<div class="glass" style="position:absolute;left:20px;top:560px;width:560px;padding:16px">${hdr('Notifications','<span class="row" style="gap:10px"><span class="lab">Do not disturb</span><span class="tg"></span></span>')}
+ ${[['hash','Slack','#infra · Julián','Deploy window moved to 23:00. Can you check the proxies after?','5 m',1],['down','Firefox','Download finished','Monaspace.zip from nerdfonts.com','12 m'],['sliders','Discover','3 updates available','plasma-workspace, kwin, mesa','1 h']].map(n=>`<div style="display:flex;gap:12px;padding:12px;border-radius:10px;background:rgba(242,235,233,.035);margin-bottom:6px">${tile(n[0],32,0)}<div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font:600 12.5px var(--ui);color:var(--ivory)">${n[2]}</span><span class="lab">${n[4]}</span></div><div style="font-size:12px;color:var(--bone);margin-top:2px">${n[3]}</div><div class="lab" style="margin-top:4px">${n[1]}</div></div>${n[5]?'<i style="width:7px;height:7px;border-radius:50%;background:var(--alarm);margin-top:4px;flex:none"></i>':''}</div>`).join('')}
+ <div class="row" style="justify-content:flex-end;margin-top:6px"><span class="btn g">Clear all</span></div></div>
+<div class="glass" style="position:absolute;left:610px;top:560px;width:550px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+ <div><div style="font:200 44px/1 var(--ui);color:var(--ivory)">22:40</div><div class="lab" style="margin-top:4px;font-size:12px">Monday 14 December 2026</div>
+  <div class="row" style="justify-content:space-between;margin:18px 0 8px"><span style="font:600 12.5px var(--ui);color:var(--ivory)">December</span><span class="row" style="gap:2px;color:var(--fog)">${ic('back',14)}${ic('chev',14)}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--mute);margin-bottom:2px">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);color:var(--bone)">${days()}</div></div>
+ <div style="border-left:1px solid var(--gline);padding-left:18px"><div class="sec">Today</div>
+  ${[['09:30','Infra stand-up','30 min'],['15:00','Bank API review','1 h'],['21:00','Training','1 h 30']].map(e=>`<div style="padding:10px 0;border-bottom:1px solid var(--gline)"><div class="lab">${e[0]} · ${e[2]}</div><div style="font-size:12.5px;color:var(--ivory)">${e[1]}</div></div>`).join('')}
+  <div class="sec" style="margin-top:14px">Thursday</div><div style="padding:8px 0"><div class="lab">19:00 · 2 h</div><div style="font-size:12.5px;color:var(--ivory)">Meetup</div></div>
+  <div class="lab" style="margin-top:8px">Bogotá · UTC−5</div></div></div>
+<div class="callout" style="left:20px;top:906px">Sample devices, networks and events.</div>`;
+
+M.notify=()=>`${wallC(1300,470,.8)}
+<div class="glass" style="position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px">${tile('hash',36,0)}<div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font:600 13px var(--ui);color:var(--ivory)">Julián in #infra</span><span class="lab">now</span></div><div style="font-size:12.5px;margin-top:3px">Deploy window moved to 23:00. Can you check the proxies after?</div><div class="row" style="margin-top:10px;gap:6px"><span class="btn" style="height:26px;font-size:12px">Reply</span><span class="btn g" style="height:26px;font-size:12px">Mark read</span></div></div></div>
+<div class="glass" style="position:absolute;right:24px;top:150px;width:380px;padding:14px;display:flex;gap:12px"><div style="position:relative">${tile('disk',36,0)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font:600 13px var(--ui);color:var(--ivory)">Disk almost full</span><span class="lab">critical</span></div><div style="font-size:12.5px;margin-top:3px">Backup has 2.1 GB left. Snapshots will stop at 1 GB.</div><div class="row" style="margin-top:10px;gap:6px"><span class="btn p" style="height:26px;font-size:12px">Open Filelight</span><span class="btn g" style="height:26px;font-size:12px">Dismiss</span></div></div></div>
+<div class="glass" style="position:absolute;right:24px;top:290px;width:380px;padding:12px 14px;display:flex;gap:12px;align-items:center">${tile('waves',36,0)}<div style="flex:1"><div style="font:600 12.5px var(--ui);color:var(--ivory)">Nuvole Bianche</div><div class="lab">Ludovico Einaudi</div><div class="meter" style="margin-top:8px;height:3px"><b style="width:38%;background:var(--art)"></b></div></div><span style="color:var(--bone);display:flex;gap:8px">${ic('pause',16)}${ic('skip',16)}</span></div>
+${[['vol',64,'64'],['sun',70,'70'],['kbd',0,'English (US)']].map((o,i)=>`<div class="glass" style="position:absolute;left:${60+i*250}px;top:${370}px;width:${o[1]?220:200}px;height:48px;border-radius:24px;display:flex;align-items:center;gap:12px;padding:0 18px">${ic(o[0],18,'var(--bone)')}${o[1]?`<div class="meter" style="flex:1;height:4px"><b style="width:${o[1]}%;background:var(--ivory)"></b></div><span style="font:500 12px var(--ui);width:22px;text-align:right">${o[2]}</span>`:`<span style="font:500 12.5px var(--ui)">${o[2]}</span>`}</div>`).join('')}
+<div class="callout" style="left:60px;top:340px"><b>OSD</b> · volume, brightness, keyboard layout; Plasma places it</div><div class="callout" style="left:60px;top:40px;width:520px;white-space:normal;font-size:13px;line-height:1.6"><b>Toasts</b> · top-right of the primary monitor, 380 wide, gone after 6 s. Critical ones stay until dismissed and look the same. Now-playing adds a 3 px arterial progress line.</div>`;
+
+const KT='<span class="a8">[Colors:Window]</span>\n<span class="a6">BackgroundNormal</span>=18,16,20\n<span class="a6">DecorationFocus</span>=212,42,53\n<span class="a6">ForegroundNormal</span>=217,207,207<span class="cur"> </span>';
+const KT2='<span class="a15 bb"># Ichor dotfiles</span>\n\nKDE colours, Ghostty theme and the\nPlasma Style, linked by <span class="a3">install.sh</span>.';
+M.deco=()=>`${wallC(1300,430,.75)}
+${win('ichor.colors — Kate',`<div class="term" style="font-size:12px">${KT}</div>`,{x:40,y:40,w:380,h:150})}
+${win('README.md — Kate',`<div class="term" style="font-size:12px;opacity:.7">${KT2}</div>`,{x:40,y:240,w:380,h:150,dim:1})}
+<div style="position:absolute;left:480px;top:40px;width:780px">
+ <div style="font:500 14px var(--ui);color:var(--ivory);margin-bottom:12px">Button states (title bar at 3× size)</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${[['Rest','',''],['Hover close','x','hv'],['Hover maximise','M','hv'],['Pressed close','x','pr']].map(s=>`<div class="glass" style="padding:14px;border-radius:12px"><div style="transform:scale(2.2);transform-origin:left center;height:34px;display:flex;align-items:center;gap:9px;padding-left:4px" class="wb">${['min','max','close'].map((b,j)=>{const k=['m','M','x'][j];const on=s[1]===k;return `<i class="${k==='x'?'x':''} ${on?s[2]:''}">${ic(b,9,'currentColor',2)}</i>`;}).join('')}</div><div class="lab" style="margin-top:14px">${s[0]}</div></div>`).join('')}</div>
+ <div class="scroll" style="margin-top:20px"><table style="font-size:12.5px"><tbody>
+  <tr><td style="color:var(--fog)">Title bar</td><td>34 px · crypt #121014 · no separator from app toolbar</td></tr>
+  <tr><td style="color:var(--fog)">Title</td><td>Geist Medium 12.5, centred · bone when active, mute when inactive</td></tr>
+  <tr><td style="color:var(--fog)">Buttons</td><td>14 px rings, 1.5 px · 9 px apart · glyph on hover · close fills blood</td></tr>
+  <tr><td style="color:var(--fog)">Corners and outline</td><td>10 px all four corners · 1 px black outline · 5% inner light edge</td></tr>
+  <tr><td style="color:var(--fog)">Shadow</td><td>Active 70 px soft · inactive 36 px · no coloured glow</td></tr>
+ </tbody></table></div></div>`;
+
+const owin=(x,y,w,h,ic1,title,hov,body='')=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px"><div style="height:${h}px;border-radius:8px;overflow:hidden;background:var(--void);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 16px 40px -10px rgba(0,0,0,.8)${hov?',0 0 0 3px #a3121f':''};position:relative"><div style="height:16px;background:var(--crypt)"></div>${body}</div><div class="row" style="justify-content:center;margin-top:10px;gap:6px;font-size:12px;color:${hov?'var(--ivory)':'var(--fog)'}">${tile(ic1,18,0)}<span>${title}</span></div></div>`;
+const tlines=(n,c='#2a2429')=>Array.from({length:n},(_,i)=>`<div style="height:5px;margin:7px 10px;border-radius:3px;background:${i%4===0?'#3a3338':c};width:${40+((i*37)%55)}%"></div>`).join('');
+const mini=(html,w,h,nw=960)=>{const k=w/nw;return `<div style="width:${nw}px;height:${Math.ceil(h/k)}px;transform:scale(${k});transform-origin:top left;overflow:hidden;position:relative">${html}</div>`;};
+const fWeb=()=>`<div style="background:var(--void);height:100%;display:flex;flex-direction:column"><div style="height:40px;background:var(--crypt);display:flex;align-items:center;gap:10px;padding:0 14px"><span style="width:180px;height:26px;border-radius:6px;background:var(--void);display:flex;align-items:center;padding:0 10px;font-size:13px;color:var(--bone)">KWin Overview</span><span style="flex:1;height:26px;border-radius:13px;background:var(--ash);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--fog)">userbase.kde.org/KWin</span></div><div style="display:flex;flex:1"><div style="width:200px;padding:20px 18px;background:#0e0d10">${['Getting started','Effects','Overview','Desktop Grid','Scripts','Rules'].map((t,i)=>`<div style="font-size:14px;margin-bottom:12px;color:${i===2?'var(--ivory)':'var(--fog)'}">${t}</div>`).join('')}</div><div style="flex:1;padding:28px 40px"><div style="font:600 34px var(--ui);color:var(--ivory)">Overview</div><div style="font-size:16px;line-height:1.6;color:var(--bone);margin-top:14px;width:600px">Overview shows the windows of every screen at once, with the virtual desktops on top. Type to search windows, apps and files.</div><div style="margin-top:24px;height:170px;border-radius:10px;background:linear-gradient(140deg,#1a171b,#121014);box-shadow:0 0 0 1px var(--seam)"></div><div style="font-size:16px;line-height:1.6;color:var(--fog);margin-top:18px;width:600px">Use Meta+W or move the pointer into the top-left corner.</div></div></div></div>`;
+const fChat=()=>`<div style="background:var(--void);height:100%;display:flex"><div style="width:230px;background:var(--crypt);padding:18px 12px">${['# general','# infra','# deploys','# random','Julián','Ana'].map((t,i)=>`<div style="font-size:15px;padding:7px 10px;border-radius:6px;margin-bottom:2px;${i===1?'background:var(--clot);color:var(--ivory)':'color:var(--fog)'}">${t}</div>`).join('')}</div><div style="flex:1;padding:22px 26px">${[['Julián','Deploy window moved to 23:00. Can you check the proxies after?'],['Ana','I can take the DNS part.'],['mendo','Sure, I will check the proxies at 23:10.'],['Julián','Thanks, both of you.']].map(m=>`<div style="display:flex;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:9px;background:${m[0]==='mendo'?'#3d0c12':'#252126'};flex:none"></div><div><div style="font:600 15px var(--ui);color:var(--ivory)">${m[0]}</div><div style="font-size:15px;color:var(--bone);margin-top:3px">${m[1]}</div></div></div>`).join('')}<div style="position:absolute;left:256px;right:26px;bottom:22px;height:44px;border-radius:10px;background:var(--ash);box-shadow:0 0 0 1px var(--seam)"></div></div></div>`;
+const fMusic=()=>`<div style="background:var(--void);height:100%;padding:28px;display:flex;gap:28px"><div style="width:230px;height:230px;border-radius:8px;background:radial-gradient(circle at 30% 30%,#6e0f17,#1a0508 70%);flex:none;box-shadow:0 20px 40px rgba(0,0,0,.6)"></div><div style="flex:1"><div style="font-size:13px;color:var(--fog);letter-spacing:.1em">ALBUM</div><div style="font:700 40px var(--ui);color:var(--ivory);margin-top:6px">Una mattina</div><div style="font-size:16px;color:var(--bone);margin-top:6px">Ludovico Einaudi</div>${['Una mattina','Nuvole Bianche','Le onde','Fly'].map((t,i)=>`<div style="display:flex;gap:16px;font-size:15px;padding:10px 0;border-bottom:1px solid #1d191e;color:${i===1?'var(--ivory)':'var(--bone)'}"><span style="width:20px;color:${i===1?'#d42a35':'var(--mute)'}">${i+1}</span>${t}</div>`).join('')}</div></div>`;
+const fTerm=()=>`<div class="term" style="height:100%;font-size:14px">${T1}</div>`;
+const fCode=()=>`<div class="term" style="height:100%;font-size:14px;position:relative">${NV}${nvStatus}</div>`;
+const fDol=()=>dolphinBody(960,600);
+const strip=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;display:flex;gap:8px">${[1,2,3,4].map(i=>`<div style="width:64px;height:38px;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 0 0 ${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}">${wallC(64,38,.8)}</div>`).join('')}<div style="width:38px;height:38px;border-radius:6px;border:1px dashed rgba(242,235,233,.2);display:flex;align-items:center;justify-content:center;color:var(--fog)">${ic('plus',14)}</div></div>`;
+const shade=`<div style="position:absolute;inset:0;background:rgba(6,5,6,.55)"></div>`;
+M.overview=()=>`
+<div style="position:absolute;left:20px;top:140px;width:540px;height:304px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(0,0,1920,1080,.8,0)}${shade}${strip(162,12)}
+ ${owin(30,90,230,140,'globe','KWin docs — Firefox',0,mini(fWeb(),230,124))}${owin(285,90,225,140,'hash','#infra — Slack',0,mini(fChat(),225,124))}</div>
+<div style="position:absolute;left:600px;top:80px;width:760px;height:428px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(1920,0,1920,1080,.8,0)}${shade}${strip(240,14)}
+ <div class="inp" style="position:absolute;left:250px;top:66px;width:260px;height:30px;background:rgba(26,23,27,.85);border-color:var(--gline)">${ic('search',14)}<span style="color:var(--mute)">Type to filter windows</span></div>
+ ${owin(40,122,330,200,'term','dotfiles — Ghostty',1,mini(fTerm(),330,184,900))}${owin(392,122,330,200,'folder','dotfiles — Dolphin',0,mini(fDol(),330,184))}</div>
+<div style="position:absolute;left:1400px;top:20px;width:304px;height:540px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(3840,0,1080,1920*1080/1920*1.78,.8,0)}${shade}<div style="transform:scale(.8);transform-origin:top left">${strip(24,14)}</div>
+ ${owin(30,80,244,150,'code','main.qml — nvim',0,mini(fCode(),244,134,760))}${owin(30,280,244,150,'waves','Spotify',0,mini(fMusic(),244,134,900))}</div>
+<div class="callout big" style="left:20px;top:470px"><b>Left · 24 in</b> · its own windows</div>
+<div class="callout big" style="left:600px;top:530px"><b>Main · 27 in</b> · search lives here, filters all screens</div>
+<div class="callout big" style="left:1400px;top:578px"><b>Right · portrait</b></div>`;
+
+const atw=[['term','dotfiles — Ghostty',1],['folder','dotfiles — Dolphin'],['globe','KWin docs — Firefox'],['code','main.qml — nvim'],['hash','#infra — Slack']];
+const atb=[fTerm,fDol,fWeb,fCode,fChat];
+M.alttab=()=>`${wallC(1300,400,.7)}<div class="glass" style="position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px">${atw.map((a,j)=>`<div style="flex:1;padding:8px;border-radius:12px;${a[2]?'background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35':''}"><div style="height:130px;border-radius:8px;overflow:hidden;background:var(--void);box-shadow:0 0 0 1px rgba(0,0,0,.6)"><div style="height:14px;background:var(--crypt)"></div>${mini(atb[j](),180,116,j===3?760:900)}</div><div class="row" style="margin-top:10px;gap:8px;font-size:12px;color:${a[2]?'var(--ivory)':'var(--fog)'}">${tile(a[0],20,0)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a[1]}</span></div></div>`).join('')}</div>
+<div class="callout" style="left:110px;top:320px">Thumbnail Grid layout · 200 px cards · selection is a clot fill with a 2 px arterial inner ring · windows from the current desktop, all monitors</div>`;
+
+M.lockscr=()=>`${wallC(1280,720,.6)}<div style="position:absolute;inset:0;background:rgba(6,5,6,.35)"></div>
+<div style="position:absolute;left:0;right:0;top:128px;display:flex;flex-direction:column;align-items:center">${lkClock(1)}</div>
+<div style="position:absolute;left:50%;top:430px;transform:translateX(-50%);width:320px;text-align:center"><div class="glass" style="height:44px;border-radius:22px;display:flex;align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7)"><span style="flex:1;text-align:left;color:var(--bone);letter-spacing:4px;font-size:15px">••••••••</span><span style="width:32px;height:32px;border-radius:50%;background:var(--blood);display:flex;align-items:center;justify-content:center;color:var(--ivory)">${ic('chev',16)}</span></div><div class="lab" style="margin-top:14px">mendo · fingerprint or password</div></div>
+<div style="position:absolute;left:28px;bottom:24px;display:flex;gap:18px;color:var(--fog);font-size:12px;align-items:center">${ic('kbd',15)} US<span>${ic('wifi',15)}</span></div>
+<div style="position:absolute;right:28px;bottom:20px;display:flex;gap:6px">${['user','moon','power'].map(n=>`<span class="btn g" style="width:34px;padding:0;color:var(--bone)">${ic(n,16)}</span>`).join('')}</div>`;
+
+M.sddm=()=>`${wallC(1280,720,.6)}<div style="position:absolute;inset:0;background:rgba(6,5,6,.45)"></div>
+<div style="position:absolute;left:0;right:0;top:36px;text-align:center;font:500 13px var(--ui);color:var(--fog)">Mon 14 Dec · 22:40</div>
+<div style="position:absolute;left:50%;top:180px;transform:translateX(-50%);width:340px;text-align:center">
+ <div style="width:112px;height:112px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a0c12,#121014 70%);box-shadow:0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;color:var(--bone)">${ic('user',46,'currentColor',1.2)}</div>
+ <div style="font:500 22px var(--ui);color:var(--ivory);margin-top:20px">Mendo</div>
+ <div class="glass" style="margin-top:22px;height:44px;border-radius:22px;display:flex;align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7);border-color:rgba(212,42,53,.6);box-shadow:0 0 0 3px rgba(212,42,53,.18)"><span style="flex:1;text-align:left;color:var(--mute);font-size:13.5px">Password</span><span style="width:32px;height:32px;border-radius:50%;background:var(--blood);display:flex;align-items:center;justify-content:center;color:var(--ivory)">${ic('chev',16)}</span></div>
+ <div class="row" style="justify-content:center;margin-top:18px;gap:28px">${[['user','Other user'],['grid','Plasma (Wayland)']].map(o=>`<span class="row lab" style="gap:6px;font-size:12px">${ic(o[0],14)}${o[1]}${o[0]==='grid'?ic('chevd',12):''}</span>`).join('')}</div></div>
+<div style="position:absolute;right:28px;bottom:22px;display:flex;gap:6px">${['moon','restart','power'].map(n=>`<span class="btn g" style="width:34px;padding:0;color:var(--bone)">${ic(n,16)}</span>`).join('')}</div>
+<div style="position:absolute;left:28px;bottom:26px;color:var(--fog);display:flex;align-items:center;gap:10px;font-size:12px">${ic('mark',16)} fedora · 6.12</div>`;
+
+M.splash=()=>`<div style="position:absolute;inset:0;background:#060506"></div><div class="grain" style="position:absolute;inset:0"></div>
+<div style="position:absolute;left:50%;top:130px;transform:translateX(-50%);text-align:center;color:var(--bone)">${ic('mark',64,'currentColor',1.1)}<div style="width:160px;height:2px;background:#1a171b;border-radius:1px;margin:34px auto 0;overflow:hidden"><b style="display:block;width:62%;height:100%;background:var(--art)"></b></div></div>
+<div class="callout" style="left:40px;top:350px">Abyss, the mark at 64 px, a 160 px hairline that fills arterial. Nothing else. Fades into the desktop in 300 ms.</div>`;
+
+
+M.dolphin=()=>`${wallC(1240,720,.7)}${win('dotfiles — Dolphin',dolphinBody(1160,660),{x:40,y:30,w:1160,h:660})}`;
+
+M.controls=()=>`<div style="position:absolute;inset:0;background:var(--void)"></div>
+<div style="position:absolute;left:40px;top:36px;width:600px">
+ <div class="sec">Buttons · rest, hover, focus, pressed, disabled</div>
+ <div class="row" style="flex-wrap:wrap;gap:10px"><span class="btn p">Apply</span><span class="btn p hv">Apply</span><span class="btn p f">Apply</span><span class="btn p" style="background:#7e0d17">Apply</span><span class="btn p x">Apply</span></div>
+ <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:10px"><span class="btn">Cancel</span><span class="btn" style="background:var(--smoke)">Cancel</span><span class="btn f">Cancel</span><span class="btn g">Skip</span><span class="btn d">${ic('trash',14)} Delete</span></div>
+ <div class="sec" style="margin-top:26px">Inputs · rest, focus, error</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="inp">${ic('search',14)}Search files</div><div class="inp f">ichor<span style="width:1.5px;height:15px;background:var(--art)"></span></div><div><div class="inp e" style="color:var(--bone)">blurEnabld</div><div style="font-size:11.5px;color:var(--alarm);margin-top:5px">Unknown key</div></div><div class="inp" style="justify-content:space-between;color:var(--bone)">Plasma (Wayland) ${ic('chevd',14)}</div></div>
+ <div class="sec" style="margin-top:26px">Toggles, checks, radios</div>
+ <div class="row" style="gap:22px;flex-wrap:wrap"><span class="row"><span class="tg on"></span>On</span><span class="row"><span class="tg"></span>Off</span><span class="row"><span class="chk on">${ic('check',12,'#f2ebe9',2.2)}</span>Checked</span><span class="row"><span class="chk"></span>Empty</span><span class="row"><span class="rad on"></span>Selected</span><span class="row"><span class="rad"></span>Option</span></div>
+ <div class="sec" style="margin-top:26px">Slider, progress, busy</div>
+ <div class="row" style="gap:14px">${ic('vol',16,'var(--fog)')}${sl(64)}<span style="width:36px">64%</span></div>
+ <div style="margin-top:16px">${meter(42,'var(--art)')}</div><div class="lab" style="margin-top:6px">Installing updates · 42%</div>
+ <div class="sec" style="margin-top:26px">Tabs and segmented</div>
+ <div class="row" style="gap:0;border-bottom:1px solid var(--seam)">${['General','Appearance','Shortcuts'].map((t,i)=>`<span style="padding:9px 16px;font-size:12.5px;position:relative;color:${i===1?'var(--ivory)':'var(--fog)'}">${t}${i===1?'<i style="position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--art)"></i>':''}</span>`).join('')}</div>
+ <div style="display:inline-flex;margin-top:14px;background:var(--ash);border-radius:8px;padding:3px;gap:3px">${['Icons','Compact','Details'].map((t,i)=>`<span style="padding:6px 14px;border-radius:6px;font-size:12px;${i===2?'background:var(--smoke);color:var(--ivory)':'color:var(--fog)'}">${t}</span>`).join('')}</div></div>
+<div style="position:absolute;left:700px;top:36px;width:560px">
+ <div class="sec">List · rest, hover, selected, focus</div>
+ <div style="background:var(--crypt);border-radius:10px;padding:6px;position:relative;height:210px">${[['doc','ichor.colors',''],['doc','config.ghostty','hv'],['image','strata-panorama.png','sel'],['term','install.sh','foc'],['doc','README.md','']].map(r=>`<div class="mi" style="height:36px;${r[2]==='hv'?'background:var(--smoke)':r[2]==='sel'?'background:var(--clot);color:var(--ivory)':r[2]==='foc'?'box-shadow:inset 0 0 0 1.5px rgba(212,42,53,.7)':''}">${ic(r[0],15)}<span>${r[1]}</span></div>`).join('')}<div class="sb h"><b style="top:0;height:55%"></b></div></div>
+ <div class="row" style="gap:20px;margin-top:10px"><span class="lab">Scrollbar: 6 px, thumb ivory 18%, 38% on hover, no track, no arrows</span></div>
+ <div class="sec" style="margin-top:22px">Tooltip</div>
+ <div style="position:relative;height:60px"><span class="btn" style="position:absolute;left:0;top:26px">${ic('split',14)}</span><div class="tip" style="left:0;top:-6px">Split view <span style="color:var(--mute);margin-left:8px">F3</span></div></div>
+ <div class="sec" style="margin-top:14px">Dialog</div>
+ <div class="glass" style="background:rgba(18,16,20,.96);padding:20px;border-radius:14px;width:440px"><div class="row" style="align-items:flex-start;gap:14px"><span style="width:36px;height:36px;border-radius:50%;background:rgba(255,69,69,.12);display:flex;align-items:center;justify-content:center;color:var(--alarm);flex:none">${ic('trash',18)}</span><div><div style="font:600 14px var(--ui);color:var(--ivory)">Delete 3 files permanently?</div><div style="font-size:12.5px;color:var(--bone);margin-top:4px">They will not go to the Trash. This cannot be undone.</div><div class="row" style="margin-top:12px"><span class="chk"></span><span style="font-size:12px;color:var(--fog)">Do not ask again</span></div></div></div><div class="row" style="justify-content:flex-end;margin-top:18px;gap:8px"><span class="btn f">Cancel</span><span class="btn" style="background:var(--alarm);border-color:var(--alarm);color:#1a0306">Delete</span></div></div>
+ <div class="lab" style="margin-top:10px">Dangerous confirm is the one alarm-red fill in the system. Focus starts on Cancel.</div></div>`;
+
+M.monitors=()=>`
+<div style="position:absolute;left:30px;top:140px;width:540px;height:304px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(0,0,1920,1080)}<div style="position:absolute;left:0;right:0;top:0;height:30px;transform:scale(.62);transform-origin:top left;width:161%"><div class="bar" style="opacity:.35"><div class="l"><span class="pg"><i class="a"></i><i class="o"></i><i></i><i></i></span></div><div class="c"><span>Mon 14 Dec</span>22:40</div><div class="r"></div></div></div></div>
+<div style="position:absolute;left:610px;top:80px;width:760px;height:428px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(1920,0,1920,1080)}<div style="position:absolute;left:0;right:0;top:0;height:30px;transform:scale(.62);transform-origin:top left;width:161%">${bar({style:'opacity:1'})}</div></div>
+<div style="position:absolute;left:1410px;top:20px;width:304px;height:540px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e">${wall(3840,0,1080,1920)}</div>
+<div class="callout big" style="left:30px;top:466px"><b>Left</b> · hidden bar, pager and clock only (shown faint)</div>
+<div class="callout big" style="left:610px;top:530px"><b>Primary</b> · full bar with tray, vitals, notifications</div>
+<div class="callout big" style="left:1410px;top:576px"><b>Right</b> · portrait, bar hidden until its own edge</div>`;
+
+/* ---------- render palette sections ---------- */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const sw=(n,k,role)=>{const h=P[k];const fg=lum(h)>.2?'#0b0a0c':'#f2ebe9';return `<div class="sw"><div class="chip" style="background:${h};color:${fg}">${h}</div><div class="meta"><b>${n}</b><span>${k==='void'?'base':cr(h,P.void).toFixed(2)+':1 on void'}</span><em>${role}</em></div></div>`;};
+const N=[['Abyss','abyss','Wallpaper floor, lock, login, Herdr canvas'],['Void','void','Window, terminal and sheet background'],['Crypt','crypt','Title bars, sidebars, headers, tab bars'],['Ash','ash','Inputs, cards, hover in terminals'],['Smoke','smoke','Hover on neutral things, Herdr selected row'],['Seam','seam','1 px hairlines, borders, empty bar track'],['Mute','mute','Disabled, hints, timestamps; not for text people must read'],['Fog','fog','Secondary text, idle icons, inactive tabs'],['Bone','bone','Body text and icons'],['Ivory','ivory','Titles, selected text']];
+const R=[['Clot','clot','Selection and current-place fills'],['Oxblood','ox','Bar fills, folder tiles, pressed'],['Blood','blood','The one primary action, KDE accent, close hover'],['Arterial','art','Live: cursor, spinner, focus rings, working agents'],['Alarm','alarm','Needs you now: blocked agent, 90% and up, unread'],['Deletion','del','Removed lines, files, counts; ANSI 1. Outside the ladder; fog in the status line on purpose']];
+const S=[['Plum','plum','Place on disk, keywords, merged'],['Dusk','dusk','Branch, PR, information. ANSI 4 is #6f7fa8'],['Lichen','lichen','Ahead, lines added, success, strings'],['Ember','ember','Behind: work you do not have yet'],['Copper','copper','Load 50–85%, auto mode, Claude Code warnings'],['Amber','amber','Numbers, constants, renames'],['Teal','teal','Types, properties, plan mode'],['Label','label','Separators and labels; ANSI 8, comments']];
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+put('rampN',N.map(r=>sw(...r)).join(''));
+put('rampR',R.map(r=>sw(...r)).join(''));
+put('rampS',S.map(r=>sw(...r)).join(''));
+put('share',[['abyss',30],['void',34],['crypt',18],['ash',6],['seam',4],['bone',5],['ivory',1],['clot',1],['blood',.6],['art',.3],['alarm',.1]].map(s=>`<div style="flex:${s[1]};background:${P[s[0]]}" title="${s[0]}"></div>`).join(''));
+const pairs=[['Fog on ash','fog','ash','Hints inside inputs'],['Ivory on blood','ivory','blood','Primary button labels'],['Ivory on clot','ivory','clot','Selected rows']];
+put('ctab',`<thead><tr><th>Pair</th><th>Ratio</th><th>Result</th><th>Allowed use</th></tr></thead><tbody>${pairs.map(p=>{const r=cr(P[p[1]],P[p[2]]);const nt=p[1]==='art';const res=r>=7?['pass','AAA']:r>=4.5?['pass','AA']:r>=3?[nt?'pass':'warn',nt?'UI 3:1':'Large text only']:['fail','Not for text'];return `<tr><td><span class="dot" style="background:${P[p[1]]}"></span>${p[0]}</td><td>${r.toFixed(2)}:1</td><td class="${res[0]}">${res[1]}</td><td>${p[3]}</td></tr>`;}).join('')}</tbody>`);
+const A=[['0 black','#121014'],['1 red','#d23f48'],['2 green','#7f9a6a'],['3 yellow','#c9a46b'],['4 blue','#6f7fa8'],['5 magenta','#b46b9e'],['6 cyan','#6f9a99'],['7 white','#c9bfbf'],['8 br black','#6e6469'],['9 br red','#ff5c63'],['10 br green','#9fb889'],['11 br yellow','#e0c08d'],['12 br blue','#929fc6'],['13 br magenta','#d08cbc'],['14 br cyan','#8fbab8'],['15 br white','#f2ebe9']];
+put('ansi',A.map(a=>{const fg=lum(a[1])>.25?'#0b0a0c':'#f2ebe9';return `<div style="background:${a[1]};color:${fg};${a[1]==='#121014'?'box-shadow:inset 0 0 0 1px #2e292f':''}"><span>${a[0]}</span><span>${a[1]}<br>${a[1]==='#121014'?'bg tone':cr(a[1],'#0b0a0c').toFixed(1)+':1'}</span></div>`;}).join(''));
+put('spacing',[4,8,12,16,24,32,48].map(v=>`<div><div style="width:${v}px;height:${v}px"></div><span>${v}</span></div>`).join(''));
+put('glassdemo',`${wallC(800,220,1)}${[['5%','Bar · 55% tint','rgba(11,10,12,.55)'],['36%','Popup · 80%','rgba(18,16,20,.80)'],['67%','Menu · 90%','rgba(18,16,20,.90)']].map(g=>`<div class="gl" style="left:${g[0]};background:${g[2]}">${g[1]}</div>`).join('')}`);
+const SET=['mark','pulse','search','grid','wifi','net','vol','mute','mic','head','bt','batt','bolt','power','bell','belloff','cal','clock','sun','moon','display','kbd','lock','user','logout','restart','sliders','folder','home','doc','image','music','term','code','cpu','ram','gpu','temp','disk','down','up','dn','check','close','min','max','chev','plus','trash','copy','scissors','ext','info','alert','shield','play','pause','skip','star','palette'];
+put('iconset',SET.map(n=>`<div>${ic(n,24)}<span>${n}</span></div>`).join(''));
+put('anatomy',`<svg width="170" height="170" viewBox="0 0 24 24" style="background:repeating-linear-gradient(0deg,transparent 0 .95px,rgba(242,235,233,.06) .95px 1px),repeating-linear-gradient(90deg,transparent 0 .95px,rgba(242,235,233,.06) .95px 1px);border-radius:10px"><rect x="2" y="2" width="20" height="20" fill="none" stroke="rgba(212,42,53,.35)" stroke-width=".08" stroke-dasharray=".4 .3"/><g fill="none" stroke="#d9cfcf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I.bell}</g></svg><div class="small" style="margin-top:10px">bell · 24 grid · 2 px safe area</div>`);
+const AP=[['term','Ghostty'],['folder','Dolphin'],['globe','Firefox'],['code','VS Code'],['hash','Slack'],['chat','Discord'],['waves','Spotify'],['pad','Steam'],['gem','Obsidian'],['pen','Kate'],['pulse','System Monitor'],['sliders','Settings'],['crop','Spectacle'],['image','Gwenview'],['doc','Okular']];
+put('apptiles',AP.map(a=>`<div>${a[0]==='folder'?`<div style="display:flex;justify-content:center">${ftile(56)}</div>`:`<div style="display:flex;justify-content:center">${tile(a[0],56)}</div>`}<div style="margin-top:8px">${a[1]}</div></div>`).join(''));
+
+/* ---------- render mockups ---------- */
+for(const el of document.querySelectorAll('[data-m]')){try{el.innerHTML=M[el.dataset.m]();}catch(e){el.innerHTML='<p style="padding:20px;color:#ff4545">Mockup failed to draw: '+String(e.message).replace(/[<>&]/g,'')+'</p>';}}
+
+/* ---------- scale stages ---------- */
+const fits=[...document.querySelectorAll('.fit')];
+const fitAll=()=>{for(const f of fits){const w=+f.dataset.w,h=+f.dataset.h,s=f.clientWidth/w;const st=f.firstElementChild;f.classList.add('on');st.style.transform=`scale(${s})`;f.style.height=(h*s)+'px';}};
+const ro=new ResizeObserver(fitAll);fits.forEach(f=>ro.observe(f));fitAll();
+}
+</script>
+<script>
+/* Ichor chart bridge: added by chart/build.py. Talks to the tab shell when this page runs inside it. */
+{
+ document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  const h=a.getAttribute('href')||'';
+  if(/^https?:\/\//i.test(h)&&!a.target){a.target='_blank';a.rel='noopener'}
+ },true);
+ if(window.parent!==window){
+  const post=()=>parent.postMessage({ichor:'hash',hash:decodeURIComponent(location.hash.slice(1))},'*');
+  addEventListener('hashchange',post);
+  if(location.hash)post();
+  addEventListener('message',e=>{
+   if(e.source!==parent)return;const d=e.data||{};
+   if(d.ichor==='go'&&typeof d.id==='string'){const el=document.getElementById(d.id);if(el){el.scrollIntoView();history.replaceState(null,'','#'+encodeURIComponent(d.id))}}
+   else if(d.ichor==='top'){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  });
+  addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(e.key)){e.preventDefault();parent.postMessage({ichor:'key',key:e.key},'*')}});
+ }
+}
+
+/* Scroll spy: light up the section you are reading in the section bar, and keep that link in view */
+{
+ const nav=document.querySelector('nav.scroll');
+ if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,el:document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))})).filter(x=>x.el);
+  if(links.length){
+   const st=document.createElement('style');
+   st.textContent='nav.scroll a.spy-on{color:var(--ivory,#f2ebe9);background:var(--ash,#1a171b);box-shadow:inset 0 -2px 0 #d42a35}'
+    +'@media (prefers-reduced-motion:no-preference){nav.scroll a{transition:background .2s,color .2s,box-shadow .2s}}';
+   document.head.appendChild(st);
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   let cur=null,queued=false;
+   const pick=()=>{
+    queued=false;
+    const navH=getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0;
+    const line=navH+innerHeight*0.3;
+    let best=links[0];
+    for(const x of links){if(x.el.getBoundingClientRect().top<=line)best=x;else break}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=links[links.length-1];
+    if(best===cur)return;
+    if(cur){cur.a.classList.remove('spy-on');cur.a.removeAttribute('aria-current')}
+    cur=best;cur.a.classList.add('spy-on');cur.a.setAttribute('aria-current','true');
+    const left=cur.a.offsetLeft-(nav.clientWidth-cur.a.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:reduce?'auto':'smooth'});
+   };
+   const req=()=>{if(!queued){queued=true;requestAnimationFrame(pick)}};
+   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
+   pick();
+  }
+ }
+}
+</script>
+</body>
+</html>

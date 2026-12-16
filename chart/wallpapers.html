@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>@font-face{font-family:"Geist";src:url(fonts/Geist-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:"Geist";src:url(fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}</style><style>html{scrollbar-color:#2e292f #060506}::-webkit-scrollbar{width:10px;height:10px;background:#060506}::-webkit-scrollbar-thumb{background:#2e292f;border-radius:5px;border:2px solid #060506}::-webkit-scrollbar-thumb:hover{background:#5c5459}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ichor wallpapers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#060506;--void:#0b0a0c;--crypt:#121014;--ash:#1a171b;--smoke:#252126;--seam:#2e292f;--mute:#5c5459;--fog:#8f8589;--bone:#d9cfcf;--ivory:#f2ebe9;--clot:#3d0c12;--ox:#6e0f17;--blood:#a3121f;--art:#d42a35;--ui:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--abyss);color:var(--bone);font:400 15px/1.55 var(--ui)}
+a{color:var(--bone)}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 28px 80px}
+.eyebrow{font:500 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}
+h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}
+.lede{max-width:720px;color:var(--fog);margin:0}
+.rule{height:1px;margin:28px 0;background:var(--seam)}
+.hero{position:relative;border-radius:14px;overflow:hidden;background:var(--void);aspect-ratio:16/9;box-shadow:0 0 0 1px var(--seam),0 30px 80px rgba(0,0,0,.6)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.ov{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+.ov.off{opacity:0}
+.win{position:absolute;left:9%;top:18%;width:40%;height:56%;border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(46,41,47,.9),0 24px 60px rgba(0,0,0,.65);overflow:hidden}
+.win .tb{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--crypt)}
+.win .tb i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--fog)}
+.win .tb span{margin-left:auto;margin-right:auto;font:500 11px var(--ui);color:var(--bone)}
+.win pre{margin:0;padding:12px 14px;font:400 clamp(8px,1vw,12px)/1.55 var(--mono);color:var(--bone)}
+.win pre .p{color:var(--art)}.win pre .m{color:var(--mute)}
+.cap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:18px 2px 0}
+.cap h2{font:300 26px var(--ui);color:var(--ivory);margin:0}
+.cap p{margin:0;color:var(--fog);flex:1;min-width:260px}
+.tools{display:flex;gap:10px;margin-left:auto}
+.btn{font:500 12px var(--ui);letter-spacing:.04em;color:var(--bone);background:var(--crypt);border:1px solid var(--seam);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--mute)}
+.btn.on{border-color:var(--art);color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+
+.ghead{grid-column:1/-1;margin:26px 0 -6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);font-weight:500}
+.ghead:first-child{margin-top:0}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--void);border:1px solid var(--ash);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--seam);transform:translateY(-2px)}
+.card.sel{border-color:var(--art);box-shadow:0 0 0 1px var(--art)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .t{padding:14px 16px 16px}
+.card .n{display:flex;align-items:center;gap:10px;font:500 15px var(--ui);color:var(--ivory)}
+.card .n em{font:400 11px var(--mono);font-style:normal;color:var(--mute);margin-left:auto}
+.card .d{color:var(--fog);font-size:13.5px;margin-top:4px}
+.tag{display:inline-block;font:500 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--fog);border:1px solid var(--seam);border-radius:20px;padding:2px 8px}
+h3{font:500 12px var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--fog);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ash);vertical-align:top}
+th{font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--ivory);white-space:nowrap}
+td{color:var(--fog)}
+code{font:400 13px var(--mono);color:var(--bone);background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}
+.foot{margin-top:50px;color:var(--mute);font-size:13px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">Ichor · Fedora KDE</div>
+<h1>Wallpapers</h1>
+<p class="lede">Nineteen at 3840×2160: six Ichor originals, the rose in two versions and eleven pieces of mathematics. Greys carry the shapes, the void holds the background, and red marks only the one place the eye should land. Each is dark enough for a floating window to read cleanly on top.</p>
+<div class="rule"></div>
+
+<div class="hero" id="hero">
+  <img id="heroImg" src="walls/prev/strata.jpg" alt="">
+  <div class="ov" id="ov">
+    <div class="win"><div class="tb"><span>~ · Ghostty</span><i></i><i></i><i></i></div>
+<pre><span class="p">❯</span> fastfetch --logo none
+<span class="m">os</span>      Fedora Linux 45 (KDE Plasma)
+<span class="m">wm</span>      KWin (Wayland)
+<span class="m">theme</span>   Ichor · Darkly · Klassy
+<span class="m">font</span>    Geist / Monaspace Neon
+<span class="m">shell</span>   zsh
+<span class="p">❯</span> <span style="background:var(--bone);color:var(--abyss)"> </span></pre></div>
+  </div>
+</div>
+<div class="cap"><h2 id="hName">Strata</h2><p id="hDesc"></p>
+  <div class="tools"><button class="btn on" id="tWin">Window on top</button><button class="btn" id="dl" hidden>Save 4K file</button><a class="btn" id="open4k" href="walls/full/ichor-strata-3840x2160.jpg" target="_blank" rel="noopener">Open 4K</a></div></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="rule"></div>
+<h3>Using them in Plasma</h3>
+<table>
+<tr><td>Desktop</td><td>System Settings › Wallpaper › Add, then pick the 4K file; one per monitor if you like. Strata is the one the Desktop tab cuts across three monitors.</td></tr>
+<tr><td>Lock screen</td><td>System Settings › Screen Locking › Appearance › Configure.</td></tr>
+<tr><td>Login</td><td>The Ichor SDDM theme takes a <code>background=</code> path in its theme.conf.</td></tr>
+<tr><td>Fill mode</td><td>Scaled and cropped. On 21:9 the top and bottom crop, which suits nearly all of them.</td></tr>
+</table>
+<p class="foot">Made for this chart; yours to use anywhere.</p>
+</div>
+<script>
+const W=[
+ ['vein','Vein','One arterial line crosses the dark with a single bright bead. The calmest of the set.','every monitor','Ichor'],
+ ['eclipse','Eclipse','A black disc with an arterial rim, right of centre. One strong focal point.','lock screen','Ichor'],
+ ['bloom','Bloom','Oxblood smoke rising from the bottom left, away from where windows float.','one screen','Ichor'],
+ ['strata','Strata','Topographic contours in seam grey and oxblood with one arterial line. Used across the Desktop tab.','your pick','Ichor'],
+ ['monolith','Monolith','A vertical slit of arterial light and its reflection on the floor. Centred, like a doorway.','login','Ichor'],
+ ['cells','Cells','Grey cells with a few arterial gliders, quiet on the left half for windows.','ultrawide','Ichor'],
+ ['rose','Rose','Your graded rose, upscaled four times, right of centre: the heart kept red, dew and outer petals in bone and grey.','right monitor','Rose'],
+ ['rose-left','Rose, left','The same rose mirrored, so a pair of monitors faces the middle.','left monitor','Rose'],
+ ['math-mandelbrot','Mandelbrot','A deep zoom into Seahorse Valley: grey lace around a miniature of the whole set, lit arterial.','','Mathematics'],
+ ['math-julia','Julia set','The Julia set for c = −0.8 + 0.156i. Spiral filaments, every edge a copy of the whole.','','Mathematics'],
+ ['math-attractor','Clifford attractor','Hundreds of millions of steps of one 2D map, folding into grey veils with an arterial core.','','Mathematics'],
+ ['math-apollonian','Apollonian gasket','Circles packed into the gaps between circles, the largest lit arterial.','','Mathematics'],
+ ['math-phyllotaxis','Golden angle','3,200 seeds placed 137.5° apart on a dome, the way a sunflower grows its spirals.','','Mathematics'],
+ ['math-hopf','Hopf fibration','The 3-sphere split into linked circles, projected into nested tori.','','Mathematics'],
+ ['math-calabi-yau','Calabi–Yau','A 2D slice of the quintic Calabi–Yau manifold, its patches in grey, arterial only at the central folds.','','Mathematics'],
+ ['math-klein','Klein bottle','A one-sided surface drawn as glass wire passing through itself.','','Mathematics'],
+ ['math-euler','Euler’s identity','e^iπ + 1 = 0 beside the half turn around the unit circle that makes it true.','lock or spare','Mathematics'],
+ ['math-category','Adjunction','F ⊣ G beside a pullback square and the one arrow u that makes it commute.','lock or spare','Mathematics'],
+ ['math-surreal','Surreal numbers','Conway’s tree: every number born on its day as {L | R}, out to ω and ε.','lock or spare','Mathematics']];
+const g=document.getElementById('grid');let cur='strata';
+function show(k){const w=W.find(x=>x[0]==k);cur=k;const im=document.getElementById('heroImg');im.style.opacity=0;setTimeout(()=>{im.src='walls/prev/'+k+'.jpg';im.onload=()=>im.style.opacity=1},150);
+document.getElementById('hName').textContent=w[1];document.getElementById('hDesc').textContent=w[2];document.getElementById('open4k').href='walls/full/ichor-'+k+'-3840x2160.jpg';
+document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k==k));}
+let lastG='';
+W.forEach(([k,n,d,t,gr])=>{if(gr!=lastG){lastG=gr;const h=document.createElement('h3');h.className='ghead';h.textContent=gr+' · '+W.filter(x=>x[4]==gr).length;g.appendChild(h)}
+const c=document.createElement('div');c.className='card';c.dataset.k=k;
+c.innerHTML=`<img src="walls/prev/${k}.jpg" alt="${n}" loading="lazy"><div class="t"><div class="n">${n}${t?` <span class="tag">${t}</span>`:''}<em>3840×2160</em></div><div class="d">${d}</div></div>`;
+c.onclick=()=>{show(k);document.getElementById('hero').scrollIntoView({behavior:'smooth',block:'center'})};g.appendChild(c)});
+document.getElementById('tWin').onclick=e=>{const o=document.getElementById('ov');o.classList.toggle('off');e.target.classList.toggle('on')};
+show('strata');
+let DL=null;const dlb=document.getElementById('dl');
+(async()=>{try{DL=await claude.use('downloads')}catch(e){DL=null}if(DL)dlb.hidden=false})();
+dlb.onclick=async()=>{if(!DL)return;const k=cur,f='ichor-'+k+'-3840x2160.jpg';const t=dlb.textContent;dlb.textContent='Preparing…';
+try{const b=await (await fetch('walls/full/'+f)).blob();await DL.save({filename:f,data:b});dlb.textContent='Saved'}
+catch(e){const c=e&&e.code;dlb.textContent=c=='declined'?'Not saved':c=='rate_limited'?'Try again in a moment':(c=='unavailable'||c=='host_unavailable')?'Use Open 4K instead':'Could not save';if(c=='unavailable'||c=='host_unavailable'||c=='not_granted')dlb.hidden=true}
+setTimeout(()=>dlb.textContent=t,2600)};
+</script><script>
+/* Ichor chart bridge: added by chart/build.py. Talks to the tab shell when this page runs inside it. */
+{
+ document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  const h=a.getAttribute('href')||'';
+  if(/^https?:\/\//i.test(h)&&!a.target){a.target='_blank';a.rel='noopener'}
+ },true);
+ if(window.parent!==window){
+  const post=()=>parent.postMessage({ichor:'hash',hash:decodeURIComponent(location.hash.slice(1))},'*');
+  addEventListener('hashchange',post);
+  if(location.hash)post();
+  addEventListener('message',e=>{
+   if(e.source!==parent)return;const d=e.data||{};
+   if(d.ichor==='go'&&typeof d.id==='string'){const el=document.getElementById(d.id);if(el){el.scrollIntoView();history.replaceState(null,'','#'+encodeURIComponent(d.id))}}
+   else if(d.ichor==='top'){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  });
+  addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(e.key)){e.preventDefault();parent.postMessage({ichor:'key',key:e.key},'*')}});
+ }
+}
+
+/* Scroll spy: light up the section you are reading in the section bar, and keep that link in view */
+{
+ const nav=document.querySelector('nav.scroll');
+ if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,el:document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))})).filter(x=>x.el);
+  if(links.length){
+   const st=document.createElement('style');
+   st.textContent='nav.scroll a.spy-on{color:var(--ivory,#f2ebe9);background:var(--ash,#1a171b);box-shadow:inset 0 -2px 0 #d42a35}'
+    +'@media (prefers-reduced-motion:no-preference){nav.scroll a{transition:background .2s,color .2s,box-shadow .2s}}';
+   document.head.appendChild(st);
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   let cur=null,queued=false;
+   const pick=()=>{
+    queued=false;
+    const navH=getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0;
+    const line=navH+innerHeight*0.3;
+    let best=links[0];
+    for(const x of links){if(x.el.getBoundingClientRect().top<=line)best=x;else break}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=links[links.length-1];
+    if(best===cur)return;
+    if(cur){cur.a.classList.remove('spy-on');cur.a.removeAttribute('aria-current')}
+    cur=best;cur.a.classList.add('spy-on');cur.a.setAttribute('aria-current','true');
+    const left=cur.a.offsetLeft-(nav.clientWidth-cur.a.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:reduce?'auto':'smooth'});
+   };
+   const req=()=>{if(!queued){queued=true;requestAnimationFrame(pick)}};
+   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
+   pick();
+  }
+ }
+}
+</script>
+</body></html>

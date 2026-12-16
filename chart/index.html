@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ichor design chart</title>
+<meta name="description" content="Design chart for Ichor, a blood-red void rice for KDE Plasma 6.8 on Fedora 45: desktop, terminal, apps and wallpapers, one tab each.">
+<meta name="theme-color" content="#0b0a0c">
+<style>
+@font-face{font-family:"Geist";src:url(fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Monaspace Neon";src:url(fonts/monaspace-neon-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;
+--abyss:#060506;--void:#0b0a0c;--crypt:#121014;--ash:#1a171b;--smoke:#252126;--seam:#2e292f;--mute:#5c5459;--fog:#8f8589;--bone:#d9cfcf;--ivory:#f2ebe9;
+--clot:#3d0c12;--ox:#6e0f17;--blood:#a3121f;--art:#d42a35;
+--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--term:"Monaspace Neon",ui-monospace,monospace;
+--h:52px;--top:calc(var(--h) + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--abyss);overflow:hidden}
+body{color:var(--bone);font:14px/1.4 var(--ui);-webkit-font-smoothing:antialiased}
+.ic{display:block;flex:none}
+
+/* fixed tab bar */
+.top{position:fixed;z-index:10;left:0;right:0;top:0;height:var(--top);padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));
+ display:flex;align-items:stretch;background:var(--void);border-bottom:1px solid var(--ash)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ivory);font-weight:500;font-size:14px;letter-spacing:-.01em;padding-right:22px;margin-right:10px;position:relative}
+.brand::after{content:"";position:absolute;right:0;top:50%;height:18px;margin-top:-9px;width:1px;background:var(--seam)}
+.brand .ic{color:var(--fog)}
+.brand span{color:var(--fog);font-weight:400}
+[role=tablist]{display:flex;align-items:stretch;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+[role=tablist]::-webkit-scrollbar{display:none}
+[role=tab]{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;cursor:pointer;flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:0 14px;
+ font:500 13.5px var(--ui);letter-spacing:-.005em;color:var(--fog);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+[role=tab] .ic{color:var(--mute)}
+[role=tab]::before{content:"";position:absolute;inset:9px 2px;border-radius:7px;background:transparent}
+[role=tab]>*{position:relative}
+[role=tab]:hover{color:var(--bone)}
+[role=tab]:hover::before{background:rgba(242,235,233,.045)}
+[role=tab]:hover .ic{color:var(--fog)}
+[role=tab][aria-selected=true]{color:var(--ivory)}
+[role=tab][aria-selected=true] .ic{color:var(--bone)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--art)}
+[role=tab].loading::after{animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{opacity:.35}}
+[role=tab]:focus{outline:none}
+[role=tab]:focus-visible::before{box-shadow:0 0 0 2px var(--void),0 0 0 3.5px var(--art)}
+.meta{display:flex;align-items:center;gap:14px;flex:none;padding-left:18px}
+.ver{font:400 11.5px var(--term);color:var(--mute);white-space:nowrap;letter-spacing:0}
+.ver b{font-weight:400;color:var(--fog);border:1px solid var(--seam);border-radius:4px;padding:1px 6px;margin-right:8px}
+.alone{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;color:var(--mute);text-decoration:none}
+.alone:hover{color:var(--bone);background:rgba(242,235,233,.045)}
+.alone:focus-visible{outline:none;box-shadow:0 0 0 1.5px var(--art)}
+
+/* panes: one iframe per tab, each scrolls on its own and keeps its place */
+main{position:fixed;left:0;right:0;bottom:0;top:var(--top)}
+.pane{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.pane.on{visibility:visible;pointer-events:auto}
+.pane iframe{display:block;width:100%;height:100%;border:0;background:var(--abyss);color-scheme:dark}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:13px;pointer-events:none;transition:opacity .2s}
+.ld i{width:6px;height:6px;border-radius:50%;background:var(--art);animation:beat 1s ease-in-out infinite}
+.pane.ready .ld{opacity:0}
+.pane:not(.ready) iframe{opacity:0}
+.pane iframe{transition:opacity .18s}
+noscript p{position:fixed;top:var(--top);left:0;right:0;padding:24px;color:var(--fog)}
+noscript a{color:var(--ivory)}
+
+@media (max-width:900px){.ver b{display:none}}
+@media (max-width:760px){
+ :root{--h:48px}
+ .top{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+ .brand span,.ver{display:none}
+ .brand{padding-right:14px;margin-right:4px}
+ .meta{padding-left:6px}
+}
+@media (max-width:560px){
+ .brand b{display:none}
+ .brand{padding-right:10px}
+ [role=tablist]{gap:0}
+ [role=tab]{flex:1 0 auto;justify-content:center;padding:0 10px;font-size:13px}
+ [role=tab] .ic{display:none}
+ [role=tab][aria-selected=true]::after{left:8px;right:8px}
+ .alone{display:none}
+}
+@media (prefers-reduced-motion:reduce){[role=tab].loading::after,.ld i{animation:none}.pane iframe{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#desktop" aria-label="Ichor design chart, Desktop tab"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z"/><circle cx="12" cy="14.6" r="1.9" fill="#d42a35" stroke="none"/></svg><b>Ichor</b><span>design chart</span></a>
+ <nav role="tablist" aria-label="Chart" id="tabs"></nav>
+ <div class="meta">
+  <span class="ver" title="Built December 15, 2026"><b>v5</b><time datetime="2026-12-15">Dec 15, 2026</time></span>
+  <a class="alone" id="alone" href="desktop.html" target="_blank" rel="noopener" title="Open this tab on its own" aria-label="Open this tab on its own page"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6M19.5 4.5l-8 8M17 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/></svg></a>
+ </div>
+</header>
+<main id="panes"></main>
+<noscript><p>This chart needs JavaScript for its tabs. Open the pages directly: <a href="desktop.html">Desktop</a>, <a href="terminal.html">Terminal</a>, <a href="apps.html">Apps</a>, <a href="wallpapers.html">Wallpapers</a>.</p></noscript>
+<script>
+{
+const ICON={
+ display:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+ term:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15.5h4"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+ image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>'};
+const ic=n=>`<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const TABS=[
+ {id:'desktop',label:'Desktop',src:'desktop.html',icon:'display'},
+ {id:'terminal',label:'Terminal',src:'terminal.html',icon:'term'},
+ {id:'apps',label:'Apps',src:'apps.html',icon:'grid'},
+ {id:'wallpapers',label:'Wallpapers',src:'wallpapers.html',icon:'image'}];
+const bar=document.getElementById('tabs'),main=document.getElementById('panes'),alone=document.getElementById('alone');
+const T={};let cur=null;
+TABS.forEach((t,i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.role='tab';b.setAttribute('role','tab');b.id='tab-'+t.id;b.setAttribute('aria-controls','pane-'+t.id);
+ b.setAttribute('aria-selected','false');b.tabIndex=-1;b.title=t.label+' (Alt+'+(i+1)+')';
+ b.innerHTML=ic(t.icon)+'<span>'+t.label+'</span>';
+ b.addEventListener('click',()=>{if(cur===t.id)top(t.id);else show(t.id)});
+ bar.appendChild(b);
+ const p=document.createElement('section');
+ p.className='pane';p.id='pane-'+t.id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+t.id);
+ p.innerHTML='<div class="ld"><i></i>Loading '+t.label.toLowerCase()+'</div>';
+ main.appendChild(p);
+ T[t.id]={...t,btn:b,pane:p,frame:null,ready:false,hash:'',queued:null};
+});
+function parse(h){h=(h||'').replace(/^#/,'');const k=h.indexOf('/');const id=(k<0?h:h.slice(0,k)).toLowerCase();return{id:T[id]?id:null,section:k<0?'':decodeURIComponent(h.slice(k+1))}}
+function setURL(){const t=T[cur];const h='#'+cur+(t.hash?'/'+encodeURIComponent(t.hash):'');if(location.hash!==h)history.replaceState(null,'',h);alone.href=t.src+(t.hash?'#'+encodeURIComponent(t.hash):'')}
+function load(t,section){
+ const f=document.createElement('iframe');
+ f.title=t.label+' chart';f.name='ichor-'+t.id;
+ f.src=t.src+(section?'#'+encodeURIComponent(section):'');
+ t.hash=section||'';t.btn.classList.add('loading');
+ f.addEventListener('load',()=>{t.ready=true;t.pane.classList.add('ready');t.btn.classList.remove('loading');if(t.queued){go(t,t.queued);t.queued=null}},{once:true});
+ t.pane.appendChild(f);t.frame=f;
+}
+function go(t,section){t.hash=section;if(!t.ready){t.queued=section;return}t.frame.contentWindow.postMessage({ichor:'go',id:section},'*')}
+function show(id,section){
+ const t=T[id];if(!t)return;
+ if(!t.frame)load(t,section);else if(section)go(t,section);
+ if(cur!==id){
+  if(cur){const o=T[cur];o.btn.setAttribute('aria-selected','false');o.btn.tabIndex=-1;o.pane.classList.remove('on');o.pane.inert=true}
+  cur=id;t.btn.setAttribute('aria-selected','true');t.btn.tabIndex=0;t.pane.classList.add('on');t.pane.inert=false;
+  t.btn.scrollIntoView({block:'nearest',inline:'nearest'});
+  document.title=t.label+' · Ichor design chart';
+ }
+ if(section)t.hash=section;setURL();
+}
+function top(id){const t=T[id];if(t&&t.ready)t.frame.contentWindow.postMessage({ichor:'top'},'*')}
+TABS.forEach(t=>{T[t.id].pane.inert=true});
+bar.addEventListener('keydown',e=>{
+ const ids=TABS.map(t=>t.id);let i=ids.indexOf(cur);
+ if(e.key==='ArrowRight')i=(i+1)%ids.length;else if(e.key==='ArrowLeft')i=(i+ids.length-1)%ids.length;
+ else if(e.key==='Home')i=0;else if(e.key==='End')i=ids.length-1;else return;
+ e.preventDefault();show(ids[i]);T[ids[i]].btn.focus();
+});
+function byKey(k){const t=TABS[+k-1];if(t)show(t.id)}
+addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(e.key)){e.preventDefault();byKey(e.key)}});
+addEventListener('message',e=>{
+ const d=e.data;if(!d||typeof d!=='object')return;
+ const t=Object.values(T).find(x=>x.frame&&x.frame.contentWindow===e.source);if(!t)return;
+ if(d.ichor==='hash'&&typeof d.hash==='string'){t.hash=d.hash;if(t.id===cur)setURL()}
+ else if(d.ichor==='key'&&/^[1-4]$/.test(d.key)){byKey(d.key);T[cur].btn.focus()}
+});
+addEventListener('hashchange',()=>{const r=parse(location.hash);if(r.id)show(r.id,r.section)});
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();show('desktop')});
+const r=parse(location.hash);show(r.id||'desktop',r.section);
+}
+</script>
+</body>
+</html>
