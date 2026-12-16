@@ -15,6 +15,7 @@ GROUP_PATTERNS = ("^exec://", "^file://", "^krunner_systemsettings_")
 GROUPS = ("applications", "files", "settings")
 HINTS = ("01", "02", "03", "04")
 POWER = ("01", "02", "03", "04")
+POWER_ACTIONS = ("lock-screen", "suspend", "reboot", "shutdown")
 
 PINNED_DESKTOP_IDS = {
     "Firefox": ["org.mozilla.firefox.desktop"],
@@ -86,6 +87,7 @@ KICKOFF = {
     "labelColor": "launcher.kickoff.pinned.label.colour.idle.bone",
     "labelSelectedColor": "launcher.kickoff.pinned.label.colour.selected.ivory",
     "recentTitle": "launcher.kickoff.recent.title",
+    "recentSeparator": "launcher.kickoff.recent.separator",
     "recentCount": "launcher.kickoff.recent.count",
     "recentRowHeight": "launcher.kickoff.recent.row.height",
     "recentIconSize": "launcher.kickoff.recent.icon.size",
@@ -191,6 +193,7 @@ def kickoff_values():
     angle, avatar_top, avatar_bottom = gradient(s["launcher.kickoff.user.avatar.background"])
     hot_y, hot_x = px(b["bar.hot.inset"])
     by_id = {candidate: slot["glyph"] for slot in pinned() for candidate in slot["candidates"]}
+    power_icons = [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER]
     return {
         **named(KICKOFF),
         **row_values(),
@@ -204,7 +207,10 @@ def kickoff_values():
         "avatarAngle": angle,
         "avatarTop": avatar_top,
         "avatarBottom": avatar_bottom,
-        "powerIcons": [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER],
+        "avatarCanvas": s["launcher.kickoff.user.avatar.size"] + 2 * s["launcher.kickoff.user.avatar.ring.width"],
+        "powerIcons": power_icons,
+        "powerActions": list(POWER_ACTIONS),
+        "powerGlyphById": dict(zip(POWER_ACTIONS, power_icons)),
         "markSize": b["bar.mark.size"],
         "hotInsetX": hot_x,
         "hotInsetY": hot_y,
@@ -267,6 +273,25 @@ def tile_image(glyph, size, bead):
     return icons.tile(chart_glyphs()[glyph], top, bottom, s["launcher.tile.colour.bone"], icons.tile_stroke(size), bead, size)
 
 
+def avatar_image():
+    s = spec()
+    angle, top, bottom = gradient(s["launcher.kickoff.user.avatar.background"])
+    size, ring = s["launcher.kickoff.user.avatar.size"], s["launcher.kickoff.user.avatar.ring.width"]
+    glyph = s["launcher.kickoff.user.avatar.icon.size"]
+    line = " ".join(f'{k}="{icons.number(v)}"' for k, v in icons.css_gradient_line(angle).items())
+    canvas, middle = icons.number(size + 2 * ring), icons.number(size / 2)
+    bone = palette()["bone"]
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{canvas}" viewBox="{icons.number(-ring)} {icons.number(-ring)} {canvas} {canvas}">'
+        f'<defs><linearGradient id="face" {line}><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>'
+        f'<circle cx="{middle}" cy="{middle}" r="{icons.number(size / 2 + ring / 2)}" fill="none" '
+        f'stroke="{s["launcher.kickoff.user.avatar.ring.colour.ox"]}" stroke-width="{icons.number(ring)}"/>'
+        f'<circle cx="{middle}" cy="{middle}" r="{middle}" fill="url(#face)"/>'
+        f'<svg x="{icons.number((size - glyph) / 2)}" y="{icons.number((size - glyph) / 2)}" width="{glyph}" height="{glyph}" viewBox="0 0 24 24" '
+        f'fill="none" stroke="{bone}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{chart_glyphs()["user"]}</svg></svg>\n'
+    )
+
+
 def images(kind):
     if kind not in ("kickoff", "krunner"):
         raise ValueError(kind)
@@ -281,6 +306,7 @@ def images(kind):
             files[f"tile-{glyph}-{values['tileSize']}-bead.svg"] = tile_image(glyph, values["tileSize"], True)
     if kind == "kickoff":
         mark = bar_spec()
+        files["avatar.svg"] = avatar_image()
         files["mark.svg"] = icons.symbolic(mark["bar.icon.mark.svg"]).replace("currentColor", mark["bar.mark.colour.bone"])
     return files
 
