@@ -1,0 +1,368 @@
+import argparse
+import json
+import re
+import sys
+from functools import cache
+from pathlib import Path
+
+from generate import icons
+from generate.chart import js_object, load_surface
+from generate.icontheme import APP_TILES
+from generate.look import Setting, palette, px
+
+FREE_FLOATING = Setting("krunnerrc", "General", "FreeFloating", "true")
+GROUP_PATTERNS = ("^exec://", "^file://", "^krunner_systemsettings_")
+GROUPS = ("applications", "files", "settings")
+HINTS = ("01", "02", "03", "04")
+POWER = ("01", "02", "03", "04")
+
+PINNED_DESKTOP_IDS = {
+    "Firefox": ["org.mozilla.firefox.desktop"],
+    "Ghostty": ["com.mitchellh.ghostty.desktop"],
+    "Dolphin": ["org.kde.dolphin.desktop"],
+    "Code": ["com.microsoft.VSCode.desktop", "com.visualstudio.code.desktop"],
+    "Slack": ["com.slack.Slack.desktop", "slack.desktop"],
+    "Discord": ["com.discordapp.Discord.desktop", "discord.desktop"],
+    "Spotify": ["com.spotify.Client.desktop"],
+    "Steam": ["steam.desktop", "com.valvesoftware.Steam.desktop"],
+    "Obsidian": ["md.obsidian.Obsidian.desktop"],
+    "Kate": ["org.kde.kate.desktop"],
+    "Monitor": ["org.kde.plasma-systemmonitor.desktop"],
+    "Settings": ["systemsettings.desktop"],
+}
+
+ROWS = {
+    "appRowHeight": "launcher.krunner.result.app.selected.height",
+    "appTile": "launcher.krunner.result.app.selected.tile.size",
+    "appSubtitleColor": "launcher.krunner.result.app.selected.subtitle.colour.bone",
+    "appHint": "launcher.krunner.result.app.selected.hint",
+    "actionRowHeight": "launcher.krunner.result.app.action.height",
+    "actionTile": "launcher.krunner.result.app.action.tile.size",
+    "fileRowHeight": "launcher.krunner.result.file.height",
+    "fileIconSize": "launcher.krunner.result.file.icon.size",
+    "settingRowHeight": "launcher.krunner.result.setting.height",
+    "settingTrailing": "launcher.krunner.result.setting.trailing",
+    "itemGap": "launcher.mi.gap",
+    "itemPadding": "launcher.mi.padding",
+    "itemRadius": "launcher.mi.radius",
+    "itemFontSize": "launcher.mi.font-size",
+    "itemColor": "launcher.mi.colour.bone",
+    "itemHover": "launcher.mi.hover.background",
+    "itemHoverColor": "launcher.mi.hover.colour.ivory",
+    "kbdFontSize": "launcher.mi.kbd.font.size",
+    "kbdColor": "launcher.mi.kbd.colour.mute",
+    "kbdHoverColor": "launcher.mi.hover.kbd.colour.fog",
+    "subtitleFontSize": "launcher.lab.font-size",
+    "subtitleColor": "launcher.lab.colour.fog",
+    "sectionFontSize": "launcher.kickoff.section.label.font-size",
+    "sectionWeight": "launcher.kickoff.section.label.font-weight",
+    "sectionColor": "launcher.kickoff.section.label.colour.fog",
+}
+
+KICKOFF = {
+    "width": "launcher.kickoff.width",
+    "padding": "launcher.kickoff.padding",
+    "searchHeight": "launcher.kickoff.search.height",
+    "searchFontSize": "launcher.kickoff.search.font-size",
+    "searchIconSize": "launcher.kickoff.search.icon.size",
+    "placeholder": "launcher.kickoff.search.placeholder",
+    "placeholderColor": "launcher.kickoff.search.placeholder.colour.mute",
+    "inputRadius": "launcher.input.base.radius",
+    "inputColor": "launcher.input.base.background.ash",
+    "inputBorder": "launcher.input.base.border.seam",
+    "inputGap": "launcher.input.base.gap",
+    "inputPadding": "launcher.input.base.padding",
+    "focusBorder": "launcher.kickoff.search.focus.border.art",
+    "focusText": "launcher.input.focus.text.colour.ivory",
+    "pinnedTitle": "launcher.kickoff.pinned.header.title",
+    "pinnedLink": "launcher.kickoff.pinned.header.link",
+    "linkIconSize": "launcher.kickoff.pinned.header.link.icon.size",
+    "columns": "launcher.kickoff.pinned.columns",
+    "cellGap": "launcher.kickoff.pinned.cell.gap",
+    "cellRadius": "launcher.kickoff.pinned.cell.radius",
+    "cellSelected": "launcher.kickoff.pinned.cell.selected.background",
+    "tileSize": "launcher.kickoff.pinned.tile.size",
+    "labelFontSize": "launcher.kickoff.pinned.label.font-size",
+    "labelColor": "launcher.kickoff.pinned.label.colour.idle.bone",
+    "labelSelectedColor": "launcher.kickoff.pinned.label.colour.selected.ivory",
+    "recentTitle": "launcher.kickoff.recent.title",
+    "recentCount": "launcher.kickoff.recent.count",
+    "recentRowHeight": "launcher.kickoff.recent.row.height",
+    "recentIconSize": "launcher.kickoff.recent.icon.size",
+    "recentNameFontSize": "launcher.kickoff.recent.name.font-size",
+    "footerMarginTop": "launcher.kickoff.footer.margin-top",
+    "footerPaddingTop": "launcher.kickoff.footer.padding-top",
+    "footerBorderWidth": "launcher.kickoff.footer.border-top.size",
+    "footerBorderColor": "launcher.glass.border.colour.gline",
+    "footerGap": "launcher.kickoff.footer.gap",
+    "avatarSize": "launcher.kickoff.user.avatar.size",
+    "avatarIconSize": "launcher.kickoff.user.avatar.icon.size",
+    "avatarRingColor": "launcher.kickoff.user.avatar.ring.colour.ox",
+    "avatarRingWidth": "launcher.kickoff.user.avatar.ring.width",
+    "userFontSize": "launcher.kickoff.user.name.font-size",
+    "powerGap": "launcher.kickoff.power.gap",
+    "powerButtonWidth": "launcher.kickoff.power.button.width",
+    "powerIconSize": "launcher.kickoff.power.button.icon.size",
+    "powerButtonHeight": "launcher.btn.height",
+    "powerButtonRadius": "launcher.btn.radius",
+}
+
+KRUNNER = {
+    "padding": "launcher.krunner.padding",
+    "inputHeight": "launcher.krunner.input.height",
+    "inputFontSize": "launcher.krunner.input.font-size",
+    "inputColor": "launcher.krunner.input.colour.ivory",
+    "inputIconSize": "launcher.krunner.input.icon.size",
+    "caretWidth": "launcher.krunner.caret.width",
+    "caretHeight": "launcher.krunner.caret.height",
+    "caretColor": "launcher.krunner.caret.colour.art",
+    "dividerHeight": "launcher.krunner.divider.height",
+    "dividerColor": "launcher.krunner.divider.colour.gline",
+    "footerFontSize": "launcher.krunner.footer.font-size",
+    "footerGap": "launcher.krunner.footer.gap",
+    "footerColor": "launcher.krunner.footer.colour.mute",
+}
+
+KICKOFF_GLYPHS = {
+    "search": ("ivory",),
+    "chev": ("fog",),
+    "doc": ("fog", "ivory"),
+    "image": ("fog", "ivory"),
+    "folder": ("fog", "ivory"),
+    "user": ("bone",),
+    "lock": ("bone",),
+    "moon": ("bone",),
+    "restart": ("bone",),
+    "power": ("bone",),
+}
+KRUNNER_GLYPHS = {
+    "search": ("fog",),
+    "doc": ("fog", "ivory"),
+    "image": ("fog", "ivory"),
+    "folder": ("fog", "ivory"),
+}
+
+QT_KEYS = {"Meta": 0x01000022, "Space": 0x20, "Return": 0x01000004, "Escape": 0x01000000, "Tab": 0x01000001}
+QT_MODIFIERS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
+QT_KEY_F1 = 0x01000030
+SEQUENCE_CODES = 4
+
+
+@cache
+def spec():
+    return load_surface("launcher")
+
+
+@cache
+def bar_spec():
+    return load_surface("bar")
+
+
+def named(table):
+    return {name: spec()[key] for name, key in table.items()}
+
+
+def gradient(text):
+    angle, top, bottom = re.fullmatch(r"linear-gradient\((\d+)deg,\s*(#\w+),\s*(#\w+)\)", text).groups()
+    return int(angle), top, bottom
+
+
+def groups():
+    return [[spec()[f"launcher.krunner.group.{name}"], pattern] for name, pattern in zip(GROUPS, GROUP_PATTERNS)]
+
+
+def row_values():
+    return {
+        **named(ROWS),
+        "groupFirstMargins": px(spec()["launcher.krunner.group.first.margin"]),
+        "groupNextMargins": px(spec()["launcher.krunner.group.next.margin"]),
+        "groups": groups(),
+        "glyphByIcon": app_glyphs(),
+        "tileOriginX": -icons.CANVAS_ORIGIN[0],
+        "tileOriginY": -icons.CANVAS_ORIGIN[1],
+        "tileMargin": icons.CANVAS_MARGIN,
+    }
+
+
+def kickoff_values():
+    s, b = spec(), bar_spec()
+    ring = re.fullmatch(r"0 0 0 (\d+)px (rgba\(.*\))", s["launcher.kickoff.search.focus.ring"])
+    row_gap, column_gap = px(s["launcher.kickoff.pinned.gap"])
+    angle, avatar_top, avatar_bottom = gradient(s["launcher.kickoff.user.avatar.background"])
+    hot_y, hot_x = px(b["bar.hot.inset"])
+    by_id = {candidate: slot["glyph"] for slot in pinned() for candidate in slot["candidates"]}
+    return {
+        **named(KICKOFF),
+        **row_values(),
+        "focusRingWidth": int(ring.group(1)),
+        "focusRingColor": ring.group(2),
+        "rowGap": row_gap,
+        "columnGap": column_gap,
+        "cellPadding": px(s["launcher.kickoff.pinned.cell.padding"])[0],
+        "pinnedHeaderMargins": px(s["launcher.kickoff.pinned.header.margin"]),
+        "recentTitleMargins": px(s["launcher.kickoff.recent.title.margin"]),
+        "avatarAngle": angle,
+        "avatarTop": avatar_top,
+        "avatarBottom": avatar_bottom,
+        "powerIcons": [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER],
+        "markSize": b["bar.mark.size"],
+        "hotInsetX": hot_x,
+        "hotInsetY": hot_y,
+        "hotRadius": b["bar.hot.radius"],
+        "hotColor": b["bar.hot.background"],
+        "pinned": pinned(),
+        "glyphByDesktopId": by_id,
+    }
+
+
+def krunner_values():
+    s = spec()
+    divider_margins = px(s["launcher.krunner.divider.margin"])
+    footer_padding = px(s["launcher.krunner.footer.padding"])
+    return {
+        **named(KRUNNER),
+        **row_values(),
+        "dividerMargins": divider_margins,
+        "footerPadding": footer_padding,
+        "hints": [s[f"launcher.krunner.footer.hint.{number}"] for number in HINTS],
+    }
+
+
+def qml_literal(value):
+    if isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+        return "color", json.dumps(value)
+    if isinstance(value, str) and re.match(r"rgba?\(", value):
+        red, green, blue, *alpha = (float(n) for n in re.findall(r"\d*\.?\d+", value))
+        return "color", f"Qt.rgba({red:g}/255, {green:g}/255, {blue:g}/255, {alpha[0] if alpha else 1:g})"
+    if isinstance(value, str):
+        return "string", json.dumps(value, ensure_ascii=False)
+    if isinstance(value, (int, float)) and float(value).is_integer():
+        return "int", str(int(value))
+    if isinstance(value, float):
+        return "real", repr(value)
+    literal = json.dumps(value, ensure_ascii=False)
+    return "var", f"({literal})" if isinstance(value, dict) else literal
+
+
+def chart_qml(values):
+    lines = ["pragma Singleton", "import QtQuick", "", "QtObject {"]
+    for name in sorted(values):
+        kind, literal = qml_literal(values[name])
+        lines.append(f"    readonly property {kind} {name}: {literal}")
+    return "\n".join([*lines, "}", ""])
+
+
+@cache
+def chart_glyphs():
+    return js_object("desktop.html", "I")
+
+
+def glyph_image(name, token):
+    return icons.symbolic(chart_glyphs()[name]).replace("currentColor", palette()[token])
+
+
+def tile_image(glyph, size, bead):
+    s = spec()
+    _, top, bottom = gradient(s["launcher.tile.background"])
+    return icons.tile(chart_glyphs()[glyph], top, bottom, s["launcher.tile.colour.bone"], icons.tile_stroke(size), bead, size)
+
+
+def images(kind):
+    if kind not in ("kickoff", "krunner"):
+        raise ValueError(kind)
+    values = kickoff_values() if kind == "kickoff" else krunner_values()
+    glyphs = KICKOFF_GLYPHS if kind == "kickoff" else KRUNNER_GLYPHS
+    files = {f"glyph-{name}-{token}.svg": glyph_image(name, token) for name, tokens in glyphs.items() for token in tokens}
+    sizes = {values["appTile"], values["actionTile"], *([values["tileSize"]] if kind == "kickoff" else [])}
+    for glyph in APP_TILES:
+        for size in sorted(sizes):
+            files[f"tile-{glyph}-{size}.svg"] = tile_image(glyph, size, False)
+        if kind == "kickoff":
+            files[f"tile-{glyph}-{values['tileSize']}-bead.svg"] = tile_image(glyph, values["tileSize"], True)
+    if kind == "kickoff":
+        mark = bar_spec()
+        files["mark.svg"] = icons.symbolic(mark["bar.icon.mark.svg"]).replace("currentColor", mark["bar.mark.colour.bone"])
+    return files
+
+
+def pinned():
+    s, slots, number = spec(), [], 1
+    while f"launcher.kickoff.pinned.{number:02d}.app" in s:
+        name = s[f"launcher.kickoff.pinned.{number:02d}.app"]
+        slots.append({"name": name, "glyph": s[f"launcher.kickoff.pinned.{number:02d}.icon"], "candidates": PINNED_DESKTOP_IDS[name]})
+        number += 1
+    return slots
+
+
+def app_glyphs():
+    return {alias: glyph for glyph, aliases in APP_TILES.items() for alias in aliases}
+
+
+def settings():
+    return [FREE_FLOATING]
+
+
+def key_code(text):
+    *held, key = text.split("+")
+    code = sum(QT_MODIFIERS[name] for name in held)
+    if key in QT_KEYS:
+        return code | QT_KEYS[key]
+    if re.fullmatch(r"F\d+", key):
+        return code | (QT_KEY_F1 + int(key[1:]) - 1)
+    return code | ord(key.upper())
+
+
+def krunner_keys():
+    return [key_code(spec()["launcher.krunner.shortcut.primary"]), key_code(spec()["launcher.krunner.shortcut.secondary"])]
+
+
+def busctl_keys(codes):
+    return " ".join([str(len(codes)), *(f"{SEQUENCE_CODES} {code} 0 0 0" for code in codes)])
+
+
+def parse_busctl_keys(text):
+    _, count, *numbers = text.split()
+    sequences, position = [], 0
+    for _ in range(int(count)):
+        length = int(numbers[position])
+        sequences.append([int(n) for n in numbers[position + 1:position + 1 + length]])
+        position += 1 + length
+    return sequences
+
+
+def without_keys(current, removed):
+    return [sequence[0] for sequence in current if sequence[0] not in removed]
+
+
+def write_files(target, files):
+    for name, text in files.items():
+        path = target / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--kickoff", type=Path, metavar="DIR")
+    choice.add_argument("--krunner-overlay", type=Path, metavar="DIR")
+    choice.add_argument("--settings", action="store_true")
+    choice.add_argument("--krunner-keys", action="store_true")
+    choice.add_argument("--launcher-keys-without-krunner", action="store_true")
+    args = parser.parse_args()
+    if args.kickoff:
+        write_files(args.kickoff, {"contents/ui/Chart.qml": chart_qml(kickoff_values()),
+                                   **{f"contents/images/{name}": text for name, text in images("kickoff").items()}})
+    elif args.krunner_overlay:
+        write_files(args.krunner_overlay, {"qml/Chart.qml": chart_qml(krunner_values()),
+                                           **{f"qml/images/{name}": text for name, text in images("krunner").items()}})
+    elif args.settings:
+        sys.stdout.write("".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in settings()))
+    elif args.krunner_keys:
+        print(busctl_keys(krunner_keys()))
+    else:
+        print(busctl_keys(without_keys(parse_busctl_keys(sys.stdin.read()), krunner_keys())))
+
+
+if __name__ == "__main__":
+    main()
