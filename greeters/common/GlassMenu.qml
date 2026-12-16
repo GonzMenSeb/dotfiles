@@ -7,6 +7,8 @@ Item {
 
     property Item backdrop
     property var model: []
+    property var glyphs: []
+    property var hotGlyphs: []
 
     signal activated(int index)
     signal dismissed
@@ -41,7 +43,10 @@ Item {
                 required property string modelData
 
                 Layout.fillWidth: true
-                implicitWidth: label.implicitWidth + 2 * Metrics.menuRowPadding
+                readonly property url glyph: (pointer.containsMouse ? root.hotGlyphs : root.glyphs)[index] ?? ""
+                readonly property real labelX: Metrics.menuRowPadding + (glyph.toString() !== "" ? Metrics.menuIconSize + Metrics.menuRowGap : 0)
+
+                implicitWidth: labelX + label.implicitWidth + Metrics.menuRowPadding
                 implicitHeight: Metrics.menuRowHeight
 
                 Rectangle {
@@ -50,10 +55,18 @@ Item {
                     color: pointer.containsMouse ? Metrics.menuHoverFill : "transparent"
                 }
 
+                Glyph {
+                    visible: row.glyph.toString() !== ""
+                    x: Metrics.menuRowPadding
+                    anchors.verticalCenter: parent.verticalCenter
+                    source: row.glyph
+                    size: Metrics.menuIconSize
+                }
+
                 CssText {
                     id: label
 
-                    x: Metrics.menuRowPadding
+                    x: row.labelX
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData
                     color: pointer.containsMouse ? Metrics.menuHoverColour : Metrics.menuRowColour

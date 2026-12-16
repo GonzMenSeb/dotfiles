@@ -16,8 +16,9 @@ from generate.shadow import BoxShadow, Margins
 
 QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm", "hours": "HH", "minutes": "mm"}
 LOGIN_TEXT = {"usernamePlaceholder": "Username", "loginFailed": "Login failed"}
-LOCK_TEXT = {"unlockFailed": "Unlocking failed"}
+LOCK_TEXT = {"unlockFailed": "Unlocking failed", "restartLabel": "Restart", "shutdownLabel": "Shut down"}
 HINT_SEPARATOR = " · "
+NETWORK_ICONS = ("network-wired-activated", *(f"network-wireless-{level}" for level in range(0, 101, 20)), "network-mobile-")
 GREETERS = Path(__file__).resolve().parents[1] / "greeters"
 FALLBACK_SHELL = "org.kde.plasma.desktop"
 
@@ -125,6 +126,18 @@ CLOCK_ENTRIES = {
     "hairlineMarginTop": "lock.clock.hairline.margin_top",
     "hairlinePeak": "lock.clock.hairline.peak_color",
 }
+CORNER_ENTRIES = {
+    "cornerLeft": "lock.corner_left.left",
+    "cornerLeftBottom": "lock.corner_left.bottom",
+    "cornerGap": "lock.corner_left.gap",
+    "cornerSize": "lock.corner_left.font_size",
+    "cornerIconSize": "lock.corner_left.icon_size",
+    "cornerColour": "lock.corner_left.color.fog",
+    "cornerRight": "lock.corner_right.right",
+    "cornerRightBottom": "lock.corner_right.bottom",
+    "cornerRightGap": "lock.corner_right.gap",
+    "cornerButtonIconSize": "lock.corner_right.button.icon_size",
+}
 GRADIENT = re.compile(r"circle at ([\d.]+)% ([\d.]+)%,\s*#\w+,\s*#\w+ ([\d.]+)%")
 STOP = re.compile(r"(#[0-9a-fA-F]{6}) ([\d.]+)%")
 
@@ -154,6 +167,7 @@ COMMON_ENTRIES = {
     "menuRowColour": ("menus", "menus.row_item.color_bone"),
     "menuHoverFill": ("menus", "menus.row_hover.background"),
     "menuHoverColour": ("menus", "menus.row_hover.color_ivory"),
+    "menuIconSize": ("menus", "menus.icon.size"),
 }
 
 
@@ -234,6 +248,10 @@ def network_glyph(connection_icon: str) -> str:
         return OFFLINE
     level = int(strength.group(1))
     return "wifi" if level >= 80 else "wifi2" if level >= 40 else "wifi1"
+
+
+def network_table() -> dict[str, str]:
+    return {name: network_glyph(name) for name in NETWORK_ICONS}
 
 
 def gradient_stops(css: str) -> list[tuple[float, str]]:
@@ -428,7 +446,7 @@ def lock_metrics() -> dict:
     peak = channels(spec["lock.clock.hairline.peak_color"])[0]
     motion = surface("geometry")
     pill, glow = shadow_margins(spec["lock.glass.shadow"]), shadow_margins(spec["lock.clock.colon.dot_glow"])
-    return common_metrics() | {key: spec[entry] for key, entry in (PASSWORD_ENTRIES | CLOCK_ENTRIES).items()} | {
+    return common_metrics() | {key: spec[entry] for key, entry in (PASSWORD_ENTRIES | CLOCK_ENTRIES | CORNER_ENTRIES).items()} | {
         "pillPaddingLeft": field.left,
         "pillPaddingRight": field.right,
         "pillShadowLeft": pill.left,
@@ -449,6 +467,8 @@ def lock_metrics() -> dict:
         "hairlineEdge": f"rgba({peak[0]},{peak[1]},{peak[2]},0)",
         "hintSeparator": HINT_SEPARATOR,
         "hintPasswordOnly": spec["lock.password.hint.methods"].rsplit(" or ", 1)[-1],
+        "networkGlyphs": network_table(),
+        "networkOffline": OFFLINE,
         "alarm": palette()["alarm"],
         **LOCK_TEXT,
     }
@@ -474,7 +494,17 @@ def lock_metadata(shell_id: str) -> str:
 
 
 def lock_glyphs() -> dict[str, str]:
-    return {"chev": glyph("chev", lock()["lock.password.submit.color.ivory"])}
+    spec, menus = lock(), surface("menus")
+    fog, bone = spec["lock.corner_left.color.fog"], spec["lock.corner_right.button.color.bone"]
+    resting, hot = menus["menus.row_item.icon_color_fog"], menus["menus.row_hover.icon_color_ivory"]
+    return {
+        "chev": glyph("chev", spec["lock.password.submit.color.ivory"]),
+        "kbd": glyph("kbd", fog),
+        **{name: glyph(name, fog) for name in {*network_table().values(), OFFLINE}},
+        **{name: glyph(name, bone) for name in ("user", "moon", "power")},
+        **{f"menu-{name}": glyph(name, resting) for name in ("restart", "power")},
+        **{f"menu-{name}-hot": glyph(name, hot) for name in ("restart", "power")},
+    }
 
 
 def build_lockscreen(target: Path, shell_id: str) -> None:

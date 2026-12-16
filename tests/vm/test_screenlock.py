@@ -1,9 +1,10 @@
+import base64
 import tempfile
 import time
 import unittest
 from pathlib import Path
 
-from generate import greeter
+from generate import greeter, png
 from generate.chart import load_surface
 from tests.vm import greeters, vm
 from tests.vm.bench import exit_code, first_install, run_install
@@ -39,6 +40,32 @@ def red_blob(picture, centre_x, centre_y, reach=10):
     peak = max(score.values())
     hits = [point for point, value in score.items() if value >= 0.85 * peak]
     return sum(x for x, _ in hits) / len(hits) + 0.5, sum(y for _, y in hits) / len(hits) + 0.5
+
+
+def corner_boxes(width, height):
+    right, bottom = width - METRICS["cornerRight"], height - METRICS["cornerRightBottom"]
+    step = METRICS["ghostWidth"] + METRICS["cornerRightGap"]
+    buttons = [(right - step * (2 - slot) - METRICS["ghostWidth"], bottom - METRICS["ghostHeight"],
+                right - step * (2 - slot), bottom) for slot in range(3)]
+    return buttons
+
+
+def rendered_glyph(name, colour, size):
+    command = (f"cd ~/dotfiles && python3 -c \"from generate import greeter; print(greeter.glyph('{name}', '{colour}'))\" "
+               f"| rsvg-convert -w {size} -h {size} -f png | base64 -w0")
+    return png.decode(base64.b64decode(guest(command)))
+
+
+def glyph_difference(picture, reference, left, top, drawn, colour_rgb):
+    width, height, rgba = drawn
+    total = 0.0
+    for row in range(height):
+        for column in range(width):
+            alpha = rgba[4 * (row * width + column) + 3] / 255
+            under = channels(reference.pixel(left + column, top + row))
+            seen = channels(picture.pixel(left + column, top + row))
+            total += sum(abs(s - (c * alpha + u * (1 - alpha))) for s, c, u in zip(seen, colour_rgb, under)) / 3
+    return total / (width * height)
 
 
 def art_over(opacity, under):
@@ -220,6 +247,74 @@ class ScreenLock(unittest.TestCase):
 
     def test_29_password_unlocks(self):
         self.unlocks()
+
+    def test_30_lock(self):
+        self.lock_and_keep()
+
+    def test_31_left_corner_shows_layout_and_wired_network(self):
+        picture, reference = self.picture, self.reference
+        icon, gap = METRICS["cornerIconSize"], METRICS["cornerGap"]
+        left, top = METRICS["cornerLeft"], picture.height - METRICS["cornerLeftBottom"] - icon
+        kbd = greeters.ink(picture, (left, top, left + icon, top + icon), METRICS["cornerColour"], 10)
+        self.assertIsNotNone(kbd)
+        self.assertGreaterEqual(kbd[4], 8)
+        label = left + icon + gap
+        self.assertIsNotNone(greeters.ink(picture, (label, top - 2, label + 40, top + icon + 2), METRICS["cornerColour"], 60), "no layout label")
+        wanted = greeters.text_width("US", METRICS["cornerSize"], 400)
+        network = round(label + wanted + gap)
+        fog = channels(METRICS["cornerColour"])
+        drawn = rendered_glyph("net", METRICS["cornerColour"], icon)
+        best = min(glyph_difference(picture, reference, network + dx, top + dy, drawn, fog) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+        self.assertLessEqual(best, 8)
+
+    def test_32_right_corner_has_three_ghost_buttons(self):
+        for slot, box in enumerate(corner_boxes(self.picture.width, self.picture.height)):
+            found = greeters.ink(self.picture, tuple(int(value) for value in box), METRICS["ghostColour"], 60)
+            self.assertIsNotNone(found, f"no bone pixels in ghost button {slot}")
+            self.assertGreaterEqual(found[4], 6, (slot, box))
+
+    def menu_region(self):
+        left, top, right, _ = corner_boxes(self.picture.width, self.picture.height)[2]
+        rows = 2 * METRICS["menuRowHeight"] + 2 * METRICS["menuPadding"]
+        return int(right - 160), int(top - METRICS["cornerRightGap"] - rows), int(right), int(top - METRICS["cornerRightGap"])
+
+    def test_33_power_opens_a_menu_first(self):
+        left, top, right, bottom = corner_boxes(self.picture.width, self.picture.height)[2]
+        vm.click(int((left + right) / 2), int((top + bottom) / 2))
+        time.sleep(1)
+        self.assertTrue(vm.is_locked())
+        self.assertTrue(vm.running())
+        opened = self.snapshot()
+        region = self.menu_region()
+        rows = [y for y in range(region[1], region[3]) if greeters.ink(opened, (region[0], y, region[2], y + 1), METRICS["menuRowColour"], 40)]
+        groups, start = [], rows[0]
+        for before, after in zip(rows, rows[1:] + [None]):
+            if after != before + 1:
+                groups.append((start + before) / 2)
+                start = after
+        self.assertEqual(len(groups), 2, groups)
+        self.assertAlmostEqual(groups[1] - groups[0], METRICS["menuRowHeight"], delta=1)
+        vm.key("tap", "esc")
+        time.sleep(1)
+        closed = self.snapshot()
+        for x in range(region[0], region[2], 3):
+            for y in range(region[1], region[3], 3):
+                self.assertTrue(close_to(closed.pixel(x, y), self.picture.pixel(x, y), 4), (x, y))
+
+    def test_35_unlock(self):
+        self.unlocks()
+
+    def test_9_restart_from_the_lock_reaches_the_greeter(self):
+        vm.lock()
+        left, top, right, bottom = corner_boxes(self.picture.width, self.picture.height)[2]
+        vm.click(int((left + right) / 2), int((top + bottom) / 2))
+        time.sleep(1)
+        region = self.menu_region()
+        vm.click(region[2] - 40, region[1] + METRICS["menuPadding"] + METRICS["menuRowHeight"] // 2)
+        self.assertTrue(vm.wait_until(lambda: vm.ssh("true", check=False).returncode != 0, 120), "the guest did not go down")
+        vm.greeter()
+        vm.login()
+        self.assertTrue(vm.wait_until(lambda: vm.ssh("pgrep -x plasmashell", check=False).returncode == 0, 120), "no session after the restart")
 
 
 if __name__ == "__main__":

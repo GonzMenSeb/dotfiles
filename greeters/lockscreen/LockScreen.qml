@@ -179,4 +179,11 @@ Item {
         color: root.notification !== "" ? Metrics.alarm : Metrics.hintColour
         cssSize: Metrics.hintSize
     }
+
+    LockCorners {
+        anchors.fill: parent
+        backdrop: backdrop
+        shown: activeScreen.active
+        onMenuClosed: input.forceActiveFocus()
+    }
 }

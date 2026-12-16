@@ -224,6 +224,33 @@ class LockMetrics(unittest.TestCase):
         self.assertEqual((metrics["colonGlow"], metrics["pillShadowLeft"], metrics["pillShadowTop"]), (glow.left, pill.left, pill.top))
 
 
+class LockCorners(unittest.TestCase):
+    def test_corner_metrics_are_the_charts(self):
+        metrics = greeter.lock_metrics()
+        self.assertEqual((metrics["cornerLeft"], metrics["cornerLeftBottom"], metrics["cornerGap"], metrics["cornerIconSize"]), (28, 24, 18, 15))
+        self.assertEqual((metrics["cornerRight"], metrics["cornerRightBottom"], metrics["cornerRightGap"], metrics["cornerButtonIconSize"]),
+                         (28, 20, 6, 16))
+        self.assertEqual(metrics["menuIconSize"], MENUS["menus.icon.size"])
+
+    def test_the_prefix_table_the_qml_walks_agrees_with_network_glyph(self):
+        metrics = greeter.lock_metrics()
+
+        def looked_up(icon):
+            return next((glyph for prefix, glyph in metrics["networkGlyphs"].items() if icon.startswith(prefix)), metrics["networkOffline"])
+
+        for icon in ("network-wired-activated", "network-wireless-100", "network-wireless-80", "network-wireless-60", "network-wireless-40",
+                     "network-wireless-20", "network-wireless-0", "network-mobile-60-lte", "network-mobile-0", "network-mobile-100-5g",
+                     "network-unavailable", "network-wired-disconnected", "network-wireless-disconnected", "network-wireless-bluetooth-symbolic",
+                     "network-flightmode-on", "network-mobile-available"):
+            self.assertEqual(looked_up(icon), greeter.network_glyph(icon), icon)
+
+    def test_every_glyph_the_lock_screen_can_choose_is_baked(self):
+        baked = set(greeter.lock_glyphs())
+        metrics = greeter.lock_metrics()
+        self.assertGreaterEqual(baked, {*metrics["networkGlyphs"].values(), metrics["networkOffline"], "kbd", "user", "moon", "power", "chev",
+                                        "menu-restart", "menu-restart-hot", "menu-power", "menu-power-hot"})
+
+
 class CommonQml(unittest.TestCase):
     def test_common_qml_uses_only_metrics_the_generator_provides(self):
         used = {key for qml in (REPO / "greeters" / "common").glob("*.qml") for key in re.findall(r"\bMetrics\.(\w+)", qml.read_text())}
