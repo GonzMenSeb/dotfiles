@@ -29,7 +29,7 @@ class Metrics(unittest.TestCase):
             "searchWidth": 260, "searchHeight": 30, "searchGapBelowStrip": 14, "heapGapBelowSearch": 26,
             "heapGapBelowStrip": 40, "labelIconSize": 18, "labelFontSize": 12, "labelMarginTop": 10, "labelGap": 6,
             "shadowOutline": 1, "shadowOffsetY": 16, "shadowBlur": 40, "shadowSpread": -10, "shadowAlpha": 0.8,
-            "stripAddSize": 38, "searchPadding": 10, "portraitStripScale": 0.8, "cardRadius": 10, "cardBackground": "#0b0a0c",
+            "stripAddSize": 38, "searchPadding": 10, "portraitStripScale": 0.8, "cardRadius": 10, "cardBackground": "#0b0a0c", "shadowColor": "rgba(0,0,0,.8)", "shadowOutlineColor": "rgba(0,0,0,.6)",
         }.items():
             self.assertEqual(m[key], expected, key)
 

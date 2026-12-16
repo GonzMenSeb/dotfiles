@@ -113,6 +113,7 @@ def place_panes():
     script = (f"const spots = {json.dumps(spots)}; for (const w of workspace.windowList()) {{ const at = spots[w.caption]; "
               "if (at) w.frameGeometry = {x: at[0], y: at[1], width: w.frameGeometry.width, height: w.frameGeometry.height}; }")
     vm.kwin_script(script, "ichor-panes")
+    return spots
 
 
 def patches(output):
@@ -371,6 +372,7 @@ class Chrome(unittest.TestCase):
     def setUpClass(cls):
         first_install(outputs=OUTPUTS)
         make_desktops()
+        cls.original = next(o for o in vm.outputs() if o["primary"])["name"]
         cls.outputs = middle_primary()
         cls.main = next(o for o in cls.outputs if o["primary"])
         vm.pointer(cls.main["x"] + cls.main["width"] - 30, cls.main["y"] + cls.main["height"] - 30)
@@ -382,6 +384,7 @@ class Chrome(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         vm.invoke_shortcut("Overview")
+        vm.make_primary(cls.original)
 
     def test_the_strip_is_on_every_monitor(self):
         for output in self.outputs:
@@ -448,11 +451,16 @@ class Typing(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         first_install(outputs=OUTPUTS)
+        cls.original = next(o for o in vm.outputs() if o["primary"])["name"]
         cls.outputs = middle_primary()
-        place_panes()
         cls.main = next(o for o in cls.outputs if o["primary"])
-        cls.other = max((o for o in cls.outputs if not o["primary"]), key=lambda o: o["x"])
         baseline = shot("baseline")
+        spots = place_panes()
+        title = PANES[-1][0]
+        x, y = spots[title]
+        cls.other = next(o for o in cls.outputs if o["x"] <= x < o["x"] + o["width"] and o["y"] <= y < o["y"] + o["height"])
+        vm.kwin_script(f"for (const w of workspace.windowList()) if (w.caption === '{title}') workspace.activeWindow = w;", "ichor-activate")
+        vm.pointer(cls.other["x"] + cls.other["width"] // 2, cls.other["y"] + cls.other["height"] // 2)
         probe = patches(cls.outputs[0])[0]
         open_overview(probe, luminance(baseline.pixel(*probe)))
 
@@ -460,6 +468,7 @@ class Typing(unittest.TestCase):
     def tearDownClass(cls):
         vm.invoke_shortcut("Overview")
         vm.in_session("pkill -f '[t]ests/vm/panes.py'")
+        vm.make_primary(cls.original)
 
     def shown(self, picture, colour):
         return any(close_to(picture.pixel(x, y), colour, RING_TOLERANCE)
@@ -467,7 +476,6 @@ class Typing(unittest.TestCase):
 
     def test_typing_on_another_monitor_filters_every_screen(self):
         keep = PANES[3]
-        vm.pointer(self.other["x"] + self.other["width"] // 2, self.other["y"] + self.other["height"] // 2)
         vm.key("tap", str(keep[0][-1]))
         settle(lambda: not any(self.shown(shot("filtering"), colour) for title, colour in PANES if title != keep[0]), "the filter")
         picture = shot("filtered")

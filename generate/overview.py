@@ -85,7 +85,11 @@ def only(s, *keys):
 
 
 def shadow_layers(text):
-    return [css_shadow(layer) for layer in re.split(r",(?![^()]*\))", text)]
+    return re.split(r",(?![^()]*\))", text)
+
+
+def shadow_colour(layer):
+    return re.search(r"rgba?\([^)]*\)|#[0-9a-fA-F]{6}", layer).group()
 
 
 def blur_radius(css_blur):
@@ -102,7 +106,8 @@ def dashed_border(text):
 def metrics():
     s = spec()
     add_width, add_colour = dashed_border(s["overview.strip.add.border"])
-    outline, drop = shadow_layers(s["overview.window.shadow"])
+    outline_layer, drop_layer = shadow_layers(s["overview.window.shadow"])
+    outline, drop = css_shadow(outline_layer), css_shadow(drop_layer)
     thumb = s["overview.strip.thumb.height"]
     search_y, search_height = s["overview.search.y"], s["overview.search.height"]
     return {
@@ -121,6 +126,8 @@ def metrics():
         "heapGapBelowStrip": s["overview.left.window1.y"] - (s["overview.screen.left.strip.y"] + thumb),
         "shadowOutline": outline["spread"],
         "shadowOutlineAlpha": outline["alpha"],
+        "shadowOutlineColor": shadow_colour(outline_layer),
+        "shadowColor": shadow_colour(drop_layer),
         "shadowOffsetY": drop["y"],
         "shadowBlur": drop["blur"],
         "shadowRadius": blur_radius(drop["blur"]),

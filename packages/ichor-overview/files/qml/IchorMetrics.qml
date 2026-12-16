@@ -35,9 +35,11 @@ QtObject {
     readonly property color shade: Qt.rgba(6/255, 5/255, 6/255, 0.55)
     readonly property real shadowAlpha: 0.8
     readonly property int shadowBlur: 40
+    readonly property color shadowColor: Qt.rgba(0/255, 0/255, 0/255, 0.8)
     readonly property int shadowOffsetY: 16
     readonly property int shadowOutline: 1
     readonly property real shadowOutlineAlpha: 0.6
+    readonly property color shadowOutlineColor: Qt.rgba(0/255, 0/255, 0/255, 0.6)
     readonly property int shadowRadius: 66
     readonly property int shadowSamples: 133
     readonly property int shadowSpread: -10

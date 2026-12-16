@@ -542,9 +542,9 @@
              } else {
                  effect.deactivate();
              }
-+        } else if (!container.hasSearch && container.isTyped(event)) {
++        } else if (!container.hasSearch && gridVal !== 1 && container.isTyped(event)) {
 +            container.editSearch(effect.searchText + event.text);
-+        } else if (!container.hasSearch && event.key === Qt.Key_Backspace) {
++        } else if (!container.hasSearch && gridVal !== 1 && event.key === Qt.Key_Backspace) {
 +            container.editSearch(effect.searchText.slice(0, -1));
          } else if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal) {
              desktopModel.create(desktopModel.rowCount());
@@ -835,7 +835,7 @@
 +                radius: IchorMetrics.cardRadius + IchorMetrics.shadowOutline
 +                color: "transparent"
 +                border.width: IchorMetrics.shadowOutline
-+                border.color: Qt.rgba(0, 0, 0, IchorMetrics.shadowOutlineAlpha)
++                border.color: IchorMetrics.shadowOutlineColor
 +            }
 +
 +            Rectangle {
@@ -853,7 +853,7 @@
 +                verticalOffset: IchorMetrics.shadowOffsetY
 +                radius: IchorMetrics.shadowRadius
 +                samples: IchorMetrics.shadowSamples
-+                color: Qt.rgba(0, 0, 0, IchorMetrics.shadowAlpha)
++                color: IchorMetrics.shadowColor
 +                cached: true
 +            }
 +        }

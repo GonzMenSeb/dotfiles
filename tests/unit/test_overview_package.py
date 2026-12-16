@@ -138,8 +138,9 @@ class PreparedSources(unittest.TestCase):
     def test_the_card_shadow_sits_behind_the_thumbnail_from_the_metrics(self):
         text = self.read("WindowHeapDelegate.qml")
         shadow = text[:text.index("id: thumbSource")]
-        for name in ("shadowOffsetY", "shadowRadius", "shadowSamples", "shadowAlpha", "shadowSpread", "shadowOutline", "cardRadius"):
+        for name in ("shadowOffsetY", "shadowRadius", "shadowSamples", "shadowColor", "shadowSpread", "shadowOutline", "shadowOutlineColor", "cardRadius"):
             self.assertIn(f"IchorMetrics.{name}", shadow)
+        self.assertNotIn("Qt.rgba", shadow)
         self.assertIn("DropShadow {", shadow)
 
     def test_the_strip_is_the_charts_on_every_monitor(self):
@@ -166,7 +167,9 @@ class PreparedSources(unittest.TestCase):
     def test_typing_on_a_monitor_without_the_search_field_filters_every_screen(self):
         main = self.read("Main.qml")
         handler = main[main.index("Keys.onPressed:"):main.index("Keys.priority")]
-        self.assertLess(handler.index("!container.hasSearch && container.isTyped(event)"), handler.index("Qt.Key_Plus"))
+        self.assertLess(handler.index("container.isTyped(event)"), handler.index("Qt.Key_Plus"))
+        self.assertIn("!container.hasSearch && gridVal !== 1 && container.isTyped(event)", handler)
+        self.assertIn("!container.hasSearch && gridVal !== 1 && event.key === Qt.Key_Backspace", handler)
         self.assertIn("container.editSearch(effect.searchText + event.text)", handler)
         self.assertIn("container.editSearch(effect.searchText.slice(0, -1))", handler)
         self.assertIn("Keys.forwardTo: [allDesktopHeaps.currentHeap, searchField, searchResults]", main)
