@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "System Information",
+        "Description": "One icon for machine load, with the vitals card on hover",
+        "FormFactors": ["desktop"],
+        "Icon": "utilities-system-monitor",
+        "Id": "org.ichor.vitals",
+        "Name": "Ichor Vitals"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

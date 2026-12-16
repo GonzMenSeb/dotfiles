@@ -18,6 +18,7 @@ ANIMATION_DEFAULT = 1  # kwin src/kcms/animations/animationskdeglobalssettings.k
 DESKTOP_ROWS = 1  # the chart draws the desktops in one row
 POINTS_PER_PIXEL = 72 / 96  # CSS px at 96 dpi to points
 MICROPHONE_ITEM = "microphone"  # plasma-pa src/qml/microphoneindicator.cpp:103
+DISK_LABEL = "Disk"  # the chart's row names a sample device; the card reads the aggregate disk sensor
 
 LAUNCHERS = ("org.ichor.launcher", "org.kde.plasma.kickoff")
 SPACER = "org.kde.plasma.panelspacer"
@@ -120,6 +121,128 @@ def ring(css):
     return int(width), colour
 
 
+def points(pixels):
+    return pixels * POINTS_PER_PIXEL
+
+
+def vitals_constants():
+    b = spec()
+    thread_top, _, thread_bottom = px(b["bar.vitals.threads.margin"])
+    net_top, _, net_bottom = px(b["bar.vitals.net.row.margin"])
+    return {
+        "iconName": b["bar.vitals.icon.name"],
+        "iconSize": b["bar.vitals.icon.size"],
+        "colourLow": b["bar.vitals.load.low.colour.bone"],
+        "colourWarm": b["bar.vitals.load.mid.colour.copper"],
+        "colourHot": b["bar.vitals.load.high.colour.art"],
+        "warmFrom": b["bar.vitals.load.low.threshold"],
+        "hotFrom": b["bar.vitals.load.high.threshold"],
+        "threadWarmFrom": b["bar.vitals.threads.bar.threshold.warm"],
+        "threadHotFrom": b["bar.vitals.threads.bar.threshold.hot"],
+        "meterWarmFrom": b["bar.vitals.meter.threshold.warm"],
+        "meterHotFrom": b["bar.vitals.meter.threshold.hot"],
+        "cardWidth": b["bar.vitals.card.width"],
+        "cardPadding": b["bar.vitals.card.padding"],
+        "cardMargin": b["bar.vitals.card.offset.top"] - b["bar.height"],
+        "hoverDelay": b["bar.vitals.hover.delay"],
+        "leaveFade": b["bar.vitals.leave.fade"],
+        "graphWindow": b["bar.vitals.cpu.graph.window"],
+        "header": {
+            "title": b["bar.vitals.card.header.title"],
+            "size": points(b["bar.vitals.card.header.font.size"]),
+            "weight": b["bar.vitals.card.header.font.weight"],
+            "colour": b["bar.vitals.card.header.colour.ivory"],
+            "gap": b["bar.vitals.card.header.margin-bottom"],
+            "uptimePrefix": b["bar.vitals.card.header.right.prefix"],
+            "uptimeHours": b["bar.vitals.card.header.right.hours"],
+            "uptimeMinutes": b["bar.vitals.card.header.right.minutes"],
+        },
+        "label": {"size": points(b["bar.vitals.label.font-size"]), "colour": b["bar.vitals.label.colour.fog"]},
+        "cpu": {
+            "label": b["bar.vitals.cpu.label"],
+            "gap": b["bar.vitals.cpu.row.gap"],
+            "valueSize": points(b["bar.vitals.cpu.value.font.size"]),
+            "valueWeight": b["bar.vitals.cpu.value.font.weight"],
+            "valueColour": b["bar.vitals.cpu.value.colour.ivory"],
+            "unitSize": points(b["bar.vitals.cpu.unit.font-size"]),
+            "unitColour": b["bar.vitals.cpu.unit.colour.fog"],
+            "graphWidth": b["bar.vitals.cpu.graph.width"],
+            "graphHeight": b["bar.vitals.cpu.graph.height"],
+            "graphStroke": b["bar.vitals.cpu.graph.stroke.colour"],
+            "graphFill": qt_colour(b["bar.vitals.cpu.graph.fill"]),
+            "graphStrokeWidth": b["bar.vitals.cpu.graph.stroke.width"],
+        },
+        "threads": {
+            "gap": b["bar.vitals.threads.gap"],
+            "height": b["bar.vitals.threads.height"],
+            "marginTop": thread_top,
+            "marginBottom": thread_bottom,
+            "minHeight": b["bar.vitals.threads.bar.min-height"],
+            "radius": b["bar.vitals.threads.bar.radius"],
+            "colour": qt_colour(b["bar.vitals.threads.bar.colour.normal"]),
+            "colourWarm": b["bar.vitals.threads.bar.colour.warm.copper"],
+            "colourHot": b["bar.vitals.threads.bar.colour.hot.art"],
+        },
+        "rows": {
+            "gap": b["bar.vitals.row.margin-bottom"],
+            "itemGap": b["bar.vitals.row.gap"],
+            "labelGap": b["bar.vitals.row.label.margin-bottom"],
+            "iconSize": b["bar.vitals.row.icon.size"],
+            "iconColour": b["bar.vitals.row.icon.colour.fog"],
+            "labelSize": points(b["bar.vitals.row.label.font-size"]),
+            "valueColour": b["bar.vitals.row.value.colour.bone"],
+            "meterHeight": b["bar.vitals.meter.height"],
+            "meterRadius": b["bar.vitals.meter.radius"],
+            "meterTrack": b["bar.vitals.meter.track.colour.smoke"],
+            "meterFill": b["bar.vitals.meter.fill.colour.bone"],
+            "meterFillWarm": b["bar.vitals.meter.fill.colour.warm.copper"],
+            "meterFillHot": b["bar.vitals.meter.fill.colour.hot.art"],
+            "memory": {"icon": b["bar.vitals.row.memory.icon"], "label": b["bar.vitals.row.memory.label"]},
+            "gpu": {"icon": b["bar.vitals.row.gpu.icon"], "label": b["bar.vitals.row.gpu.label"],
+                    "separator": b["bar.vitals.row.gpu.label.separator"]},
+            "temp": {"icon": b["bar.vitals.row.temp.icon"], "label": b["bar.vitals.row.temp.label"]},
+            "disk": {"icon": b["bar.vitals.row.disk.icon"], "label": DISK_LABEL},
+        },
+        "net": {
+            "gap": b["bar.vitals.net.row.gap"],
+            "paddingY": px(b["bar.vitals.net.row.padding"])[0],
+            "marginTop": net_top,
+            "marginBottom": net_bottom,
+            "size": points(b["bar.vitals.net.row.font-size"]),
+            "borderWidth": b["bar.vitals.net.row.border.size"],
+            "borderColour": qt_colour(b["bar.vitals.card.border.colour.gline"]),
+            "iconGap": b["bar.vitals.net.icon.gap"],
+            "downIcon": b["bar.vitals.net.down.icon"],
+            "downIconSize": b["bar.vitals.net.down.icon.size"],
+            "downColour": b["bar.vitals.net.down.colour.lichen"],
+            "upIcon": b["bar.vitals.net.up.icon"],
+            "upIconSize": b["bar.vitals.net.up.icon.size"],
+            "upColour": b["bar.vitals.net.up.colour.plum"],
+        },
+        "processes": {
+            "count": b["bar.vitals.proc.count"],
+            "rowHeight": b["bar.vitals.proc.row.height"],
+            "size": points(b["bar.vitals.proc.row.font-size"]),
+            "cpuWidth": b["bar.vitals.proc.cpu.width"],
+            "memoryWidth": b["bar.vitals.proc.mem.width"],
+        },
+        "footer": {
+            "text": b["bar.vitals.footer.text"],
+            "icon": b["bar.vitals.footer.icon"],
+            "iconSize": b["bar.vitals.footer.icon.size"],
+            "marginTop": b["bar.vitals.footer.margin-top"],
+            "gap": b["bar.vitals.footer.gap"],
+        },
+    }
+
+
+def vitals_glyphs():
+    v = vitals_constants()
+    names = [v["iconName"], *(v["rows"][row]["icon"] for row in ("memory", "gpu", "temp", "disk")),
+             v["net"]["downIcon"], v["net"]["upIcon"], v["footer"]["icon"]]
+    return tuple(dict.fromkeys(names))
+
+
 def qml_constants():
     b = spec()
     inset_y, inset_x = px(b["bar.hot.inset"])
@@ -168,23 +291,7 @@ def qml_constants():
             "height": b["bar.separator.height"],
             "colour": qt_colour(b["bar.separator.colour"]),
         },
-        "vitals": {
-            "iconSize": b["bar.vitals.icon.size"],
-            "colourLow": b["bar.vitals.load.low.colour.bone"],
-            "colourWarm": b["bar.vitals.load.mid.colour.copper"],
-            "colourHot": b["bar.vitals.load.high.colour.art"],
-            "warmFrom": b["bar.vitals.load.low.threshold"],
-            "hotFrom": b["bar.vitals.load.high.threshold"],
-            "threadWarmFrom": b["bar.vitals.threads.bar.threshold.warm"],
-            "threadHotFrom": b["bar.vitals.threads.bar.threshold.hot"],
-            "meterWarmFrom": b["bar.vitals.meter.threshold.warm"],
-            "meterHotFrom": b["bar.vitals.meter.threshold.hot"],
-            "cardWidth": b["bar.vitals.card.width"],
-            "cardPadding": b["bar.vitals.card.padding"],
-            "cardMargin": b["bar.vitals.card.offset.top"] - b["bar.height"],
-            "hoverDelay": b["bar.vitals.hover.delay"],
-            "leaveFade": b["bar.vitals.leave.fade"],
-        },
+        "vitals": vitals_constants(),
     }
     return ".pragma library\n\n" + "".join(f"var {name} = {json.dumps(value)};\n" for name, value in constants.items())
 

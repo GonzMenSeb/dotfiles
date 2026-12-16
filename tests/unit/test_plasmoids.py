@@ -13,7 +13,7 @@ from tests.unit.test_bar import constants
 from tests.unit.test_kconfig import FAKE
 
 IMPORT = re.compile(r'^import\s+"([^"]+)"', re.M)
-CONSTANT = re.compile(r"\bIchor\.(\w+)((?:\.\w+)?)")
+CONSTANT = re.compile(r"\bIchor((?:\.\w+)+)")
 
 
 def build(target=None):
@@ -36,7 +36,7 @@ class Packages(unittest.TestCase):
         cls.root = build()
 
     def test_own_plasmoids_have_ids_and_no_tray_category(self):
-        self.assertEqual(sorted(path.name for path in self.root.iterdir()), sorted([bar.PAGER, bar.CLOCK]))
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), sorted([bar.PAGER, bar.CLOCK, bar.VITALS]))
         for package in self.root.iterdir():
             metadata = json.loads((package / "metadata.json").read_text())
             self.assertEqual(metadata["KPlugin"]["Id"], package.name)
@@ -68,20 +68,67 @@ class Packages(unittest.TestCase):
                 self.assertTrue((file.parent / relative).is_file(), f"{file.relative_to(self.root)} imports {relative}")
 
     def test_qml_only_reads_constants_that_exist(self):
-        known = constants()
         for file in qml_files(self.root):
-            for name, field in CONSTANT.findall(file.read_text()):
-                self.assertIn(name, known, file.name)
-                if field:
-                    self.assertIn(field[1:], known[name], f"{file.name}: Ichor.{name}{field}")
+            for path in CONSTANT.findall(file.read_text()):
+                found = constants()
+                for step in path[1:].split("."):
+                    self.assertIn(step, found, f"{file.name}: Ichor{path}")
+                    found = found[step]
+                    if not isinstance(found, dict):
+                        break
 
     def test_pager_and_clock_read_the_leading_gap(self):
-        for name in (bar.PAGER, bar.CLOCK):
+        for name in (bar.PAGER, bar.CLOCK, bar.VITALS):
             self.assertIn("Plasmoid.configuration.leadingGap", (self.root / name / "contents/ui/main.qml").read_text())
 
     def test_the_shared_glyph_component_is_copied_into_every_plasmoid(self):
         self.assertEqual((self.root / bar.PAGER / "contents/ui/IchorGlyph.qml").read_bytes(),
                          (REPO / "plasmoids/common/IchorGlyph.qml").read_bytes())
+
+
+class Vitals(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.package = build() / bar.VITALS
+        cls.main = (cls.package / "contents/ui/main.qml").read_text()
+        cls.readout = (cls.package / "contents/code/readout.js").read_text()
+
+    def test_vitals_thresholds_are_per_element(self):
+        icon = re.search(r"readonly property color tint:.*?(?=\n\n)", self.main, re.S).group(0)
+        self.assertIn("Ichor.vitals.warmFrom, Ichor.vitals.hotFrom", icon)
+        self.assertIn("Ichor.vitals.threadWarmFrom, Ichor.vitals.threadHotFrom", self.main)
+        meter = re.search(r"component Meter:.*?\n    }\n", self.main, re.S).group(0)
+        self.assertIn("Ichor.vitals.meterWarmFrom, Ichor.vitals.meterHotFrom", meter)
+        self.assertEqual(re.findall(r"Ichor\.vitals\.(\w*(?:Warm|Hot)From)", self.main).count("meterHotFrom"), 2)
+        for element, others in ((icon, ("threadWarmFrom", "meterWarmFrom")), (meter, ("warmFrom", "threadWarmFrom"))):
+            for other in others:
+                self.assertNotRegex(element, rf"vitals\.{other}\b")
+
+    def test_a_hot_meter_turns_the_icon_arterial(self):
+        self.assertRegex(self.main, r"anyMeterHot: \[number\(memory\), number\(gpu\), number\(temperature\), number\(disk\)\]\s+\.some\(value => value > Ichor\.vitals\.meterHotFrom\)")
+        self.assertIn("anyMeterHot ? Ichor.vitals.colourHot", self.main)
+
+    def test_thresholds_are_exclusive_as_the_chart_draws_them(self):
+        self.assertIn("value > hotFrom ? hot : value > warmFrom ? warm : low", self.readout)
+
+    def test_the_card_reads_the_sensors_the_plan_names(self):
+        for sensor in ("cpu/all/usage", "memory/physical/usedPercent", "gpu/all/usage", "cpu/all/averageTemperature",
+                       "disk/all/usedPercent", "network/all/download", "network/all/upload", '"cpu/cpu" + thread.index + "/usage"'):
+            self.assertIn(sensor, self.main)
+        self.assertIn('enabledAttributes: ["name", "usage", "memory"]', self.main)
+
+    def test_clicks_open_the_monitor_and_btop(self):
+        self.assertIn('mouse.button === Qt.MiddleButton ? "ghostty -e btop" : "plasma-systemmonitor"', self.main)
+        self.assertIn('engine: "executable"', self.main)
+
+    def test_the_card_opens_after_the_delay_and_fades_on_leave(self):
+        self.assertIn("interval: Ichor.vitals.hoverDelay", self.main)
+        self.assertIn("duration: Ichor.vitals.leaveFade", self.main)
+        self.assertIn('property: "opacity"', self.main)
+
+    def test_the_icon_ships_the_card_glyphs(self):
+        shipped = sorted(path.stem for path in (self.package / "contents/icons").glob("*.svg"))
+        self.assertEqual(shipped, sorted(bar.vitals_glyphs()))
 
 
 class Build(unittest.TestCase):
@@ -130,7 +177,7 @@ class SystemStep(unittest.TestCase):
         launcher.write_text("{}")
         first, second = self.run_step(), self.run_step()
         self.assertEqual((first.returncode, second.returncode), (0, 0), first.stderr + second.stderr)
-        for name in (bar.PAGER, bar.CLOCK):
+        for name in (bar.PAGER, bar.CLOCK, bar.VITALS):
             self.assertTrue((self.home / ".local/share/plasma/plasmoids" / name / "metadata.json").is_file())
         self.assertEqual(launcher.read_text(), "{}")
         self.assertRegex((self.home / ".local/state/ichor/bar.wanted").read_text(), r"^[0-9a-f]{64}\n$")

@@ -1394,6 +1394,62 @@
       "file": "desktop.html",
       "line": 619,
       "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.row.memory.label",
+      "value": "Memory",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "${[['ram','Memory','11.2 / 32 GB',35],['gpu','GPU · RX 7700 XT','18% · 3.1 / 12 GB',18],['temp','CPU temperature','61 °C',61],['disk','nvme0 · /','519 / 931 GB',56]].map(r=>`"
+    },
+    {
+      "key": "bar.vitals.row.gpu.label",
+      "value": "GPU",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "${[['ram','Memory','11.2 / 32 GB',35],['gpu','GPU · RX 7700 XT','18% · 3.1 / 12 GB',18],['temp','CPU temperature','61 °C',61],['disk','nvme0 · /','519 / 931 GB',56]].map(r=>`"
+    },
+    {
+      "key": "bar.vitals.row.gpu.label.separator",
+      "value": " · ",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "${[['ram','Memory','11.2 / 32 GB',35],['gpu','GPU · RX 7700 XT','18% · 3.1 / 12 GB',18],['temp','CPU temperature','61 °C',61],['disk','nvme0 · /','519 / 931 GB',56]].map(r=>`"
+    },
+    {
+      "key": "bar.vitals.card.header.right.prefix",
+      "value": "up",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "<span class=\"lab\">up 14 h 28 m</span>"
+    },
+    {
+      "key": "bar.vitals.card.header.right.hours",
+      "value": "h",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "<span class=\"lab\">up 14 h 28 m</span>"
+    },
+    {
+      "key": "bar.vitals.card.header.right.minutes",
+      "value": "m",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "<span class=\"lab\">up 14 h 28 m</span>"
+    },
+    {
+      "key": "bar.vitals.row.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 203,
+      "snippet": ".row{display:flex;align-items:center;gap:10px}"
     }
   ],
   "behaviours": [

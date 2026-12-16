@@ -157,7 +157,7 @@ class Constants(unittest.TestCase):
         self.assertTrue(bar.qml_constants().startswith(".pragma library\n"))
 
     def test_qml_constants_come_from_the_spec(self):
-        derived = {SPEC["bar.clock.font-size"] * 0.75, SPEC["bar.vitals.card.offset.top"] - SPEC["bar.height"]}
+        derived = {number * bar.POINTS_PER_PIXEL for number in spec_numbers()} | {SPEC["bar.vitals.card.offset.top"] - SPEC["bar.height"]}
         stray = [n for n in numbers(constants()) if abs(n) not in spec_numbers() | derived]
         self.assertEqual(stray, [])
         self.assertEqual(constants()["clock"]["pointSize"], 9.375)

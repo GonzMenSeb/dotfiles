@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "plasmoids"
 GLYPHS = ROOT / "icons/ichor/symbolic"
 
-OWN = {"pager": (), "clock": ()}
+OWN = {"pager": (), "clock": (), "vitals": bar.vitals_glyphs()}
 COMMON = {"IchorGlyph.qml": "contents/ui", "main.xml": "contents/config"}
 
 
