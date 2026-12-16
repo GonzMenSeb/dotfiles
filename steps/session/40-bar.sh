@@ -1,6 +1,7 @@
 source "$ICHOR_REPO/lib/plasmashell.sh"
 
 BAR_STATE=${XDG_STATE_HOME:-$HOME/.local/state}/ichor
+BAR_SLICES=$BAR_STATE/wallpaper
 BAR_WAIT=${ICHOR_BAR_WAIT:-60}
 BAR_PASSES=3
 BAR_WORK=
@@ -10,6 +11,25 @@ plan_ops() {
     cat "$4" >&2
     return 1
   fi
+}
+
+cut_slices() {
+  local state=$1 slices=$2 svg png
+  if ! kscreen-doctor -j >"$BAR_WORK/kscreen.json"; then
+    error "bar: kscreen-doctor could not list the outputs"
+    return 1
+  fi
+  ichor_generate panorama --state "$state" --kscreen "$BAR_WORK/kscreen.json" --out "$BAR_SLICES" >"$slices"
+  for svg in "$BAR_SLICES"/*.svg; do
+    [[ -e $svg ]] || continue
+    png=${svg%.svg}.png
+    if ! rsvg-convert -o "$png.part" "$svg"; then
+      error "bar: rsvg-convert could not render ${svg##*/}"
+      return 1
+    fi
+    mv "$png.part" "$png"
+    rm -f "$svg"
+  done
 }
 
 step_main() {
@@ -34,13 +54,14 @@ step_main() {
     changed "plasmoids loaded (plasmashell restarted)"
   fi
 
-  echo '{}' >"$slices"
   for ((pass = 0; ; pass++)); do
+    cut_slices "$state" "$slices" || return 1
     ichor_generate bar --desired "$state" "$slices" >"$desired"
     if ! plan_ops "$state" "$desired" "$ops" "$missing"; then
       return 1
     fi
     if [[ ! -s $ops ]]; then
+      ichor_generate panorama --out "$BAR_SLICES" --prune "$slices"
       break
     fi
     if ((pass == BAR_PASSES)); then
