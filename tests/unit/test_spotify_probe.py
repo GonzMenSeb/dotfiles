@@ -87,6 +87,7 @@ class FixtureAndTestAgree(unittest.TestCase):
             with self.subTest(hook=name):
                 self.assertIn(CLIENT_CLASSES_1_2_95[name], self.fixture)
         self.assertIn("data-npv-root", self.fixture)
+        self.assertRegex(self.fixture, r'class="[^"]*legacy-chip__inner--selected[^"]*encore-inverted-set')
 
 
 if __name__ == "__main__":
