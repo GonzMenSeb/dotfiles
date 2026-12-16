@@ -1,17 +1,22 @@
 import argparse
+import json
 import math
 import re
+import shutil
 import struct
 from functools import cache
 from operator import mul
+from pathlib import Path
 
-from generate import panorama, png, shadow, symbolic
+from generate import panorama, png, qmlmetrics, shadow, symbolic
 from generate.chart import load_surface
-from generate.look import byte, channels, palette
+from generate.look import Setting, byte, channels, palette
 from generate.panorama import PANORAMA, Screen, canvas_rect, slice_svg
 from generate.shadow import BoxShadow, Margins
 
 QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm"}
+GREETERS = Path(__file__).resolve().parents[1] / "greeters"
+FALLBACK_SHELL = "org.kde.plasma.desktop"
 
 SOF_MARKERS = frozenset(range(0xC0, 0xD0)) - {0xC4, 0xC8, 0xCC}
 MIN_SIGMA = 0.25
@@ -78,6 +83,23 @@ LOGIN_ENTRIES = {
     "cornerIconSize": "lock.login.corner_left.icon_size",
     "cornerColour": "lock.login.corner_left.color.fog",
     "separator": "lock.login.corner_left.separator",
+}
+PASSWORD_ENTRIES = {
+    "overlay": "lock.lockscreen.overlay.background",
+    "wallpaperOpacity": "lock.lockscreen.wallpaper.opacity",
+    "passwordTop": "lock.password.top",
+    "passwordWidth": "lock.password.width",
+    "fieldHeight": "lock.password.field.height",
+    "fieldRadius": "lock.password.field.radius",
+    "fieldGap": "lock.password.field.gap",
+    "fieldFill": "lock.password.field.background",
+    "passwordColour": "lock.password.text.color.bone",
+    "maskGlyph": "lock.password.text.mask_glyph",
+    "maskSize": "lock.password.text.font_size",
+    "maskSpacing": "lock.password.text.letter_spacing",
+    "submitSize": "lock.password.submit.size",
+    "submitFill": "lock.password.submit.background.blood",
+    "submitIconSize": "lock.password.submit.icon_size",
 }
 GRADIENT = re.compile(r"circle at ([\d.]+)% ([\d.]+)%,\s*#\w+,\s*#\w+ ([\d.]+)%")
 
@@ -350,14 +372,65 @@ def login_metrics() -> dict:
     }
 
 
+def lock_metrics() -> dict:
+    spec = lock()
+    field = padding_of(spec["lock.password.field.padding"])
+    return common_metrics() | {key: spec[entry] for key, entry in PASSWORD_ENTRIES.items()} | {
+        "fieldPaddingLeft": field.left,
+        "fieldPaddingRight": field.right,
+    }
+
+
+def lock_settings() -> list[Setting]:
+    red, green, blue = channels(lock()["lock.wallpaper.floor_fill"])[0]
+    return [Setting("kscreenlockerrc", "Greeter", "WallpaperPlugin", "org.kde.color"),
+            Setting("kscreenlockerrc", "Greeter/Wallpaper/org.kde.color/General", "Color", f"{red},{green},{blue}")]
+
+
+def qml_types(directory) -> list[str]:
+    return sorted(path.stem for path in directory.glob("*.qml") if path.stem not in ("Main", "LockScreen"))
+
+
+def qmldir(types) -> str:
+    return "".join(["singleton Metrics 1.0 Metrics.qml\n", *(f"{name} 1.0 {name}.qml\n" for name in types)])
+
+
+def lock_metadata(shell_id: str) -> str:
+    return json.dumps({"KPackageStructure": "Plasma/Shell", "KPlugin": {"Id": shell_id, "Name": "Ichor lock screen"},
+                       "X-Plasma-APIVersion": "2", "X-Plasma-FallbackPackage": FALLBACK_SHELL}, indent=2) + "\n"
+
+
+def build_lockscreen(target: Path, shell_id: str) -> None:
+    shutil.rmtree(target, ignore_errors=True)
+    package = target / "contents" / "lockscreen"
+    types = sorted({*qml_types(GREETERS / "common"), *qml_types(GREETERS / "lockscreen")})
+    files = {"metadata.json": lock_metadata(shell_id), "contents/lockscreen/qmldir": qmldir(types),
+             "contents/lockscreen/Metrics.qml": qmlmetrics.singleton("Metrics", lock_metrics()),
+             "contents/lockscreen/images/grain.svg": grain_svg(),
+             "contents/lockscreen/glyphs/chev.svg": glyph("chev", lock()["lock.password.submit.color.ivory"])}
+    for relative, text in files.items():
+        (target / relative).parent.mkdir(parents=True, exist_ok=True)
+        (target / relative).write_text(text)
+    sources = (*(GREETERS / "common").glob("*.qml"), *(GREETERS / "lockscreen").glob("*.qml"), PANORAMA)
+    for source in sources:
+        shutil.copyfile(source, package / source.name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--reference-backdrop", nargs=3, metavar=("WIDTH", "HEIGHT", "OVERLAY"))
     group.add_argument("--grain", action="store_true")
+    group.add_argument("--lockscreen", type=Path, metavar="DIR")
+    group.add_argument("--lock-settings", action="store_true")
+    parser.add_argument("--shell-id")
     args = parser.parse_args()
     if args.grain:
         print(grain_svg(), end="")
+    elif args.lockscreen:
+        build_lockscreen(args.lockscreen, args.shell_id or parser.error("--lockscreen needs --shell-id"))
+    elif args.lock_settings:
+        print("".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in lock_settings()), end="")
     else:
         width, height, overlay = args.reference_backdrop
         print(reference_backdrop_svg(int(width), int(height), overlay), end="")
