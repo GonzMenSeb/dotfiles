@@ -50,7 +50,7 @@ KWin.TabBoxSwitcher {
     id: tabBox
 
     Instantiator {
-        active: tabBox.visible
+        active: tabBox.visible && backdrop.count > 0
         delegate: PlasmaCore.Dialog {
             id: dialog
 
@@ -216,6 +216,28 @@ KWin.TabBoxSwitcher {
 
                     thumbnailGridView.currentIndexChanged(thumbnailGridView.currentIndex);
                 }
+            }
+
+            onSceneGraphError: () => {}
+        }
+    }
+
+    Instantiator {
+        id: backdrop
+
+        active: tabBox.visible
+        delegate: PlasmaCore.Dialog {
+            location: PlasmaCore.Types.Floating
+            visible: true
+            flags: Qt.ToolTip | Qt.X11BypassWindowManagerHint
+            backgroundHints: PlasmaCore.Dialog.NoBackground
+            x: tabBox.screenGeometry.x
+            y: tabBox.screenGeometry.y
+
+            mainItem: Rectangle {
+                width: tabBox.screenGeometry.width
+                height: tabBox.screenGeometry.height
+                color: Qt.alpha(Metrics.backdropColor, Metrics.backdropAlpha)
             }
 
             onSceneGraphError: () => {}

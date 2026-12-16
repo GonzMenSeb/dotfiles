@@ -94,9 +94,22 @@ class MainQml(unittest.TestCase):
         for word in ("Button", "window-close", ".close("):
             self.assertNotIn(word, self.text)
 
-    def test_the_grid_is_the_dialog_kwin_finds_first(self):
-        self.assertEqual(self.text.count("PlasmaCore.Dialog {"), 1)
-        self.assertIn("Qt.ToolTip | Qt.X11BypassWindowManagerHint", self.text)
+    def test_the_grid_is_declared_first_and_shown_after_the_backdrop(self):
+        grid, backdrop = self.text.index("active: tabBox.visible && backdrop.count > 0"), self.text.index("id: backdrop")
+        self.assertLess(grid, backdrop)
+        self.assertEqual(self.text.count("Qt.ToolTip | Qt.X11BypassWindowManagerHint"), 2)
+
+    def test_the_backdrop_is_the_screen_in_abyss_at_the_spec_alpha(self):
+        tail = self.text[self.text.index("id: backdrop"):]
+        self.assertIn("PlasmaCore.Dialog.NoBackground", tail)
+        self.assertIn("Qt.alpha(Metrics.backdropColor, Metrics.backdropAlpha)", tail)
+        for side in ("x: tabBox.screenGeometry.x", "y: tabBox.screenGeometry.y", "width: tabBox.screenGeometry.width",
+                     "height: tabBox.screenGeometry.height"):
+            self.assertIn(side, tail)
+
+    def test_card_width_conflict_is_ruled(self):
+        conflicts = {c["topic"]: c for c in json.loads((REPO / "spec" / "conflicts.json").read_text())}
+        self.assertIn("ruling", conflicts["switcher card width"])
 
 
 class SystemStep(unittest.TestCase):
