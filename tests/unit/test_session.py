@@ -67,9 +67,9 @@ class SessionUnit(unittest.TestCase):
         user_units = Path(home) / ".config/systemd/user"
         self.assertIn(f"ExecStart={REPO}/install --session", (user_units / "ichor-session.service").read_text())
         self.assertTrue((user_units / "plasma-workspace.target.wants/ichor-session.service").is_symlink())
-        self.assertIn("ichor: system changed=1 ok=0", first.stdout)
+        self.assertIn("ichor: system changed=2 ok=0", first.stdout)
         second = self.run_step(home)
-        self.assertIn("ichor: system changed=0 ok=1", second.stdout)
+        self.assertIn("ichor: system changed=0 ok=2", second.stdout)
 
 
 class CallerSession(unittest.TestCase):

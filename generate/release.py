@@ -5,8 +5,12 @@ from pathlib import Path
 LOCK = Path(__file__).resolve().parents[1] / "lock"
 
 
+def tested_kwins(path=LOCK / "kwin.tested"):
+    return [line.strip() for line in Path(path).read_text().splitlines() if line.strip()]
+
+
 def tested_kwin(path=LOCK / "kwin.tested"):
-    return [line for line in Path(path).read_text().splitlines() if line.strip()][-1].strip()
+    return tested_kwins(path)[-1]
 
 
 def tested_set(path=LOCK / "plasma.tested"):
