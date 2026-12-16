@@ -55,9 +55,7 @@ def build(target: Path, facts: str = FACTS) -> None:
              "Metrics.qml": qmlmetrics.singleton("Metrics", greeter.login_metrics()), FACE: face(),
              "images/grain.svg": greeter.grain_svg(), "images/avatar-shadow.png": greeter.avatar_shadow()[0],
              **{f"glyphs/{name}.svg": svg for name, svg in glyphs().items()}}
-    for relative, content in files.items():
-        (target / relative).parent.mkdir(parents=True, exist_ok=True)
-        (target / relative).write_bytes(content if isinstance(content, bytes) else content.encode())
+    greeter.write_tree(target, files)
     for source in (*(greeter.GREETERS / "common").glob("*.qml"), *(greeter.GREETERS / "sddm").glob("*.qml"), panorama.PANORAMA):
         shutil.copyfile(source, target / source.name)
     os.symlink(facts, target / "theme.conf.user")

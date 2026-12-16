@@ -506,6 +506,12 @@ def lock_glyphs() -> dict[str, str]:
     }
 
 
+def write_tree(target: Path, files: dict) -> None:
+    for relative, content in files.items():
+        (target / relative).parent.mkdir(parents=True, exist_ok=True)
+        (target / relative).write_bytes(content if isinstance(content, bytes) else content.encode())
+
+
 def build_lockscreen(target: Path, shell_id: str) -> None:
     shutil.rmtree(target, ignore_errors=True)
     package = target / "contents" / "lockscreen"
@@ -516,9 +522,7 @@ def build_lockscreen(target: Path, shell_id: str) -> None:
              "contents/lockscreen/images/pill-shadow.png": lock_pill_shadow()[0],
              "contents/lockscreen/images/colon-dot.png": colon_glow()[0],
              **{f"contents/lockscreen/glyphs/{name}.svg": svg for name, svg in lock_glyphs().items()}}
-    for relative, content in files.items():
-        (target / relative).parent.mkdir(parents=True, exist_ok=True)
-        (target / relative).write_bytes(content if isinstance(content, bytes) else content.encode())
+    write_tree(target, files)
     sources = (*(GREETERS / "common").glob("*.qml"), *(GREETERS / "lockscreen").glob("*.qml"), PANORAMA)
     for source in sources:
         shutil.copyfile(source, package / source.name)
