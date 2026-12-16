@@ -38,6 +38,16 @@ class Metrics(unittest.TestCase):
         self.assertAlmostEqual((m["shadowRadius"] + 1) / overview.QT_DEVIATION_PER_RADIUS, m["shadowBlur"] / 2, delta=0.25)
         self.assertEqual(m["shadowSamples"], 2 * m["shadowRadius"] + 1)
 
+    def test_the_add_tile_border_is_read_from_the_dashed_css(self):
+        m = overview.metrics()
+        self.assertEqual((m["stripAddBorderWidth"], m["stripAddBorderColor"]), (1, "rgba(242,235,233,.2)"))
+        self.assertEqual(overview.dashed_border("2px dashed #fff"), (2, "#fff"))
+        with self.assertRaises(ValueError):
+            overview.dashed_border("1px solid #fff")
+
+    def test_search_text_size_is_the_css_px_in_points(self):
+        self.assertEqual(overview.metrics()["searchFontPoints"], ALL["overview.search.font_size"] * 72 / 96)
+
     def test_generator_reads_only_entries(self):
         self.assertEqual([key for key in overview.SPEC_KEYS if key not in ALL], [])
         source = inspect.getsource(overview)

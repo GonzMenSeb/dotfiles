@@ -305,3 +305,175 @@ class Windows(unittest.TestCase):
         corner = [(x, y) for x in range(frame.right - 30, frame.right) for y in range(frame.top + 1, frame.top + 30)]
         added = [point for point in corner if luminance(self.hovered.pixel(*point)) - luminance(self.resting.pixel(*point)) > 20]
         self.assertEqual(added, [])
+
+
+DESKTOPS = 4
+ACTIVE = METRICS["stripActiveRingColor"]
+SEARCH_FILL, SEARCH_FILL_ALPHA = css_channels(METRICS["searchBackground"])
+LIT = 8
+
+
+def unit(output):
+    return METRICS["portraitStripScale"] if output["height"] > output["width"] else 1
+
+
+def scaled(value, output):
+    return round(value * unit(output))
+
+
+def row_of(output):
+    return output["y"] + METRICS["stripTop"] + scaled(METRICS["stripThumbHeight"], output) // 2
+
+
+def backdrop(picture, output, row):
+    values = sorted(luminance(picture.pixel(output["x"] + dx, row)) for dx in range(8, 48))
+    return values[len(values) // 2]
+
+
+def lit(picture, x, y, reference):
+    return abs(luminance(picture.pixel(x, y)) - reference) > LIT
+
+
+class Strip:
+    def __init__(self, picture, output):
+        self.picture, self.output, self.row = picture, output, row_of(output)
+        self.reference = backdrop(picture, output, self.row)
+        across = [(x, self.row) for x in range(output["x"], output["x"] + output["width"])]
+        found = runs(picture, across, lambda colour: close_to(colour, ACTIVE, 8))
+        self.active = [(output["x"] + start, length) for start, length in found]
+        self.left = self.active[0][0] + self.active[0][1] if self.active else None
+        self.right = self.active[1][0] if len(self.active) > 1 else None
+
+    def tile_right(self):
+        top = self.output["y"] + METRICS["stripTop"] - 3
+        height = scaled(METRICS["stripThumbHeight"], self.output) + 6
+        width, gap = self.right - self.left, scaled(METRICS["stripGap"], self.output)
+        edge = self.left + DESKTOPS * (width + gap) + scaled(METRICS["stripAddSize"], self.output) + 10
+        for x in range(edge, self.left, -1):
+            if any(lit(self.picture, x, y, self.reference) for y in range(top, top + height)):
+                return x + 1
+        return None
+
+
+def make_desktops():
+    vm.kwin_script(f"while (workspace.desktops.length < {DESKTOPS}) workspace.createDesktop(workspace.desktops.length, 'Desktop ' + (workspace.desktops.length + 1));"
+                   "workspace.currentDesktop = workspace.desktops[0];", "ichor-desktops")
+
+
+def middle_primary():
+    found = sorted(vm.outputs(), key=lambda output: output["x"])
+    vm.make_primary(found[len(found) // 2]["name"])
+    return vm.outputs()
+
+
+class Chrome(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install(outputs=OUTPUTS)
+        make_desktops()
+        cls.outputs = middle_primary()
+        cls.main = next(o for o in cls.outputs if o["primary"])
+        vm.pointer(cls.main["x"] + cls.main["width"] - 30, cls.main["y"] + cls.main["height"] - 30)
+        cls.baseline = shot("baseline")
+        probe = patches(cls.outputs[0])[0]
+        cls.overview = open_overview(probe, luminance(cls.baseline.pixel(*probe)))
+        cls.strips = {o["name"]: Strip(cls.overview, o) for o in cls.outputs}
+
+    @classmethod
+    def tearDownClass(cls):
+        vm.invoke_shortcut("Overview")
+
+    def test_the_strip_is_on_every_monitor(self):
+        for output in self.outputs:
+            strip = self.strips[output["name"]]
+            width, gap = scaled(METRICS["stripThumbWidth"], output), scaled(METRICS["stripGap"], output)
+            self.assertEqual([length for _, length in strip.active], [METRICS["stripActiveRingWidth"]] * 2, output["name"])
+            self.assertAlmostEqual(strip.right - strip.left, width, delta=1, msg=output["name"])
+            for index in range(1, DESKTOPS):
+                ring = strip.left + index * (width + gap) - 1
+                self.assertTrue(lit(self.overview, ring, strip.row, strip.reference), f"{output['name']} thumbnail {index}")
+                self.assertFalse(lit(self.overview, ring - 3, strip.row, strip.reference), f"{output['name']} thumbnail {index} outer edge")
+
+    def test_the_strip_is_centred_and_spaced(self):
+        for output in self.outputs:
+            strip = self.strips[output["name"]]
+            first = next(x for x in range(strip.right + METRICS["stripActiveRingWidth"], output["x"] + output["width"])
+                         if lit(self.overview, x, strip.row, strip.reference))
+            self.assertAlmostEqual(first + 1 - strip.right, scaled(METRICS["stripGap"], output), delta=1, msg=output["name"])
+            margins = (strip.left - output["x"], output["x"] + output["width"] - strip.tile_right())
+            self.assertLessEqual(abs(margins[0] - margins[1]), 2, f"{output['name']}: {margins}")
+
+    def test_the_add_tile_is_38_with_a_dashed_border(self):
+        for output in self.outputs:
+            strip = self.strips[output["name"]]
+            right = strip.tile_right()
+            size = scaled(METRICS["stripAddSize"], output)
+            left = right - size
+            self.assertAlmostEqual(left - (strip.left + DESKTOPS * (strip.right - strip.left) + DESKTOPS * scaled(METRICS["stripGap"], output)), 0, delta=2)
+            top = output["y"] + METRICS["stripTop"]
+            edge = [lit(self.overview, x, top, strip.reference) for x in range(left + 8, right - 8)]
+            changes = sum(1 for before, after in zip(edge, edge[1:]) if before != after)
+            self.assertGreaterEqual(changes, 2, f"{output['name']}: the top border is not dashed")
+            self.assertFalse(lit(self.overview, right + 2, top + size // 2, strip.reference))
+
+    def test_search_is_only_on_the_main_monitor(self):
+        for output in self.outputs:
+            top = output["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
+            centre = output["x"] + output["width"] // 2
+            changed = [(x, y) for y in range(top - 4, top + METRICS["searchHeight"] + 4) for x in range(centre - 160, centre + 160, 2)
+                       if any(abs(a - b) > 4 for a, b in zip(channels_of(self.overview, x, y), chart_dimmed(self.baseline.mean(x, y, 1, 1))))]
+            if output is not self.main:
+                self.assertEqual(changed, [], output["name"])
+                continue
+            xs, ys = [x for x, _ in changed], [y for _, y in changed]
+            self.assertAlmostEqual(max(xs) - min(xs) + 2, METRICS["searchWidth"], delta=3)
+            self.assertAlmostEqual(max(ys) - min(ys) + 1, METRICS["searchHeight"], delta=1)
+            self.assertAlmostEqual((max(xs) + min(xs)) / 2, centre, delta=2)
+            self.assertAlmostEqual(min(ys), top, delta=1)
+
+    def test_search_box_uses_the_chart_background(self):
+        top = self.main["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
+        x, y = self.main["x"] + self.main["width"] // 2 - METRICS["searchWidth"] // 2 + METRICS["searchPadding"] // 2, top + METRICS["searchHeight"] // 2
+        base = chart_dimmed(self.baseline.mean(x, y, 1, 1))
+        want = [SEARCH_FILL_ALPHA * SEARCH_FILL[i] + (1 - SEARCH_FILL_ALPHA) * base[i] for i in range(3)]
+        for channel, (expected, got) in enumerate(zip(want, channels_of(self.overview, x, y))):
+            self.assertLessEqual(abs(expected - got), TOLERANCE, f"channel {channel}: want {expected:.1f}, got {got}")
+
+
+def channels_of(picture, x, y):
+    return [int(picture.pixel(x, y)[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+class Typing(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install(outputs=OUTPUTS)
+        cls.outputs = middle_primary()
+        place_panes()
+        cls.main = next(o for o in cls.outputs if o["primary"])
+        cls.other = max((o for o in cls.outputs if not o["primary"]), key=lambda o: o["x"])
+        baseline = shot("baseline")
+        probe = patches(cls.outputs[0])[0]
+        open_overview(probe, luminance(baseline.pixel(*probe)))
+
+    @classmethod
+    def tearDownClass(cls):
+        vm.invoke_shortcut("Overview")
+        vm.in_session("pkill -f '[t]ests/vm/panes.py'")
+
+    def shown(self, picture, colour):
+        return any(close_to(picture.pixel(x, y), colour, RING_TOLERANCE)
+                   for o in self.outputs for y in range(o["y"] + 200, o["y"] + o["height"], 8) for x in range(o["x"], o["x"] + o["width"], 8))
+
+    def test_typing_on_another_monitor_filters_every_screen(self):
+        keep = PANES[3]
+        vm.pointer(self.other["x"] + self.other["width"] // 2, self.other["y"] + self.other["height"] // 2)
+        vm.key("tap", str(keep[0][-1]))
+        settle(lambda: not any(self.shown(shot("filtering"), colour) for title, colour in PANES if title != keep[0]), "the filter")
+        picture = shot("filtered")
+        self.assertTrue(self.shown(picture, keep[1]))
+        top = self.main["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
+        field = (self.main["x"] + self.main["width"] // 2 - METRICS["searchWidth"] // 2, top, METRICS["searchWidth"], METRICS["searchHeight"])
+        typed = [picture.pixel(x, y) for x in range(field[0] + 34, field[0] + 100) for y in range(field[1] + 4, field[1] + field[3] - 4)]
+        self.assertTrue(any(close_to(colour, METRICS["searchTextColor"], 40) for colour in typed))
+        self.assertFalse(any(close_to(colour, METRICS["searchPlaceholderColor"], 6) for colour in typed))

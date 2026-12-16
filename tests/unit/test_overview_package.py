@@ -142,6 +142,42 @@ class PreparedSources(unittest.TestCase):
             self.assertIn(f"IchorMetrics.{name}", shadow)
         self.assertIn("DropShadow {", shadow)
 
+    def test_the_strip_is_the_charts_on_every_monitor(self):
+        bar = self.read("DesktopBar.qml")
+        for name in ("stripThumbWidth", "stripThumbHeight", "stripThumbRadius", "stripGap", "stripAddSize", "stripAddIconSize",
+                     "stripActiveRingWidth", "stripActiveRingColor", "stripInactiveRingWidth", "stripInactiveRingColor", "portraitStripScale"):
+            self.assertIn(f"IchorMetrics.{name}", bar)
+        self.assertIn("ShapePath.DashLine", bar)
+        self.assertIn('"list-add-symbolic"', bar)
+        self.assertNotRegex(bar, r"Highlight|startEditing|gridUnit|PC3\.Button \{\s+width")
+        self.assertRegex(self.read("Main.qml"), r"anchors\.topMargin: IchorMetrics\.stripTop\s+anchors\.horizontalCenter: parent\.horizontalCenter")
+
+    def test_the_search_field_is_the_charts_and_only_on_the_main_monitor(self):
+        main = self.read("Main.qml")
+        self.assertIn("hasSearch: targetScreen === KWinComponents.Workspace.screenOrder[0]", main)
+        self.assertIn('"edit-find-symbolic"', main)
+        self.assertIn('i18nd("kwin", "Type to filter windows")', main)
+        for name in ("searchWidth", "searchHeight", "searchRadius", "searchBackground", "searchBorder", "searchBorderWidth", "searchPadding", "searchGap",
+                     "searchPlaceholderColor", "searchGapBelowStrip", "heapGapBelowSearch", "heapGapBelowStrip"):
+            self.assertIn(f"IchorMetrics.{name}", main)
+        self.assertNotIn("PlasmaExtras.SearchField", main)
+        self.assertRegex(main, r"Rectangle \{\s+visible: container\.hasSearch")
+
+    def test_typing_on_a_monitor_without_the_search_field_filters_every_screen(self):
+        main = self.read("Main.qml")
+        handler = main[main.index("Keys.onPressed:"):main.index("Keys.priority")]
+        self.assertLess(handler.index("!container.hasSearch && container.isTyped(event)"), handler.index("Qt.Key_Plus"))
+        self.assertIn("container.editSearch(effect.searchText + event.text)", handler)
+        self.assertIn("container.editSearch(effect.searchText.slice(0, -1))", handler)
+        self.assertIn("Keys.forwardTo: [allDesktopHeaps.currentHeap, searchField, searchResults]", main)
+
+    def test_the_heap_starts_below_the_strip_and_the_search(self):
+        main = self.read("Main.qml")
+        inset = re.search(r"property int minY: (.*?)\n    property int maxWidth", main, re.S).group(1)
+        for name in ("stripTop", "searchGapBelowStrip", "searchHeight", "heapGapBelowSearch", "heapGapBelowStrip"):
+            self.assertIn(f"IchorMetrics.{name}", inset)
+        self.assertIn("bar.implicitHeight", inset)
+
     def test_the_metrics_singleton_is_in_the_module(self):
         self.assertIn("QT_QML_SINGLETON_TYPE TRUE", self.cmake)
         self.assertEqual(self.read("qml/IchorMetrics.qml"), (PACKAGE / "files/qml/IchorMetrics.qml").read_text())

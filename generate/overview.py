@@ -10,6 +10,8 @@ from generate.qmlmetrics import singleton
 EFFECT = "ichor_overview"
 STOCK_EFFECT = "overview"
 QT_DEVIATION_PER_RADIUS = 3.3333
+POINTS_PER_CSS_PX = 0.75
+CSS_DASH_IN_BORDER_WIDTHS = 3
 ELECTRIC_BORDERS = {"top": 0, "top-right": 1, "right": 2, "bottom-right": 3, "bottom": 4, "bottom-left": 5, "left": 6, "top-left": 7}
 
 DIRECT = {
@@ -21,6 +23,10 @@ DIRECT = {
     "stripThumbWidth": "overview.strip.thumb.width",
     "stripThumbHeight": "overview.strip.thumb.height",
     "stripThumbRadius": "overview.strip.thumb.radius",
+    "stripThumbOpacity": "overview.strip.thumb.wallpaper_dim",
+    "stripAddRadius": "overview.strip.add.radius",
+    "stripAddIconSize": "overview.strip.add.icon.size",
+    "stripAddIconColor": "overview.strip.add.icon.color",
     "stripGap": "overview.strip.gap",
     "stripActiveRingWidth": "overview.strip.active.ring_width",
     "stripActiveRingColor": "overview.strip.active.ring_color",
@@ -37,7 +43,8 @@ DIRECT = {
     "searchIconSize": "overview.search.icon.size",
     "searchGap": "overview.search.gap",
     "searchPlaceholderColor": "overview.search.placeholder.color",
-    "searchFontSize": "overview.search.font_size",
+    "searchTextColor": "overview.token.ivory",
+    "searchIconColor": "overview.token.fog",
     "labelIconSize": "overview.window.label.icon.size",
     "labelFontSize": "overview.window.label.font_size",
     "labelMarginTop": "overview.window.label.margin_top",
@@ -52,6 +59,8 @@ COMPUTED = (
     "overview.wallpaper.opacity.right",
     "overview.strip.add.width",
     "overview.strip.add.height",
+    "overview.strip.add.border",
+    "overview.search.font_size",
     "overview.search.padding",
     "overview.search.y",
     "overview.screen.left.strip.y",
@@ -83,8 +92,16 @@ def blur_radius(css_blur):
     return round(css_blur / 2 * QT_DEVIATION_PER_RADIUS) - 1
 
 
+def dashed_border(text):
+    width, style, colour = re.fullmatch(r"(\d+)px (\w+) (.+)", text).groups()
+    if style != "dashed":
+        raise ValueError(f"expected a dashed border, got {text!r}")
+    return int(width), colour
+
+
 def metrics():
     s = spec()
+    add_width, add_colour = dashed_border(s["overview.strip.add.border"])
     outline, drop = shadow_layers(s["overview.window.shadow"])
     thumb = s["overview.strip.thumb.height"]
     search_y, search_height = s["overview.search.y"], s["overview.search.height"]
@@ -94,6 +111,10 @@ def metrics():
         "cardRadius": s["windows.frame.corner_radius"],
         "ringRadius": s["windows.frame.corner_radius"] + s["overview.window.hover.ring_width"],
         "stripAddSize": only(s, "overview.strip.add.width", "overview.strip.add.height"),
+        "stripAddBorderWidth": add_width,
+        "stripAddBorderColor": add_colour,
+        "stripAddDash": CSS_DASH_IN_BORDER_WIDTHS,
+        "searchFontPoints": s["overview.search.font_size"] * POINTS_PER_CSS_PX,
         "searchPadding": px(s["overview.search.padding"])[1],
         "searchGapBelowStrip": search_y - (s["overview.screen.main.strip.y"] + thumb),
         "heapGapBelowSearch": s["overview.main.window1.y"] - (search_y + search_height),
