@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+facts=${ICHOR_FACTS:-/etc/ichor/greeter-facts.conf}
+release=${ICHOR_OS_RELEASE:-/etc/os-release}
+os=$(. "$release" && printf '%s' "$ID")
+kernel=$(uname -r | cut -d. -f1,2)
+mkdir -p "$(dirname "$facts")"
+printf '[General]\nos=%s\nkernel=%s\n' "$os" "$kernel" >"$facts.part"
+mv "$facts.part" "$facts"

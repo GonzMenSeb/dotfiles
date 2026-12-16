@@ -1401,6 +1401,23 @@
       "expression": "var(--blood)"
     },
     {
+      "key": "lock.login.field.submit.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "justify-content:center;color:var(--ivory)\">${ic('chev',16)}</span></div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "lock.login.field.submit.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "color:var(--ivory)\">${ic('chev',16)}</span></div>"
+    },
+    {
       "key": "lock.login.session_row.margin_top",
       "value": 18,
       "unit": "px",

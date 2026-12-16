@@ -19,6 +19,29 @@ COVERAGE_GRID = 4
 SLAB_LIMITS = (1 / 8, 1.0)
 SLAB_PER_RADIUS = 1 / 32
 
+LOGIN_ENTRIES = {
+    "wallpaperOpacity": "lock.login.wallpaper.opacity",
+    "overlay": "lock.login.overlay.background",
+    "columnTop": "lock.login.column.top",
+    "columnWidth": "lock.login.column.width",
+    "fieldHeight": "lock.login.field.height",
+    "fieldRadius": "lock.login.field.radius",
+    "fieldGap": "lock.login.field.gap",
+    "fieldFill": "lock.login.field.background",
+    "fieldBorder": "lock.login.field.border_color",
+    "focusRingWidth": "lock.login.field.focus_ring_width",
+    "placeholderColour": "lock.login.field.placeholder.color.mute",
+    "placeholderSize": "lock.login.field.placeholder.font_size",
+    "placeholderText": "lock.login.field.placeholder.text",
+    "submitSize": "lock.login.field.submit.size",
+    "submitFill": "lock.login.field.submit.background.blood",
+    "submitIconSize": "lock.login.field.submit.icon_size",
+    "passwordColour": "lock.password.text.color.bone",
+    "maskGlyph": "lock.password.text.mask_glyph",
+    "maskSize": "lock.password.text.font_size",
+    "maskSpacing": "lock.password.text.letter_spacing",
+}
+
 COMMON_ENTRIES = {
     "floor": ("lock", "lock.wallpaper.floor_fill"),
     "grainOpacity": ("lock", "lock.grain.opacity"),
@@ -255,6 +278,16 @@ def common_metrics() -> dict:
         "glassHighlightWidth": glass_highlight_width(),
         "glassBorderWidth": int(re.match(r"(\d+)px", lock()["lock.glass.border"]).group(1)),
         "menuRowPadding": padding_of(surface("menus")["menus.row_item.padding"]).left,
+    }
+
+
+def login_metrics() -> dict:
+    spec = lock()
+    field = padding_of(spec["lock.login.field.padding"])
+    return common_metrics() | {key: spec[entry] for key, entry in LOGIN_ENTRIES.items()} | {
+        "fieldPaddingLeft": field.left,
+        "fieldPaddingRight": field.right,
+        "focusRing": COLOUR.search(spec["lock.login.field.focus_ring"]).group(),
     }
 
 
