@@ -6,7 +6,7 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [x] 02 Spec values extracted from the chart
 - [x] 03 Klassy, Darkly, Better Blur DX, Rounded Corners, Plasma version lock
 - [x] 03b Colours, fonts, decorations, Darkly controls, effects, cursor, icons
-- [ ] 04a Plasma style: glass, widget art, symbolic icons (done), install and apply, one VM look
+- [x] 04a Plasma style: glass, widget art, symbolic icons (done), install and apply, one VM look
 - [ ] 04d.1 VM key and pointer helpers
 - [ ] 04b Bar, tray, panorama wallpaper
 - [ ] 04c Kickoff and KRunner
