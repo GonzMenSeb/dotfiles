@@ -6,6 +6,8 @@ ok() { printf '  ok       %s\n' "$*"; echo ok >>"$ICHOR_TALLY"; }
 
 tally() { grep -cx "$1" "$ICHOR_TALLY" || true; }
 
+ichor_cache() { printf '%s\n' "${ICHOR_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/ichor}"; }
+
 install_lock_path() {
   local runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
   [[ -d $runtime ]] || runtime=/tmp/ichor-$(id -u)

@@ -6,7 +6,8 @@ fetch_pinned() {
   IFS=$'\t' read -r version url sha < <(awk -F'\t' -v name="$name" '$1 == name { print $2 "\t" $3 "\t" $4 }' "$lock") ||
     { error "no pinned download named $name in $lock"; return 1; }
 
-  local dir="${ICHOR_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/ichor}/downloads/$name-$version"
+  local dir
+  dir=$(ichor_cache)/downloads/$name-$version
   local file="$dir/${url##*/}"
   if [[ -f $file && $(sha256_of "$file") == "$sha" ]]; then
     printf '%s\n' "$file"
