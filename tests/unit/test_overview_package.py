@@ -122,6 +122,26 @@ class PreparedSources(unittest.TestCase):
             self.assertIn(f"IchorMetrics.{name}", main)
         self.assertRegex(main, r"Kirigami\.ShadowedTexture \{\s+anchors\.fill: parent\s+visible: gridVal > 0")
 
+    def test_the_hover_ring_is_the_charts(self):
+        ring = re.search(r"Rectangle \{\s+border\.width: (.*)\s+border\.color: (.*)\s+anchors\.fill: parent\s+anchors\.margins: -border\.width\s+radius: (.*)", self.read("WindowHeapDelegate.qml"))
+        self.assertEqual(ring.groups(), ("IchorMetrics.ringWidth", "IchorMetrics.ringColor", "IchorMetrics.ringRadius"))
+
+    def test_the_label_row_is_the_charts_and_the_close_button_is_gone(self):
+        text = self.read("WindowHeapDelegate.qml")
+        row = re.search(r"Row \{\s+id: label\b.*?\n        \}\n", text, re.S).group()
+        for name in ("labelGap", "labelMarginTop", "labelIconSize", "labelFontSize", "labelColorHover", "labelColorRest"):
+            self.assertIn(f"IchorMetrics.{name}", row)
+        self.assertNotIn("background", row)
+        self.assertRegex(text, r"bottomMargin: IchorMetrics\.labelMarginTop \+ label\.height")
+        self.assertNotRegex(text, r"closeButton|window-close|icon\.height / 4")
+
+    def test_the_card_shadow_sits_behind_the_thumbnail_from_the_metrics(self):
+        text = self.read("WindowHeapDelegate.qml")
+        shadow = text[:text.index("id: thumbSource")]
+        for name in ("shadowOffsetY", "shadowRadius", "shadowSamples", "shadowAlpha", "shadowSpread", "shadowOutline", "cardRadius"):
+            self.assertIn(f"IchorMetrics.{name}", shadow)
+        self.assertIn("DropShadow {", shadow)
+
     def test_the_metrics_singleton_is_in_the_module(self):
         self.assertIn("QT_QML_SINGLETON_TYPE TRUE", self.cmake)
         self.assertEqual(self.read("qml/IchorMetrics.qml"), (PACKAGE / "files/qml/IchorMetrics.qml").read_text())

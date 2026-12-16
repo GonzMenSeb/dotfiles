@@ -3,6 +3,8 @@ import QtQuick
 
 QtObject {
     objectName: "IchorMetrics"
+    readonly property color cardBackground: "#0b0a0c"
+    readonly property int cardRadius: 10
     readonly property color floor: "#060506"
     readonly property int heapGapBelowSearch: 26
     readonly property int heapGapBelowStrip: 40
@@ -34,6 +36,8 @@ QtObject {
     readonly property int shadowOffsetY: 16
     readonly property int shadowOutline: 1
     readonly property real shadowOutlineAlpha: 0.6
+    readonly property int shadowRadius: 66
+    readonly property int shadowSamples: 133
     readonly property int shadowSpread: -10
     readonly property color stripActiveRingColor: "#d42a35"
     readonly property int stripActiveRingWidth: 2

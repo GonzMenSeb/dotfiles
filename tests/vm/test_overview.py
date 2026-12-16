@@ -6,7 +6,7 @@ from generate import overview
 from generate.look import channels as css_channels
 from tests.vm import vm
 from tests.vm.bench import exit_code, first_install, run_install
-from tests.vm.pictures import luminance, settle, shot
+from tests.vm.pictures import box_of, close_to, css_alpha, luminance, runs, settle, shot
 
 OUTPUTS = 3
 EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
@@ -137,6 +137,20 @@ def deviation(picture, x, y):
     return math.sqrt(sum((value - mean) ** 2 for value in values) / len(values))
 
 
+def open_overview(probe, before):
+    seen = []
+
+    def steady():
+        value = luminance(shot("steady").pixel(*probe))
+        done = bool(seen) and abs(value - seen[-1]) < 1 and abs(value - before) > 8
+        seen.append(value)
+        return done
+
+    vm.invoke_shortcut("Overview")
+    settle(steady, "the overview settling")
+    return shot("overview")
+
+
 class Wallpaper(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -145,18 +159,7 @@ class Wallpaper(unittest.TestCase):
         cls.outputs = vm.outputs()
         cls.baseline = shot("baseline")
         probe = patches(cls.outputs[0])[0]
-        before = luminance(cls.baseline.pixel(*probe))
-        seen = []
-
-        def steady():
-            value = luminance(shot("steady").pixel(*probe))
-            done = bool(seen) and abs(value - seen[-1]) < 1 and abs(value - before) > 8
-            seen.append(value)
-            return done
-
-        vm.invoke_shortcut("Overview")
-        settle(steady, "the overview settling")
-        cls.overview = shot("overview")
+        cls.overview = open_overview(probe, luminance(cls.baseline.pixel(*probe)))
 
     @classmethod
     def tearDownClass(cls):
@@ -186,3 +189,119 @@ class Wallpaper(unittest.TestCase):
             self.assertTrue(textured, f"{output['name']} has no textured patch in the baseline")
             for x, y, base in textured:
                 self.assertAlmostEqual(deviation(self.overview, x, y) / (base * scale), 1, delta=0.15)
+
+
+SPEC = overview.spec()
+TITLEBAR = SPEC["windows.titlebar.height"]
+PANE_WIDTH = 640
+RING = METRICS["ringColor"]
+RING_TOLERANCE = 6
+LABEL_ROW = METRICS["labelIconSize"]
+DROP = {"y": METRICS["shadowOffsetY"], "blur": METRICS["shadowBlur"], "spread": METRICS["shadowSpread"], "alpha": METRICS["shadowAlpha"]}
+
+
+class Frame:
+    def __init__(self, picture, output, colour):
+        self.swatch = box_of(picture, (output["x"], output["y"], output["x"] + output["width"], output["y"] + output["height"]), colour, RING_TOLERANCE)
+        left, top, right, bottom = self.swatch
+        self.scale = (right - left) / PANE_WIDTH
+        self.left, self.top, self.right, self.bottom = left, top - round(TITLEBAR * self.scale), right, bottom
+        self.width, self.height = self.right - self.left, self.bottom - self.top
+
+    def centre(self):
+        return (self.left + self.right) // 2, (self.top + self.bottom) // 2
+
+    def ring_runs(self, picture, side):
+        reach = range(1, METRICS["ringWidth"] + 8)
+        mid_x, mid_y = (self.left + self.right) // 2, (self.top + self.bottom) // 2
+        points = {"top": [(mid_x, self.top - k) for k in reach], "bottom": [(mid_x, self.bottom + k - 1) for k in reach],
+                  "left": [(self.left - k, mid_y) for k in reach], "right": [(self.right + k - 1, mid_y) for k in reach]}[side]
+        return runs(picture, points, lambda colour: close_to(colour, RING, RING_TOLERANCE))
+
+    def ring_outer_radius(self, picture):
+        radius, width = METRICS["ringRadius"], METRICS["ringWidth"]
+        centre = (self.left - width + radius, self.top - width + radius)
+        reach = radius + 5
+        while reach > 0:
+            x, y = round(centre[0] - reach / math.sqrt(2)), round(centre[1] - reach / math.sqrt(2))
+            if close_to(picture.pixel(x, y), RING, RING_TOLERANCE):
+                return reach
+            reach -= 0.25
+        return None
+
+
+def lit_runs(flags):
+    found, start = [], None
+    for index, flag in enumerate(flags + [False]):
+        if flag and start is None:
+            start = index
+        elif not flag and start is not None:
+            found.append((start, index - start))
+            start = None
+    return found
+
+
+class Windows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install(outputs=OUTPUTS)
+        cls.output = next(o for o in vm.outputs() if o["primary"])
+        cls.clean = shot("clean")
+        place_panes()
+        vm.pointer(cls.output["x"] + cls.output["width"] - 30, cls.output["y"] + cls.output["height"] - 30)
+        probe = patches(cls.output)[0]
+        cls.resting = open_overview(probe, luminance(cls.clean.pixel(*probe)))
+        cls.first, cls.second = (Frame(cls.resting, cls.output, colour) for _, colour in PANES[:2])
+        vm.pointer(*cls.first.centre())
+        settle(lambda: cls.first.ring_runs(shot("hover"), "top"), "the hover ring")
+        cls.hovered = shot("hovered")
+
+    @classmethod
+    def tearDownClass(cls):
+        vm.invoke_shortcut("Overview")
+        vm.in_session("pkill -f '[t]ests/vm/panes.py'")
+
+    def test_hover_ring_is_3px_blood(self):
+        for side in ("top", "bottom", "left", "right"):
+            found = self.first.ring_runs(self.hovered, side)
+            self.assertTrue(found, side)
+            self.assertLessEqual(found[0][0], 1, side)
+            self.assertAlmostEqual(found[0][1], METRICS["ringWidth"], delta=1, msg=side)
+        self.assertAlmostEqual(self.first.ring_outer_radius(self.hovered), METRICS["ringRadius"], delta=1.5)
+
+    def test_unhovered_windows_have_no_ring(self):
+        self.assertEqual(self.second.ring_runs(self.hovered, "top"), [])
+
+    def test_label_colours(self):
+        for frame, picture, colour in ((self.first, self.hovered, METRICS["labelColorHover"]), (self.second, self.hovered, METRICS["labelColorRest"])):
+            top = frame.bottom + METRICS["labelMarginTop"]
+            centre = (frame.left + frame.right) // 2
+            pixels = [picture.pixel(x, y) for x in range(centre - 20, centre + 40) for y in range(top, top + LABEL_ROW)]
+            self.assertTrue(close_to(max(pixels, key=luminance), colour, 12), colour)
+
+    def test_label_row_geometry(self):
+        frame = self.second
+        top = frame.bottom + METRICS["labelMarginTop"]
+        found = lit_runs([any(abs(luminance(self.hovered.pixel(x, y)) - luminance(self.hovered.pixel(frame.left, y))) > 20 for y in range(top, top + LABEL_ROW))
+                           for x in range(frame.left, frame.right)])
+        icon, caption = found[0], next(run for run in found[1:] if run[0] >= found[0][0] + LABEL_ROW)
+        self.assertAlmostEqual(caption[0] - icon[0], METRICS["labelIconSize"] + METRICS["labelGap"], delta=2)
+        rows = [y for y in range(top - 4, top + LABEL_ROW + 4)
+                if any(abs(luminance(self.hovered.pixel(frame.left + icon[0] + dx, y)) - luminance(self.hovered.pixel(frame.left, y))) > 20 for dx in range(icon[1]))]
+        self.assertAlmostEqual(max(rows) - min(rows) + 1, METRICS["labelIconSize"], delta=1)
+
+    def test_card_shadow_follows_the_chart_css(self):
+        frame = self.second
+        x = frame.left + frame.width * 15 // 100
+        for below in (4, 16, 28):
+            y = frame.bottom + below
+            expected = luminance("#" + "".join(f"{round(v):02x}" for v in chart_dimmed(self.clean.mean(x, y, 1, 1))))
+            measured = 1 - luminance(self.hovered.pixel(x, y)) / expected
+            want = css_alpha(DROP, (frame.width, frame.height), (x - frame.left, frame.height + below))
+            self.assertAlmostEqual(measured, want, delta=0.05, msg=f"{below}px below")
+
+    def test_there_is_no_close_button(self):
+        frame = self.first
+        corner = [(x, y) for x in range(frame.right - 30, frame.right) for y in range(frame.top + 1, frame.top + 30)]
+        added = [point for point in corner if luminance(self.hovered.pixel(*point)) - luminance(self.resting.pixel(*point)) > 20]
+        self.assertEqual(added, [])

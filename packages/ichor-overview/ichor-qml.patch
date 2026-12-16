@@ -133,12 +133,13 @@
              id: windowsInstantiator
 --- a/src/plugins/private/qml/WindowHeapDelegate.qml
 +++ b/src/plugins/private/qml/WindowHeapDelegate.qml
-@@ -11,12 +11,12 @@
+@@ -11,12 +11,13 @@
  import Qt5Compat.GraphicalEffects
  import org.kde.kirigami as Kirigami
  import org.kde.kwin as KWinComponents
 -import org.kde.kwin.private.effects
 +import org.kde.kwin.private.effects as Expo
++import org.kde.ichor.overview
  import org.kde.plasma.components as PC3
  import org.kde.plasma.extras as PlasmaExtras
  import org.kde.ksvg as KSvg
@@ -148,3 +149,171 @@
      id: thumb
  
      required property KWinComponents.Window window
+@@ -46,8 +47,6 @@
+         }
+     }
+ 
+-    // Show a close button on this thumbnail
+-    property bool closeButtonVisible: true
+     // Show a text label under this thumbnail
+     property bool windowTitleVisible: true
+ 
+@@ -77,7 +76,7 @@
+     naturalWidth: thumb.window.width
+     naturalHeight: thumb.window.height
+     persistentKey: thumb.window.internalId
+-    bottomMargin: icon.height / 4 + (caption.visible ? caption.height + Kirigami.Units.smallSpacing : 0) + Kirigami.Units.largeSpacing
++    bottomMargin: IchorMetrics.labelMarginTop + label.height + IchorMetrics.labelMarginTop
+ 
+     Behavior on x {
+         enabled: thumb.isReady
+@@ -116,6 +115,44 @@
+         z: (activeDragHandler.active || returnAnimation.running) ? 1000
+             : thumb.window.stackingOrder * (presentOnCurrentDesktop ? 1 : 0.001)
+ 
++        Item {
++            x: thumbSource.x
++            y: thumbSource.y
++            width: thumbSource.width
++            height: thumbSource.height
++            scale: thumbSource.scale
++            opacity: thumb.partialActivationFactor
++            visible: !thumb.activeHidden
++
++            Rectangle {
++                anchors.fill: parent
++                anchors.margins: -IchorMetrics.shadowOutline
++                radius: IchorMetrics.cardRadius + IchorMetrics.shadowOutline
++                color: "transparent"
++                border.width: IchorMetrics.shadowOutline
++                border.color: Qt.rgba(0, 0, 0, IchorMetrics.shadowOutlineAlpha)
++            }
++
++            Rectangle {
++                id: card
++                anchors.fill: parent
++                anchors.margins: -IchorMetrics.shadowSpread
++                radius: IchorMetrics.cardRadius
++                color: IchorMetrics.cardBackground
++                visible: false
++            }
++
++            DropShadow {
++                anchors.fill: card
++                source: card
++                verticalOffset: IchorMetrics.shadowOffsetY
++                radius: IchorMetrics.shadowRadius
++                samples: IchorMetrics.shadowSamples
++                color: Qt.rgba(0, 0, 0, IchorMetrics.shadowAlpha)
++                cached: true
++            }
++        }
++
+         KWinComponents.WindowThumbnail {
+             id: thumbSource
+             wId: thumb.window.internalId
+@@ -173,11 +210,11 @@
+ 
+             // Not using FrameSvg hover element intentionally for stylistic reasons
+             Rectangle {
+-                border.width: 6
+-                border.color: Kirigami.Theme.highlightColor
++                border.width: IchorMetrics.ringWidth
++                border.color: IchorMetrics.ringColor
+                 anchors.fill: parent
+                 anchors.margins: -border.width
+-                radius: Kirigami.Units.cornerRadius
++                radius: IchorMetrics.ringRadius
+                 color: "transparent"
+                 visible: !thumb.windowHeap.dragActive && (hoverHandler.hovered || (thumb.selected && Window.window.activeFocusItem)) && windowHeap.effectiveOrganized
+             }
+@@ -237,38 +274,36 @@
+             }
+         }
+ 
+-        Kirigami.Icon {
+-            id: icon
+-            width: Kirigami.Units.iconSizes.large
+-            height: Kirigami.Units.iconSizes.large
++        Row {
++            id: label
++            spacing: IchorMetrics.labelGap
+             opacity: partialActivationFactor
+             scale: Math.min(1.0, mainContent.width / Math.max(0.01, thumb.width))
+-            source: thumb.window.icon
++            transformOrigin: Item.Top
+             anchors.horizontalCenter: thumbSource.horizontalCenter
+-            anchors.verticalCenter: thumbSource.bottom
+-            anchors.verticalCenterOffset: -Math.round(height / 4) * scale
++            anchors.top: thumbSource.bottom
++            anchors.topMargin: IchorMetrics.labelMarginTop
+             visible: !thumb.activeHidden && !activeDragHandler.active && !returnAnimation.running
++
++            Kirigami.Icon {
++                id: icon
++                width: IchorMetrics.labelIconSize
++                height: IchorMetrics.labelIconSize
++                anchors.verticalCenter: parent.verticalCenter
++                source: thumb.window.icon
++            }
++
+             PC3.Label {
+                 id: caption
+                 visible: thumb.window.caption.length > 0 && thumb.windowTitleVisible
+-                width: thumb.width
++                width: Math.min(implicitWidth, thumb.width - icon.width - label.spacing)
++                anchors.verticalCenter: parent.verticalCenter
+                 maximumLineCount: 1
+-                anchors.top: parent.bottom
+-                anchors.topMargin: Kirigami.Units.smallSpacing
+-                anchors.horizontalCenter: parent.horizontalCenter
+                 elide: Text.ElideRight
+                 text: thumb.window.caption
+-                color: Kirigami.Theme.textColor
+                 textFormat: Text.PlainText
+-                horizontalAlignment: Text.AlignHCenter
+-                verticalAlignment: Text.AlignVCenter
+-                background: Rectangle {
+-                    anchors.centerIn: parent
+-                    height: parent.contentHeight + Kirigami.Units.smallSpacing
+-                    width: parent.contentWidth + Kirigami.Units.smallSpacing
+-                    color: Kirigami.Theme.backgroundColor
+-                    radius: Kirigami.Units.cornerRadius
+-                }
++                font.pixelSize: IchorMetrics.labelFontSize
++                color: hoverHandler.hovered || thumb.selected ? IchorMetrics.labelColorHover : IchorMetrics.labelColorRest
+             }
+         }
+ 
+@@ -358,31 +393,6 @@
+             }
+         }
+ 
+-        Loader {
+-            id: closeButton
+-            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+-
+-            anchors {
+-                right: thumbSource.right
+-                top: thumbSource.top
+-                margins: Kirigami.Units.smallSpacing
+-            }
+-            active: thumb.closeButtonVisible && (hoverHandler.hovered || Kirigami.Settings.tabletMode || Kirigami.Settings.hasTransientTouchInput) && thumb.window.closeable && !thumb.activeDragHandler.active && !returnAnimation.running
+-
+-            sourceComponent: PC3.Button {
+-                text: i18ndc("kwin", "@info:tooltip as in: 'close this window'", "Close window")
+-                icon.name: "window-close"
+-                display: PC3.AbstractButton.IconOnly
+-
+-                PC3.ToolTip.text: text
+-                PC3.ToolTip.visible: hovered && display === PC3.AbstractButton.IconOnly
+-                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+-                Accessible.name: text
+-
+-                onClicked: thumb.window.closeWindow();
+-            }
+-        }
+-
+         Component.onDestruction: {
+             if (selected) {
+                 windowHeap.resetSelected();

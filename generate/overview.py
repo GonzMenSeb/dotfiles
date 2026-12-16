@@ -9,11 +9,13 @@ from generate.qmlmetrics import singleton
 
 EFFECT = "ichor_overview"
 STOCK_EFFECT = "overview"
+QT_DEVIATION_PER_RADIUS = 3.3333
 ELECTRIC_BORDERS = {"top": 0, "top-right": 1, "right": 2, "bottom-right": 3, "bottom": 4, "bottom-left": 5, "left": 6, "top-left": 7}
 
 DIRECT = {
     "floor": "geometry.wallpaper.backing_fill",
     "shade": "overview.shade.color",
+    "cardBackground": "overview.window.background",
     "ringWidth": "overview.window.hover.ring_width",
     "ringColor": "overview.window.hover.ring_color",
     "stripThumbWidth": "overview.strip.thumb.width",
@@ -77,6 +79,10 @@ def shadow_layers(text):
     return [css_shadow(layer) for layer in re.split(r",(?![^()]*\))", text)]
 
 
+def blur_radius(css_blur):
+    return round(css_blur / 2 * QT_DEVIATION_PER_RADIUS) - 1
+
+
 def metrics():
     s = spec()
     outline, drop = shadow_layers(s["overview.window.shadow"])
@@ -85,6 +91,7 @@ def metrics():
     return {
         **{name: s[key] for name, key in DIRECT.items()},
         "wallpaperOpacity": only(s, *(f"overview.wallpaper.opacity.{screen}" for screen in ("left", "main", "right"))),
+        "cardRadius": s["windows.frame.corner_radius"],
         "ringRadius": s["windows.frame.corner_radius"] + s["overview.window.hover.ring_width"],
         "stripAddSize": only(s, "overview.strip.add.width", "overview.strip.add.height"),
         "searchPadding": px(s["overview.search.padding"])[1],
@@ -95,6 +102,8 @@ def metrics():
         "shadowOutlineAlpha": outline["alpha"],
         "shadowOffsetY": drop["y"],
         "shadowBlur": drop["blur"],
+        "shadowRadius": blur_radius(drop["blur"]),
+        "shadowSamples": 2 * blur_radius(drop["blur"]) + 1,
         "shadowSpread": drop["spread"],
         "shadowAlpha": drop["alpha"],
     }

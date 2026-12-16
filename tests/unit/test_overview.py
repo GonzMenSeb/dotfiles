@@ -29,9 +29,14 @@ class Metrics(unittest.TestCase):
             "searchWidth": 260, "searchHeight": 30, "searchGapBelowStrip": 14, "heapGapBelowSearch": 26,
             "heapGapBelowStrip": 40, "labelIconSize": 18, "labelFontSize": 12, "labelMarginTop": 10, "labelGap": 6,
             "shadowOutline": 1, "shadowOffsetY": 16, "shadowBlur": 40, "shadowSpread": -10, "shadowAlpha": 0.8,
-            "stripAddSize": 38, "searchPadding": 10, "portraitStripScale": 0.8,
+            "stripAddSize": 38, "searchPadding": 10, "portraitStripScale": 0.8, "cardRadius": 10, "cardBackground": "#0b0a0c",
         }.items():
             self.assertEqual(m[key], expected, key)
+
+    def test_shadow_blur_matches_the_css_gaussian(self):
+        m = overview.metrics()
+        self.assertAlmostEqual((m["shadowRadius"] + 1) / overview.QT_DEVIATION_PER_RADIUS, m["shadowBlur"] / 2, delta=0.25)
+        self.assertEqual(m["shadowSamples"], 2 * m["shadowRadius"] + 1)
 
     def test_generator_reads_only_entries(self):
         self.assertEqual([key for key in overview.SPEC_KEYS if key not in ALL], [])
