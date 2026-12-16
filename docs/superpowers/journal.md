@@ -56,11 +56,15 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - Done: the `generate/look.py` darkly_controls rows, with test_darkly_controls_follow_the_chart_widgets RED→GREEN.
     - Done: the command-driven gallery, and `Controls` in `tests/vm/test_geometry.py`. It has 11 checks, all RED on ichor1 Darkly.
     - Remaining: the agent's patch, then a VM run, then the commit.
-- [ ] 04 Shell surfaces, split into four plans. Workflow wf_eba19b79-95c (background) is drafting them as `docs/superpowers/plans/2026-12-16-ichor-04{a-plasma-style,b-bar,c-launcher,d-overview-switcher}.md`. Review each plan before executing it.
-  - 04a: Plasma style and glass, symbolic icons, notifications, OSD
-  - 04b: bar, plasmoids, tray wrappers, panorama
-  - 04c: Kickoff fork, KRunner fork
-  - 04d: Overview fork, Alt+Tab switcher
+- [ ] 04 Shell surfaces: four plans, committed.
+  - Order:
+    1. 04a (`2026-12-16-ichor-04a-plasma-style.md`, 6 tasks)
+    2. 04d Task 1 (the QMP `fedora-vm key`/`pointer` helpers)
+    3. 04b (`…04b-bar.md`, 12 tasks)
+    4. 04c (`…04c-launcher.md`, 6 tasks)
+    5. The rest of 04d (`…04d-overview-switcher.md`, 10 tasks)
+  - Ruling: one pointer and key mechanism. 04d Task 1's host-side QMP commands serve 04b and 04c too; 04b's ydotool helper is dropped.
+  - Execution: subagent-driven, one implementer per task. Only one agent uses the VM at a time.
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
 - [ ] 07 Apps: `herdr-ichor`, `claude-code-ichor`, Spotify/Spicetify
