@@ -157,7 +157,7 @@ class Kickoff(unittest.TestCase):
             left, _, bottom = find_field(picture)
             values = launcher.kickoff_values()
             cell = values["cellPadding"] * 2 + values["tileSize"] + values["cellGap"] + values["labelFontSize"] * 2
-            region = sum(values["pinnedHeaderMargins"]) + values["sectionFontSize"] * 2 + ROWS_SHOWN * (cell + values["rowGap"])
+            region = round(sum(values["pinnedHeaderMargins"]) + values["sectionFontSize"] * 2 + ROWS_SHOWN * (cell + values["rowGap"]))
             found = glyph_clusters(picture, left, bottom, values["width"] - 2 * values["padding"], region)
         self.assertEqual(len(found), expected, found)
 
