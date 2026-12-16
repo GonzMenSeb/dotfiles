@@ -1,6 +1,8 @@
 import atexit
+import json
 import os
 import re
+import shlex
 
 from tests.vm import vm
 
@@ -53,12 +55,16 @@ def _boot_and_install(outputs):
 
 USER_FONTCONFIG = '<?xml version="1.0"?>\n<fontconfig><!-- rules the user keeps --></fontconfig>\n'
 USER_ACCENT = "0,170,255"
+HERDR_SETTINGS = {"zoom": 1, "sounds": {"enabled": False}}
+HERDR_PROGRAMS = {"programs": {"mytool": {"name": "My Tool"}}}
 
 
 def seed_user_state():
     vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
     vm.ssh(f"mkdir -p ~/.config/fontconfig && printf '%s' '{USER_FONTCONFIG}' > ~/.config/fontconfig/fonts.conf")
     vm.ssh(f"kwriteconfig6 --file kdeglobals --group General --key AccentColor {USER_ACCENT}")
+    vm.ssh(f"mkdir -p ~/.config/herdr-app && printf '%s' {shlex.quote(json.dumps(HERDR_SETTINGS))} > ~/.config/herdr-app/settings.json"
+           f" && printf '%s' {shlex.quote(json.dumps(HERDR_PROGRAMS))} > ~/.config/herdr-app/programs.json")
     vm.in_session("(nohup python3 ~/dotfiles/tests/vm/probe.py >/tmp/probe.log 2>&1 &)")
 
 
