@@ -25,6 +25,7 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
   - Final review: an Opus reviewer is running in the background over dotfiles 6bd8eb0..df2c9c6 and pc-setup 6b8a917..caa8835. Next: re-grade, one fix pass with TDD, ledger the minors, then finishing-a-development-branch. Keep the branch; don't push dotfiles.
 - [x] **02 Spec**: done in 3a620c0. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), `spec/conflicts.json`, and icons in `icons/ichor/`. Read surfaces with `generate.chart.load_surface(id)`.
+  - Final review: an Opus reviewer is running in the background, also checking transcription accuracy and completeness. Then one TDD fix pass and ledger the minors.
 - [ ] 03 Desktop core: `packages/` (Klassy, Darkly, gnuplot), COPR add-ons, versionlock, colours, Plasma style, decoration, effects, cursor, icons, fonts
   - Research Workflow `w310zhxa3` (run `wf_ea04fcf5-aef`) is finding the Klassy, Darkly and gnuplot patch points and the dnf5 versionlock and local-repo recipe. Results go in its journal; write the Plan 03 doc from them.
 - [ ] 04 Shell surfaces: plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
