@@ -16,6 +16,8 @@ CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
 MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
+TYPED_QCODES = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
+SCREEN_SAVER = "busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver"
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -99,12 +101,28 @@ def pull_cache():
     subprocess.run(["tar", "-C", str(packages), "-xf", "-"], input=archive, check=True)
 
 
-def reboot():
+def reboot(login=True):
     ssh("sudo systemctl reboot", check=False)
     if not wait_until(lambda: ssh("true", check=False).returncode != 0, 120):
         raise RuntimeError("the guest did not go down for the reboot")
     fedora_vm("unlock")
+    if not login:
+        greeter()
+        return ""
     return session()
+
+
+def greeter():
+    fedora_vm("greeter")
+
+
+def login():
+    fedora_vm("login")
+
+
+def screendump(path):
+    fedora_vm("screenshot", str(path))
+    return Path(path)
 
 
 def shot(path):
@@ -113,6 +131,24 @@ def shot(path):
 
 def key(action, *qcodes):
     fedora_vm("key", action, *qcodes)
+
+
+def typed_qcode(char):
+    if "a" <= char <= "z" or "0" <= char <= "9":
+        return char
+    if char in TYPED_QCODES:
+        return TYPED_QCODES[char]
+    raise ValueError(f"cannot type {char!r}")
+
+
+def type_text(text):
+    codes = [typed_qcode(char) for char in text]
+    if codes:
+        key("tap", *codes)
+
+
+def click(x, y):
+    fedora_vm("pointer", str(x), str(y), "click")
 
 
 def pointer(x, y, click=False, seconds=10):
@@ -135,6 +171,18 @@ SESSION_ENV = "set -a; . <(systemctl --user show-environment); set +a;"
 
 def in_session(command, check=False):
     return ssh(f"{SESSION_ENV} {command}", check=check).stdout.strip()
+
+
+def is_locked():
+    return in_session(f"{SCREEN_SAVER} GetActive") == "b true"
+
+
+def lock():
+    in_session(f"{SCREEN_SAVER} Lock")
+    locked = lambda: is_locked() and ssh("pgrep -x kscreenlocker_greet", check=False).returncode == 0
+    if not wait_until(locked, 60):
+        raise RuntimeError("the session did not lock")
+    time.sleep(2)
 
 
 def kwin_script(source, name):
