@@ -733,6 +733,14 @@
       "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
     },
     {
+      "key": "launcher.kickoff.recent.separator",
+      "value": " · ",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "~/dotfiles/kde · 2 min ago"
+    },
+    {
       "key": "launcher.kickoff.recent.title",
       "value": "Recent",
       "unit": "text",

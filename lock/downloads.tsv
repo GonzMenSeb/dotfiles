@@ -24,3 +24,4 @@ nvim-web-devicons	a4ae0b8	https://github.com/nvim-tree/nvim-web-devicons/archive
 ts-go	228db22	https://github.com/stefanvanburen/tree-sitter-go/archive/228db229cbf039a2adddb7c74fae11a45c11cbc4.tar.gz	6b3869727ebcd414f90b582d364ae79b30a9e1a5bf72a3aaa6169720beab4718
 ts-printf	ec4e567	https://github.com/tree-sitter-grammars/tree-sitter-printf/archive/ec4e5674573d5554fccb87a887c97d4aec489da7.tar.gz	6ce2466de5eb157e05c198c00f1814bb37cd75f9a74df8bb29dd7cbe1d0b6563
 ts-hcl	64ad627	https://github.com/tree-sitter-grammars/tree-sitter-hcl/archive/64ad62785d442eb4d45df3a1764962dafd5bc98b.tar.gz	b71a0efe45b2aef5e91410d8d4ce15d107be47bc1f729752efae53c60d2d1158
+ichor-krunner-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
