@@ -273,5 +273,41 @@
       }
     ],
     "ruling": "the code wins in principle, but Ghostty sizes the quick terminal against the full output height, so it follows the caption"
+  },
+  {
+    "topic": "bold default colour",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 527,
+        "snippet": "['bold-is-bright','true','Bold text in the bright colour; htop and the prompt rely on it']",
+        "says": "Ghostty's bold-is-bright, which Ghostty 1.4 maps to bold-color = bright, leaves bold default text in the foreground colour"
+      },
+      {
+        "file": "terminal.html",
+        "line": 1009,
+        "snippet": "bold default text on ivory",
+        "says": "htop draws bold default text on ivory"
+      }
+    ],
+    "ruling": "bold-color is the colour value htop.term.fg.bold: it keeps bright ANSI 0-7 for bold and gives bold default text ivory (R1)"
+  },
+  {
+    "topic": "torus minor radius",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 1702,
+        "snippet": "r 0.42",
+        "says": "the torus status line prints r 0.42"
+      },
+      {
+        "file": "terminal.html",
+        "line": 1782,
+        "snippet": "r0=0.44",
+        "says": "the drawing code uses minor radius 0.44"
+      }
+    ],
+    "ruling": "the code wins (D15): torus.py draws 0.44 and prints the radius it draws"
   }
 ]

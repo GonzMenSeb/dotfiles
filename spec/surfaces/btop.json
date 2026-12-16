@@ -2535,6 +2535,66 @@
       "file": "terminal.html",
       "line": 1326,
       "snippet": "#btop .bt-li small{display:flex;align-items:center;gap:6px;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:3px}"
+    },
+    {
+      "key": "btop.theme.main_bg",
+      "value": "",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "main_bg:''"
+    },
+    {
+      "key": "btop.cpu.title.interval.ms",
+      "value": 1500,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1445,
+      "snippet": "[' 1500ms ',tc]"
+    },
+    {
+      "key": "btop.cpu.title.clock.sample",
+      "value": "22:40:12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1444,
+      "snippet": "ttl(S,67,0,[['22:40:12',tc,1]]"
+    },
+    {
+      "key": "btop.gradient.cached.stop2",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]",
+      "expression": "TOK['ANSI 12']"
+    },
+    {
+      "key": "btop.gradient.free.stop2",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "free:[TOK.mute,TOK.fog,TOK['ANSI 7']]",
+      "expression": "TOK['ANSI 7']"
+    },
+    {
+      "key": "btop.gradient.download.stop2",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "download:[TOK.mute,TOK.lichen,TOK['ANSI 10']]",
+      "expression": "TOK['ANSI 10']"
+    },
+    {
+      "key": "btop.gradient.upload.stop2",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "upload:[TOK.mute,TOK.plum,TOK['ANSI 13']]",
+      "expression": "TOK['ANSI 13']"
     }
   ],
   "behaviours": [
@@ -2767,42 +2827,6 @@
     "Whether the proc graph column and per-core display are enabled by default (the title shows per-core as an option, state not stated)"
   ],
   "derived": [
-    {
-      "key": "btop.gradient.cached.stop2",
-      "value": "#929fc6",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1351,
-      "snippet": "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]",
-      "expression": "TOK['ANSI 12']"
-    },
-    {
-      "key": "btop.gradient.free.stop2",
-      "value": "#c9bfbf",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1351,
-      "snippet": "free:[TOK.mute,TOK.fog,TOK['ANSI 7']]",
-      "expression": "TOK['ANSI 7']"
-    },
-    {
-      "key": "btop.gradient.download.stop2",
-      "value": "#9fb889",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1351,
-      "snippet": "download:[TOK.mute,TOK.lichen,TOK['ANSI 10']]",
-      "expression": "TOK['ANSI 10']"
-    },
-    {
-      "key": "btop.gradient.upload.stop2",
-      "value": "#d08cbc",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1351,
-      "snippet": "upload:[TOK.mute,TOK.plum,TOK['ANSI 13']]",
-      "expression": "TOK['ANSI 13']"
-    },
     {
       "key": "btop.graph.color.by_height",
       "value": "gradient at 100*(row from base+1)/height",
@@ -3119,14 +3143,6 @@
       "file": "terminal.html",
       "line": 1337,
       "snippet": "The same CPU graph at 20, 60 and 95% load."
-    },
-    {
-      "key": "btop.theme.main_bg",
-      "value": "transparent (empty)",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 1349,
-      "snippet": "main_bg:''"
     },
     {
       "key": "btop.gradient.sample.clamp",
