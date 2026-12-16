@@ -7,6 +7,7 @@ from tests.vm.bench import exit_code, first_install, run_install
 ICHOR_PACKAGES = ("klassy", "darkly", "darkly-qt6", "kwin-effects-better-blur-dx", "kwin-effect-roundcorners")
 PINNED_ADDONS = {"kwin-effects-better-blur-dx": "2.6.0-1.20261209_133349git811bce8.fc45",
                  "kwin-effect-roundcorners": "0.11.0.13-6.8.4.fc45"}
+EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
 FONT_LISTING = "find /usr/local/share/fonts/ichor -printf '%p %T@\\n' | sort"
 
 
@@ -62,6 +63,9 @@ class Reliability(unittest.TestCase):
         journal = vm.ssh("journalctl --user -b -u ichor-session --no-pager").stdout
         self.assertIn("ichor: session changed=0", journal)
 
+    def test_5_the_fork_replaces_the_stock_overview_at_login(self):
+        self.assertTrue(vm.wait_until(lambda: vm.in_session(EFFECTS + "ichor_overview") == "b true", 60))
+        self.assertEqual(vm.in_session(EFFECTS + "overview"), "b false")
 
     def test_6_lock_covers_the_plasma_release(self):
         locked = vm.ssh("dnf5 versionlock list").stdout

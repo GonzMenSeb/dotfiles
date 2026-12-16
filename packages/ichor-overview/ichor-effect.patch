@@ -1,0 +1,28 @@
+--- a/src/plugins/overview/overvieweffect.h
++++ b/src/plugins/overview/overvieweffect.h
+@@ -8,7 +8,6 @@
+ 
+ #include "effect/effecttogglablestate.h"
+ #include "effect/quickeffect.h"
+-#include <KRunner/RunnerManager>
+ 
+ namespace KWin
+ {
+@@ -96,7 +95,6 @@
+     QString m_searchText;
+     bool m_filterWindows = true;
+     int m_animationDuration = 400;
+-    KRunner::RunnerManager *const m_manager;
+ };
+ 
+ } // namespace KWin
+--- a/src/plugins/overview/overvieweffect.cpp
++++ b/src/plugins/overview/overvieweffect.cpp
+@@ -30,7 +30,6 @@
+     , m_border(new EffectTogglableTouchBorder(m_overviewState))
+     , m_gridBorder(new EffectTogglableTouchBorder(m_gridState))
+     , m_shutdownTimer(new QTimer(this))
+-    , m_manager(new KRunner::RunnerManager(this))
+ {
+     auto gesture = new EffectTogglableGesture(m_overviewState);
+     gesture->addTouchpadSwipeGesture(SwipeDirection::Up, 4);

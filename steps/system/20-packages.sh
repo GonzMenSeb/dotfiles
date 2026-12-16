@@ -9,7 +9,7 @@ step_main() {
   ensure_rpms sddm kde-settings-sddm "sddm-wayland-plasma-$(rpm -q --qf '%{EVR}' plasma-workspace)"
 
   local name file rpms=()
-  for name in klassy darkly ichor-notifications ichor-krunner; do
+  for name in klassy darkly ichor-notifications ichor-krunner ichor-overview; do
     build_package "$name"
     rpms+=("$BUILT_DIR"/*.rpm)
   done

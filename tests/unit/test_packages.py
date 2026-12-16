@@ -229,6 +229,21 @@ class PackageBuilder(unittest.TestCase):
         shipped = (self.bench.fakes / "sources").read_text().split()
         self.assertEqual(sorted(shipped), ["abi.rpms", "demo-1.tar.gz", "extra.qml", "ichor.patch"])
 
+    def test_files_directory_is_staged_into_sources(self):
+        (self.bench.package / "files/qml").mkdir(parents=True)
+        (self.bench.package / "files/qml/a.qml").write_text("Item {}\n")
+        self.assertEqual(self.bench.build().returncode, 0)
+        tree = (self.bench.fakes / "source-tree").read_text().split()
+        self.assertIn("./files/qml/a.qml", tree)
+        self.assertIn("./ichor.patch", tree)
+
+    def test_key_changes_when_a_staged_file_changes(self):
+        (self.bench.package / "files").mkdir()
+        (self.bench.package / "files/a.qml").write_text("Item {}\n")
+        before = self.bench.key()
+        (self.bench.package / "files/a.qml").write_text("Rectangle {}\n")
+        self.assertNotEqual(self.bench.key(), before)
+
     def test_build_keeps_nested_package_files_in_sources(self):
         (self.bench.package / "overlay" / "a").mkdir(parents=True)
         (self.bench.package / "overlay" / "a" / "b.txt").write_text("nested\n")
