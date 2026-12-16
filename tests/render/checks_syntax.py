@@ -83,9 +83,9 @@ class SyntaxChecks:
 
     def test_end_of_buffer_tildes_are_seam(self):
         grid = self.grid({"rows": 10, "cols": 40, "setup": [{"ex": "enew"}]})
-        for row in range(1, 8):
-            cell = grid.cell(row, 0)
-            self.assertEqual((cell.ch, cell.fg), (load_surface("nv")["nv.editor.eob.glyph"], P["seam"]))
+        tildes = [grid.cell(row, 0) for row in range(grid.rows) if grid.cell(row, 0).ch == load_surface("nv")["nv.editor.eob.glyph"]]
+        self.assertGreaterEqual(len(tildes), 5)
+        self.assertEqual({cell.fg for cell in tildes}, {P["seam"]})
 
     def test_diagnostics_draw_like_the_chart(self):
         data, plain = scenes.chart(), self.syntax_grid()

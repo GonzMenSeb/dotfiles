@@ -81,6 +81,23 @@ class Palette(unittest.TestCase):
                 self.assertIsNone(re.search(r"#[0-9a-fA-F]{6}", file.read_text()), file)
 
 
+class LuaSources(unittest.TestCase):
+    def test_palette_names_used_in_lua_exist(self):
+        known = set(re.findall(r"^  (\w+) = ", nvimsite.palette_lua(), re.M))
+        used = 0
+        for file in nvimsite.SITE.rglob("*.lua"):
+            text = file.read_text()
+            for alias in re.findall(r"local (\w+) = require\('ichor\.palette'\)", text):
+                names = set(re.findall(rf"\b{alias}\.(\w+)", text))
+                self.assertLessEqual(names, known, file)
+                used += len(names)
+        self.assertGreater(used, 20)
+
+    def test_plugins_are_set_up_in_the_pinned_order(self):
+        text = (nvimsite.SITE / "lua/ichor/plugins.lua").read_text()
+        self.assertEqual(re.findall(r"^  \{ '([\w-]+)'", text, re.M), [directory for directory, _ in nvimsite.PLUGINS])
+
+
 class GoQueries(unittest.TestCase):
     def test_go_queries_are_the_charts_sets(self):
         text = nvimsite.go_queries()

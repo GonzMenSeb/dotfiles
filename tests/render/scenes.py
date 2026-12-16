@@ -1,5 +1,6 @@
 import json
 import subprocess
+from collections import namedtuple
 from functools import cache
 from pathlib import Path
 
@@ -38,11 +39,14 @@ def byte_column(line, column):
     return len(line)
 
 
+Entry = namedtuple("Entry", "path is_dir is_open git")
+
+
 def tree_entries():
     stack = []
     for row in chart()["tree"][1:]:
         del stack[len(row.get("im", "")):]
-        yield Path(*stack, row["n"]), bool(row.get("dir")), row.get("g")
+        yield Entry(Path(*stack, row["n"]), bool(row.get("dir")), bool(row.get("open")), row.get("g"))
         if row.get("dir"):
             stack.append(row["n"])
 
@@ -63,7 +67,7 @@ def hero_project(root):
     data = chart()
     project = Path(root) / data["tree"][0]["n"]
     working = {}
-    for path, is_dir, state in tree_entries():
+    for path, is_dir, _, state in tree_entries():
         if is_dir:
             (project / path).mkdir(parents=True, exist_ok=True)
         elif path.name == "health.go":
@@ -102,7 +106,7 @@ def diagnostics_step():
 
 def report_step(expressions):
     lines = ", ".join(f'"{name}=" .. tostring({expression})' for name, expression in expressions.items())
-    return {"lua": f"vim.api.nvim_buf_set_lines(0, 0, -1, false, {{{lines}}})"}
+    return {"lua": f"vim.api.nvim_buf_set_lines(0, 0, -1, false, {{{lines}}}); vim.fn.winrestview({{topline = 1}})"}
 
 
 def hl_expression(group, attribute="fg"):
@@ -117,17 +121,17 @@ def extended(scene, *steps):
     return {**scene, "setup": [*scene["setup"], *steps]}
 
 
-def line_row(grid, number):
+def line_row(grid, number, left=0):
     load = load_surface("nv")
-    start = load["nv.editor.sign.width"]
+    start = left + load["nv.editor.sign.width"]
     for row in range(grid.rows):
         if grid.text(row)[start:start + load["nv.editor.number.width"]].strip() == str(number):
             return row
     raise LookupError(f"line {number} is not on screen")
 
 
-def read_report(grid):
-    pairs = (grid.text(row)[gutter():].rstrip().partition("=") for row in range(grid.rows))
+def read_report(grid, left=0):
+    pairs = (grid.text(row)[left + gutter():].rstrip().partition("=") for row in range(grid.rows))
     return {name: value for name, equals, value in pairs if equals}
 
 
@@ -135,7 +139,7 @@ def syntax_scene(project):
     state = chart()["hero_state"]
     line, column = state["cursor"]
     return {
-        "rows": state["rows"] + 1,
+        "rows": load_surface("nv")["nv.screen.rows"],
         "cols": 120,
         "cwd": str(project),
         "setup": [
@@ -144,3 +148,40 @@ def syntax_scene(project):
                     f"col = {byte_column(chart()['go'][line - 1], column)}}})"},
         ],
     }
+
+
+def open_directories_step(project):
+    paths = [str(project / entry.path) for entry in tree_entries() if entry.is_open]
+    return {"lua": f"""
+local manager, filesystem = require('neo-tree.sources.manager'), require('neo-tree.sources.filesystem')
+for _, path in ipairs({{{", ".join(map(json.dumps, paths))}}}) do
+  local state = manager.get_state('filesystem')
+  local node = state.tree:get_node(path)
+  if node and not node:is_expanded() then filesystem.toggle_directory(state, node) end
+  vim.wait(3000, function() local current = state.tree:get_node(path); return current and current:is_expanded() end, 20)
+end"""}
+
+
+def hero_scene(project):
+    state = chart()["hero_state"]
+    line, column = state["cursor"]
+    return {
+        "rows": load_surface("nv")["nv.screen.rows"],
+        "cols": 150,
+        "cwd": str(project),
+        "timeout": 40,
+        "setup": [
+            {"ex": f"edit {FILE}"},
+            *({"ex": f"badd {name}"} for name in ("internal/proxy/pool.go", "deploy/terraform/main.tf", "README.md")),
+            diagnostics_step(),
+            {"ex": "Neotree show"},
+            {"lua": "vim.wait(3000, function() return require('neo-tree.sources.manager').get_state('filesystem').tree ~= nil end, 20)"},
+            open_directories_step(project),
+            {"ex": f"Neotree show reveal_file={FILE}"},
+            {"lua": "vim.bo.modified = true"},
+            {"lua": "vim.wait(5000, function() return vim.b.gitsigns_status_dict ~= nil end)"},
+            {"lua": f"vim.fn.winrestview({{topline = {state['first']}, lnum = {line}, "
+                    f"col = {byte_column(chart()['go'][line - 1], column)}}})"},
+        ],
+    }
+

@@ -1,0 +1,88 @@
+local M = {}
+
+local function bufferline()
+  require('bufferline').setup({
+    options = {
+      indicator = { style = 'underline' },
+      separator_style = 'thin',
+      buffer_close_icon = '×',
+      modified_icon = '●',
+      color_icons = false,
+      offsets = { { filetype = 'neo-tree', text = 'Explorer', text_align = 'center', separator = true, highlight = 'BufferLineOffset' } },
+    },
+  })
+end
+
+local function root_as_folder_name(config, node, state)
+  local result = require('neo-tree.sources.common.components').name(config, node, state)
+  if node:get_depth() == 1 then
+    result.text = vim.fn.fnamemodify(node.path, ':t')
+  end
+  return result
+end
+
+local function devicon_glyph(icon, node)
+  local ok, devicons = pcall(require, 'nvim-web-devicons')
+  if ok and node.type == 'file' then
+    icon.text = devicons.get_icon(node.name) or icon.text
+  end
+end
+
+local function neotree()
+  require('neo-tree').setup({
+    log_to_file = false,
+    sort_case_insensitive = true,
+    enable_opened_markers = true,
+    window = { width = 32 },
+    filesystem = {
+      follow_current_file = { enabled = true },
+      filtered_items = { hide_dotfiles = false, never_show = { '.git' } },
+      components = { name = root_as_folder_name },
+      renderers = {
+        directory = { { 'indent' }, { 'icon' }, { 'name' } },
+        file = { { 'indent' }, { 'icon' }, { 'container', content = { { 'name', zindex = 10 }, { 'git_status', zindex = 10, align = 'right' } } } },
+      },
+    },
+    default_component_configs = {
+      icon = { provider = devicon_glyph, use_filtered_colors = false },
+      name = { use_filtered_colors = false, use_git_status_colors = false, highlight_opened_files = true },
+      git_status = {
+        symbols = { modified = 'M', untracked = 'U', added = '', deleted = '', renamed = '', ignored = '', unstaged = '', staged = '', conflict = '' },
+      },
+    },
+  })
+end
+
+local function indent_blankline()
+  require('ibl').setup({ indent = { char = '▏' }, scope = { show_start = false, show_end = false } })
+end
+
+local plugins = {
+  { 'plenary' },
+  { 'nui' },
+  { 'web-devicons' },
+  { 'lualine', function() require('lualine').setup(require('ichor.statusline').config()) end },
+  { 'bufferline', bufferline },
+  { 'neo-tree', neotree },
+  { 'telescope' },
+  { 'gitsigns', function() require('gitsigns').setup({}) end },
+  { 'indent-blankline', indent_blankline },
+  { 'lspconfig' },
+}
+
+function M.setup()
+  for _, plugin in ipairs(plugins) do
+    local name, configure = plugin[1], plugin[2]
+    local ok, err = pcall(function()
+      vim.cmd.packadd(name)
+      if configure then configure() end
+    end)
+    if not ok then
+      local reason = vim.split(tostring(err), '\n')[1]:gsub('^.-:%d+: ', '')
+      vim.notify((('ichor: %s did not load: %s'):format(name, reason)):sub(1, vim.o.columns - 12), vim.log.levels.WARN)
+    end
+  end
+  require('ichor.lsp').setup()
+end
+
+return M

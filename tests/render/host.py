@@ -22,8 +22,8 @@ class HostCase(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.root, ignore_errors=True)
 
-    def grid(self, scene):
-        key = json.dumps(scene, sort_keys=True)
+    def grid(self, scene, env=None):
+        key = json.dumps([scene, env], sort_keys=True)
         if key not in self.grids:
-            self.grids[key] = run_scene(scene, self.nvim, env=self.env)
+            self.grids[key] = run_scene(scene, self.nvim, env={**self.env, **(env or {})})
         return self.grids[key]

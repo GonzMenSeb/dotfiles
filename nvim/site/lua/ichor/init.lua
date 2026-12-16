@@ -24,8 +24,7 @@ function M.setup()
     callback = function(args) pcall(vim.treesitter.start, args.buf) end,
   })
   if owns_cursorline then follow_focus() end
-  local plugins = pcall(require, 'ichor.plugins') and require('ichor.plugins')
-  if plugins then plugins.setup() end
+  require('ichor.plugins').setup()
 end
 
 return M

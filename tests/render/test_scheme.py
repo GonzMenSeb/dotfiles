@@ -22,7 +22,7 @@ class Scheme(SyntaxChecks, HostCase):
             quiet = self.grid({**scene, "setup": [scenes.report_step({"messages": scenes.MESSAGES})]})
         self.assertEqual(scenes.read_report(quiet)["messages"], "")
         self.assertEqual([row for row in range(screen.rows) if "E5" in screen.text(row) or "rror" in screen.text(row)], [])
-        self.assertIn("one plain line", screen.text(0))
+        self.assertTrue(any("one plain line" in screen.text(row) for row in range(screen.rows)))
 
 
 if __name__ == "__main__":
