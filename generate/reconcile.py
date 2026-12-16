@@ -54,17 +54,23 @@ var foundDesktops = desktops();
 for (var d = 0; d < foundDesktops.length; ++d) {
   desktopList.push(desktopOf(foundDesktops[d]));
 }
-var panelList = [];
 var foundPanels = panels();
+var settled = screenCount > 0;
 for (var p = 0; p < foundPanels.length; ++p) {
-  panelList.push(panelOf(foundPanels[p]));
+  settled = settled && Math.max(foundPanels[p].screen, 0) < screenCount;
 }
-var knownList = [];
-var types = knownWidgetTypes;
-for (var k = 0; k < types.length; ++k) {
-  knownList.push(String(types[k]));
+if (settled) {
+  var panelList = [];
+  for (var q = 0; q < foundPanels.length; ++q) {
+    panelList.push(panelOf(foundPanels[q]));
+  }
+  var knownList = [];
+  var types = knownWidgetTypes;
+  for (var k = 0; k < types.length; ++k) {
+    knownList.push(String(types[k]));
+  }
+  print(JSON.stringify({screens: screenList, desktops: desktopList, panels: panelList, known: knownList}));
 }
-print(JSON.stringify({screens: screenList, desktops: desktopList, panels: panelList, known: knownList}));
 """
 
 

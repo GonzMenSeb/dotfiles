@@ -1,0 +1,968 @@
+--- a/src/plugins/overview/DesktopBar.qml
++++ b/src/plugins/overview/DesktopBar.qml
+@@ -6,305 +6,256 @@
+ */
+ 
+ import QtQuick
+-import QtQuick.Controls
+-import QtQuick.Layouts
++import QtQuick.Shapes
+ import Qt5Compat.GraphicalEffects
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
++import org.kde.ichor.overview
+ import org.kde.plasma.components as PC3
+ 
+ Item {
+     id: bar
+ 
+-    readonly property real desktopHeight: Kirigami.Units.gridUnit * 5
+-    readonly property real desktopWidth: desktopHeight * targetScreen.geometry.width / targetScreen.geometry.height
+-    readonly property real columnHeight: desktopHeight + Kirigami.Units.gridUnit
+-    readonly property real columnWidth: desktopWidth + Kirigami.Units.gridUnit
++    readonly property real unit: targetScreen.geometry.height > targetScreen.geometry.width ? IchorMetrics.portraitStripScale : 1
++    readonly property int thumbWidth: Math.round(IchorMetrics.stripThumbWidth * unit)
++    readonly property int thumbHeight: Math.round(IchorMetrics.stripThumbHeight * unit)
++    readonly property int addSize: Math.round(IchorMetrics.stripAddSize * unit)
+     readonly property int desktopCount: desktopRepeater.count
+-    readonly property int highlightThickness: Kirigami.Units.smallSpacing
+ 
+-    property bool verticalDesktopBar
+     property KWinComponents.WindowModel windowModel
+     property alias desktopModel: desktopRepeater.model
+     property QtObject selectedDesktop: null
+     property var heap
+ 
+-    implicitHeight: columnHeight + 2 * Kirigami.Units.smallSpacing
+-    implicitWidth: columnWidth + 2 * Kirigami.Units.smallSpacing
++    implicitWidth: row.width
++    implicitHeight: thumbHeight
+ 
+-    Flickable {
+-        anchors.fill: parent
+-        leftMargin: Math.max(((width - contentWidth) / 2) + bar.highlightThickness, 0)
+-        topMargin: Math.max(((height - contentHeight) / 2) + bar.highlightThickness, 0)
+-        contentWidth: contentItem.childrenRect.width
+-        contentHeight: contentItem.childrenRect.height
+-        interactive: contentWidth > width
+-        clip: true
+-        flickableDirection: Flickable.HorizontalFlick
+-
+-        Grid {
+-            spacing: Kirigami.Units.largeSpacing + bar.highlightThickness
+-            columns: verticalDesktopBar ? 1 : desktopCount + 1
+-
+-            Repeater {
+-                id: desktopRepeater
+-
+-                Column {
+-                    id: delegate
+-                    activeFocusOnTab: true
+-                    width: bar.desktopWidth
+-                    height: bar.columnHeight
+-                    spacing: Kirigami.Units.smallSpacing
+-
+-                    required property KWinComponents.VirtualDesktop desktop
+-                    required property int index
+-
+-                    Keys.onEnterPressed: activate();
+-                    Keys.onReturnPressed: activate();
+-                    Keys.onSpacePressed: activate();
+-                    Keys.onDeletePressed: remove();
+-
+-                    Keys.onPressed: {
+-                        if (event.key === Qt.Key_F2) {
+-                            event.accepted = true;
+-                            label.startEditing();
+-                        }
+-                    }
++    Row {
++        id: row
++        spacing: Math.round(IchorMetrics.stripGap * bar.unit)
++
++        Repeater {
++            id: desktopRepeater
++
++            Item {
++                id: delegate
++                activeFocusOnTab: true
++                width: bar.thumbWidth
++                height: bar.thumbHeight
++
++                required property KWinComponents.VirtualDesktop desktop
++                required property int index
++
++                readonly property bool lit: activeFocus || bar.selectedDesktop === desktop
++
++                Keys.onEnterPressed: activate();
++                Keys.onReturnPressed: activate();
++                Keys.onSpacePressed: activate();
++                Keys.onDeletePressed: remove();
++
++                Keys.onLeftPressed: nextItemInFocusChain(LayoutMirroring.enabled).forceActiveFocus(Qt.BacktabFocusReason);
++                Keys.onRightPressed: nextItemInFocusChain(!LayoutMirroring.enabled).forceActiveFocus(Qt.TabFocusReason);
+ 
+-                    Keys.onLeftPressed: nextItemInFocusChain(LayoutMirroring.enabled).forceActiveFocus(Qt.BacktabFocusReason);
+-                    Keys.onRightPressed: nextItemInFocusChain(!LayoutMirroring.enabled).forceActiveFocus(Qt.TabFocusReason);
++                function activate() {
++                    if (KWinComponents.SceneView.currentDesktop === delegate.desktop) {
++                        effect.deactivate()
++                    } else {
++                        KWinComponents.SceneView.currentDesktop = delegate.desktop;
++                    }
++                }
+ 
+-                    function activate() {
+-                        if (KWinComponents.SceneView.currentDesktop === delegate.desktop) {
+-                            effect.deactivate()
++                function remove() {
++                    if (desktopRepeater.count === 1) {
++                        return;
++                    }
++                    if (delegate.activeFocus) {
++                        if (delegate.index === 0) {
++                            desktopRepeater.itemAt(1).forceActiveFocus();
+                         } else {
+-                            KWinComponents.SceneView.currentDesktop = delegate.desktop;
++                            desktopRepeater.itemAt(delegate.index - 1).forceActiveFocus();
+                         }
+                     }
++                    bar.desktopModel.remove(delegate.index);
++                }
+ 
+-                    function remove() {
+-                        if (desktopRepeater.count === 1) {
+-                            return;
+-                        }
+-                        if (delegate.activeFocus) {
+-                            if (delegate.index === 0) {
+-                                desktopRepeater.itemAt(1).forceActiveFocus();
+-                            } else {
+-                                desktopRepeater.itemAt(delegate.index - 1).forceActiveFocus();
+-                            }
++                Item {
++                    anchors.fill: parent
++                    layer.enabled: true
++                    layer.effect: OpacityMask {
++                        maskSource: Rectangle {
++                            width: delegate.width
++                            height: delegate.height
++                            radius: IchorMetrics.stripThumbRadius * bar.unit
+                         }
+-                        bar.desktopModel.remove(delegate.index);
+                     }
+ 
+-                    Item {
+-                        width: bar.desktopWidth
+-                        height: bar.desktopHeight
++                    Rectangle {
++                        anchors.fill: parent
++                        color: IchorMetrics.floor
++                    }
+ 
++                    Item {
++                        width: targetScreen.geometry.width
++                        height: targetScreen.geometry.height
++                        scale: Math.max(delegate.width / width, delegate.height / height)
++                        transformOrigin: Item.TopLeft
++                        x: (delegate.width - width * scale) / 2
++                        y: (delegate.height - height * scale) / 2
+ 
+-                        HoverHandler {
+-                            id: thumbnailHover
++                        KWinComponents.DesktopBackground {
++                            anchors.fill: parent
++                            activity: KWinComponents.Workspace.currentActivity
++                            desktop: delegate.desktop
++                            outputName: targetScreen.name
++                            opacity: IchorMetrics.stripThumbOpacity
+                         }
+ 
+                         DesktopView {
+-                            id: thumbnail
+-
+-                            width: targetScreen.geometry.width
+-                            height: targetScreen.geometry.height
++                            anchors.fill: parent
+                             windowModel: bar.windowModel
+                             desktop: delegate.desktop
+-                            scale: bar.desktopHeight / targetScreen.geometry.height
+-                            transformOrigin: Item.TopLeft
+-
+-
+-                            layer.textureSize: Qt.size(bar.desktopWidth, bar.desktopHeight)
+-                            layer.enabled: true
+-                            layer.effect: OpacityMask {
+-                                maskSource: Rectangle {
+-                                    anchors.centerIn: parent
+-                                    width: thumbnail.width
+-                                    height: thumbnail.height
+-                                    // Using 5% of width since that's constant even under scaling:
+-                                    radius: width / 20
+-                                }
+-                            }
+-                        }
+-
+-                        Rectangle {
+-                            anchors.fill: parent
+-                            radius: Kirigami.Units.cornerRadius
+-                            color: "transparent"
+-                            border.width: 1
+-                            border.color: highlight.visible ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                         }
++                    }
++                }
+ 
+-                        Highlight {
+-                            id: highlight
+-                            active: delegate.activeFocus || bar.selectedDesktop === delegate.desktop
+-                            hovered: thumbnailHover.hovered
+-                        }
++                Rectangle {
++                    anchors.fill: parent
++                    anchors.margins: -border.width
++                    radius: IchorMetrics.stripThumbRadius * bar.unit + border.width
++                    color: "transparent"
++                    border.width: delegate.lit ? IchorMetrics.stripActiveRingWidth : IchorMetrics.stripInactiveRingWidth
++                    border.color: delegate.lit ? IchorMetrics.stripActiveRingColor : IchorMetrics.stripInactiveRingColor
++                }
+ 
+-                        MouseArea {
+-                            anchors.fill: parent
+-                            acceptedButtons: Qt.LeftButton
+-                            onClicked: mouse => {
+-                                mouse.accepted = true;
+-                                delegate.activate();
+-                            }
+-                        }
++                MouseArea {
++                    anchors.fill: parent
++                    acceptedButtons: Qt.LeftButton
++                    onClicked: mouse => {
++                        mouse.accepted = true;
++                        delegate.activate();
++                    }
++                }
+ 
+-                        Loader {
+-                            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+-                            active: !bar.heap.dragActive && (hoverHandler.hovered || Kirigami.Settings.tabletMode || Kirigami.Settings.hasTransientTouchInput) && desktopCount > 1
+-                            anchors.right: parent.right
+-                            anchors.top: parent.top
+-                            sourceComponent: PC3.Button {
+-                                text: i18nd("kwin", "Delete Virtual Desktop")
+-                                icon.name: "delete"
+-                                display: PC3.AbstractButton.IconOnly
+-
+-                                PC3.ToolTip.text: text
+-                                PC3.ToolTip.visible: hovered
+-                                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
++                Loader {
++                    LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
++                    active: !bar.heap.dragActive && (hoverHandler.hovered || Kirigami.Settings.tabletMode || Kirigami.Settings.hasTransientTouchInput) && desktopCount > 1
++                    anchors.right: parent.right
++                    anchors.top: parent.top
++                    sourceComponent: PC3.Button {
++                        text: i18nd("kwin", "Delete Virtual Desktop")
++                        icon.name: "delete"
++                        display: PC3.AbstractButton.IconOnly
++
++                        PC3.ToolTip.text: text
++                        PC3.ToolTip.visible: hovered
++                        PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+ 
+-                                onClicked: delegate.remove()
+-                            }
+-                        }
++                        onClicked: delegate.remove()
++                    }
++                }
+ 
+-                        DropArea {
+-                            anchors.fill: parent
+-                            onEntered: (drag) => {
+-                                drag.accepted = true;
+-                            }
+-                            onDropped: drop => {
+-                                drop.accepted = true;
+-                                // dragging a KWin::Window
+-                                if (drag.source.desktops.length === 0 || drag.source.desktops.indexOf(delegate.desktop) !== -1) {
+-                                    drop.action = Qt.IgnoreAction;
+-                                    return;
+-                                }
+-                                drag.source.desktops = [delegate.desktop];
+-                            }
++                DropArea {
++                    anchors.fill: parent
++                    onEntered: (drag) => {
++                        drag.accepted = true;
++                    }
++                    onDropped: drop => {
++                        drop.accepted = true;
++                        // dragging a KWin::Window
++                        if (drag.source.desktops.length === 0 || drag.source.desktops.indexOf(delegate.desktop) !== -1) {
++                            drop.action = Qt.IgnoreAction;
++                            return;
+                         }
++                        drag.source.desktops = [delegate.desktop];
+                     }
++                }
+ 
+-                    Item {
+-                        id: label
+-                        width: bar.desktopWidth
+-                        height: Kirigami.Units.gridUnit
+-                        state: "normal"
++                HoverHandler {
++                    id: hoverHandler
++                }
++            }
++        }
+ 
+-                        PC3.Label {
+-                            anchors.fill: parent
+-                            elide: Text.ElideRight
+-                            text: delegate.desktop.name
+-                            textFormat: Text.PlainText
+-                            horizontalAlignment: Text.AlignHCenter
+-                            verticalAlignment: Text.AlignVCenter
+-                            visible: label.state === "normal"
+-                        }
++        Item {
++            id: addTile
++            width: bar.addSize
++            height: bar.addSize
++            activeFocusOnTab: true
++            enabled: desktopCount < desktopModel.maximum
+ 
+-                        MouseArea {
+-                            anchors.fill: parent
+-                            onPressed: mouse => {
+-                                mouse.accepted = true;
+-                                label.startEditing();
+-                            }
+-                        }
++            readonly property real radius: IchorMetrics.stripAddRadius * bar.unit
+ 
+-                        Loader {
+-                            active: label.state === "editing"
+-                            anchors.fill: parent
+-                            sourceComponent: PC3.TextField {
+-                                topPadding: 0
+-                                bottomPadding: 0
+-                                horizontalAlignment: Text.AlignHCenter
+-                                verticalAlignment: Text.AlignVCenter
+-                                text: delegate.desktop.name
+-                                onEditingFinished: {
+-                                    delegate.desktop.name = text;
+-                                    label.stopEditing();
+-                                }
+-                                Keys.onEscapePressed: label.stopEditing();
+-                                Component.onCompleted: forceActiveFocus();
+-                            }
+-                        }
++            function add() {
++                desktopModel.create(desktopModel.rowCount());
++            }
++
++            function outline() {
++                const near = IchorMetrics.stripAddBorderWidth / 2;
++                const far = width - near;
++                const r = radius - near;
++                return `M ${near + r} ${near} H ${far - r} A ${r} ${r} 0 0 1 ${far} ${near + r} V ${far - r} A ${r} ${r} 0 0 1 ${far - r} ${far} `
++                    + `H ${near + r} A ${r} ${r} 0 0 1 ${near} ${far - r} V ${near + r} A ${r} ${r} 0 0 1 ${near + r} ${near} Z`;
++            }
+ 
+-                        states: [
+-                            State {
+-                                name: "normal"
+-                            },
+-                            State {
+-                                name: "editing"
+-                            }
+-                        ]
++            Shape {
++                anchors.fill: parent
++                layer.enabled: true
++                layer.samples: 4
+ 
+-                        function startEditing() {
+-                            state = "editing";
+-                        }
+-                        function stopEditing() {
+-                            state = "normal";
+-                        }
+-                    }
++                ShapePath {
++                    fillColor: "transparent"
++                    strokeColor: IchorMetrics.stripAddBorderColor
++                    strokeWidth: IchorMetrics.stripAddBorderWidth
++                    strokeStyle: ShapePath.DashLine
++                    dashPattern: [IchorMetrics.stripAddDash, IchorMetrics.stripAddDash]
+ 
+-                    HoverHandler {
+-                        id: hoverHandler
++                    PathSvg {
++                        path: addTile.outline()
+                     }
+                 }
+             }
+ 
+-            PC3.Button {
+-                width: bar.desktopWidth
+-                height: bar.desktopHeight
+-
+-                text: if (desktopCount < desktopModel.maximum) {
+-                    i18nd("kwin", "Add Virtual Desktop")
+-                } else {
+-                    i18nd("kwin", "Virtual Desktop limit reached")
+-                }
+-                icon.name: "list-add"
+-                display: PC3.AbstractButton.IconOnly
+-                enabled: desktopCount < desktopModel.maximum
+-
+-                Highlight {
+-                    active: parent.activeFocus
+-                    hovered: parent.hovered && parent.enabled
+-                }
+-
+-                PC3.ToolTip.text: text
+-                PC3.ToolTip.visible: hovered
+-                PC3. ToolTip.delay: Kirigami.Units.toolTipDelay
+-                Accessible.name: text
++            Kirigami.Icon {
++                anchors.centerIn: parent
++                width: IchorMetrics.stripAddIconSize
++                height: IchorMetrics.stripAddIconSize
++                source: "list-add-symbolic"
++                color: IchorMetrics.stripAddIconColor
++            }
+ 
+-                Keys.onReturnPressed: action.trigger()
+-                Keys.onEnterPressed: action.trigger()
++            MouseArea {
++                anchors.fill: parent
++                acceptedButtons: Qt.LeftButton
++                onClicked: addTile.add()
++            }
+ 
+-                Keys.onLeftPressed: nextItemInFocusChain(LayoutMirroring.enabled).forceActiveFocus(Qt.BacktabFocusReason);
+-                Keys.onRightPressed: nextItemInFocusChain(!LayoutMirroring.enabled).forceActiveFocus(Qt.TabFocusReason);
++            readonly property string label: desktopCount < desktopModel.maximum
++                ? i18nd("kwin", "Add Virtual Desktop")
++                : i18nd("kwin", "Virtual Desktop limit reached")
++
++            PC3.ToolTip.text: label
++            PC3.ToolTip.visible: addHover.hovered
++            PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
++            Accessible.name: label
+ 
+-                onClicked: desktopModel.create(desktopModel.rowCount())
++            Keys.onReturnPressed: add()
++            Keys.onEnterPressed: add()
+ 
+-                DropArea {
+-                    anchors.fill: parent
+-                    onEntered: drag => {
+-                        drag.accepted = desktopCount < desktopModel.maximum;
+-                    }
+-                    onDropped: drag => {
+-                        drag.source.desktops = [desktopModel.create(desktopModel.rowCount())];
+-                    }
+-                }
++            Keys.onLeftPressed: nextItemInFocusChain(LayoutMirroring.enabled).forceActiveFocus(Qt.BacktabFocusReason);
++            Keys.onRightPressed: nextItemInFocusChain(!LayoutMirroring.enabled).forceActiveFocus(Qt.TabFocusReason);
++
++            HoverHandler {
++                id: addHover
+             }
+ 
+-            component Highlight: Rectangle {
+-                required property bool active
+-                required property bool hovered
+-                visible: active || hovered
++            DropArea {
+                 anchors.fill: parent
+-                anchors.margins: -bar.highlightThickness
+-                radius: Kirigami.Units.cornerRadius
+-                color: Kirigami.Theme.highlightColor
+-                opacity: !active && hovered ? 0.5 : 1.0
+-                z: -10
++                onEntered: drag => {
++                    drag.accepted = desktopCount < desktopModel.maximum;
++                }
++                onDropped: drag => {
++                    drag.source.desktops = [desktopModel.create(desktopModel.rowCount())];
++                }
+             }
+         }
+     }
+--- a/src/plugins/overview/Main.qml
++++ b/src/plugins/overview/Main.qml
+@@ -11,8 +11,7 @@
+ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
+-import org.kde.milou as Milou
++import org.kde.ichor.overview
+ import org.kde.plasma.components as PC3
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.kcmutils as KCM
+@@ -31,7 +30,8 @@
+     property bool animationEnabled: false
+     property bool organized: false
+ 
+-    property bool verticalDesktopBar: KWinComponents.Workspace.desktopGridHeight >= bar.desktopCount && KWinComponents.Workspace.desktopGridHeight != 1
++    property bool verticalDesktopBar: false
++    readonly property bool hasSearch: targetScreen === KWinComponents.Workspace.screenOrder[0]
+     property QtObject currentDesktop: KWinComponents.SceneView.currentDesktop
+     property point targetScreenDesktopOffset: effect.desktopOffsetForScreen(targetScreen);
+ 
+@@ -183,6 +183,17 @@
+         return true;
+     }
+ 
++    function isTyped(event) {
++        return event.text.length > 0 && event.text >= " " && event.text !== "\x7f"
++            && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier));
++    }
++
++    function editSearch(text) {
++        effect.searchText = text;
++        allDesktopHeaps.currentHeap.resetSelected();
++        allDesktopHeaps.currentHeap.selectNextItem(WindowHeap.Direction.Down);
++    }
++
+     Keys.onPressed: (event) => {
+         if (event.key === Qt.Key_Escape) {
+             if (effect.searchText !== "") {
+@@ -190,6 +201,10 @@
+             } else {
+                 effect.deactivate();
+             }
++        } else if (!container.hasSearch && gridVal !== 1 && container.isTyped(event)) {
++            container.editSearch(effect.searchText + event.text);
++        } else if (!container.hasSearch && gridVal !== 1 && event.key === Qt.Key_Backspace) {
++            container.editSearch(effect.searchText.slice(0, -1));
+         } else if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal) {
+             desktopModel.create(desktopModel.rowCount());
+         } else if (event.key === Qt.Key_Minus) {
+@@ -292,28 +307,25 @@
+         }
+     }
+ 
+-    Item {
+-        width: backgroundItem.width
+-        height: backgroundItem.height
+-        KWinComponents.DesktopBackground {
+-            id: backgroundItem
+-            activity: KWinComponents.Workspace.currentActivity
+-            desktop: currentDesktop
+-            outputName: targetScreen.name
+-            visible: false
+-        }
+-        FastBlur {
+-            anchors.fill: parent
+-            source: backgroundItem
+-            radius: 64
+-        }
++    readonly property real backdropVal: Math.max(overviewVal, gridVal)
++
++    Rectangle {
++        anchors.fill: parent
++        color: IchorMetrics.floor
++    }
++
++    KWinComponents.DesktopBackground {
++        anchors.fill: parent
++        activity: KWinComponents.Workspace.currentActivity
++        desktop: currentDesktop
++        outputName: targetScreen.name
++        opacity: 1 + (IchorMetrics.wallpaperOpacity - 1) * container.backdropVal
+     }
+ 
+     Rectangle {
+-        id: underlay
+         anchors.fill: parent
+-        opacity: 0.7
+-        color: Kirigami.Theme.backgroundColor
++        color: IchorMetrics.shade
++        opacity: container.backdropVal
+ 
+         TapHandler {
+             onTapped: effect.deactivate();
+@@ -335,18 +347,16 @@
+         opacity: overviewVal * Math.atan2(overviewVal, gridVal) / Math.PI * 2
+ 
+         anchors.top: parent.top
+-        anchors.left: parent.left
+-        anchors.right: container.verticalDesktopBar ? undefined : parent.right
+-        anchors.bottom: container.verticalDesktopBar ? parent.bottom : undefined
+-        height: bar.implicitHeight + 2 * Kirigami.Units.smallSpacing
+-        width: bar.implicitWidth + 2 * Kirigami.Units.smallSpacing
++        anchors.topMargin: IchorMetrics.stripTop
++        anchors.horizontalCenter: parent.horizontalCenter
++        height: bar.implicitHeight
++        width: bar.implicitWidth
+ 
+         DesktopBar {
+             id: bar
+             anchors.fill: parent
+             windowModel: stackModel
+             desktopModel: desktopModel
+-            verticalDesktopBar: container.verticalDesktopBar
+             selectedDesktop: currentDesktop
+             heap: allDesktopHeaps.currentHeap
+         }
+@@ -355,30 +365,60 @@
+     Item {
+         id: topBar
+         opacity: desktopBar.opacity
+-        anchors.left: container.verticalDesktopBar ? desktopBar.right : parent.left
++        anchors.left: parent.left
+         anchors.right: parent.right
+-        anchors.top: container.verticalDesktopBar ? parent.top : desktopBar.bottom
+-        anchors.topMargin: Kirigami.Units.largeSpacing
+-        height: searchField.height + 1 * Kirigami.Units.largeSpacing
+-
+-        PlasmaExtras.SearchField {
+-            id: searchField
+-            anchors.centerIn: parent
+-            width: Math.min(parent.width, 20 * Kirigami.Units.gridUnit)
+-            focus: enabled
+-            readOnly: gridVal == 1
+-            onReadOnlyChanged: {
+-                text = ""
+-                effect.searchText = ""
+-                effect.searchTextChanged()
+-            }
+-            text: effect.searchText
+-            // not onTextEdited so that the UI always stays in sync
+-            onTextChanged: {
+-                effect.searchText = text;
+-                allDesktopHeaps.currentHeap.resetSelected();
+-                allDesktopHeaps.currentHeap.selectNextItem(WindowHeap.Direction.Down);
+-                searchField.focus = true;
++        anchors.top: desktopBar.bottom
++        anchors.topMargin: container.hasSearch ? IchorMetrics.searchGapBelowStrip : 0
++        height: container.hasSearch ? IchorMetrics.searchHeight : 0
++
++        Rectangle {
++            visible: container.hasSearch
++            anchors.horizontalCenter: parent.horizontalCenter
++            width: IchorMetrics.searchWidth
++            height: IchorMetrics.searchHeight
++            radius: IchorMetrics.searchRadius
++            color: IchorMetrics.searchBackground
++            border.width: IchorMetrics.searchBorderWidth
++            border.color: IchorMetrics.searchBorder
++
++            Kirigami.Icon {
++                id: searchIcon
++                x: IchorMetrics.searchPadding
++                anchors.verticalCenter: parent.verticalCenter
++                width: IchorMetrics.searchIconSize
++                height: IchorMetrics.searchIconSize
++                source: "edit-find-symbolic"
++                color: IchorMetrics.searchIconColor
++            }
++
++            TextInput {
++                id: searchField
++                x: searchIcon.x + searchIcon.width + IchorMetrics.searchGap
++                width: parent.width - x - IchorMetrics.searchPadding
++                anchors.verticalCenter: parent.verticalCenter
++                focus: container.hasSearch
++                clip: true
++                selectByMouse: true
++                color: IchorMetrics.searchTextColor
++                selectionColor: Kirigami.Theme.highlightColor
++                selectedTextColor: Kirigami.Theme.highlightedTextColor
++                font.pointSize: IchorMetrics.searchFontPoints
++                readOnly: gridVal == 1
++                onReadOnlyChanged: effect.searchText = ""
++                text: effect.searchText
++                // not onTextEdited so that the UI always stays in sync
++                onTextChanged: {
++                    container.editSearch(text);
++                    searchField.focus = true;
++                }
++
++                Text {
++                    anchors.verticalCenter: parent.verticalCenter
++                    visible: searchField.text.length === 0
++                    color: IchorMetrics.searchPlaceholderColor
++                    font: searchField.font
++                    text: i18nd("kwin", "Type to filter windows")
++                }
+             }
+         }
+     }
+@@ -386,8 +426,10 @@
+     property var currentGeometry: targetScreen.geometry
+ 
+     // These are the minimum position of maximum size of the desktop preview in the overview
+-    property int minX: Kirigami.Units.largeSpacing + (container.verticalDesktopBar ? desktopBar.width : 0)
+-    property int minY: Kirigami.Units.largeSpacing + topBar.height + (container.verticalDesktopBar ? 0 : desktopBar.height)
++    property int minX: Kirigami.Units.largeSpacing
++    property int minY: IchorMetrics.stripTop + bar.implicitHeight + (container.hasSearch
++        ? IchorMetrics.searchGapBelowStrip + IchorMetrics.searchHeight + IchorMetrics.heapGapBelowSearch
++        : IchorMetrics.heapGapBelowStrip)
+     property int maxWidth: currentGeometry.width - minX - Kirigami.Units.gridUnit * 2
+     property int maxHeight: currentGeometry.height - minY - Kirigami.Units.gridUnit * 2
+ 
+@@ -574,6 +616,7 @@
+ 
+                     Kirigami.ShadowedTexture {
+                         anchors.fill: parent
++                        visible: gridVal > 0
+ 
+                         color: "transparent"
+                         source: desktopElement
+@@ -791,31 +834,6 @@
+                 anchors.horizontalCenter: parent.horizontalCenter
+                 text: i18ndc("kwin", "@info:placeholder", "No matching windows")
+             }
+-
+-            Milou.ResultsView {
+-                id: milouView
+-                anchors.bottom: parent.bottom
+-                anchors.horizontalCenter: parent.horizontalCenter
+-                width: parent.width / 2
+-                height: effect.filterWindows
+-                    ? parent.height - placeholderMessage.height - Kirigami.Units.largeSpacing
+-                    : parent.height - Kirigami.Units.largeSpacing
+-
+-                runnerManager: effect.manager
+-
+-                // Only bind queryString after init is done. Otherwise, the model initializes its own RunnerManager instance
+-                property bool initialized: false
+-                queryString: initialized ? effect.searchText : ""
+-                Component.onCompleted: {
+-                    initialized = true
+-                }
+-
+-                onActivated: {
+-                    effect.deactivate();
+-                }
+-            }
+-
+-            Keys.forwardTo: milouView
+         }
+ 
+         Keys.forwardTo: item
+--- a/src/plugins/private/qml/WindowHeap.qml
++++ b/src/plugins/private/qml/WindowHeap.qml
+@@ -9,7 +9,7 @@
+ import QtQuick.Window
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
++import org.kde.kwin.private.effects as Expo
+ 
+ FocusScope {
+     id: heap
+@@ -121,13 +121,13 @@
+         }
+     }
+ 
+-    ExpoLayout {
++    Expo.ExpoLayout {
+         id: expoLayout
+ 
+         anchors.fill: parent
+         anchors.margins: heap.padding
+ 
+-        placementMode: width >= height ? ExpoLayout.Rows : ExpoLayout.Columns
++        placementMode: width >= height ? Expo.ExpoLayout.Rows : Expo.ExpoLayout.Columns
+ 
+         Instantiator {
+             id: windowsInstantiator
+--- a/src/plugins/private/qml/WindowHeapDelegate.qml
++++ b/src/plugins/private/qml/WindowHeapDelegate.qml
+@@ -11,12 +11,13 @@
+ import Qt5Compat.GraphicalEffects
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
++import org.kde.kwin.private.effects as Expo
++import org.kde.ichor.overview
+ import org.kde.plasma.components as PC3
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.ksvg as KSvg
+ 
+-ExpoCell {
++Expo.ExpoCell {
+     id: thumb
+ 
+     required property KWinComponents.Window window
+@@ -46,8 +47,6 @@
+         }
+     }
+ 
+-    // Show a close button on this thumbnail
+-    property bool closeButtonVisible: true
+     // Show a text label under this thumbnail
+     property bool windowTitleVisible: true
+ 
+@@ -77,7 +76,7 @@
+     naturalWidth: thumb.window.width
+     naturalHeight: thumb.window.height
+     persistentKey: thumb.window.internalId
+-    bottomMargin: icon.height / 4 + (caption.visible ? caption.height + Kirigami.Units.smallSpacing : 0) + Kirigami.Units.largeSpacing
++    bottomMargin: IchorMetrics.labelMarginTop + label.height + IchorMetrics.labelMarginTop
+ 
+     Behavior on x {
+         enabled: thumb.isReady
+@@ -116,6 +115,44 @@
+         z: (activeDragHandler.active || returnAnimation.running) ? 1000
+             : thumb.window.stackingOrder * (presentOnCurrentDesktop ? 1 : 0.001)
+ 
++        Item {
++            x: thumbSource.x
++            y: thumbSource.y
++            width: thumbSource.width
++            height: thumbSource.height
++            scale: thumbSource.scale
++            opacity: thumb.partialActivationFactor
++            visible: !thumb.activeHidden
++
++            Rectangle {
++                anchors.fill: parent
++                anchors.margins: -IchorMetrics.shadowOutline
++                radius: IchorMetrics.cardRadius + IchorMetrics.shadowOutline
++                color: "transparent"
++                border.width: IchorMetrics.shadowOutline
++                border.color: IchorMetrics.shadowOutlineColor
++            }
++
++            Rectangle {
++                id: card
++                anchors.fill: parent
++                anchors.margins: -IchorMetrics.shadowSpread
++                radius: IchorMetrics.cardRadius
++                color: IchorMetrics.cardBackground
++                visible: false
++            }
++
++            DropShadow {
++                anchors.fill: card
++                source: card
++                verticalOffset: IchorMetrics.shadowOffsetY
++                radius: IchorMetrics.shadowRadius
++                samples: IchorMetrics.shadowSamples
++                color: IchorMetrics.shadowColor
++                cached: true
++            }
++        }
++
+         KWinComponents.WindowThumbnail {
+             id: thumbSource
+             wId: thumb.window.internalId
+@@ -173,11 +210,11 @@
+ 
+             // Not using FrameSvg hover element intentionally for stylistic reasons
+             Rectangle {
+-                border.width: 6
+-                border.color: Kirigami.Theme.highlightColor
++                border.width: IchorMetrics.ringWidth
++                border.color: IchorMetrics.ringColor
+                 anchors.fill: parent
+                 anchors.margins: -border.width
+-                radius: Kirigami.Units.cornerRadius
++                radius: IchorMetrics.ringRadius
+                 color: "transparent"
+                 visible: !thumb.windowHeap.dragActive && (hoverHandler.hovered || (thumb.selected && Window.window.activeFocusItem)) && windowHeap.effectiveOrganized
+             }
+@@ -237,38 +274,36 @@
+             }
+         }
+ 
+-        Kirigami.Icon {
+-            id: icon
+-            width: Kirigami.Units.iconSizes.large
+-            height: Kirigami.Units.iconSizes.large
++        Row {
++            id: label
++            spacing: IchorMetrics.labelGap
+             opacity: partialActivationFactor
+             scale: Math.min(1.0, mainContent.width / Math.max(0.01, thumb.width))
+-            source: thumb.window.icon
++            transformOrigin: Item.Top
+             anchors.horizontalCenter: thumbSource.horizontalCenter
+-            anchors.verticalCenter: thumbSource.bottom
+-            anchors.verticalCenterOffset: -Math.round(height / 4) * scale
++            anchors.top: thumbSource.bottom
++            anchors.topMargin: IchorMetrics.labelMarginTop
+             visible: !thumb.activeHidden && !activeDragHandler.active && !returnAnimation.running
++
++            Kirigami.Icon {
++                id: icon
++                width: IchorMetrics.labelIconSize
++                height: IchorMetrics.labelIconSize
++                anchors.verticalCenter: parent.verticalCenter
++                source: thumb.window.icon
++            }
++
+             PC3.Label {
+                 id: caption
+                 visible: thumb.window.caption.length > 0 && thumb.windowTitleVisible
+-                width: thumb.width
++                width: Math.min(implicitWidth, thumb.width - icon.width - label.spacing)
++                anchors.verticalCenter: parent.verticalCenter
+                 maximumLineCount: 1
+-                anchors.top: parent.bottom
+-                anchors.topMargin: Kirigami.Units.smallSpacing
+-                anchors.horizontalCenter: parent.horizontalCenter
+                 elide: Text.ElideRight
+                 text: thumb.window.caption
+-                color: Kirigami.Theme.textColor
+                 textFormat: Text.PlainText
+-                horizontalAlignment: Text.AlignHCenter
+-                verticalAlignment: Text.AlignVCenter
+-                background: Rectangle {
+-                    anchors.centerIn: parent
+-                    height: parent.contentHeight + Kirigami.Units.smallSpacing
+-                    width: parent.contentWidth + Kirigami.Units.smallSpacing
+-                    color: Kirigami.Theme.backgroundColor
+-                    radius: Kirigami.Units.cornerRadius
+-                }
++                font.pixelSize: IchorMetrics.labelFontSize
++                color: hoverHandler.hovered || thumb.selected ? IchorMetrics.labelColorHover : IchorMetrics.labelColorRest
+             }
+         }
+ 
+@@ -358,31 +393,6 @@
+             }
+         }
+ 
+-        Loader {
+-            id: closeButton
+-            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+-
+-            anchors {
+-                right: thumbSource.right
+-                top: thumbSource.top
+-                margins: Kirigami.Units.smallSpacing
+-            }
+-            active: thumb.closeButtonVisible && (hoverHandler.hovered || Kirigami.Settings.tabletMode || Kirigami.Settings.hasTransientTouchInput) && thumb.window.closeable && !thumb.activeDragHandler.active && !returnAnimation.running
+-
+-            sourceComponent: PC3.Button {
+-                text: i18ndc("kwin", "@info:tooltip as in: 'close this window'", "Close window")
+-                icon.name: "window-close"
+-                display: PC3.AbstractButton.IconOnly
+-
+-                PC3.ToolTip.text: text
+-                PC3.ToolTip.visible: hovered && display === PC3.AbstractButton.IconOnly
+-                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+-                Accessible.name: text
+-
+-                onClicked: thumb.window.closeWindow();
+-            }
+-        }
+-
+         Component.onDestruction: {
+             if (selected) {
+                 windowHeap.resetSelected();

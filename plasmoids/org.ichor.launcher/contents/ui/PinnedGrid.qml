@@ -68,7 +68,8 @@ ColumnLayout {
         columns: Chart.columns
         rowSpacing: Chart.rowGap
         columnSpacing: Chart.columnGap
-        uniformCellSizes: true
+        uniformCellWidths: true
+        uniformCellHeights: true
 
         Repeater {
             id: repeater

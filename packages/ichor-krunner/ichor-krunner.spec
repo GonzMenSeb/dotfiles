@@ -1,11 +1,12 @@
 Name:           ichor-krunner
 Version:        6.8.4
-Release:        1.ichor1%{?ichor_key:.%{ichor_key}}%{?dist}
+Release:        1.ichor2%{?ichor_key:.%{ichor_key}}%{?dist}
 Summary:        Plasma's KRunner built on its own and installed under another name
 
 License:        GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 URL:            https://invent.kde.org/plasma/plasma-workspace
 Source0:        https://download.kde.org/stable/plasma/%{version}/plasma-workspace-%{version}.tar.xz
+Patch0:         ichor-runcommand.patch
 
 Requires:       plasma-workspace = %{version}
 

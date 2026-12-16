@@ -20,7 +20,10 @@ step_main() {
 
   {
     printf 'plasmoid %s\n' "$(content_hash "$LAUNCHER_BUILD")"
-    printf 'krunner %s\n' "$(cat "$KRUNNER_SERVICE" "$KRUNNER_UNIT" "$work/settings.tsv" "$work/keys" | sha256sum | cut -d' ' -f1)"
+    printf 'krunner %s\n' "$({
+      cat "$KRUNNER_SERVICE" "$KRUNNER_UNIT" "$work/settings.tsv" "$work/keys"
+      rpm -q --qf '%{NAME}-%{EVR}\n' ichor-krunner 2>/dev/null || true
+    } | sha256sum | cut -d' ' -f1)"
   } >"$work/launcher.wanted"
   place_file "$work/launcher.wanted" "$LAUNCHER_STATE/launcher.wanted"
   discard_work "$work"

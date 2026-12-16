@@ -16,6 +16,7 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [ ] 06b htop, btop, graphs, cava
 - [ ] 06c Neovim, Claude Code theme
 - [ ] 07 Herdr, Spotify
+- [ ] Wallpapers: the chart's 19, installed under their chart names (built on ichor-plan08; VM check pending)
 - [ ] 08 Upgrade guard, final run from reset
 
-Running: `ichor-lanes` (run wf_45330b56-2fb; script ichor-lanes-wf_45330b56-2fb.js). Lanes at once: 04c here, 04d/05/06a-06b/06c/07 in worktrees ../dotfiles-{overview,lock,apps,nvim,media}, Plan 08 drafted in ../dotfiles-plan08. Then: VM check 04b-04d, merge lanes, VM check 05-07 while Plan 08 builds, final full run. Resume with resumeFromRunId.
+Running: `ichor-lanes-resume` (run wf_4ac59c8e-cd2): all lanes built; VM check 04b-04d in progress, then merge lanes, VM check 05-07 + wallpapers, final full run. Plan 08 building now in ../dotfiles-plan08 (`ichor-plan08-build`, run wf_4d486643-2c5). Resume either with resumeFromRunId.

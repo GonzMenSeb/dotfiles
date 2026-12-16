@@ -195,5 +195,23 @@
       }
     ],
     "ruling": "the code governs: a 5760x1920 canvas; the asset is 4320x1440, scaled 4/3"
+  },
+  {
+    "topic": "switcher card width",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 766,
+        "snippet": "flex:1;padding:8px",
+        "says": "the mock sizes the five cards with flex:1 inside a 1080 px glass, 194.8 px each"
+      },
+      {
+        "file": "desktop.html",
+        "line": 767,
+        "snippet": "200 px cards",
+        "says": "the callout says 200 px cards"
+      }
+    ],
+    "ruling": "the callout governs: cards are a fixed 200 px and the glass grows with the card count"
   }
 ]

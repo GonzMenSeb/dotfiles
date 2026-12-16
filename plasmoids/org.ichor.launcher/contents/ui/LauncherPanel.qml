@@ -133,7 +133,7 @@ FocusScope {
         }
     }
 
-    function escape() {
+    function handleEscape() {
         if (searching) {
             field.clear();
         } else if (allApps) {
@@ -147,7 +147,7 @@ FocusScope {
         event.accepted = true;
         switch (event.key) {
         case Qt.Key_Escape:
-            escape();
+            handleEscape();
             break;
         case Qt.Key_Tab:
         case Qt.Key_Backtab:
