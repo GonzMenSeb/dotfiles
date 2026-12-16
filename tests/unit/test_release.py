@@ -45,7 +45,9 @@ OLD = "6.8.3-1.fc45"
 OLD_RELEASE = ("kwin", "plasma-workspace", "plasma-desktop", "kdeplasma-addons")
 ADDONS = {"kwin-effect-roundcorners": "kwin(x86-64) = 6.8.3\nlibkwin.so.6()(64bit)\n",
           "kwin-effects-better-blur-dx": "libkwin.so.6()(64bit)\n",
-          "ghostty": "libc.so.6()(64bit)\n"}
+          "ichor-krunner": "plasma-workspace = 6.8.3\n",
+          "ghostty": "libc.so.6()(64bit)\n",
+          "ichor-themes": "kf6-kwindowsystem >= 6.0\nkwin-wayland-extras\nlibkwindowsystem.so.6()(64bit)\n"}
 
 
 class Bench:
@@ -126,7 +128,7 @@ class FollowTestedRelease(unittest.TestCase):
         forward = forward_targets(tested_set(), installed)
         self.assertEqual(sorted(name.split("-6.8.4")[0] for name in forward), sorted(OLD_RELEASE))
         remove, install = bench.dnf()
-        self.assertEqual(remove, "remove -y kwin-effect-roundcorners kwin-effects-better-blur-dx")
+        self.assertEqual(remove, "remove -y ichor-krunner kwin-effect-roundcorners kwin-effects-better-blur-dx")
         self.assertEqual(install.split()[:2], ["install", "-y"])
         self.assertEqual(install.split()[2:], forward)
         self.assertNotIn("--allowerasing", install)
@@ -141,11 +143,12 @@ class FollowTestedRelease(unittest.TestCase):
         self.assertIn("./upgrade", r.stderr)
         remove, forward, restore = bench.dnf()
         self.assertTrue(forward.startswith("install -y kdeplasma-addons-6.8.4"))
-        self.assertEqual(sorted(restore.split()[2:]), ["kwin-effect-roundcorners-1.0-1.fc45.x86_64", "kwin-effects-better-blur-dx-1.0-1.fc45.x86_64"])
+        self.assertEqual(sorted(restore.split()[2:]), ["ichor-krunner-1.0-1.fc45.x86_64", "kwin-effect-roundcorners-1.0-1.fc45.x86_64",
+                                                 "kwin-effects-better-blur-dx-1.0-1.fc45.x86_64"])
         pins = bench.pins()
         self.assertEqual({name: pins[name] for name in OLD_RELEASE}, {name: OLD for name in OLD_RELEASE})
         self.assertEqual(pins["firefox"], "150")
-        self.assertNotIn("kwin-effect-roundcorners", pins)
+        self.assertEqual(sorted(set(pins) & set(ADDONS)), [])
 
 
 if __name__ == "__main__":

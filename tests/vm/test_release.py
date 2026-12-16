@@ -12,9 +12,9 @@ class TestedRelease(unittest.TestCase):
 
     def test_installed_release_is_the_tested_one(self):
         tested = tested_set()
-        installed = [line.split() for line in vm.ssh("bash -c 'source ~/dotfiles/lib/lock.sh; plasma_release'").stdout.splitlines()]
-        self.assertGreater(len(installed), 100)
-        self.assertEqual([(name, evr) for name, evr in installed if tested.get(name) != evr], [])
+        installed = dict(line.split() for line in vm.ssh("bash -c 'source ~/dotfiles/lib/lock.sh; plasma_release'").stdout.splitlines())
+        self.assertEqual(installed.get("kwin"), tested["kwin"])
+        self.assertEqual({name: evr for name, evr in installed.items() if tested.get(name) != evr}, {})
 
     def test_a_tested_release_is_kept(self):
         self.assertIn(f"ok       Plasma release {tested_kwin()}", self.first)

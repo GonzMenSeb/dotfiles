@@ -56,12 +56,13 @@ release_versionlock() {
   write_versionlock "$merged" "versionlock released for $*"
 }
 
-kwin_coupled_addons() {
-  local rpm name
+release_coupled_addons() {
+  local rpm name coupled
+  coupled="^(libkwin\\.so|($(plasma_release | awk '{print $1}' | paste -sd'|'))(\\(x86-64\\))? = )"
   for rpm in "${LOCAL_REPO:-${ICHOR_LOCAL_REPO:-/var/lib/ichor/repo}}"/*.rpm; do
     [[ -e $rpm ]] || continue
     name=$(rpm -qp --qf '%{NAME}' "$rpm")
-    rpm -q "$name" >/dev/null 2>&1 && rpm -q --requires "$name" | grep -q kwin && printf '%s\n' "$name"
+    rpm -q "$name" >/dev/null 2>&1 && rpm -q --requires "$name" | grep -qE "$coupled" && printf '%s\n' "$name"
   done || true
 }
 
@@ -74,7 +75,7 @@ follow_tested_release() {
   fi
 
   mapfile -t forward < <(plasma_release | (cd "$ICHOR_REPO" && python3 -m generate.release --forward))
-  mapfile -t addons < <(kwin_coupled_addons)
+  mapfile -t addons < <(release_coupled_addons)
   restore=()
   ((${#addons[@]} == 0)) || mapfile -t restore < <(rpm -q --qf '%{NAME}-%{EVR}.%{ARCH}\n' "${addons[@]}")
 
