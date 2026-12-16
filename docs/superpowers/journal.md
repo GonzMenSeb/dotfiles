@@ -23,17 +23,13 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 - [ ] **01 Test bench and install skeleton**
   - Tasks 1–6 are done.
   - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
-  - Final review done ("with fixes"). Fix pass in progress:
-    - pc-setup: guard and unlock fixes committed as 8ccda97 (NOT yet pushed; push after the VM suite passes).
-    - dotfiles, to do (failing tests already written):
-      - `.pyc` purge from history, plus `.gitignore`
-      - lock fd leak: `) 9>&-`
-      - lock path from `id -u` when `XDG_RUNTIME_DIR` is unset
-      - test helper strips `WAYLAND_DISPLAY` and `DBUS`
-      - `vm.py` unpaused deadlines, `halt` falls back to `kill`, `addClassCleanup`
-    - Then re-run the VM suite and push pc-setup.
+  - Final review is done and its fixes are committed: dotfiles 9818232, pc-setup 8ccda97 (pc-setup NOT pushed yet). The `.pyc` files are purged from history.
+  - VM suite re-run in progress (log: scratchpad `vm-suite.log`). When it passes:
+    - push pc-setup
+    - delete `.superpowers/sdd/2026-12-15-ichor-01-*`
+    - mark Plan 01 done
 - [x] **02 Spec**: done in 3a620c0. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), `spec/conflicts.json`, and icons in `icons/ichor/`. Read surfaces with `generate.chart.load_surface(id)`.
-  - Final review done ("with fixes"): 2 critical and 5 important findings, listed in `.superpowers/sdd/2026-12-15-ichor-02-spec/progress.md`. Do the fix pass after Plan 01's.
+  - Final review fixes are committed in 0fcf846 (strict grounding in `generate/surfaces.py`, the Dolphin tile, 9 real conflicts). When the Plan 01 VM run is green, delete the Plan 02 workspace.
 - [ ] 03 Desktop core: `packages/` (Klassy, Darkly, gnuplot), COPR add-ons, versionlock, colours, Plasma style, decoration, effects, cursor, icons, fonts
   - Research is done. Results are in `.superpowers/research/packages.json`; draft patches (Klassy shadow, title-bar height, ring; Darkly radii; gnuplot spec) are in `.superpowers/research/files/`. Write the Plan 03 doc from these.
 - [ ] 04 Shell surfaces: plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
