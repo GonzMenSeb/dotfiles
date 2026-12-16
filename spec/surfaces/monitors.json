@@ -151,6 +151,14 @@
       "snippet": "width='160' height='160'%3E%3Cfilter id='n'"
     },
     {
+      "key": "monitors.grain.color_matrix",
+      "value": "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'"
+    },
+    {
       "key": "monitors.icon.viewbox",
       "value": 24,
       "unit": "px",

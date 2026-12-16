@@ -1,5 +1,7 @@
+import hashlib
 import json
 import re
+import struct
 import subprocess
 import unittest
 
@@ -77,7 +79,42 @@ class Surfaces(unittest.TestCase):
         self.assertEqual(problems, [], "\n".join(problems[:40]))
 
 
+PANORAMA = REPO / "wallpapers" / "strata-pano.jpg"
+PANORAMA_SHA256 = "5698d63222e5aff1752c7a5c253f751dabbb78318a0a7569f76674c6e192ca99"
+
+
+def jpeg_size(data):
+    position = 2
+    while position < len(data):
+        marker, length = struct.unpack(">xBH", data[position:position + 4])
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            height, width = struct.unpack(">HH", data[position + 5:position + 9])
+            return width, height
+        position += 2 + length
+    raise ValueError("no frame header")
+
+
+class Panorama(unittest.TestCase):
+    def test_panorama_asset_is_pinned(self):
+        data = PANORAMA.read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), PANORAMA_SHA256)
+        self.assertEqual(jpeg_size(data), (4320, 1440))
+
+    def test_every_conflict_has_a_ruling_when_a_plan_depends_on_it(self):
+        conflicts = {c["topic"]: c for c in json.loads((REPO / "spec" / "conflicts.json").read_text())}
+        for topic in ("panorama size", "vitals copper threshold"):
+            self.assertIn("ruling", conflicts[topic], topic)
+
+
 class LoadSurface(unittest.TestCase):
+    def test_pager_desktops_are_counted_from_the_chart(self):
+        from generate.chart import load_surface
+        self.assertEqual(load_surface("bar")["bar.pager.desktops"], 4)
+
+    def test_grain_colour_matrix_is_the_chart_s(self):
+        from generate.chart import load_surface
+        self.assertEqual(load_surface("monitors")["monitors.grain.color_matrix"], "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0")
+
     def test_load_surface_returns_values_by_key(self):
         from generate.chart import load_surface
         bar = load_surface("bar")

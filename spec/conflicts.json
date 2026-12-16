@@ -157,7 +157,8 @@
         "snippet": "v>50?'#c46a3c'",
         "says": "thread bars and the load icon turn copper above 50%"
       }
-    ]
+    ],
+    "ruling": "thresholds are per element, as drawn: the bar icon and thread bars turn copper above 50 and arterial above 85, the card meters above 58 and 85; any sensor over its limit means a card meter above the hot threshold"
   },
   {
     "topic": "ui font size",
@@ -176,5 +177,23 @@
       }
     ],
     "ruling": "the KDE font table wins: it is the chart's own instruction for KDE; the title bar height does not depend on the font (TitleBarHeightFromButtons)"
+  },
+  {
+    "topic": "panorama size",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 545,
+        "snippet": "panorama 5760x1080",
+        "says": "the comment says the panorama is 5760x1080"
+      },
+      {
+        "file": "desktop.html",
+        "line": 547,
+        "snippet": "width=\"5760\" height=\"1920\"",
+        "says": "the code draws the image on a 5760x1920 canvas"
+      }
+    ],
+    "ruling": "the code governs: a 5760x1920 canvas; the asset is 4320x1440, scaled 4/3"
   }
 ]

@@ -283,6 +283,15 @@
       "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
     },
     {
+      "key": "bar.pager.desktops",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span class=\"pg\"><i class=\"a\"></i><i class=\"o\"></i><i class=\"o\"></i><i></i></span>",
+      "counted": "<i"
+    },
+    {
       "key": "bar.hot.inset",
       "value": "-5px -6px",
       "unit": "px",
@@ -1558,14 +1567,6 @@
       "file": "desktop.html",
       "line": 18,
       "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
-    },
-    {
-      "key": "bar.pager.count",
-      "value": 4,
-      "unit": "count",
-      "file": "desktop.html",
-      "line": 552,
-      "snippet": "<i class=\"a\"></i><i class=\"o\"></i><i class=\"o\"></i><i></i>"
     },
     {
       "key": "bar.pager.radius.rule",
