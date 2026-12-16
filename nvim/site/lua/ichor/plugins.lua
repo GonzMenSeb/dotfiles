@@ -13,10 +13,14 @@ local function bufferline()
   })
 end
 
-local function root_as_folder_name(config, node, state)
+local edited
+
+local function name_component(config, node, state)
   local result = require('neo-tree.sources.common.components').name(config, node, state)
   if node:get_depth() == 1 then
     result.text = vim.fn.fnamemodify(node.path, ':t')
+  elseif node.type == 'file' and node.path == edited then
+    result.highlight = 'NeoTreeFileNameOpened'
   end
   return result
 end
@@ -29,15 +33,22 @@ local function devicon_glyph(icon, node)
 end
 
 local function neotree()
+  vim.api.nvim_create_autocmd({ 'BufWinEnter', 'WinEnter' }, {
+    group = vim.api.nvim_create_augroup('IchorEditedFile', {}),
+    callback = function()
+      if vim.bo.buftype == '' and vim.api.nvim_win_get_config(0).relative == '' then
+        edited = vim.api.nvim_buf_get_name(0)
+      end
+    end,
+  })
   require('neo-tree').setup({
     log_to_file = false,
     sort_case_insensitive = true,
-    enable_opened_markers = true,
     window = { width = 32 },
     filesystem = {
       follow_current_file = { enabled = true },
       filtered_items = { hide_dotfiles = false, never_show = { '.git' } },
-      components = { name = root_as_folder_name },
+      components = { name = name_component },
       renderers = {
         directory = { { 'indent' }, { 'icon' }, { 'name' } },
         file = { { 'indent' }, { 'icon' }, { 'container', content = { { 'name', zindex = 10 }, { 'git_status', zindex = 10, align = 'right' } } } },
@@ -45,7 +56,7 @@ local function neotree()
     },
     default_component_configs = {
       icon = { provider = devicon_glyph, use_filtered_colors = false },
-      name = { use_filtered_colors = false, use_git_status_colors = false, highlight_opened_files = true },
+      name = { use_filtered_colors = false, use_git_status_colors = false },
       git_status = {
         symbols = { modified = 'M', untracked = 'U', added = '', deleted = '', renamed = '', ignored = '', unstaged = '', staged = '', conflict = '' },
       },

@@ -172,7 +172,8 @@ def hero_scene(project):
         "timeout": 40,
         "setup": [
             {"ex": f"edit {FILE}"},
-            *({"ex": f"badd {name}"} for name in ("internal/proxy/pool.go", "deploy/terraform/main.tf", "README.md")),
+            {"lua": "for _, name in ipairs({'internal/proxy/pool.go', 'deploy/terraform/main.tf', 'README.md'}) do "
+                    "vim.cmd.badd(name); vim.fn.bufload(name) end"},
             diagnostics_step(),
             {"ex": "Neotree show"},
             {"lua": "vim.wait(3000, function() return require('neo-tree.sources.manager').get_state('filesystem').tree ~= nil end, 20)"},

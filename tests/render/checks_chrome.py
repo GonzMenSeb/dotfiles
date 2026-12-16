@@ -1,7 +1,4 @@
 import re
-import shutil
-import tempfile
-from pathlib import Path
 
 from generate.chart import load_surface
 from tests.render import scenes
@@ -186,17 +183,3 @@ class ChromeChecks:
                 scoped = first <= number <= last and level == scope_level
                 colour = nv["nv.editor.indent-guide.scope.color" if scoped else "nv.editor.indent-guide.color"]
                 self.assertEqual((cell.ch, cell.fg), ("▏", colour), f"line {number} guide {level}")
-
-    def lsp_report(self, executables):
-        with tempfile.TemporaryDirectory(prefix="ichor-path-") as directory:
-            (Path(directory) / "git").symlink_to(shutil.which("git"))
-            for name in executables:
-                (Path(directory) / name).write_text("#!/bin/sh\n")
-                (Path(directory) / name).chmod(0o755)
-            probe = scenes.report_step({"gopls": "vim.lsp.is_enabled('gopls')", "golangci": "vim.lsp.is_enabled('golangci_lint_ls')",
-                                        "messages": scenes.MESSAGES})
-            return scenes.read_report(self.grid({"rows": 12, "cols": 100, "setup": [probe]}, env={"PATH": directory}))
-
-    def test_lsp_servers_enable_only_when_present(self):
-        self.assertEqual(self.lsp_report([]), {"gopls": "false", "golangci": "false", "messages": ""})
-        self.assertEqual(self.lsp_report(["gopls"]), {"gopls": "true", "golangci": "false", "messages": ""})

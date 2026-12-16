@@ -11,6 +11,21 @@ from tests.render.site import built_site
 
 
 class Chrome(ChromeChecks, HostCase):
+    def lsp_report(self, executables):
+        with tempfile.TemporaryDirectory(prefix="ichor-path-") as directory:
+            (Path(directory) / "git").symlink_to(shutil.which("git"))
+            for name in executables:
+                (Path(directory) / name).write_text("#!/bin/sh\n")
+                (Path(directory) / name).chmod(0o755)
+            probe = scenes.report_step({"gopls": "vim.lsp.is_enabled('gopls')", "golangci": "vim.lsp.is_enabled('golangci_lint_ls')",
+                                        "messages": scenes.MESSAGES})
+            return scenes.read_report(self.grid({"rows": 12, "cols": 100, "setup": [probe]}, env={"PATH": directory}))
+
+    def test_lsp_servers_enable_only_when_present(self):
+        self.assertEqual(self.lsp_report([]), {"gopls": "false", "golangci": "false", "messages": ""})
+        self.assertEqual(self.lsp_report(["gopls"]), {"gopls": "true", "golangci": "false", "messages": ""})
+        self.assertEqual(self.lsp_report(["golangci-lint-langserver"]), {"gopls": "false", "golangci": "true", "messages": ""})
+
     def test_a_broken_plugin_does_not_stop_the_rest(self):
         with tempfile.TemporaryDirectory(prefix="ichor-broken-") as directory:
             share = Path(directory) / "share"
