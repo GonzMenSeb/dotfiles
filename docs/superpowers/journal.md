@@ -28,7 +28,8 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - [x] Task 3, Klassy (5720fb8). Keys: `ShadowCss*`, `ButtonOutlineWidth`, `TitleBarHeightFromButtons`.
   - [x] Task 4, Darkly (28b5484). Keys: `ControlRadius`, `CheckBoxRadius`, `Menu*`, `ShadowCss*`.
   - [x] Task 5, the local repo, installs and versionlock (016be3c). `tests/run` now uses the newest Python 3.
-  - [ ] Task 6: the `20-packages` step is committed and the VM suite is running. Log: scratchpad `vm-suite.log`; the run is detached, so check it by hand. Then do the final review.
+  - [x] Task 6: `20-packages` step (2d52513). VM suite 10/10 in 123 s, with cached builds and a lock dnf honours.
+  - Final review: an Opus reviewer is running in the background over b043d80..2d52513. Then one TDD fix pass, ledger the minors, copy the rulings into the journal, and delete the workspace.
 - [ ] **03b Desktop look config**: colour scheme (from the chart's fragment plus the palette roles), Klassy and Darkly config, effect settings, cursor, icon theme, fonts.
   - Rule on 10 pt (13.33 px) vs the 12.5 px mocks.
   - The Darkly menu background and row hover come from spec keys (patch adds kcfg Color keys), not hard-coded.
