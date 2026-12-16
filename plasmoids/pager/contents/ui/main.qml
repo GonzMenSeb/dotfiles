@@ -30,7 +30,8 @@ PlasmoidItem {
         const found = [];
         for (let row = 0; row < windows.count; ++row) {
             const index = windows.makeModelIndex(row);
-            if (windows.data(index, TaskManager.AbstractTasksModel.IsOnAllVirtualDesktops)) {
+            if (!windows.data(index, TaskManager.AbstractTasksModel.IsWindow)
+                    || windows.data(index, TaskManager.AbstractTasksModel.IsOnAllVirtualDesktops)) {
                 continue;
             }
             for (const desktop of windows.data(index, TaskManager.AbstractTasksModel.VirtualDesktops)) {
