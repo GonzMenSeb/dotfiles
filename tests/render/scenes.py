@@ -90,6 +90,12 @@ def grep_file_text(path):
     return "".join(f"{rows.get(number, f'// {path.name}')}\n" for number in range(1, max(rows) + 1))
 
 
+def source_line(path, number):
+    if path == FILE:
+        return chart()["go"][number - 1]
+    return next(row[3] for row in chart()["grep_rows"] if row[0] == path and int(row[1]) == number)
+
+
 def hero_project(root):
     data = chart()
     project = Path(root) / data["tree"][0]["n"]
@@ -227,7 +233,7 @@ HOVER_LINES = [
 
 def hover_scene(project):
     return extended(hero_scene(project), {"lua": f"vim.lsp.util.open_floating_preview(vim.split({json.dumps(chr(10).join(HOVER_LINES))}, '\\n'), "
-                                                 "'markdown', {max_width = 80, focus = false, anchor_bias = 'below', close_events = {'InsertCharPre'}})"})
+                                                 "'markdown', {max_width = 80, focus = false, close_events = {'InsertCharPre'}})"})
 
 
 def diff_texts():

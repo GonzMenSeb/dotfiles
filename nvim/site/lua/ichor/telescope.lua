@@ -25,6 +25,21 @@ function M.entry_maker(line)
   return makers[cwd](line)
 end
 
+local function pattern(query)
+  return '\\v' .. (query:lower() == query and '\\c' or '\\C') .. query
+end
+
+M.matcher = {
+  positions = function(query, display)
+    local ok, regex = pcall(vim.regex, pattern(query))
+    if query == '' or not ok then return {} end
+    local text_start = select(2, display:find(':%d+:%d+:')) or 0
+    local first, last = regex:match_str(display:sub(text_start + 1))
+    if not first then return {} end
+    return vim.fn.range(text_start + first + 1, text_start + last)
+  end,
+}
+
 local function live_grep_query()
   local prompts = require('telescope.state').get_existing_prompt_bufnrs()
   local picker = require('telescope.actions.state').get_current_picker(prompts[#prompts])
@@ -38,11 +53,10 @@ function M.previewer_maker(path, buffer, opts)
   opts.callback = function(...)
     if jump then jump(...) end
     local query = live_grep_query()
-    if opts.winid and vim.api.nvim_win_is_valid(opts.winid) then
+    if query and opts.winid and vim.api.nvim_win_is_valid(opts.winid) then
       vim.fn.clearmatches(opts.winid)
-      if query and query ~= '' then
-        local case = query:lower() == query and '\\c' or '\\C'
-        pcall(vim.fn.matchadd, 'TelescopePreviewMatch', '\\v' .. case .. query, 10, -1, { window = opts.winid })
+      if query ~= '' then
+        pcall(vim.fn.matchadd, 'TelescopePreviewMatch', pattern(query), 10, -1, { window = opts.winid })
       end
     end
   end

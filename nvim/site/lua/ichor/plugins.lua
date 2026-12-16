@@ -75,7 +75,13 @@ local function telescope()
       layout_config = { horizontal = { preview_width = 0.55, height = 0.8 } },
       buffer_previewer_maker = require('ichor.telescope').previewer_maker,
     },
-    pickers = { live_grep = { disable_devicons = true, entry_maker = require('ichor.telescope').entry_maker } },
+    pickers = {
+      live_grep = {
+        disable_devicons = true,
+        entry_maker = require('ichor.telescope').entry_maker,
+        fzy_mod = require('ichor.telescope').matcher,
+      },
+    },
   })
 end
 

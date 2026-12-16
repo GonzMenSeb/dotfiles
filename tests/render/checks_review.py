@@ -168,13 +168,16 @@ class ReviewChecks:
             self.assertEqual({cell.fg for cell in span(grid, row, offset, offset + len(path))}, {spec["nv-review.find.telescope.result.path.color"]})
             self.assertEqual({cell.fg for cell in span(grid, row, offset + len(path), offset + len(path) + len(position))},
                              {spec["nv-review.find.telescope.result.position.color"]})
-            tail = span(grid, row, offset + len(path) + len(position), results[1])
+            start = offset + len(path) + len(position)
+            tail = span(grid, row, start, results[1])
             plain = {cell.fg for cell in tail if cell.ch != " " and not cell.bold}
             self.assertLessEqual(plain, {spec["nv-review.find.telescope.result.default.color"]})
+            found = scenes.source_line(path, int(line)).lstrip().find(scenes.QUERY)
+            wanted = set(range(start + found, min(start + found + len(scenes.QUERY), results[1]))) if found >= 0 else set()
+            self.assertEqual({col for col in range(offset, results[1]) if grid.cell(row, col).bold}, wanted, grid.text(row))
             matched.extend(cell for cell in span(grid, row, offset, results[1]) if cell.bold)
         self.assertTrue(matched)
         self.assertEqual({cell.fg for cell in matched}, {spec["nv-review.find.telescope.result.match.color"]})
-        self.assertLessEqual({cell.ch.lower() for cell in matched}, set(scenes.QUERY.lower()))
 
     def title_cells(self, grid):
         cells = set()
