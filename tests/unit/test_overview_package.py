@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from generate import overview
 from tests.unit.helpers import REPO
 from tests.unit.test_plasmoids import pinned
 
@@ -108,6 +109,18 @@ class PreparedSources(unittest.TestCase):
             self.assertIsNone(re.search(r"(?<![.\w])Expo(Cell|Layout|Area)\b", text), name)
         for name in ("Main.qml", "DesktopBar.qml", "DesktopView.qml"):
             self.assertNotRegex(self.read(name), r"import org\.kde\.kwin\.private\.effects\s*$")
+
+    def test_every_metric_the_qml_reads_is_generated(self):
+        used = {name for path in self.tree.glob("*.qml") for name in re.findall(r"\bIchorMetrics\.(\w+)", path.read_text())}
+        self.assertEqual(sorted(used - overview.metrics().keys()), [])
+
+    def test_the_wallpaper_is_full_bleed_and_dimmed_not_blurred(self):
+        main = self.read("Main.qml")
+        self.assertIn("import org.kde.ichor.overview\n", main)
+        self.assertNotRegex(main, r"FastBlur|id: underlay")
+        for name in ("floor", "wallpaperOpacity", "shade"):
+            self.assertIn(f"IchorMetrics.{name}", main)
+        self.assertRegex(main, r"Kirigami\.ShadowedTexture \{\s+anchors\.fill: parent\s+visible: gridVal > 0")
 
     def test_the_metrics_singleton_is_in_the_module(self):
         self.assertIn("QT_QML_SINGLETON_TYPE TRUE", self.cmake)
