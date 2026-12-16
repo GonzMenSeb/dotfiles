@@ -68,6 +68,11 @@ print(JSON.stringify({screens: screenList, desktops: desktopList, panels: panelL
 """
 
 
+def ready(state):
+    screens = {screen["index"] for screen in state["screens"]}
+    return bool(screens) and screens <= {desktop["screen"] for desktop in state["desktops"]}
+
+
 def config_text(value):
     if isinstance(value, bool):
         return "true" if value else "false"
@@ -196,17 +201,20 @@ def render(ops):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dump", action="store_true")
+    parser.add_argument("--ready", type=Path)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--desired", type=Path)
     args = parser.parse_args()
     if args.dump:
         sys.stdout.write(DUMP_SCRIPT)
         return
+    if args.ready:
+        sys.exit(0 if ready(json.loads(args.ready.read_text())) else 1)
     if not (args.state and args.desired):
-        parser.error("--state and --desired are required without --dump")
+        parser.error("--state and --desired are required without --dump or --ready")
     ops, missing = plan(json.loads(args.state.read_text()), json.loads(args.desired.read_text()))
     for plugin in missing:
-        print(f"reconcile: plugin not installed: {plugin}", file=sys.stderr)
+        print(f"bar: missing plasmoids: {plugin}", file=sys.stderr)
     if ops:
         sys.stdout.write(render(ops))
 

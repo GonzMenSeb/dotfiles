@@ -15,6 +15,7 @@ PANEL_INSET = 4  # plasma-desktop containments/panel/main.qml:386-387
 EMPTY_TRAY_WIDTH = 4  # plasma-workspace applets/systemtray/qml/main.qml:26
 ANIMATION_STEPS = (4, 2, 1.5, 1, 0.75, 0.5, 0)  # kwin src/kcms/animations/ui/main.qml:44-52
 ANIMATION_DEFAULT = 1  # kwin src/kcms/animations/animationskdeglobalssettings.kcfg:9
+DESKTOP_ROWS = 1  # the chart draws the desktops in one row
 POINTS_PER_PIXEL = 72 / 96  # CSS px at 96 dpi to points
 MICROPHONE_ITEM = "microphone"  # plasma-pa src/qml/microphoneindicator.cpp:103
 
@@ -103,7 +104,7 @@ def animation_factor():
 def settings():
     return [
         Setting("kwinrc", "Desktops", "Number", str(spec()["bar.pager.desktops"])),
-        Setting("kwinrc", "Desktops", "Rows", "1"),
+        Setting("kwinrc", "Desktops", "Rows", str(DESKTOP_ROWS)),
         Setting("kdeglobals", "KDE", "AnimationDurationFactor", str(animation_factor())),
         Setting("kwinrc", "Plugins", "ichor-screensEnabled", "true"),
     ]
@@ -228,12 +229,15 @@ def main():
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--settings", action="store_true")
     choice.add_argument("--qml-constants", action="store_true")
+    choice.add_argument("--desktops", action="store_true")
     choice.add_argument("--desired", nargs=2, metavar=("STATE_JSON", "SLICES_JSON"))
     args = parser.parse_args()
     if args.settings:
         sys.stdout.write("".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in settings()))
     elif args.qml_constants:
         sys.stdout.write(qml_constants())
+    elif args.desktops:
+        sys.stdout.write(f"{spec()['bar.pager.desktops']} {DESKTOP_ROWS}\n")
     else:
         state, slices = (json.loads(Path(path).read_text()) for path in args.desired)
         json.dump(desired(state, slices), sys.stdout, indent=1)

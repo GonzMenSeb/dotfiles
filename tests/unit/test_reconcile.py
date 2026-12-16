@@ -217,7 +217,7 @@ class Cli(unittest.TestCase):
         state, desired = steady_state()
         state["known"] = [plugin for plugin in KNOWN if plugin != bar.CLOCK]
         result = self.run_cli(state, desired)
-        self.assertIn(f"plugin not installed: {bar.CLOCK}", result.stderr)
+        self.assertIn(f"missing plasmoids: {bar.CLOCK}", result.stderr)
 
     def test_the_whole_chain_from_bar_to_js(self):
         work = Path(tempfile.mkdtemp())
@@ -231,6 +231,26 @@ class Cli(unittest.TestCase):
         result = subprocess.run([sys.executable, "-m", "generate.reconcile", "--state", work / "state.json", "--desired", work / "desired.json"],
                                 cwd=REPO, capture_output=True, text=True, check=True)
         self.assertIn("new Panel", result.stdout)
+
+
+class Readiness(unittest.TestCase):
+    def ready(self, state):
+        work = Path(tempfile.mkdtemp())
+        (work / "state.json").write_text(json.dumps(state))
+        return subprocess.run([sys.executable, "-m", "generate.reconcile", "--ready", work / "state.json"], cwd=REPO).returncode
+
+    def test_every_screen_with_a_desktop_is_ready(self):
+        self.assertEqual(self.ready(steady_state()[0]), 0)
+
+    def test_a_screen_without_a_desktop_is_not_ready(self):
+        state, _ = steady_state()
+        state["desktops"] = state["desktops"][:1]
+        self.assertEqual(self.ready(state), 1)
+
+    def test_no_screens_is_not_ready(self):
+        state, _ = steady_state()
+        state["screens"] = []
+        self.assertEqual(self.ready(state), 1)
 
 
 class DumpScript(unittest.TestCase):

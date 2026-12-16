@@ -1,6 +1,8 @@
 import inspect
 import json
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -118,6 +120,10 @@ class Settings(unittest.TestCase):
             ("kdeglobals", "KDE", "AnimationDurationFactor", "0.75"),
             ("kwinrc", "Plugins", "ichor-screensEnabled", "true"),
         ])
+
+    def test_desktops_flag_prints_the_count_and_the_rows(self):
+        result = subprocess.run([sys.executable, "-m", "generate.bar", "--desktops"], cwd=REPO, capture_output=True, text=True, check=True)
+        self.assertEqual(result.stdout, "4 1\n")
 
     def test_animation_factor_is_one_step_faster(self):
         steps = list(bar.ANIMATION_STEPS)

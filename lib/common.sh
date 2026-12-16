@@ -16,8 +16,15 @@ install_lock_path() {
 }
 
 hold_install_lock() {
+  local wait=(-n)
+  [[ -z ${ICHOR_LOCK_WAIT:-} ]] || wait=(-w "$ICHOR_LOCK_WAIT")
   exec 9>"$(install_lock_path)"
-  flock -n 9 || { error "another install is running"; return 1; }
+  flock "${wait[@]}" 9 || { error "another install is running"; return 1; }
+}
+
+discard_work() {
+  rm -f "$1"/*
+  rmdir "$1"
 }
 
 run_part() {
