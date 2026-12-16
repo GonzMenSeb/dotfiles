@@ -5,6 +5,7 @@ ICHOR_REPO=$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)
 ICHOR_STEPS=${ICHOR_STEPS:-$ICHOR_REPO/steps}
 source "$ICHOR_REPO/lib/common.sh"
 source "$ICHOR_REPO/lib/preflight.sh"
+source "$ICHOR_REPO/lib/session.sh"
 
 usage() {
   error "usage: install [--system | --session | --preflight-only]"
@@ -22,10 +23,10 @@ main() {
 
   case $mode in
     --system) run_part system ;;
-    --session) run_part session ;;
+    --session) run_session_part ;;
     all)
       run_part system
-      run_part session
+      run_session_part
       ;;
   esac
 }

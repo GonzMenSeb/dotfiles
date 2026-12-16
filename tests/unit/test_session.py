@@ -1,0 +1,42 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests.unit.helpers import REPO, run_install
+
+
+class SessionPart(unittest.TestCase):
+    def test_session_part_skips_without_session(self):
+        r = run_install("--session", steps={"session/10-a.sh": 'step_main(){ changed "needs a session"; }'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("needs a session", r.stdout)
+        self.assertTrue(r.stdout.rstrip().endswith("ichor: session skipped (no Plasma session)"), r.stdout)
+
+    def test_full_run_does_system_then_skips_session(self):
+        r = run_install(steps={"system/10-a.sh": 'step_main(){ ok "system item"; }',
+                               "session/10-a.sh": 'step_main(){ changed "needs a session"; }'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("ichor: system changed=0 ok=1", r.stdout)
+        self.assertIn("ichor: session skipped (no Plasma session)", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class SessionUnit(unittest.TestCase):
+    def run_step(self, home):
+        step = (REPO / "steps/system/90-session-unit.sh").read_text()
+        return run_install("--system", steps={"system/90-session-unit.sh": step},
+                           env={"HOME": home, "XDG_CONFIG_HOME": f"{home}/.config"})
+
+    def test_unit_is_installed_and_enabled_once(self):
+        home = tempfile.mkdtemp()
+        first = self.run_step(home)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        user_units = Path(home) / ".config/systemd/user"
+        self.assertIn(f"ExecStart={REPO}/install --session", (user_units / "ichor-session.service").read_text())
+        self.assertTrue((user_units / "plasma-workspace.target.wants/ichor-session.service").is_symlink())
+        self.assertIn("ichor: system changed=1 ok=0", first.stdout)
+        second = self.run_step(home)
+        self.assertIn("ichor: system changed=0 ok=1", second.stdout)

@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply Ichor's session settings
+After=plasma-plasmashell.service
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=@ICHOR_REPO@/install --session
+
+[Install]
+WantedBy=plasma-workspace.target
