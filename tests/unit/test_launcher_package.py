@@ -19,9 +19,20 @@ ALLOWED_NUMBER_FILES = {"age.js"}
 
 
 def code(path):
-    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
+    return source_code(path.read_text())
+
+
+def source_code(text):
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
     text = re.sub(r'"(?:[^"\\]|\\.)*"', '""', text)
     return "\n".join(line for line in text.splitlines() if not re.match(r"\s*(import|pragma)\b", line))
+
+
+def hand_typed_values(text):
+    raw = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    colours = re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", raw)
+    numbers = set(re.findall(r"(?<![\w])\d*\.?\d+", source_code(text))) - ALLOWED_NUMBERS
+    return colours, numbers
 
 
 def evaluate(script_path, expression):
@@ -44,12 +55,10 @@ class Package(unittest.TestCase):
     def test_qml_has_no_hand_typed_values(self):
         self.assertTrue(SOURCES)
         for path in SOURCES:
-            raw = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
-            self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", raw), path.name)
-            if path.name in ALLOWED_NUMBER_FILES:
-                continue
-            numbers = set(re.findall(r"(?<![\w])\d*\.?\d+", code(path)))
-            self.assertEqual(numbers - ALLOWED_NUMBERS, set(), path.name)
+            colours, numbers = hand_typed_values(path.read_text())
+            self.assertEqual(colours, [], path.name)
+            if path.name not in ALLOWED_NUMBER_FILES:
+                self.assertEqual(numbers, set(), path.name)
 
     def test_every_chart_property_used_exists(self):
         used = {name for path in SOURCES for name in CHART_ITEM.findall(path.read_text())}
@@ -83,8 +92,18 @@ class Package(unittest.TestCase):
         self.assertEqual(components - {"Chart.qml"}, registered - {"Chart.qml"})
 
 
+def added_lines(patch):
+    return "\n".join(line[1:] for line in patch.read_text().splitlines() if line.startswith("+") and not line.startswith("+++"))
+
+
 class KRunnerPackage(unittest.TestCase):
     package = REPO / "packages" / "ichor-krunner"
+    overlay = package / "overlay" / "qml"
+    patch = package / "ichor-runcommand.patch"
+
+    def hand_written(self):
+        return {path.name: path.read_text() for path in sorted(self.overlay.iterdir())
+                if path.suffix in (".qml", ".js") and path.name != "Chart.qml"} | {"patch": added_lines(self.patch)}
     source_row = ("ichor-krunner-source", "6.8.4", "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz",
                   "3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918")
 
@@ -96,6 +115,44 @@ class KRunnerPackage(unittest.TestCase):
         spec = (self.package / "ichor-krunner.spec").read_text()
         listed = spec.split("%files", 1)[1].split("\n\n")[0].splitlines()[1:]
         self.assertEqual([line.split()[0] for line in listed if line.strip()], ["%license", "%{_kf6_bindir}/ichor-krunner"])
+
+    def test_krunner_overlay_is_the_generator_output(self):
+        generated = launcher.krunner_files()
+        for relative, text in generated.items():
+            self.assertEqual((self.package / "overlay" / relative).read_text(), text, relative)
+        committed = {f"qml/images/{path.name}" for path in (self.overlay / "images").iterdir()}
+        self.assertEqual(committed, {name for name in generated if name.startswith("qml/images/")})
+
+    def test_krunner_qml_has_no_hand_typed_values(self):
+        written = self.hand_written()
+        self.assertGreater(len(written), 2)
+        for name, text in written.items():
+            colours, numbers = hand_typed_values(text)
+            self.assertEqual((colours, numbers), ([], set()), name)
+
+    def test_krunner_chart_properties_exist(self):
+        used = {name for text in self.hand_written().values() for name in CHART_ITEM.findall(text)}
+        self.assertGreater(len(used), 20)
+        self.assertEqual(used - set(launcher.krunner_values()), set())
+
+    def test_krunner_images_named_in_qml_are_generated(self):
+        images = launcher.images("krunner")
+        named = {name for text in self.hand_written().values() for name in re.findall(r'"images/([^"+]+[.]svg)"', text)}
+        self.assertTrue(named)
+        self.assertEqual(named - set(images), set())
+
+    def test_krunner_module_lists_every_overlay_file(self):
+        cmake = (self.package / "overlay/CMakeLists.txt").read_text()
+        listed = set(re.search(r"QML_FILES\n(.*?)\n\s*RESOURCES", cmake, re.S).group(1).split())
+        files = {f"qml/{path.name}" for path in self.overlay.iterdir() if path.suffix in (".qml", ".js")}
+        self.assertEqual(listed, files | {"qml/RunCommand.qml"})
+        self.assertIn("qml/images/*.svg", cmake)
+        self.assertIn("qml/Chart.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE", cmake)
+
+    def test_the_patch_changes_run_command_only_and_the_spec_applies_it(self):
+        touched = re.findall(r"^\+\+\+ b/(\S+)", self.patch.read_text(), re.M)
+        self.assertEqual(touched, ["krunner/qml/RunCommand.qml"])
+        self.assertRegex((self.package / "ichor-krunner.spec").read_text(), r"(?m)^Patch0:\s+ichor-runcommand[.]patch$")
 
     def test_krunner_source_is_pinned(self):
         rows = [line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines()]
@@ -136,6 +193,38 @@ class Scripts(unittest.TestCase):
         script = PACKAGE / "contents/ui/rows.js"
         found = evaluate(script, "[tilde('/home/a/notes', '/home/a'), tilde('/home/a', '/home/a'), tilde('/home/ab/notes', '/home/a')]")
         self.assertEqual(found, ["~/notes", "~", "/home/ab/notes"])
+
+    def test_krunner_rows_follow_the_match_id_not_the_category(self):
+        script = REPO / "packages/ichor-krunner/overlay/qml/rows.js"
+        groups = json.dumps(launcher.groups())
+        ids = ["exec://firefox", "file:///home/fedora/notes/firewall-rules.md", "krunner_systemsettings_kcm_firewall",
+               "calculator_1+1", "exec://file://"]
+        found = evaluate(script, f"{json.dumps(ids)}.map(id => groupOf({groups}, id))")
+        self.assertEqual(found, [0, 1, 2, 3, 0])
+        self.assertEqual(evaluate(script, "[0, 1, 2, 3].map(kindOf)"), ["app", "file", "setting", "other"])
+
+    def test_krunner_icons_pick_a_tile_or_a_file_glyph(self):
+        script = REPO / "packages/ichor-krunner/overlay/qml/rows.js"
+        chart = json.dumps({"glyphByIcon": launcher.app_glyphs()})
+        found = evaluate(script, f"[iconGlyph({chart}, 'org.mozilla.firefox'), iconGlyph({chart}, 'unknown'), iconGlyph({chart}, {{}})]")
+        self.assertEqual(found, ["globe", "", ""])
+        names = ["inode-directory", "image-png", "text-markdown", "folder-documents"]
+        self.assertEqual(evaluate(script, f"{json.dumps(names)}.map(fileGlyph)"), ["folder", "image", "doc", "folder"])
+
+    def test_krunner_position_is_one_flat_index_across_groups(self):
+        script = REPO / "packages/ichor-krunner/overlay/qml/rows.js"
+        counts = "[2, 0, 3, 1]"
+        self.assertEqual(evaluate(script, f"[total({counts}), offsets({counts}), empty([[], [], []])]"),
+                         [6, [0, 2, 2, 5], [0, 0, 0, 0]])
+        found = evaluate(script, f"[0, 1, 2, 4, 5, 6, -1].map(flat => locate({counts}, flat))")
+        self.assertEqual(found, [{"group": 0, "row": 0}, {"group": 0, "row": 1}, {"group": 2, "row": 0},
+                                 {"group": 2, "row": 2}, {"group": 3, "row": 0}, None, None])
+
+    def test_tab_jumps_to_the_start_of_the_next_non_empty_group_and_back(self):
+        script = REPO / "packages/ichor-krunner/overlay/qml/rows.js"
+        counts = "[2, 0, 3, 1]"
+        found = evaluate(script, f"[[0, 1], [1, 1], [2, 1], [5, 1], [1, -1], [3, -1], [2, -1], [0, -1]].map(a => groupStart({counts}, a[0], a[1]))")
+        self.assertEqual(found, [2, 2, 5, -1, 0, 2, 0, -1])
 
     def test_file_urls_split_into_folder_and_exact_name(self):
         script = PACKAGE / "contents/ui/rows.js"
