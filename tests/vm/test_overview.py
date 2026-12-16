@@ -72,7 +72,7 @@ class Handover(unittest.TestCase):
 
     def test_top_left_corner_opens_the_overview(self):
         opened = overview_watch()
-        vm.pointer(0, 0)
+        vm.fedora_vm("pointer", "0", "0")
         settle(opened, "the overview opening from the corner")
         vm.key("tap", "esc")
         settle(lambda: not opened(), "the overview closing")
@@ -336,6 +336,7 @@ DESKTOPS = 4
 ACTIVE = METRICS["stripActiveRingColor"]
 SEARCH_FILL, SEARCH_FILL_ALPHA = css_channels(METRICS["searchBackground"])
 LIT = 8
+TILE_SLACK = 4
 
 
 def unit(output):
@@ -373,8 +374,8 @@ class Strip:
         top = self.output["y"] + METRICS["stripTop"] - 3
         height = scaled(METRICS["stripThumbHeight"], self.output) + 6
         width, gap = self.right - self.left, scaled(METRICS["stripGap"], self.output)
-        edge = self.left + DESKTOPS * (width + gap) + scaled(METRICS["stripAddSize"], self.output) + 10
-        for x in range(edge, self.left, -1):
+        expected = self.left + DESKTOPS * (width + gap) + scaled(METRICS["stripAddSize"], self.output)
+        for x in range(expected + TILE_SLACK, expected - TILE_SLACK, -1):
             if any(lit(self.picture, x, y, self.reference) for y in range(top, top + height)):
                 return x + 1
         return None

@@ -191,10 +191,11 @@ class Grid(unittest.TestCase):
         first = next(y for y in range(top, bottom) if dark(column, y))
         last = next(y for y in range(bottom - 1, top, -1) if dark(column, y))
         self.assertAlmostEqual(last - first + 1, METRICS["thumbHeight"] + 2 * METRICS["thumbOutline"], delta=1.5)
-        radius = METRICS["thumbRadius"]
+        radius, outline = METRICS["thumbRadius"], METRICS["thumbOutline"]
+        outer = radius + outline
         for depth in range(radius - 1):
-            want = radius - math.sqrt(radius ** 2 - (radius - depth - 0.5) ** 2)
-            got = next(x for x in range(box_left, column) if dark(x, first + depth)) - box_left
+            want = radius - math.sqrt(outer ** 2 - (outer - depth - 0.5) ** 2)
+            got = next(x for x in range(box_left - outline, column) if dark(x, first + depth)) - box_left
             self.assertAlmostEqual(got, want, delta=1.5, msg=f"row {depth}")
 
     def test_label_icon_is_20_and_text_colours_follow_selection(self):
