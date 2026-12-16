@@ -379,7 +379,7 @@ class SystemStep(unittest.TestCase):
         self.fakes = Path(tempfile.mkdtemp())
         for tool in ("kreadconfig6", "kwriteconfig6"):
             (self.fakes / tool).write_text(FAKE.format(python=sys.executable))
-        (self.fakes / "rpm").write_text("#!/bin/sh\nexit 0\n")
+        (self.fakes / "rpm").write_text('#!/bin/sh\n[ -f "$FAKES/bell" ] && cat "$FAKES/bell"\nexit 0\n')
         for tool in self.fakes.iterdir():
             tool.chmod(0o755)
         (self.fakes / "python3").symlink_to(sys.executable)
@@ -404,6 +404,18 @@ class SystemStep(unittest.TestCase):
         self.assertRegex((self.home / ".local/state/ichor/bar.wanted").read_text(), r"^[0-9a-f]{64}\n$")
         self.assertIn("ichor: system changed=0", second.stdout)
         self.assertNotIn("ichor: system changed=0", first.stdout)
+
+    def test_a_new_bell_package_asks_for_a_shell_restart(self):
+        self.run_step()
+        stamp = self.home / ".local/state/ichor/bar.wanted"
+        before = stamp.read_text()
+        (self.fakes / "bell").write_text("ichor-notifications-6.8.4-1.ichor1.aaaa.fc45\n")
+        self.run_step()
+        installed = stamp.read_text()
+        self.assertNotEqual(installed, before)
+        (self.fakes / "bell").write_text("ichor-notifications-6.8.4-1.ichor1.bbbb.fc45\n")
+        self.run_step()
+        self.assertNotEqual(stamp.read_text(), installed)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,10 @@ cut_slices() {
     error "bar: kscreen-doctor could not list the outputs"
     return 1
   fi
-  ichor_generate panorama --state "$state" --kscreen "$BAR_WORK/kscreen.json" --out "$BAR_SLICES" >"$slices"
+  if ! ichor_generate panorama --state "$state" --kscreen "$BAR_WORK/kscreen.json" --out "$BAR_SLICES" >"$slices"; then
+    error "bar: could not cut the wallpaper slices"
+    return 1
+  fi
   for svg in "$BAR_SLICES"/*.svg; do
     [[ -e $svg ]] || continue
     png=${svg%.svg}.png
@@ -61,7 +64,7 @@ step_main() {
       return 1
     fi
     if [[ ! -s $ops ]]; then
-      ichor_generate panorama --out "$BAR_SLICES" --prune "$slices"
+      ichor_generate panorama --out "$BAR_SLICES" --prune "$slices" || error "bar: could not prune the wallpaper slices"
       break
     fi
     if ((pass == BAR_PASSES)); then

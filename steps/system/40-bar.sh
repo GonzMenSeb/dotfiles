@@ -25,7 +25,10 @@ step_main() {
     sync_dir "$BAR_STATE/build/$plasmoid" "$PLASMOID_DIR/$plasmoid" "plasmoid $plasmoid"
   done
 
-  content_hash "$BAR_STATE/build" >"$work/bar.wanted"
+  {
+    content_hash "$BAR_STATE/build"
+    rpm -q --qf '%{NAME}-%{EVR}\n' ichor-notifications 2>/dev/null || true
+  } | sha256sum | cut -d' ' -f1 >"$work/bar.wanted"
   place_file "$work/bar.wanted" "$BAR_STATE/bar.wanted"
   discard_work "$work"
 }

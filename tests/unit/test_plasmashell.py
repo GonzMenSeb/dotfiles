@@ -234,6 +234,13 @@ class SessionBar(unittest.TestCase):
         self.run_step(expect=1)
         self.assertTrue(stale.exists())
 
+    def test_a_failed_cut_stops_the_step(self):
+        self.queue(self.steady())
+        (self.fakes / "kscreen.json").write_text("not json")
+        result = self.run_step(expect=1)
+        self.assertIn("could not cut the wallpaper slices", result.stderr)
+        self.assertEqual(self.renders(), [])
+
     def test_a_failed_render_stops_the_step(self):
         self.queue(self.steady())
         (self.fakes / "fail-rsvg").touch()
