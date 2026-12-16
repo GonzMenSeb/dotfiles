@@ -1,0 +1,233 @@
+--- a/contents/ui/CompactRepresentation.qml
++++ b/contents/ui/CompactRepresentation.qml
+@@ -1,32 +1,22 @@
+-/*
+-    SPDX-FileCopyrightText: 2011 Sebastian Kügler <sebas@kde.org>
+-    SPDX-FileCopyrightText: 2011 Viranch Mehta <viranch.mehta@gmail.com>
+-    SPDX-FileCopyrightText: 2013 Kai Uwe Broulik <kde@privat.broulik.de>
+-    SPDX-FileCopyrightText: 2023 Natalie Clarius <natalie.clarius@kde.org>
+-
+-    SPDX-License-Identifier: LGPL-2.0-or-later
+-*/
+ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
++import QtQuick.Layouts
+ 
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.core as PlasmaCore
+-import org.kde.plasma.workspace.components as WorkspaceComponents
+-import org.kde.kirigami as Kirigami
+ 
+-import org.kde.plasma.private.battery
++import "../code/ichor.js" as Ichor
+ 
+ MouseArea {
+     id: root
+ 
+-    readonly property bool isConstrained: [PlasmaCore.Types.Vertical, PlasmaCore.Types.Horizontal].includes(Plasmoid.formFactor)
+-        || Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentForcesSquarePlasmoids
+     property int batteryPercent: 0
+     property bool batteryPluggedIn: false
+     property bool hasBatteries: false
+     property bool hasInternalBatteries: false
+     property bool hasCumulative: false
++    property bool hot: false
++    property var model
+ 
+     required property bool isSomehowFullyCharged
+     required property bool isDischarging
+@@ -37,7 +27,21 @@
+     required property bool isInBalancedProfile
+     required property bool isInPerformanceProfile
+ 
+-    property alias model: view.model
++    readonly property string glyphName: {
++        const icons = Ichor.trayIcons.power;
++        if (!hasInternalBatteries || !hasCumulative) {
++            return icons.ac;
++        }
++        const levels = batteryPluggedIn ? icons.charging : icons.discharging;
++        const percent = isSomehowFullyCharged ? 100 : batteryPercent;
++        const nearest = Object.keys(levels).reduce((best, level) => Math.abs(level - percent) < Math.abs(best - percent) ? level : best);
++        return levels[nearest];
++    }
++
++    Layout.minimumWidth: glyph.implicitWidth
++    Layout.preferredWidth: glyph.implicitWidth
++    Layout.maximumWidth: glyph.implicitWidth
++    Layout.fillHeight: true
+ 
+     activeFocusOnTab: true
+     hoverEnabled: true
+@@ -45,128 +49,11 @@
+     Accessible.name: Plasmoid.title
+     Accessible.role: Accessible.Button
+ 
+-    property string activeProfileIconSrc: isInPowersaveProfile   ? "battery-profile-powersave-symbolic"
+-                                        : isInBalancedProfile    ? "speedometer"
+-                                        : isInPerformanceProfile ? "battery-profile-performance-symbolic"
+-                                        : Plasmoid.icon
+-
+-    readonly property string powerModeIconSrc: isManuallyInhibited
+-            ? "system-suspend-inhibited-symbolic"
+-            : !isInDefaultPowerProfile
+-            ? activeProfileIconSrc
+-            : Plasmoid.icon
+-
+-    // Shown for no batteries or manual inhibition while not discharging
+-    Kirigami.Icon {
+-        id: powerModeIcon
+-
+-        anchors.fill: parent
+-
+-        visible: root.isConstrained && (!root.hasInternalBatteries || (root.isManuallyInhibited && !root.isDischarging))
+-        source: root.powerModeIconSrc
+-        active: root.containsMouse
+-    }
+-
+-    Item {
+-        id: overallBatteryInfo
+-
+-        anchors.fill: parent
+-
+-        visible: root.isConstrained && !powerModeIcon.visible && root.hasInternalBatteries
+-
+-        // Show normal battery icon
+-        WorkspaceComponents.BatteryIcon {
+-            id: overallBatteryIcon
+-
+-            anchors.fill: parent
+-
+-            active: root.containsMouse
+-            hasBattery: root.hasCumulative
+-            percent: root.batteryPercent
+-            isSomehowFullyCharged: root.isSomehowFullyCharged
+-            pluggedIn: root.batteryPluggedIn
+-            preferSymbolic: true
+-            powerProfileIconName: root.isInDefaultPowerProfile ? ""
+-                                : root.isInPowersaveProfile    ? "powersave"
+-                                : root.isInBalancedProfile     ? "balanced"
+-                                : root.isInPerformanceProfile  ? "performance"
+-                                : ""
+-        }
+-
+-        WorkspaceComponents.BadgeOverlay {
+-            id: badge
+-
+-            anchors.right: parent.right
+-            anchors.bottom: parent.bottom
+-
+-            visible: Plasmoid.configuration.showPercentage && root.batteryPercent >= 0 && !root.isSomehowFullyCharged
+-
+-            text: i18nc("battery percentage below battery icon", "%1%", root.batteryPercent)
+-
+-            // Non-default state to center if the badge is wider than the icon
+-            states: [
+-                State {
+-                    when: badge.width >= overallBatteryInfo.width
+-                    AnchorChanges {
+-                        target: badge
+-                        anchors.right: undefined
+-                        anchors.horizontalCenter: parent.horizontalCenter
+-                    }
+-                }
+-            ]
+-        }
+-    }
+-
+-    //Show all batteries
+-    GridView {
+-        id: view
+-
+-        visible: !root.isConstrained
++    IchorGlyph {
++        id: glyph
+ 
+         anchors.fill: parent
+-
+-        contentHeight: height
+-        contentWidth: width
+-
+-        cellWidth: Math.min(height, width)
+-        cellHeight: cellWidth
+-
+-        // Don't block events from MouseArea, and don't let users drag the batteries around
+-        interactive: false
+-
+-        clip: true
+-
+-        // We have any batteries; show their status
+-        delegate: Item {
+-            id: batteryContainer
+-
+-            required property var model // can't use individual required properties as the names are upper case
+-            readonly property bool batteryPercentKnown: model.Percent >= 0
+-
+-            width: view.cellWidth
+-            height: view.cellHeight
+-
+-            // Show normal battery icon
+-            WorkspaceComponents.BatteryIcon {
+-                id: batteryIcon
+-
+-                anchors.fill: parent
+-
+-                active: root.containsMouse
+-                hasBattery: batteryContainer.model.PluggedIn && batteryContainer.batteryPercentKnown
+-                percent: Math.max(0, batteryContainer.model.Percent)
+-                pluggedIn: batteryContainer.model.ChargeState === BatteryControlModel.Charging
+-            }
+-
+-            WorkspaceComponents.BadgeOverlay {
+-                anchors.bottom: parent.bottom
+-                anchors.right: parent.right
+-
+-                visible: Plasmoid.configuration.showPercentage && batteryContainer.batteryPercentKnown && !root.isSomehowFullyCharged
+-
+-                text: i18nc("battery percentage below battery icon", "%1%", batteryContainer.model.Percent)
+-                icon: batteryIcon
+-            }
+-        }
++        iconName: root.glyphName
++        hot: root.hot
+     }
+ }
+--- a/contents/ui/main.qml
++++ b/contents/ui/main.qml
+@@ -22,6 +22,8 @@
+ import org.kde.plasma.private.batterymonitor
+ import org.kde.plasma.private.battery
+ 
++import "../code/ichor.js" as Ichor
++
+ PlasmoidItem {
+     id: batterymonitor
+ 
+@@ -99,17 +101,7 @@
+     LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+     LayoutMirroring.childrenInherit: true
+ 
+-    Plasmoid.status: {
+-        if (inhibitionControl.isManuallyInhibited || !powerProfilesControl.isInDefaultPowerProfile) {
+-            return PlasmaCore.Types.ActiveStatus;
+-        }
+-
+-        if (batteryControl.hasCumulative && (batteryControl.state === BatteryControlModel.Discharging || batteryControl.state === BatteryControlModel.Charging)) {
+-            return PlasmaCore.Types.ActiveStatus;
+-        }
+-
+-        return PlasmaCore.Types.PassiveStatus;
+-    }
++    Plasmoid.status: PlasmaCore.Types.ActiveStatus
+ 
+     toolTipMainText: {
+         if (batteryControl.hasInternalBatteries && !batteryControl.hasCumulative) {
+@@ -229,6 +221,7 @@
+         isInPerformanceProfile: powerProfilesControl.isInPerformanceProfile
+ 
+         model: batteryControl
++        hot: batterymonitor.expanded
+ 
+         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+         property bool wasExpanded: false

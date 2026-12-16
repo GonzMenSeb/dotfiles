@@ -1,0 +1,57 @@
+--- a/contents/ui/main.qml
++++ b/contents/ui/main.qml
+@@ -14,6 +14,8 @@
+ import org.kde.kcmutils as KCMUtils
+ import org.kde.config as KConfig
+ 
++import "../code/ichor.js" as Ichor
++
+ PlasmoidItem {
+     id: mainWindow
+ 
+@@ -54,9 +56,45 @@
+ 
+     Plasmoid.busy: connectionIconProvider.connecting
+     Plasmoid.icon: inPanel ? connectionIconProvider.connectionIcon + "-symbolic" : connectionIconProvider.connectionTooltipIcon
++    Plasmoid.status: PlasmaCore.Types.ActiveStatus
++
++    readonly property string glyphName: {
++        const icons = Ichor.trayIcons.network;
++        const stock = connectionIconProvider.connectionIcon + "-symbolic";
++        return Object.values(icons).includes(stock) ? stock : icons.offline;
++    }
++
+     switchWidth: Kirigami.Units.gridUnit * 10
+     switchHeight: Kirigami.Units.gridUnit * 10
+ 
++    compactRepresentation: MouseArea {
++        property bool wasExpanded: false
++
++        Layout.minimumWidth: glyph.implicitWidth
++        Layout.preferredWidth: glyph.implicitWidth
++        Layout.maximumWidth: glyph.implicitWidth
++        Layout.fillHeight: true
++
++        hoverEnabled: true
++        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
++        onPressed: wasExpanded = mainWindow.expanded
++        onClicked: mouse => {
++            if (mouse.button === Qt.MiddleButton) {
++                Plasmoid.secondaryActivated();
++            } else {
++                mainWindow.expanded = !wasExpanded;
++            }
++        }
++
++        IchorGlyph {
++            id: glyph
++
++            anchors.fill: parent
++            iconName: mainWindow.glyphName
++            hot: mainWindow.expanded
++        }
++    }
++
+     fullRepresentation: PopupDialog {
+         id: dialogItem
+         nmHandler: handler

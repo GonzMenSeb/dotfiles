@@ -1,7 +1,10 @@
+import hashlib
+import io
 import json
 import os
 import re
 import sys
+import tarfile
 import tempfile
 import unittest
 import xml.etree.ElementTree as ElementTree
@@ -22,6 +25,49 @@ def build(target=None):
     return target
 
 
+def pinned(source):
+    row = next(line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines() if line.startswith(source + "\t"))
+    version, url, sha = row[1:]
+    cache = Path(os.environ.get("ICHOR_CACHE") or Path.home() / ".cache/ichor")
+    path = cache / "downloads" / f"{source}-{version}" / url.rsplit("/", 1)[1]
+    return path if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == sha else None
+
+
+def pinned_tarballs():
+    found = {name: pinned(fork.source) for name, fork in plasmoids.FORKS.items()}
+    return found if all(found.values()) else None
+
+
+def fake_tarball(files, directory="applet"):
+    path = Path(tempfile.mkdtemp()) / "demo-6.8.4.tar.xz"
+    with tarfile.open(path, "w:xz") as archive:
+        for name, text in files.items():
+            data = text.encode()
+            info = tarfile.TarInfo(f"demo-6.8.4/{directory}/{name}")
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    return path
+
+
+STOCK_METADATA = json.dumps({
+    "KPlugin": {"Name": "Networks", "Name[de]": "Netzwerke", "Icon": "network"},
+    "X-Plasma-NotificationAreaCategory": "Hardware",
+    "X-Plasma-DBusActivationService": "org.kde.Solid.PowerManagement",
+    "X-Plasma-Provides": ["org.kde.plasma.powermanagement"],
+})
+STOCK_CONFIG = """<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="currentTab" type="String">
+      <default>devices</default>
+    </entry>
+  </group>
+</kcfg>
+"""
+
+
 def tree(root):
     return {str(path.relative_to(root)): path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
 
@@ -30,13 +76,9 @@ def qml_files(root):
     return sorted(root.rglob("*.qml"))
 
 
-class Packages(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.root = build()
-
-    def test_own_plasmoids_have_ids_and_no_tray_category(self):
-        self.assertEqual(sorted(path.name for path in self.root.iterdir()), sorted([bar.PAGER, bar.CLOCK, bar.VITALS]))
+class PackageChecks:
+    def test_packages_have_ids_and_no_tray_category(self):
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), sorted(self.expected))
         for package in self.root.iterdir():
             metadata = json.loads((package / "metadata.json").read_text())
             self.assertEqual(metadata["KPlugin"]["Id"], package.name)
@@ -47,13 +89,6 @@ class Packages(unittest.TestCase):
     def test_each_plasmoid_carries_the_spec_constants(self):
         for package in self.root.iterdir():
             self.assertEqual((package / "contents/code/ichor.js").read_text(), bar.qml_constants())
-
-    def test_glyphs_are_the_chart_exports(self):
-        for name, glyphs in plasmoids.OWN.items():
-            icons = self.root / plasmoids.plugin_id(name) / "contents/icons"
-            self.assertEqual(sorted(path.stem for path in icons.glob("*.svg")), sorted(glyphs))
-            for glyph in glyphs:
-                self.assertEqual((icons / f"{glyph}.svg").read_bytes(), (REPO / "icons/ichor/symbolic" / f"{glyph}.svg").read_bytes())
 
     def test_leading_gap_is_an_int_in_general_defaulting_to_zero(self):
         for package in self.root.iterdir():
@@ -77,13 +112,32 @@ class Packages(unittest.TestCase):
                     if not isinstance(found, dict):
                         break
 
+    def test_the_shared_glyph_component_is_copied_into_every_plasmoid(self):
+        for package in self.root.iterdir():
+            self.assertEqual((package / "contents/ui/IchorGlyph.qml").read_bytes(),
+                             (REPO / "plasmoids/common/IchorGlyph.qml").read_bytes())
+
+    def test_a_build_leaves_no_patch_residue(self):
+        self.assertEqual([path.name for path in self.root.rglob("*") if path.suffix in (".orig", ".rej")], [])
+
+
+class Packages(PackageChecks, unittest.TestCase):
+    expected = [plasmoids.plugin_id(name) for name in plasmoids.OWN]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = build()
+
+    def test_glyphs_are_the_chart_exports(self):
+        for name, glyphs in plasmoids.OWN.items():
+            icons = self.root / plasmoids.plugin_id(name) / "contents/icons"
+            self.assertEqual(sorted(path.stem for path in icons.glob("*.svg")), sorted(glyphs))
+            for glyph in glyphs:
+                self.assertEqual((icons / f"{glyph}.svg").read_bytes(), (REPO / "icons/ichor/symbolic" / f"{glyph}.svg").read_bytes())
+
     def test_pager_and_clock_read_the_leading_gap(self):
         for name in (bar.PAGER, bar.CLOCK, bar.VITALS):
             self.assertIn("Plasmoid.configuration.leadingGap", (self.root / name / "contents/ui/main.qml").read_text())
-
-    def test_the_shared_glyph_component_is_copied_into_every_plasmoid(self):
-        self.assertEqual((self.root / bar.PAGER / "contents/ui/IchorGlyph.qml").read_bytes(),
-                         (REPO / "plasmoids/common/IchorGlyph.qml").read_bytes())
 
 
 class Vitals(unittest.TestCase):
@@ -131,6 +185,95 @@ class Vitals(unittest.TestCase):
         self.assertEqual(shipped, sorted(bar.vitals_glyphs()))
 
 
+@unittest.skipUnless(pinned_tarballs(), "the pinned plasma sources are not in ichor_cache")
+class Forks(PackageChecks, unittest.TestCase):
+    expected = [plasmoids.plugin_id(name) for name in plasmoids.OWN] + [fork.plugin for fork in plasmoids.FORKS.values()]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(tempfile.mkdtemp())
+        plasmoids.build_all(cls.root, pinned_tarballs())
+
+    def source(self, name, relative="main.qml"):
+        return (self.root / plasmoids.FORKS[name].plugin / "contents/ui" / relative).read_text()
+
+    def test_fork_patches_apply_to_the_pinned_sources(self):
+        again = Path(tempfile.mkdtemp())
+        plasmoids.build_all(again, pinned_tarballs())
+        self.assertEqual(tree(self.root), tree(again))
+
+    def test_wrapper_metadata_has_no_notification_area_category(self):
+        for fork in plasmoids.FORKS.values():
+            text = (self.root / fork.plugin / "metadata.json").read_text()
+            for key in plasmoids.DROPPED_METADATA:
+                self.assertNotIn(key, text)
+
+    def test_volume_fork_creates_one_microphone_indicator(self):
+        self.assertEqual(self.source("volume").count("MicrophoneIndicator.init()"), 1)
+
+    def test_every_wrapper_compact_representation_is_the_ichor_glyph(self):
+        for name, owner in (("network", "main.qml"), ("volume", "main.qml"), ("power", "CompactRepresentation.qml")):
+            text = self.source(name, owner)
+            self.assertIn("IchorGlyph {", text)
+            self.assertIn("Layout.maximumWidth: glyph.implicitWidth", text)
+        for name in plasmoids.FORKS:
+            self.assertIn("Plasmoid.status: PlasmaCore.Types.ActiveStatus", self.source(name))
+
+    def test_wrapper_glyph_names_come_from_the_tray_icon_table(self):
+        self.assertIn("Ichor.trayIcons.network", self.source("network"))
+        self.assertIn("Ichor.trayIcons.audio", self.source("volume"))
+        self.assertIn("Ichor.trayIcons.power", self.source("power", "CompactRepresentation.qml"))
+
+    def test_the_stock_popups_are_untouched(self):
+        for name in plasmoids.FORKS:
+            self.assertIn("fullRepresentation:", self.source(name))
+
+
+class ForkLayout(unittest.TestCase):
+    def lay_out(self, files=None, name="network"):
+        destination = Path(tempfile.mkdtemp()) / "package"
+        files = files or {"main.qml": "Item {}\n", "metadata.json": STOCK_METADATA, "main.xml": STOCK_CONFIG}
+        plasmoids.lay_out_fork(name, fake_tarball(files, plasmoids.FORKS[name].directory), destination)
+        return destination
+
+    def test_fork_metadata_is_rewritten(self):
+        package = self.lay_out(name="power")
+        metadata = json.loads((package / "metadata.json").read_text())
+        self.assertEqual(metadata["KPlugin"]["Id"], "org.ichor.power")
+        self.assertEqual(metadata["KPackageStructure"], "Plasma/Applet")
+        self.assertEqual(metadata["X-Plasma-API-Minimum-Version"], "6.0")
+        self.assertEqual(metadata["KPlugin"]["Name[de]"], "Netzwerke")
+        for key in plasmoids.DROPPED_METADATA:
+            self.assertNotIn(key, metadata)
+
+    def test_wrapper_metadata_has_no_notification_area_category(self):
+        package = self.lay_out()
+        self.assertNotIn("NotificationAreaCategory", (package / "metadata.json").read_text())
+
+    def test_the_fork_config_keeps_its_entries_and_gains_the_leading_gap(self):
+        package = self.lay_out()
+        schema = ElementTree.parse(package / "contents/config/main.xml").getroot()
+        namespace = {"k": "http://www.kde.org/standards/kcfg/1.0"}
+        names = [entry.get("name") for entry in schema.findall("k:group[@name='General']/k:entry", namespace)]
+        self.assertEqual(sorted(names), ["currentTab", "leadingGap"])
+
+    def test_only_top_level_qml_config_and_metadata_are_taken(self):
+        package = self.lay_out({"main.qml": "", "metadata.json": STOCK_METADATA, "main.xml": STOCK_CONFIG, "CMakeLists.txt": "", "README.txt": "", "plugin/x.qml": ""})
+        taken = sorted(str(path.relative_to(package)) for path in package.rglob("*") if path.is_file())
+        self.assertEqual(taken, ["contents/code/ichor.js", "contents/config/main.xml", "contents/ui/IchorGlyph.qml", "contents/ui/main.qml", "metadata.json"])
+
+    def test_fork_sources_match_the_tested_plasma(self):
+        version = (REPO / "lock/kwin.tested").read_text().split("-")[0]
+        rows = [line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines()]
+        for fork in plasmoids.FORKS.values():
+            self.assertEqual([row[1] for row in rows if row[0] == fork.source], [version])
+        self.assertEqual([row[1] for row in rows if row[0] == "ichor-notifications-source"], [version])
+
+    def test_a_build_without_tarballs_makes_only_the_own_plasmoids(self):
+        built = plasmoids.build_all(Path(tempfile.mkdtemp()))
+        self.assertEqual(built, [plasmoids.plugin_id(name) for name in plasmoids.OWN])
+
+
 class Build(unittest.TestCase):
     def test_build_is_deterministic(self):
         first, second = build(), build()
@@ -156,6 +299,13 @@ class Boxes(unittest.TestCase):
 
 class SystemStep(unittest.TestCase):
     def setUp(self):
+        tarballs = pinned_tarballs()
+        if not tarballs:
+            self.skipTest("the pinned plasma sources are not in ichor_cache")
+        self.lock = Path(tempfile.mkdtemp()) / "downloads.tsv"
+        self.lock.write_text("".join(
+            f"{fork.source}\t6.8.4\t{tarballs[name].as_uri()}\t{hashlib.sha256(tarballs[name].read_bytes()).hexdigest()}\n"
+            for name, fork in plasmoids.FORKS.items()))
         self.fakes = Path(tempfile.mkdtemp())
         for tool in ("kreadconfig6", "kwriteconfig6"):
             (self.fakes / tool).write_text(FAKE.format(python=sys.executable))
@@ -169,7 +319,8 @@ class SystemStep(unittest.TestCase):
         step = (REPO / "steps/system/40-bar.sh").read_text()
         return run_install("--system", steps={"system/40-bar.sh": step}, env={
             "HOME": str(self.home), "XDG_STATE_HOME": str(self.home / ".local/state"), "XDG_DATA_HOME": str(self.home / ".local/share"),
-            "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes)})
+            "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes),
+            "ICHOR_DOWNLOADS_LOCK": str(self.lock), "ICHOR_CACHE": str(self.home / "cache")})
 
     def test_places_the_plasmoids_stamps_them_and_leaves_the_launcher_alone(self):
         launcher = self.home / ".local/share/plasma/plasmoids/org.ichor.launcher/metadata.json"
@@ -177,7 +328,7 @@ class SystemStep(unittest.TestCase):
         launcher.write_text("{}")
         first, second = self.run_step(), self.run_step()
         self.assertEqual((first.returncode, second.returncode), (0, 0), first.stderr + second.stderr)
-        for name in (bar.PAGER, bar.CLOCK, bar.VITALS):
+        for name in (bar.PAGER, bar.CLOCK, bar.VITALS, *(fork.plugin for fork in plasmoids.FORKS.values())):
             self.assertTrue((self.home / ".local/share/plasma/plasmoids" / name / "metadata.json").is_file())
         self.assertEqual(launcher.read_text(), "{}")
         self.assertRegex((self.home / ".local/state/ichor/bar.wanted").read_text(), r"^[0-9a-f]{64}\n$")

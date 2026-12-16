@@ -1,19 +1,25 @@
 source "$ICHOR_REPO/lib/kconfig.sh"
+source "$ICHOR_REPO/lib/download.sh"
 
 BAR_STATE=${XDG_STATE_HOME:-$HOME/.local/state}/ichor
 PLASMOID_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/plasma/plasmoids
 
 step_main() {
-  local work plasmoid
-  local built=()
-  ensure_rpms librsvg2-tools
+  local work plasmoid fork source tarball
+  local built=() tarballs=()
+  ensure_rpms librsvg2-tools patch
 
   work=$(mktemp -d)
   (cd "$ICHOR_REPO" && python3 -m generate.bar --settings) >"$work/settings.tsv"
   apply_settings "$work/settings.tsv"
 
+  while read -r fork source; do
+    tarball=$(fetch_pinned "$source")
+    tarballs+=(--tarball "$fork=$tarball")
+  done < <(cd "$ICHOR_REPO" && python3 -m generate.plasmoids --sources)
+
   mkdir -p "$BAR_STATE"
-  (cd "$ICHOR_REPO" && python3 -m generate.plasmoids "$BAR_STATE/build") >"$work/built"
+  (cd "$ICHOR_REPO" && python3 -m generate.plasmoids "$BAR_STATE/build" "${tarballs[@]}") >"$work/built"
   mapfile -t built <"$work/built"
   for plasmoid in "${built[@]}"; do
     sync_dir "$BAR_STATE/build/$plasmoid" "$PLASMOID_DIR/$plasmoid" "plasmoid $plasmoid"

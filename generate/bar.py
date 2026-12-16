@@ -52,6 +52,15 @@ TRAY_ICONS = {
 }
 
 
+def tray_icons():
+    power = TRAY_ICONS["power"]
+
+    def levels(suffix):
+        return {str(level): power[f"{level:03d}{suffix}"] for level in symbolic.BATTERY_LEVELS}
+
+    return {**TRAY_ICONS, "power": {"ac": power["ac"], "discharging": levels(""), "charging": levels("-charging")}}
+
+
 @cache
 def spec():
     return load_surface("bar")
@@ -253,6 +262,7 @@ def qml_constants():
         "leftGap": b["bar.left.gap"],
         "rightGap": b["bar.right.gap"],
         "boneColour": b["bar.text.colour.bone"],
+        "trayIcons": tray_icons(),
         "pager": {
             "gap": b["bar.pager.gap"],
             "desktops": b["bar.pager.desktops"],
