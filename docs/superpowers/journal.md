@@ -33,6 +33,7 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - Rule on 10 pt (13.33 px) vs the 12.5 px mocks.
   - The Darkly menu background and row hover come from spec keys (patch adds kcfg Color keys), not hard-coded.
   - Check whether Rounded Corners can draw the 5% inset highlight.
+  - Research Workflow `w085pplnm` (run `wf_47c7d590-6a8`, VM off) covers BBDX keys, Rounded Corners keys, the Bibata pin, font strings, the colour-scheme format and mapping, and icon names. Save its results to `.superpowers/research/look.json`.
 - [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
