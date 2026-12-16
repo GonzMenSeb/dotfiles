@@ -27,8 +27,8 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - [x] Task 1, kconfig writer
   - [x] Task 2, `generate/look.py`
   - [x] Task 3, `generate/icontheme.py`
-  - [ ] Task 4: the steps (`steps/system/30-look.sh`, `steps/session/30-look.sh`), `tests/vm/bench.py` (one boot shared by every VM test class) and `tests/vm/test_look.py` are written but uncommitted. Run the VM suite after the Darkly rebuild.
-  - [ ] Task 5, measured geometry. [ ] Task 6, Darkly controls, which also covers deferred minors: checkable menu items, and a `MenuPressedColor` key.
+  - [x] Task 4, steps and look checks. The VM suite passes 15/15.
+  - [ ] Task 5, measured geometry: `tests/vm/gallery.py` and `tests/vm/test_geometry.py` (KWin script geometry, ImageMagick PPM pixels; PIL is unusable under Python 3.14 here). First run in progress, log in scratchpad `vm-geometry.log`. [ ] Task 6, Darkly controls, which also covers deferred minors: checkable menu items, and a `MenuPressedColor` key.
 - [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
