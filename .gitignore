@@ -1,2 +1,4 @@
 __pycache__/
 .superpowers/
+tests/out/
+graphs/chartvalues.py

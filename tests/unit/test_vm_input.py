@@ -86,6 +86,43 @@ class Pointer(unittest.TestCase):
                 vm.pointer(1000, 300)
 
 
+class TypeText(unittest.TestCase):
+    def typed(self, text):
+        with mock.patch.object(vm, "key") as key, mock.patch.object(vm, "chord") as chord:
+            vm.type_text(text)
+        return key, chord
+
+    def test_every_supported_character_is_one_tap_in_order(self):
+        key, chord = self.typed("ls -a /tmp.x9\n")
+        key.assert_called_once_with("tap", "l", "s", "spc", "minus", "a", "spc", "slash", "t", "m", "p", "dot", "x", "9", "ret")
+        chord.assert_not_called()
+
+    def test_tilde_is_shift_grave_between_the_taps(self):
+        key, chord = self.typed("cd ~/x")
+        self.assertEqual(key.call_args_list, [mock.call("tap", "c", "d", "spc"), mock.call("tap", "slash", "x")])
+        chord.assert_called_once_with("shift", "grave_accent")
+
+    def test_the_order_is_taps_then_chord_then_taps(self):
+        order = mock.Mock()
+        with mock.patch.object(vm, "key", order.key), mock.patch.object(vm, "chord", order.chord):
+            vm.type_text("a~b")
+        self.assertEqual(order.mock_calls, [mock.call.key("tap", "a"), mock.call.chord("shift", "grave_accent"), mock.call.key("tap", "b")])
+
+    def test_an_unsupported_character_types_nothing(self):
+        for text in ("ls A", "echo $x", "a\tb"):
+            with self.subTest(text=text):
+                with mock.patch.object(vm, "key") as key, mock.patch.object(vm, "chord") as chord:
+                    with self.assertRaises(ValueError):
+                        vm.type_text(text)
+                key.assert_not_called()
+                chord.assert_not_called()
+
+    def test_nothing_to_type_sends_nothing(self):
+        key, chord = self.typed("")
+        key.assert_not_called()
+        chord.assert_not_called()
+
+
 class PlasmaEval(unittest.TestCase):
     def test_returns_the_script_result_with_the_script_quoted(self):
         reply = json.dumps({"type": "s", "data": ["panel 1"]})
