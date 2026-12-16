@@ -139,7 +139,8 @@
         "snippet": "height:48px;border-radius:24px",
         "says": "the OSD mock is a 48 px pill"
       }
-    ]
+    ],
+    "ruling": "the radius ladder wins (desktop.html:327): one 14 px glass for every Plasma window (Plan 04a D8)"
   },
   {
     "topic": "vitals copper threshold",
