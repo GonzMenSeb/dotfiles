@@ -124,11 +124,12 @@
     },
     {
       "key": "menus.row.shortcut_color",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "desktop.html",
       "line": 391,
-      "snippet": "shortcuts in mute."
+      "snippet": "shortcuts in mute.",
+      "token": "mute"
     },
     {
       "key": "menus.row_item.height",
@@ -393,6 +394,32 @@
       "file": "desktop.html",
       "line": 674,
       "snippet": "<div style=\"background:var(--void);height:100%\">"
+    },
+    {
+      "key": "menus.row_item.right_text.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "menus.menu.background_token",
+      "value": "rgba(18,16,20,.90)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 125,
+      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}",
+      "token": "gmenu"
+    },
+    {
+      "key": "menus.separator.color",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 213,
+      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}",
+      "token": "gline"
     }
   ],
   "behaviours": [
@@ -463,14 +490,6 @@
   ],
   "derived": [
     {
-      "key": "menus.menu.background_token",
-      "value": "var(--gmenu)",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 125,
-      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}"
-    },
-    {
       "key": "menus.menu.blur_engine",
       "value": "Better Blur DX strength 4 of 15, noise 3",
       "unit": "text",
@@ -485,14 +504,6 @@
       "file": "desktop.html",
       "line": 207,
       "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
-    },
-    {
-      "key": "menus.separator.color",
-      "value": "var(--gline)=rgba(242,235,233,.08)",
-      "unit": "rgba",
-      "file": "desktop.html",
-      "line": 213,
-      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}"
     },
     {
       "key": "menus.text.font_family",

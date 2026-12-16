@@ -172,14 +172,6 @@
       "snippet": "<div style=\"position:absolute;inset:0;background:rgba(6,5,6,.55)\"></div>"
     },
     {
-      "key": "overview.shade.opacity",
-      "value": 55,
-      "unit": "%",
-      "file": "desktop.html",
-      "line": 751,
-      "snippet": "background:rgba(6,5,6,.55)"
-    },
-    {
       "key": "overview.stage.width",
       "value": 1880,
       "unit": "px",
@@ -1117,11 +1109,12 @@
     },
     {
       "key": "overview.hover.accent",
-      "value": "blood",
+      "value": "#a3121f",
       "unit": "text",
       "file": "desktop.html",
       "line": 414,
-      "snippet": "The hovered window takes the accent, blood."
+      "snippet": "The hovered window takes the accent, blood.",
+      "token": "blood"
     },
     {
       "key": "overview.hover.accent.hex",
@@ -1495,6 +1488,14 @@
     "Hover colour for the add-desktop button is not shown"
   ],
   "derived": [
+    {
+      "key": "overview.shade.opacity",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 751,
+      "snippet": "background:rgba(6,5,6,.55)"
+    },
     {
       "key": "overview.wallpaper.panorama.screen_slices",
       "value": "left 0..1920, main 1920..3840, right 3840..",

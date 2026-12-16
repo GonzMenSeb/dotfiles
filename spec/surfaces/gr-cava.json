@@ -651,22 +651,6 @@
       "snippet": "<path d=\"M577 2v12\" stroke=\"#5c5459\" stroke-width=\"1\"/>"
     },
     {
-      "key": "gr-cava.axis.center-tick.x",
-      "value": 577,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 1723,
-      "snippet": "<path d=\"M577 2v12\" stroke=\"#5c5459\" stroke-width=\"1\"/>"
-    },
-    {
-      "key": "gr-cava.axis.center-tick.height",
-      "value": 12,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 1723,
-      "snippet": "<path d=\"M577 2v12\" stroke=\"#5c5459\" stroke-width=\"1\"/>"
-    },
-    {
       "key": "gr-cava.axis.arrow.color",
       "value": "#2e292f",
       "unit": "hex",
@@ -913,14 +897,6 @@
       "file": "terminal.html",
       "line": 1879,
       "snippet": "const N=this.n,lo=50,hi=10000;"
-    },
-    {
-      "key": "gr-cava.sim.noise-reduction",
-      "value": 0.8,
-      "unit": "ratio",
-      "file": "terminal.html",
-      "line": 1910,
-      "snippet": "nr:0.80,dim:(split?half:rows)*8,monstercat:1"
     },
     {
       "key": "gr-cava.sim.monstercat",
@@ -1409,6 +1385,86 @@
       "file": "terminal.html",
       "line": 171,
       "snippet": ".tabs>div>svg:first-child{display:none}"
+    },
+    {
+      "key": "gr-cava.terminal.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr-cava.terminal.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr-cava.gradient.ramp.index.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1628,
+      "snippet": ".gr-cva-ramp small{font:11px var(--term);color:var(--mute)"
+    },
+    {
+      "key": "gr-cava.axis.label.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1624,
+      "snippet": ".gr-cva-al{font:12px var(--ui);fill:#8f8589}"
+    },
+    {
+      "key": "gr-cava.chrome.window.controls.new-tab-button.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gr-cava.chrome.window.controls.new-tab-button.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gr-cava.chrome.window.controls.overview-menu.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gr-cava.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr-cava.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr-cava.chrome.tab.close.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -1538,6 +1594,30 @@
   ],
   "derived": [
     {
+      "key": "gr-cava.axis.center-tick.x",
+      "value": 577,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1723,
+      "snippet": "<path d=\"M577 2v12\" stroke=\"#5c5459\" stroke-width=\"1\"/>"
+    },
+    {
+      "key": "gr-cava.axis.center-tick.height",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1723,
+      "snippet": "<path d=\"M577 2v12\" stroke=\"#5c5459\" stroke-width=\"1\"/>"
+    },
+    {
+      "key": "gr-cava.sim.noise-reduction",
+      "value": 0.8,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1910,
+      "snippet": "nr:0.80,dim:(split?half:rows)*8,monstercat:1"
+    },
+    {
       "key": "gr-cava.window.tabs.count",
       "value": 3,
       "unit": "count",
@@ -1610,44 +1690,12 @@
       "snippet": ".gr-cva-al{font:12px var(--ui);fill:#8f8589}"
     },
     {
-      "key": "gr-cava.chrome.window.controls.new-tab-button.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
-      "key": "gr-cava.chrome.window.controls.new-tab-button.chevron.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "gr-cava.chrome.window.controls.overview-menu.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "gr-cava.chrome.tab.font",
       "value": "400 12px Geist",
       "unit": "font",
       "file": "terminal.html",
       "line": 170,
       "snippet": "font:400 12px var(--ui);color:var(--fog)"
-    },
-    {
-      "key": "gr-cava.chrome.tab.close.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

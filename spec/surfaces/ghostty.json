@@ -1155,6 +1155,62 @@
       "file": "terminal.html",
       "line": 164,
       "snippet": ".a15{color:#f2ebe9}"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "ghostty.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ghostty.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -1221,14 +1277,6 @@
       "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
     },
     {
-      "key": "ghostty.chrome.newtab-button.plus.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
       "key": "ghostty.chrome.newtab-button.divider.size",
       "value": "1x12",
       "unit": "px",
@@ -1237,36 +1285,12 @@
       "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
     },
     {
-      "key": "ghostty.chrome.newtab-button.arrow.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "ghostty.chrome.right-buttons.overview.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "ghostty.chrome.right-buttons.overview.glyph",
       "value": "2x2 grid of 7px rounded squares",
       "unit": "text",
       "file": "terminal.html",
       "line": 157,
       "snippet": "rx='1.6'"
-    },
-    {
-      "key": "ghostty.chrome.right-buttons.menu.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
     },
     {
       "key": "ghostty.chrome.right-buttons.menu.glyph",
@@ -1291,14 +1315,6 @@
       "file": "terminal.html",
       "line": 172,
       "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
-    },
-    {
-      "key": "ghostty.chrome.tab.close.glyph.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

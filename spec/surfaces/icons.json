@@ -299,14 +299,6 @@
       "snippet": "rgba(242,235,233,.06) .95px 1px"
     },
     {
-      "key": "icons.anatomy.grid_line_opacity",
-      "value": 6,
-      "unit": "%",
-      "file": "desktop.html",
-      "line": 845,
-      "snippet": "rgba(242,235,233,.06) .95px 1px"
-    },
-    {
       "key": "icons.anatomy.grid_cell",
       "value": 1,
       "unit": "px",
@@ -491,15 +483,6 @@
       "snippet": "color:var(--bone);position:relative;flex:none"
     },
     {
-      "key": "icons.apptile.glyph_size",
-      "value": 28,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "ic(n,Math.round(s*.5)",
-      "expression": "Math.round(s*.5)"
-    },
-    {
       "key": "icons.apptile.glyph_size_ratio",
       "value": 0.5,
       "unit": "text",
@@ -549,15 +532,6 @@
       "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
     },
     {
-      "key": "icons.apptile.bead.size",
-      "value": 5.04,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px",
-      "expression": "Math.max(4,s*.09)"
-    },
-    {
       "key": "icons.apptile.bead.min_size",
       "value": 4,
       "unit": "px",
@@ -572,24 +546,6 @@
       "file": "desktop.html",
       "line": 542,
       "snippet": "Math.max(4,s*.09)"
-    },
-    {
-      "key": "icons.apptile.bead.right",
-      "value": 8.96,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "right:${s*.16}px;top:${s*.16}px",
-      "expression": "s*.16"
-    },
-    {
-      "key": "icons.apptile.bead.top",
-      "value": 8.96,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "right:${s*.16}px;top:${s*.16}px",
-      "expression": "s*.16"
     },
     {
       "key": "icons.apptile.bead.offset_ratio",
@@ -750,6 +706,50 @@
     "Icon sizes used at each surface (bar, menu, launcher) are defined in other sections"
   ],
   "derived": [
+    {
+      "key": "icons.anatomy.grid_line_opacity",
+      "value": 6,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "rgba(242,235,233,.06) .95px 1px"
+    },
+    {
+      "key": "icons.apptile.glyph_size",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "ic(n,Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "icons.apptile.bead.size",
+      "value": 5.04,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px",
+      "expression": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "icons.apptile.bead.right",
+      "value": 8.96,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
+    {
+      "key": "icons.apptile.bead.top",
+      "value": 8.96,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
     {
       "key": "icons.fill.policy",
       "value": "none except status dots",

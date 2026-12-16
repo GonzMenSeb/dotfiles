@@ -208,24 +208,6 @@
       "expression": ".7"
     },
     {
-      "key": "apps.wallpaper.slice_x",
-      "value": 1920,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 549,
-      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
-      "expression": "2880-vw/2"
-    },
-    {
-      "key": "apps.wallpaper.slice_width",
-      "value": 1920,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 549,
-      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
-      "expression": "1080*w/h"
-    },
-    {
       "key": "apps.wallpaper.slice_height",
       "value": 1080,
       "unit": "px",
@@ -692,15 +674,6 @@
       "expression": ".24"
     },
     {
-      "key": "apps.sidebar.width",
-      "value": 278,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 613,
-      "snippet": "<div style=\"width:${Math.round(w*.24)}px;background:var(--crypt)",
-      "expression": "Math.round(w*.24)"
-    },
-    {
       "key": "apps.sidebar.background.crypt",
       "value": "#121014",
       "unit": "hex",
@@ -716,15 +689,6 @@
       "file": "desktop.html",
       "line": 613,
       "snippet": "background:var(--crypt);padding:8px 8px;flex:none\">${[['Places']"
-    },
-    {
-      "key": "apps.sidebar.places",
-      "value": "Home,Desktop,Documents,Downloads,Code,dotfiles,Trash",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 613,
-      "snippet": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']",
-      "expression": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']"
     },
     {
       "key": "apps.sidebar.remote",
@@ -841,15 +805,6 @@
       "file": "desktop.html",
       "line": 613,
       "snippet": "border-bottom:1px solid #1d191e;padding:0 8px\"><span style=\"flex:1\">Name</span>"
-    },
-    {
-      "key": "apps.header.columns",
-      "value": "Name,Size,Modified",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 613,
-      "snippet": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>",
-      "expression": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
     },
     {
       "key": "apps.header.name_column.flex",
@@ -1741,6 +1696,15 @@
       "file": "desktop.html",
       "line": 14,
       "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "apps.meter.default_fill_param",
+      "value": "#d9cfcf",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 557,
+      "snippet": "const meter=(v,c='var(--bone)')=>",
+      "token": "bone"
     }
   ],
   "behaviours": [
@@ -1831,12 +1795,49 @@
   ],
   "derived": [
     {
-      "key": "apps.meter.default_fill_param",
-      "value": "var(--bone)",
-      "unit": "css",
+      "key": "apps.wallpaper.slice_x",
+      "value": 1920,
+      "unit": "px",
       "file": "desktop.html",
-      "line": 557,
-      "snippet": "const meter=(v,c='var(--bone)')=>"
+      "line": 549,
+      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
+      "expression": "2880-vw/2"
+    },
+    {
+      "key": "apps.wallpaper.slice_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
+      "expression": "1080*w/h"
+    },
+    {
+      "key": "apps.sidebar.width",
+      "value": 278,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"width:${Math.round(w*.24)}px;background:var(--crypt)",
+      "expression": "Math.round(w*.24)"
+    },
+    {
+      "key": "apps.sidebar.places",
+      "value": "Home,Desktop,Documents,Downloads,Code,dotfiles,Trash",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']",
+      "expression": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']"
+    },
+    {
+      "key": "apps.header.columns",
+      "value": "Name,Size,Modified",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>",
+      "expression": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
     }
   ]
 }

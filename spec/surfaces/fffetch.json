@@ -60,51 +60,57 @@
     },
     {
       "key": "fffetch.panel.color.icon",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "fog"
     },
     {
       "key": "fffetch.panel.color.key",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "fog"
     },
     {
       "key": "fffetch.panel.color.value",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "bone"
     },
     {
       "key": "fffetch.panel.color.unit",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "fog"
     },
     {
       "key": "fffetch.panel.color.separator",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "mute"
     },
     {
       "key": "fffetch.panel.color.frame",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "terminal.html",
       "line": 628,
-      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam",
+      "token": "seam"
     },
     {
       "key": "fffetch.alert.threshold.memory_or_disk",
@@ -1135,15 +1141,6 @@
       "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"top:${(20-s)/2}px\""
     },
     {
-      "key": "fffetch.icon.vertical_offset",
-      "value": 3,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 686,
-      "snippet": "style=\"top:${(20-s)/2}px\"",
-      "expression": "(20-s)/2"
-    },
-    {
       "key": "fffetch.icon.cell.width",
       "value": 8,
       "unit": "px",
@@ -1206,15 +1203,6 @@
       "file": "terminal.html",
       "line": 568,
       "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)"
-    },
-    {
-      "key": "fffetch.term.opacity",
-      "value": 94,
-      "unit": "%",
-      "file": "terminal.html",
-      "line": 568,
-      "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)",
-      "expression": "rgba(11,10,12,.94)"
     },
     {
       "key": "fffetch.term.blur",
@@ -1612,14 +1600,6 @@
       "snippet": "markSvg(MK.small,112,140)"
     },
     {
-      "key": "fffetch.mark.small.paths",
-      "value": 2,
-      "unit": "count",
-      "file": "terminal.html",
-      "line": 645,
-      "snippet": "\"small\":{\"w\":112,\"h\":140,\"paths\""
-    },
-    {
       "key": "fffetch.mark.small.core.cx",
       "value": 56.0,
       "unit": "px",
@@ -1701,15 +1681,6 @@
       "expression": "2*CW"
     },
     {
-      "key": "fffetch.mark.newtab.position.y_px",
-      "value": 100,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 847,
-      "snippet": "fetchWin(rows,markSvg(MK.full,240,300),2*CW,5*RH)",
-      "expression": "5*RH"
-    },
-    {
       "key": "fffetch.mark.split.position.x_px",
       "value": 8,
       "unit": "px",
@@ -1717,15 +1688,6 @@
       "line": 875,
       "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
       "expression": "CW"
-    },
-    {
-      "key": "fffetch.mark.split.position.y_px",
-      "value": 20,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 875,
-      "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
-      "expression": "RH"
     },
     {
       "key": "fffetch.mark.logo.inset",
@@ -1743,15 +1705,6 @@
       "line": 881,
       "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
       "expression": "2*CW"
-    },
-    {
-      "key": "fffetch.mark.text.position.y_px",
-      "value": 120,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 881,
-      "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
-      "expression": "6*RH"
     },
     {
       "key": "fffetch.braille.cols",
@@ -2058,15 +2011,6 @@
       "snippet": "WIN(40,30,1280,410,tabs,"
     },
     {
-      "key": "fffetch.win.top_offset",
-      "value": -17,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 754,
-      "snippet": "top:${y-17}px;width:${w}px;height:${h+34}px",
-      "expression": "y-17"
-    },
-    {
       "key": "fffetch.win.height_extra",
       "value": 34,
       "unit": "px",
@@ -2293,15 +2237,6 @@
       "expression": "92*CW+28"
     },
     {
-      "key": "fffetch.text.pane.height",
-      "value": 548,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 879,
-      "snippet": "const pw=92*CW+28,ph=(rows.length)*RH+28;",
-      "expression": "(rows.length)*RH+28"
-    },
-    {
       "key": "fffetch.text.pane.x",
       "value": 40,
       "unit": "px",
@@ -2383,15 +2318,6 @@
       "snippet": "letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
     },
     {
-      "key": "fffetch.grid.x",
-      "value": 852,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 883,
-      "snippet": "gx=40+pw+48,gy=50,cw2=(1320-gx)/2-6",
-      "expression": "40+pw+48"
-    },
-    {
       "key": "fffetch.grid.y",
       "value": 50,
       "unit": "px",
@@ -2406,15 +2332,6 @@
       "file": "terminal.html",
       "line": 886,
       "snippet": "left:${gx+cw2+12}px;top:${gy+4}px\">narrower"
-    },
-    {
-      "key": "fffetch.grid.col_width",
-      "value": 228,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 883,
-      "snippet": "cw2=(1320-gx)/2-6",
-      "expression": "(1320-gx)/2-6"
     },
     {
       "key": "fffetch.grid.title.label",
@@ -2654,15 +2571,6 @@
       "expression": "PW*CW+40"
     },
     {
-      "key": "fffetch.alert.panel.height",
-      "value": 260,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 897,
-      "snippet": "const w=PW*CW+40,hgt=rows.length*RH+40;",
-      "expression": "rows.length*RH+40"
-    },
-    {
       "key": "fffetch.alert.panel.rows",
       "value": 11,
       "unit": "rows",
@@ -2792,6 +2700,94 @@
       "file": "terminal.html",
       "line": 693,
       "snippet": "if('╭╮╰╯'.includes(ch))return {h:corner(ch,c),n:1};"
+    },
+    {
+      "key": "fffetch.win.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "fffetch.win.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "fffetch.label.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": ".ff-lbl{position:absolute;font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "fffetch.label.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": ".ff-lbl{position:absolute;font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "fffetch.grid.cell.title.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:500 13px var(--ui);color:var(--ivory)\">${t}</div>"
+    },
+    {
+      "key": "fffetch.grid.cell.title.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:500 13px var(--ui);color:var(--ivory)\">${t}</div>"
+    },
+    {
+      "key": "fffetch.grid.cell.sub.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:12px/1.45 var(--ui);color:var(--fog);margin-top:6px\">"
+    },
+    {
+      "key": "fffetch.grid.cell.sub.font.line_height",
+      "value": 1.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:12px/1.45 var(--ui);color:var(--fog);margin-top:6px\">"
+    },
+    {
+      "key": "fffetch.mono.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 585,
+      "snippet": ".ff-mono{font:12px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "fffetch.callout.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "fffetch.callout.font.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}"
     }
   ],
   "behaviours": [
@@ -2919,6 +2915,104 @@
     "Text-mode (braille) bar and frame glyphs beyond what the image layout shows"
   ],
   "derived": [
+    {
+      "key": "fffetch.icon.vertical_offset",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "style=\"top:${(20-s)/2}px\"",
+      "expression": "(20-s)/2"
+    },
+    {
+      "key": "fffetch.term.opacity",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)",
+      "expression": "rgba(11,10,12,.94)"
+    },
+    {
+      "key": "fffetch.mark.small.paths",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"small\":{\"w\":112,\"h\":140,\"paths\""
+    },
+    {
+      "key": "fffetch.mark.newtab.position.y_px",
+      "value": 100,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "fetchWin(rows,markSvg(MK.full,240,300),2*CW,5*RH)",
+      "expression": "5*RH"
+    },
+    {
+      "key": "fffetch.mark.split.position.y_px",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
+      "expression": "RH"
+    },
+    {
+      "key": "fffetch.mark.text.position.y_px",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
+      "expression": "6*RH"
+    },
+    {
+      "key": "fffetch.win.top_offset",
+      "value": -17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "top:${y-17}px;width:${w}px;height:${h+34}px",
+      "expression": "y-17"
+    },
+    {
+      "key": "fffetch.text.pane.height",
+      "value": 548,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 879,
+      "snippet": "const pw=92*CW+28,ph=(rows.length)*RH+28;",
+      "expression": "(rows.length)*RH+28"
+    },
+    {
+      "key": "fffetch.grid.x",
+      "value": 852,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 883,
+      "snippet": "gx=40+pw+48,gy=50,cw2=(1320-gx)/2-6",
+      "expression": "40+pw+48"
+    },
+    {
+      "key": "fffetch.grid.col_width",
+      "value": 228,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 883,
+      "snippet": "cw2=(1320-gx)/2-6",
+      "expression": "(1320-gx)/2-6"
+    },
+    {
+      "key": "fffetch.alert.panel.height",
+      "value": 260,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 897,
+      "snippet": "const w=PW*CW+40,hgt=rows.length*RH+40;",
+      "expression": "rows.length*RH+40"
+    },
     {
       "key": "fffetch.panel.groups.order",
       "value": "system,hardware,desktop,work",

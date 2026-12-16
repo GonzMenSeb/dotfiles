@@ -1,58 +1,161 @@
 [
   {
-    "section": "btop",
-    "note": "Which gradient stops are used for cpu_start/mid/end versus per-graph theme keys in ichor.theme and the key names that implement the nine gradients"
+    "topic": "dusk",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 457,
+        "snippet": "dusk:'#7b86a8'",
+        "says": "palette dusk is #7b86a8"
+      },
+      {
+        "file": "apps.html",
+        "line": 928,
+        "snippet": "DUSK='#6f7fa8'",
+        "says": "Herdr's dusk is #6f7fa8 (ANSI 4)"
+      },
+      {
+        "file": "desktop.html",
+        "line": 831,
+        "snippet": "ANSI 4 is #6f7fa8",
+        "says": "the palette notes ANSI 4 differs"
+      }
+    ]
   },
   {
-    "section": "geometry",
-    "note": "Opacity/colour of the focus halo beyond '3 px arterial at 22%' for non-desktop-control surfaces (e.g. Qt controls vs Plasma)"
+    "topic": "copper",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 457,
+        "snippet": "copper:'#c46a3c'",
+        "says": "palette copper is #c46a3c"
+      },
+      {
+        "file": "apps.html",
+        "line": 928,
+        "snippet": "COPPER='#c9a46b'",
+        "says": "Herdr's COPPER is #c9a46b, the palette's amber"
+      }
+    ]
   },
   {
-    "section": "herdr-install",
-    "note": "How the programs.json merge is done (manual vs tool)"
+    "topic": "dolphin tile",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 847,
+        "snippet": "${ftile(56)}",
+        "says": "the app icon sheet draws Dolphin as the oxblood folder tile"
+      },
+      {
+        "file": "desktop.html",
+        "line": 653,
+        "snippet": "${tile(p[0],44,i===1)}",
+        "says": "Kickoff draws every pinned app as a dark tile, bead only on the selected one"
+      }
+    ]
   },
   {
-    "section": "herdr-sidebar",
-    "note": "Order of machines and spaces (user order vs sorted)"
+    "topic": "folder tile line",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 372,
+        "snippet": "oxblood tiles with a bone line",
+        "says": "text says the folder glyph is bone"
+      },
+      {
+        "file": "desktop.html",
+        "line": 543,
+        "snippet": "color:#f2ebe9",
+        "says": "ftile draws the folder glyph in ivory"
+      }
+    ]
   },
   {
-    "section": "launcher",
-    "note": "Kickoff footer power button actions (sleep vs suspend for the moon icon) and confirmation behaviour"
+    "topic": "switcher selection",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 766,
+        "snippet": "rgba(163,18,31,.22)",
+        "says": "the mock fills the selected card with blood at 22%"
+      },
+      {
+        "file": "desktop.html",
+        "line": 767,
+        "snippet": "clot fill",
+        "says": "the callout calls it a clot fill"
+      }
+    ]
   },
   {
-    "section": "lock",
-    "note": "Splash progress driver (real startup stages vs timed) and when the splash ends"
+    "topic": "window button scale",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 731,
+        "snippet": "at 3×",
+        "says": "caption says the button states are shown at 3x"
+      },
+      {
+        "file": "desktop.html",
+        "line": 732,
+        "snippet": "scale(2.2)",
+        "says": "the CSS scales them 2.2x"
+      }
+    ]
   },
   {
-    "section": "menus",
-    "note": "Separator treatment between menu groups in Darkly (inset 4 px each side per CSS) vs real Qt style not confirmed"
+    "topic": "krunner width",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 657,
+        "snippet": "width:620px",
+        "says": "the mock draws KRunner 620 px wide"
+      },
+      {
+        "file": "desktop.html",
+        "line": 669,
+        "snippet": "Plasma sets the width",
+        "says": "the text says Plasma sets the width"
+      }
+    ]
   },
   {
-    "section": "monitors",
-    "note": "Pager semantics on non-primary monitors: shared virtual desktops vs per-monitor, and number of desktops (chart shows 4)"
+    "topic": "osd radius",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 327,
+        "snippet": "14 popups, launcher, notifications, OSD",
+        "says": "the radius ladder gives the OSD 14 px"
+      },
+      {
+        "file": "desktop.html",
+        "line": 722,
+        "snippet": "height:48px;border-radius:24px",
+        "says": "the OSD mock is a 48 px pill"
+      }
+    ]
   },
   {
-    "section": "nv-syntax",
-    "note": "Exact Neovim highlight group names behind each colour (e.g. @keyword vs Keyword fallback links) are only listed by capture name"
-  },
-  {
-    "section": "nv",
-    "note": "Exact lualine section configuration (component order, separators as real glyphs vs the drawn round caps) is not given as config"
-  },
-  {
-    "section": "overview",
-    "note": "Right (portrait) screen mock height 540 vs source slice of 1080 x 1922.4 (1.78 factor) is a drawing choice; the real portrait resolution is not stated"
-  },
-  {
-    "section": "switcher",
-    "note": "Selection fill: the chart text calls it a 'clot fill' (#3d0c12) but the mock draws rgba(163,18,31,.22), i.e. blood at 22%; which is authoritative is not stated"
-  },
-  {
-    "section": "windows",
-    "note": "Distance between the title bar's right edge and the last ring (right padding is 12 px by .tb) vs Klassy margins not stated for real implementation"
-  },
-  {
-    "section": "windows",
-    "note": "Chart title says buttons are shown at 3x size but the mockup transform is scale(2.2)"
+    "topic": "vitals copper threshold",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 618,
+        "snippet": "r[3]>58?'#c46a3c'",
+        "says": "vitals meters turn copper above 58%"
+      },
+      {
+        "file": "desktop.html",
+        "line": 617,
+        "snippet": "v>50?'#c46a3c'",
+        "says": "thread bars and the load icon turn copper above 50%"
+      }
+    ]
   }
 ]

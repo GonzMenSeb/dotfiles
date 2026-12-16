@@ -167,15 +167,6 @@
       "expression": "LW=640"
     },
     {
-      "key": "gh-splits.layout.right-pane.height",
-      "value": 321,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 409,
-      "snippet": "RH=Math.round((H-top)/2)",
-      "expression": "Math.round((H-top)/2)"
-    },
-    {
       "key": "gh-splits.layout.panes.count",
       "value": 3,
       "unit": "count",
@@ -616,15 +607,6 @@
       "file": "terminal.html",
       "line": 326,
       "snippet": "42% of the screen height"
-    },
-    {
-      "key": "gh-splits.qt.height.computed",
-      "value": 290,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 469,
-      "snippet": "QH=Math.round((H-30)*.42)",
-      "expression": "Math.round((H-30)*.42)"
     },
     {
       "key": "gh-splits.qt.top",
@@ -1985,6 +1967,102 @@
       "file": "terminal.html",
       "line": 18,
       "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    },
+    {
+      "key": "gh-splits.menu.shortcut.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 209,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.clock.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 132,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.clock.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 132,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "color:var(--ivory);font:500 13px var(--ui);display:flex"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "color:var(--ivory);font:500 13px var(--ui);display:flex"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "gh-splits.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -2057,6 +2135,24 @@
     "Search tabs field focus state and filtering behaviour"
   ],
   "derived": [
+    {
+      "key": "gh-splits.layout.right-pane.height",
+      "value": 321,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "RH=Math.round((H-top)/2)",
+      "expression": "Math.round((H-top)/2)"
+    },
+    {
+      "key": "gh-splits.qt.height.computed",
+      "value": 290,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 469,
+      "snippet": "QH=Math.round((H-30)*.42)",
+      "expression": "Math.round((H-30)*.42)"
+    },
     {
       "key": "gh-splits.focus-border",
       "value": "none",
@@ -2146,14 +2242,6 @@
       "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
     },
     {
-      "key": "gh-splits.chrome.newtab-button.plus.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
       "key": "gh-splits.chrome.newtab-button.divider.size",
       "value": "1x12",
       "unit": "px",
@@ -2162,36 +2250,12 @@
       "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
     },
     {
-      "key": "gh-splits.chrome.newtab-button.arrow.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "gh-splits.chrome.right-buttons.overview.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "gh-splits.chrome.right-buttons.overview.glyph",
       "value": "2x2 grid of 7px rounded squares",
       "unit": "text",
       "file": "terminal.html",
       "line": 157,
       "snippet": "rx='1.6'"
-    },
-    {
-      "key": "gh-splits.chrome.right-buttons.menu.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
     },
     {
       "key": "gh-splits.chrome.right-buttons.menu.glyph",
@@ -2216,14 +2280,6 @@
       "file": "terminal.html",
       "line": 172,
       "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
-    },
-    {
-      "key": "gh-splits.chrome.tab.close.glyph.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

@@ -765,46 +765,6 @@
       "snippet": "<span>Behind, the glint cell, ahead; never lighter than arterial</span>"
     },
     {
-      "key": "cc-sl.colour.effort.low",
-      "value": "#7f9a6a",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2622,
-      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
-    },
-    {
-      "key": "cc-sl.colour.effort.medium",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2622,
-      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
-    },
-    {
-      "key": "cc-sl.colour.effort.high",
-      "value": "#c4876a",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2622,
-      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
-    },
-    {
-      "key": "cc-sl.colour.effort.xhigh",
-      "value": "#c46a3c",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2622,
-      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
-    },
-    {
-      "key": "cc-sl.colour.effort.max",
-      "value": "#d42a35",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2622,
-      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
-    },
-    {
       "key": "cc-sl.colour.effort.gradient",
       "value": "linear-gradient(90deg,#7f9a6a 0 20%,#8f8589 20% 40%,#c4876a 40% 60%,#c46a3c 60% 80%,#d42a35 80%)",
       "unit": "text",
@@ -1373,14 +1333,6 @@
       "snippet": "<span class=\"cc-frt\">10:30:00</span>"
     },
     {
-      "key": "cc-sl.frames.step",
-      "value": 1,
-      "unit": "s",
-      "file": "terminal.html",
-      "line": 2641,
-      "snippet": "<span class=\"cc-frt\">10:30:01</span>"
-    },
-    {
       "key": "cc-sl.states.strip.width",
       "value": 124,
       "unit": "ch",
@@ -1901,14 +1853,6 @@
       "snippet": "<span style=\"color:#5c5459\"> · </span><span style=\"color:#c46a3c\">xhigh</span>"
     },
     {
-      "key": "cc-sl.line1.group_gap",
-      "value": 3,
-      "unit": "ch",
-      "file": "terminal.html",
-      "line": 2602,
-      "snippet": "<span style=\"color:#8f8589\">~4</span>   <span style=\"color:#7f9a6a\">+563</span>"
-    },
-    {
       "key": "cc-sl.line1.main_branch.fresh",
       "value": "main",
       "unit": "text",
@@ -2308,6 +2252,105 @@
       "file": "terminal.html",
       "line": 2548,
       "snippet": "@media(max-width:760px){.cc-mrow{grid-template-columns:30px minmax(0,1fr)}.cc-mrow p{grid-column:2}}"
+    },
+    {
+      "key": "cc-sl.callout.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2523,
+      "snippet": ".cc-co{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "cc-sl.callout.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2523,
+      "snippet": ".cc-co{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "cc-sl.map.name.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2544,
+      "snippet": ".cc-mrow b{display:block;font:500 13px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-sl.map.name.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2544,
+      "snippet": ".cc-mrow b{display:block;font:500 13px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-sl.demo.label.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2550,
+      "snippet": ".cc-rl{font:500 13px var(--ui);color:var(--ivory);padding-top:1px}"
+    },
+    {
+      "key": "cc-sl.demo.label.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2550,
+      "snippet": ".cc-rl{font:500 13px var(--ui);color:var(--ivory);padding-top:1px}"
+    },
+    {
+      "key": "cc-sl.demo.track_label.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2569,
+      "snippet": ".cc-rtrack span{position:absolute;top:16px;font:11.5px/1.35 var(--mono);color:var(--fog);white-space:nowrap;padding-left:6px;border-left:1px solid #3c353d}"
+    },
+    {
+      "key": "cc-sl.demo.track_label.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2569,
+      "snippet": ".cc-rtrack span{position:absolute;top:16px;font:11.5px/1.35 var(--mono);color:var(--fog);white-space:nowrap;padding-left:6px;border-left:1px solid #3c353d}"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "background:#0e0c0f;font:12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc-sl.line2.bar.context.cells_at_124_columns",
+      "value": 12,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">ctx</span> <span class=\"cc-fill\" style=\"color:#6e0f17\"><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i></span><span style=\"color:#3c353d\"><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i></span>",
+      "counted": "<i class=\"cc-g cc-g-"
+    },
+    {
+      "key": "cc-sl.line2.bar.5h.cells_at_124_columns",
+      "value": 6,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">5h</span> <span class=\"cc-fill\" style=\"color:#6e0f17\"><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i></span><span style=\"color:#3c353d\"><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i></span>",
+      "counted": "<i class=\"cc-g cc-g-"
+    },
+    {
+      "key": "cc-sl.line2.bar.7d.cells_at_124_columns",
+      "value": 6,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">7d</span> <span class=\"cc-fill\" style=\"color:#6e0f17\"><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i></span><span style=\"color:#3c353d\"><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i></span>",
+      "counted": "<i class=\"cc-g cc-g-"
     }
   ],
   "behaviours": [
@@ -2488,19 +2531,73 @@
   ],
   "unknowns": [
     "Rounding rule from percentage to filled-cell count (fixtures are consistent with round-to-nearest: 71% of 12 = 9 cells, 34% of 6 = 2 cells) is not stated",
-    "Total cell count of the 5h and 7d bars (6 in every fixture with bars) is only visible by counting glyphs, not stated in text",
     "Cell count of the context bar at widths between 70 and 124 columns other than 8 (92 col) and 12 (124 col)",
     "Exact column breakpoints between the 124, 92 and 64 column layouts beyond \"under 100\" and \"under 70\"",
     "Right-alignment rule for model/effort and cache: padding is pre-baked spaces in the fixtures, the algorithm is not given",
     "Format rules for reset times (2h10m, 3d4h, 38m) and token counts (142k) beyond the examples",
     "What upstream-absent branches show (no arrows) is described only in prose; exact omission of ahead/behind zeros is not pinned",
-    "Colour of the dot before effort (\"the dot before it mute\") is described but not drawn",
     "Behaviour of the changed-files count when 0 and of the diff when both 0 (fixtures omit them in fresh state)",
     "Behaviour when 7d reaches 90%: assumed same as 5h (alarm number, bone reset time) but only 5h and ctx are drawn",
     "Chart CSS has two cascades for .cc-map, .cc-mrow and .cc-states (an early head block at lines 251-253 and the later cc- block); the later block sets gap:0, 30px 360px 1fr columns and 22px strip gap, so the early values (28px column gap, 8px row padding, 14px gap) are overridden; page layout of the swatch grid is a chart-only presentation",
     "Cell counts per bar are only visible by counting glyphs in the strips: context bar 12 cells at 124 columns, 8 cells at 92 columns; 5h and 7d bars 6 cells; no track cells when full (92%)"
   ],
   "derived": [
+    {
+      "key": "cc-sl.colour.effort.low",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.medium",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.high",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.xhigh",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.max",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.frames.step",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2641,
+      "snippet": "<span class=\"cc-frt\">10:30:01</span>"
+    },
+    {
+      "key": "cc-sl.line1.group_gap",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">~4</span>   <span style=\"color:#7f9a6a\">+563</span>"
+    },
     {
       "key": "cc-sl.callout.branch.direction",
       "value": "up",

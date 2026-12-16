@@ -20,35 +20,39 @@
     },
     {
       "key": "sp.frame.surface",
-      "value": "abyss",
+      "value": "#060506",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "crypt panels on an abyss frame"
+      "snippet": "crypt panels on an abyss frame",
+      "token": "abyss"
     },
     {
       "key": "sp.panel.surface",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "crypt panels on an abyss frame"
+      "snippet": "crypt panels on an abyss frame",
+      "token": "crypt"
     },
     {
       "key": "sp.page.surface",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "void for the page, Geist"
+      "snippet": "void for the page, Geist",
+      "token": "void"
     },
     {
       "key": "sp.play.button.colour",
-      "value": "blood",
+      "value": "#a3121f",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "the play button is blood (the one primary action)"
+      "snippet": "the play button is blood (the one primary action)",
+      "token": "blood"
     },
     {
       "key": "sp.playing.colour",
@@ -60,27 +64,30 @@
     },
     {
       "key": "sp.selected.row.colour",
-      "value": "clot",
+      "value": "#3d0c12",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "the selected row is clot"
+      "snippet": "the selected row is clot",
+      "token": "clot"
     },
     {
       "key": "sp.header.gradient.from",
-      "value": "smoke",
+      "value": "#252126",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "a flat smoke-to-void gradient"
+      "snippet": "a flat smoke-to-void gradient",
+      "token": "smoke"
     },
     {
       "key": "sp.header.gradient.to",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "apps.html",
       "line": 1288,
-      "snippet": "a flat smoke-to-void gradient"
+      "snippet": "a flat smoke-to-void gradient",
+      "token": "void"
     },
     {
       "key": "sp.card.focus.ring.gap",
@@ -92,11 +99,12 @@
     },
     {
       "key": "sp.card.hover.fill",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "apps.html",
       "line": 1312,
-      "snippet": "hover lifts to ash, keyboard focus gets the arterial ring"
+      "snippet": "hover lifts to ash, keyboard focus gets the arterial ring",
+      "token": "ash"
     },
     {
       "key": "sp.card.focus.ring.colour",
@@ -108,11 +116,12 @@
     },
     {
       "key": "sp.progress.fill.rest",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "apps.html",
       "line": 1312,
-      "snippet": "Off the progress bar the knob hides and the fill stays bone"
+      "snippet": "Off the progress bar the knob hides and the fill stays bone",
+      "token": "bone"
     },
     {
       "key": "sp.key.view1.count",
@@ -124,11 +133,12 @@
     },
     {
       "key": "sp.key.play.button",
-      "value": "blood",
+      "value": "#a3121f",
       "unit": "text",
       "file": "apps.html",
       "line": 1293,
-      "snippet": "<i>1</i>Play button, blood: the one primary action"
+      "snippet": "<i>1</i>Play button, blood: the one primary action",
+      "token": "blood"
     },
     {
       "key": "sp.key.playing.track",
@@ -140,27 +150,30 @@
     },
     {
       "key": "sp.key.hover.row",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "apps.html",
       "line": 1295,
-      "snippet": "<i>3</i>Hovered row: ash"
+      "snippet": "<i>3</i>Hovered row: ash",
+      "token": "ash"
     },
     {
       "key": "sp.key.selected.row",
-      "value": "clot",
+      "value": "#3d0c12",
       "unit": "text",
       "file": "apps.html",
       "line": 1296,
-      "snippet": "<i>4</i>Selected row: clot, ivory title"
+      "snippet": "<i>4</i>Selected row: clot, ivory title",
+      "token": "clot"
     },
     {
       "key": "sp.key.selected.row.title",
-      "value": "ivory",
+      "value": "#f2ebe9",
       "unit": "text",
       "file": "apps.html",
       "line": 1296,
-      "snippet": "<i>4</i>Selected row: clot, ivory title"
+      "snippet": "<i>4</i>Selected row: clot, ivory title",
+      "token": "ivory"
     },
     {
       "key": "sp.key.header",
@@ -172,11 +185,12 @@
     },
     {
       "key": "sp.key.progress.hover.fill",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "apps.html",
       "line": 1298,
-      "snippet": "<i>6</i>Progress bar on hover: bone fill, arterial knob"
+      "snippet": "<i>6</i>Progress bar on hover: bone fill, arterial knob",
+      "token": "bone"
     },
     {
       "key": "sp.key.progress.hover.knob",
@@ -196,19 +210,21 @@
     },
     {
       "key": "sp.key.chip.active",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "apps.html",
       "line": 1306,
-      "snippet": "<i>1</i>Active filter chip: seam, ivory text"
+      "snippet": "<i>1</i>Active filter chip: seam, ivory text",
+      "token": "seam"
     },
     {
       "key": "sp.key.chip.active.text",
-      "value": "ivory",
+      "value": "#f2ebe9",
       "unit": "text",
       "file": "apps.html",
       "line": 1306,
-      "snippet": "<i>1</i>Active filter chip: seam, ivory text"
+      "snippet": "<i>1</i>Active filter chip: seam, ivory text",
+      "token": "ivory"
     },
     {
       "key": "sp.key.shortcut.playing",
@@ -2230,14 +2246,6 @@
       "expression": "var(--art)"
     },
     {
-      "key": "sp.tracklist.visible.rows",
-      "value": 7,
-      "unit": "count",
-      "file": "apps.html",
-      "line": 1499,
-      "snippet": "['Rollback','Vessel Nine','Ember Static','2:57','bars'],"
-    },
-    {
       "key": "sp.equaliser.height",
       "value": 13,
       "unit": "px",
@@ -2949,15 +2957,6 @@
       "file": "apps.html",
       "line": 1519,
       "snippet": "<span class=\"sp-cb\" style=\"background:transparent\">${ic('close',16)}</span>"
-    },
-    {
-      "key": "sp.nowplaying.cover.size",
-      "value": "panel width minus 32",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1520,
-      "snippet": "${cov('signal',w-32,10,0,'box-shadow:0 14px 34px -10px rgba(0,0,0,.8)')}",
-      "expression": "w-32"
     },
     {
       "key": "sp.nowplaying.cover.radius",
@@ -3798,6 +3797,62 @@
       "file": "apps.html",
       "line": 1268,
       "snippet": "z-index:9;box-shadow:0 0 0 3px rgba(6,5,6,.55)}"
+    },
+    {
+      "key": "sp.window.button.border.size",
+      "value": 1.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "sp.topbar.avatar.border.size",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "background:var(--seam);border:4px solid var(--ash);color:var(--ivory)"
+    },
+    {
+      "key": "sp.tracklist.header.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "font-size:13px;border-bottom:1px solid var(--seam);margin:0 18px 8px}"
+    },
+    {
+      "key": "sp.nowplaying.follow.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "border-radius:15px;border:1px solid var(--mute);color:var(--bone);font-size:13px;"
+    },
+    {
+      "key": "sp.annotation.marker.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "color:var(--ivory);font:500 11.5px/20px var(--ui);text-align:center;z-index:9;"
+    },
+    {
+      "key": "sp.annotation.marker.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "color:var(--ivory);font:500 11.5px/20px var(--ui);text-align:center;z-index:9;"
+    },
+    {
+      "key": "sp.annotation.marker.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "color:var(--ivory);font:500 11.5px/20px var(--ui);text-align:center;z-index:9;"
     }
   ],
   "behaviours": [
@@ -3917,6 +3972,23 @@
     "Focus ring on elements other than cards in the mockups (user.css states outline 2px solid arterial, offset 2px globally)"
   ],
   "derived": [
+    {
+      "key": "sp.tracklist.visible.rows",
+      "value": 7,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1499,
+      "snippet": "['Rollback','Vessel Nine','Ember Static','2:57','bars'],"
+    },
+    {
+      "key": "sp.nowplaying.cover.size",
+      "value": "panel width minus 32",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1520,
+      "snippet": "${cov('signal',w-32,10,0,'box-shadow:0 14px 34px -10px rgba(0,0,0,.8)')}",
+      "expression": "w-32"
+    },
     {
       "key": "sp.mockup.view1.window.size",
       "value": "1280x800",

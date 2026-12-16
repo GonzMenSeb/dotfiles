@@ -1586,6 +1586,151 @@
       "file": "desktop.html",
       "line": 715,
       "snippet": "<div class=\"lab\" style=\"margin-top:8px\">Bogotá · UTC−5</div>"
+    },
+    {
+      "key": "tray.header.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "font:600 13px var(--ui);color:var(--ivory)\">${t}</span>${right}</div>`"
+    },
+    {
+      "key": "tray.header.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "font:600 13px var(--ui);color:var(--ivory)\">${t}</span>${right}</div>`"
+    },
+    {
+      "key": "tray.btn.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "tray.btn.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "tray.row_item.right_text.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "tray.audio.master.percent_font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:34px;text-align:right\">"
+    },
+    {
+      "key": "tray.audio.master.percent_font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:34px;text-align:right\">"
+    },
+    {
+      "key": "tray.power.keep_awake.border_top.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "padding-top:12px;border-top:1px solid var(--gline)"
+    },
+    {
+      "key": "tray.notifications.item.title_font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">${n[2]}</span><span class=\"lab\">${n[4]}</span>"
+    },
+    {
+      "key": "tray.notifications.item.title_font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">${n[2]}</span><span class=\"lab\">${n[4]}</span>"
+    },
+    {
+      "key": "tray.calendar.clock.font.size",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.clock.font.weight",
+      "value": 200,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.clock.font.line_height",
+      "value": 1,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.month_header.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">December</span>"
+    },
+    {
+      "key": "tray.calendar.month_header.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">December</span>"
+    },
+    {
+      "key": "tray.calendar.agenda.divider.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 712,
+      "snippet": "<div style=\"border-left:1px solid var(--gline);padding-left:18px\">"
+    },
+    {
+      "key": "tray.calendar.agenda.event_divider.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div style=\"padding:10px 0;border-bottom:1px solid var(--gline)\">"
+    },
+    {
+      "key": "tray.popup.background_token",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop)",
+      "token": "gpop"
     }
   ],
   "behaviours": [
@@ -1705,14 +1850,6 @@
     "Keyboard navigation and focus ring inside tray popups are not specified"
   ],
   "derived": [
-    {
-      "key": "tray.popup.background_token",
-      "value": "var(--gpop)",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 124,
-      "snippet": ".glass{background:var(--gpop)"
-    },
     {
       "key": "tray.popup.blur_engine",
       "value": "Better Blur DX strength 4 of 15, noise 3",

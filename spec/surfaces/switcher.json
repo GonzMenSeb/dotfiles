@@ -59,14 +59,6 @@
       "snippet": "wallC(1300,400,.7)"
     },
     {
-      "key": "switcher.wallpaper.blur",
-      "value": 0,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 766,
-      "snippet": "wallC(1300,400,.7)"
-    },
-    {
       "key": "switcher.wallpaper.file",
       "value": "img/strata-pano.jpg",
       "unit": "text",
@@ -118,14 +110,6 @@
       "key": "switcher.glass.background",
       "value": "rgba(18,16,20,.80)",
       "unit": "css",
-      "file": "desktop.html",
-      "line": 17,
-      "snippet": "--gpop:rgba(18,16,20,.80)"
-    },
-    {
-      "key": "switcher.glass.tint",
-      "value": 80,
-      "unit": "%",
       "file": "desktop.html",
       "line": 17,
       "snippet": "--gpop:rgba(18,16,20,.80)"
@@ -214,14 +198,6 @@
       "key": "switcher.card.selected.background",
       "value": "rgba(163,18,31,.22)",
       "unit": "css",
-      "file": "desktop.html",
-      "line": 766,
-      "snippet": "background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35"
-    },
-    {
-      "key": "switcher.card.selected.background.opacity",
-      "value": 22,
-      "unit": "%",
       "file": "desktop.html",
       "line": 766,
       "snippet": "background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35"
@@ -522,6 +498,22 @@
       "file": "desktop.html",
       "line": 15,
       "snippet": "--clot:#3d0c12"
+    },
+    {
+      "key": "switcher.callout.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "switcher.callout.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
     }
   ],
   "behaviours": [
@@ -586,6 +578,30 @@
     "Icon tile and preview behaviour for windows without a thumbnail (minimised) is not shown"
   ],
   "derived": [
+    {
+      "key": "switcher.wallpaper.blur",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "wallC(1300,400,.7)"
+    },
+    {
+      "key": "switcher.glass.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "switcher.card.selected.background.opacity",
+      "value": 22,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35"
+    },
     {
       "key": "switcher.cards.count",
       "value": 5,

@@ -637,6 +637,95 @@
       "file": "desktop.html",
       "line": 327,
       "snippet": "14 popups, launcher, notifications, OSD."
+    },
+    {
+      "key": "notify.toast.title_font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">Julián in #infra</span>"
+    },
+    {
+      "key": "notify.toast.title_font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">Julián in #infra</span>"
+    },
+    {
+      "key": "notify.toast.now_playing.title_font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div style=\"font:600 12.5px var(--ui);color:var(--ivory)\">Nuvole Bianche</div>"
+    },
+    {
+      "key": "notify.toast.now_playing.title_font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div style=\"font:600 12.5px var(--ui);color:var(--ivory)\">Nuvole Bianche</div>"
+    },
+    {
+      "key": "notify.btn.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "notify.btn.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "notify.osd.value.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:22px;text-align:right\">${o[2]}</span>"
+    },
+    {
+      "key": "notify.osd.value.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:22px;text-align:right\">${o[2]}</span>"
+    },
+    {
+      "key": "notify.osd.layout_text.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12.5px var(--ui)\">${o[2]}</span>`}</div>"
+    },
+    {
+      "key": "notify.osd.layout_text.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12.5px var(--ui)\">${o[2]}</span>`}</div>"
+    },
+    {
+      "key": "notify.toast.background_token",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop)",
+      "token": "gpop"
     }
   ],
   "behaviours": [
@@ -714,14 +803,6 @@
     "Whether toasts show on all monitors or only the primary is stated only as primary"
   ],
   "derived": [
-    {
-      "key": "notify.toast.background_token",
-      "value": "var(--gpop)",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 124,
-      "snippet": ".glass{background:var(--gpop)"
-    },
     {
       "key": "notify.toast.icon_tile_bead",
       "value": "none",

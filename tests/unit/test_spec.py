@@ -3,6 +3,7 @@ import re
 import subprocess
 import unittest
 
+from generate.surfaces import value_grounded
 from tests.unit.helpers import REPO
 
 TOKENS = REPO / "spec" / "tokens.json"
@@ -42,10 +43,6 @@ class Tokens(unittest.TestCase):
         self.assertEqual(fresh.stdout, TOKENS.read_text())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 SURFACES = REPO / "spec" / "surfaces"
 CHART_PAGES = ("desktop.html", "terminal.html", "apps.html")
 
@@ -58,44 +55,6 @@ def grounded(item):
     lines = (REPO / "chart" / item["file"]).read_text().splitlines()
     window = lines[max(0, item["line"] - 4):item["line"] + 3]
     return any(item["snippet"] in line for line in window)
-
-
-CSS_VARIABLES = {
-    page: dict(re.findall(r"--([\w-]+):([^;}]+)", " ".join(re.findall(r":root\{([^}]*)\}", (REPO / "chart" / page).read_text()))))
-    for page in (*CHART_PAGES, "wallpapers.html")
-}
-PALETTE = json.loads((REPO / "spec" / "tokens.json").read_text())["palette"]
-COLOUR_WORDS = {**PALETTE, "arterial": PALETTE["art"], "oxblood": PALETTE["ox"], "deletion": PALETTE["del"]}
-NUMBER_WORDS = {word: n for n, word in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split())}
-
-
-def resolve_variables(snippet, page):
-    for _ in range(3):
-        snippet = re.sub(r"var\(--([\w-]+)\)", lambda m: CSS_VARIABLES[page].get(m.group(1), m.group(0)), snippet)
-    return snippet
-
-
-def number_forms(value):
-    text = str(value)
-    forms = {text, text[:-2] if text.endswith(".0") else text}
-    if text.startswith("0."):
-        forms.add(text[1:])
-    return forms
-
-
-def value_in_snippet(entry):
-    snippet = resolve_variables(entry["snippet"], entry["file"])
-    if "expression" in entry:
-        return entry["expression"] in entry["snippet"]
-    value = entry["value"]
-    if isinstance(value, str) and value.startswith("#"):
-        words = re.findall(r"[a-z]+", snippet.lower())
-        return value.lower() in snippet.lower() or any(COLOUR_WORDS.get(w) == value.lower() for w in words)
-    if isinstance(value, (int, float)):
-        words = re.findall(r"[a-z]+", snippet.lower())
-        return any(form in snippet for form in number_forms(value)) or any(NUMBER_WORDS.get(w) == value for w in words)
-    return value in snippet
 
 
 class Surfaces(unittest.TestCase):
@@ -113,7 +72,7 @@ class Surfaces(unittest.TestCase):
                 if not grounded(item):
                     problems.append(f"{path.stem}: {item.get('key', item.get('text'))!r} not at {item['file']}:{item['line']}")
             for entry in surface["entries"]:
-                if not value_in_snippet(entry):
+                if not value_grounded(entry):
                     problems.append(f"{path.stem}: {entry['key']}={entry['value']!r} not in {entry['snippet']!r}")
         self.assertEqual(problems, [], "\n".join(problems[:40]))
 
@@ -122,6 +81,10 @@ class LoadSurface(unittest.TestCase):
     def test_load_surface_returns_values_by_key(self):
         from generate.chart import load_surface
         bar = load_surface("bar")
-        self.assertEqual(bar["section"], "bar")
-        self.assertIn("entries", bar)
-        self.assertTrue(all("key" in e and "value" in e for e in bar["entries"]))
+        self.assertEqual(bar["bar.height"], 30)
+        surface = json.loads((SURFACES / "bar.json").read_text())
+        self.assertEqual(set(bar), {entry["key"] for entry in surface["entries"]})
+
+
+if __name__ == "__main__":
+    unittest.main()

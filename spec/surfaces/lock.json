@@ -273,24 +273,6 @@
       "snippet": "center monitor is x 1920..3840"
     },
     {
-      "key": "lock.wallpaper.slice_x",
-      "value": 1920,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 549,
-      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
-      "expression": "2880-vw/2"
-    },
-    {
-      "key": "lock.wallpaper.slice_width",
-      "value": 1920,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 549,
-      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
-      "expression": "1080*w/h"
-    },
-    {
       "key": "lock.wallpaper.slice_height",
       "value": 1080,
       "unit": "px",
@@ -952,15 +934,6 @@
       "snippet": "bottom:20px;display:flex;gap:6px\">${['user','moon','power']"
     },
     {
-      "key": "lock.corner_right.buttons",
-      "value": "user,moon,power",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 773,
-      "snippet": "${['user','moon','power'].map(n=>",
-      "expression": "['user','moon','power']"
-    },
-    {
       "key": "lock.corner_right.button.width",
       "value": 34,
       "unit": "px",
@@ -1460,15 +1433,6 @@
       "snippet": "${o[0]==='grid'?ic('chevd',12):''}"
     },
     {
-      "key": "lock.login.session_item.items",
-      "value": "Other user,Plasma (Wayland)",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 781,
-      "snippet": "[['user','Other user'],['grid','Plasma (Wayland)']]",
-      "expression": "[['user','Other user'],['grid','Plasma (Wayland)']]"
-    },
-    {
       "key": "lock.login.session_item.chevron_icon",
       "value": "chevd",
       "unit": "text",
@@ -1499,15 +1463,6 @@
       "file": "desktop.html",
       "line": 782,
       "snippet": "bottom:22px;display:flex;gap:6px\">${['moon','restart','power']"
-    },
-    {
-      "key": "lock.login.corner_right.buttons",
-      "value": "moon,restart,power",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 782,
-      "snippet": "${['moon','restart','power'].map(n=>",
-      "expression": "['moon','restart','power']"
     },
     {
       "key": "lock.login.corner_right.button.width",
@@ -1737,9 +1692,18 @@
       "snippet": "<div class=\"callout\" style=\"left:40px;top:350px\">Abyss, the mark"
     },
     {
-      "key": "lock.callout.font",
-      "value": "12px/1.35 Geist",
-      "unit": "css",
+      "key": "lock.callout.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "12px/1.35 var(--ui)"
+    },
+    {
+      "key": "lock.callout.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
       "file": "desktop.html",
       "line": 217,
       "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
@@ -1887,6 +1851,60 @@
     "Hours and minutes font sizes at other resolutions (chart pins only 124 px at 1280x720)"
   ],
   "derived": [
+    {
+      "key": "lock.wallpaper.slice_x",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
+      "expression": "2880-vw/2"
+    },
+    {
+      "key": "lock.wallpaper.slice_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
+      "expression": "1080*w/h"
+    },
+    {
+      "key": "lock.corner_right.buttons",
+      "value": "user,moon,power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "${['user','moon','power'].map(n=>",
+      "expression": "['user','moon','power']"
+    },
+    {
+      "key": "lock.login.session_item.items",
+      "value": "Other user,Plasma (Wayland)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "[['user','Other user'],['grid','Plasma (Wayland)']]",
+      "expression": "[['user','Other user'],['grid','Plasma (Wayland)']]"
+    },
+    {
+      "key": "lock.login.corner_right.buttons",
+      "value": "moon,restart,power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "${['moon','restart','power'].map(n=>",
+      "expression": "['moon','restart','power']"
+    },
+    {
+      "key": "lock.callout.font",
+      "value": "12px/1.35 Geist",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "12px/1.35 var(--ui)"
+    },
     {
       "key": "lock.login.avatar.shadow",
       "value": "0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)",

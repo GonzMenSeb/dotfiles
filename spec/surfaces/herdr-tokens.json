@@ -13,12 +13,13 @@
     },
     {
       "key": "herdr-tokens.token.canvas.ichor-name",
-      "value": "abyss",
+      "value": "#060506",
       "unit": "text",
       "file": "apps.html",
       "line": 1174,
       "snippet": "['canvas','abyss','#060506','behind the pane cards']",
-      "expression": "'abyss'"
+      "expression": "'abyss'",
+      "token": "abyss"
     },
     {
       "key": "herdr-tokens.token.canvas.hex",
@@ -49,12 +50,13 @@
     },
     {
       "key": "herdr-tokens.token.chrome-surface.ichor-name",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "apps.html",
       "line": 1175,
       "snippet": "['chrome, surface','crypt','#121014','sidebar, tab bar, machine cards a shade above']",
-      "expression": "'crypt'"
+      "expression": "'crypt'",
+      "token": "crypt"
     },
     {
       "key": "herdr-tokens.token.chrome-surface.hex",
@@ -85,12 +87,13 @@
     },
     {
       "key": "herdr-tokens.token.background.ichor-name",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "apps.html",
       "line": 1176,
       "snippet": "['background','void','#0b0a0c','pane and panel cards, terminals, the active tab']",
-      "expression": "'void'"
+      "expression": "'void'",
+      "token": "void"
     },
     {
       "key": "herdr-tokens.token.background.hex",
@@ -121,12 +124,13 @@
     },
     {
       "key": "herdr-tokens.token.popover-hover.ichor-name",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "apps.html",
       "line": 1177,
       "snippet": "['popover, hover','ash','#1a171b','menus and palette; the row or tab under the pointer; sidebar dividers']",
-      "expression": "'ash'"
+      "expression": "'ash'",
+      "token": "ash"
     },
     {
       "key": "herdr-tokens.token.popover-hover.hex",
@@ -157,12 +161,13 @@
     },
     {
       "key": "herdr-tokens.token.raised-selected.ichor-name",
-      "value": "smoke",
+      "value": "#252126",
       "unit": "text",
       "file": "apps.html",
       "line": 1178,
       "snippet": "['raised, selected','smoke','#252126','selected space, agent row and commit; active panel button']",
-      "expression": "'smoke'"
+      "expression": "'smoke'",
+      "token": "smoke"
     },
     {
       "key": "herdr-tokens.token.raised-selected.hex",
@@ -193,12 +198,13 @@
     },
     {
       "key": "herdr-tokens.token.border-unknown.ichor-name",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "apps.html",
       "line": 1179,
       "snippet": "['border, unknown','seam','#2e292f','pane and panel borders, guides, bar tracks']",
-      "expression": "'seam'"
+      "expression": "'seam'",
+      "token": "seam"
     },
     {
       "key": "herdr-tokens.token.border-unknown.hex",
@@ -229,12 +235,13 @@
     },
     {
       "key": "herdr-tokens.token.input-dim-idle.ichor-name",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "apps.html",
       "line": 1180,
       "snippet": "['input, dim, idle','mute','#5c5459','times, hashes, counts']",
-      "expression": "'mute'"
+      "expression": "'mute'",
+      "token": "mute"
     },
     {
       "key": "herdr-tokens.token.input-dim-idle.hex",
@@ -265,12 +272,13 @@
     },
     {
       "key": "herdr-tokens.token.muted.ichor-name",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "apps.html",
       "line": 1181,
       "snippet": "['muted','fog','#8f8589','secondary text, tab logos, glyphs']",
-      "expression": "'fog'"
+      "expression": "'fog'",
+      "token": "fog"
     },
     {
       "key": "herdr-tokens.token.muted.hex",
@@ -301,12 +309,13 @@
     },
     {
       "key": "herdr-tokens.token.foreground.ichor-name",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "apps.html",
       "line": 1182,
       "snippet": "['foreground','bone','#d9cfcf','names, terminal text']",
-      "expression": "'bone'"
+      "expression": "'bone'",
+      "token": "bone"
     },
     {
       "key": "herdr-tokens.token.foreground.hex",
@@ -337,12 +346,13 @@
     },
     {
       "key": "herdr-tokens.token.accent-solid-done.ichor-name",
-      "value": "ivory",
+      "value": "#f2ebe9",
       "unit": "text",
       "file": "apps.html",
       "line": 1183,
       "snippet": "['accent, solid, done','ivory','#f2ebe9','selected names, HEAD ring; text on them is void']",
-      "expression": "'ivory'"
+      "expression": "'ivory'",
+      "token": "ivory"
     },
     {
       "key": "herdr-tokens.token.accent-solid-done.hex",
@@ -373,12 +383,13 @@
     },
     {
       "key": "herdr-tokens.token.selection.ichor-name",
-      "value": "clot",
+      "value": "#3d0c12",
       "unit": "text",
       "file": "apps.html",
       "line": 1184,
       "snippet": "['selection','clot','#3d0c12','selected text in terminals']",
-      "expression": "'clot'"
+      "expression": "'clot'",
+      "token": "clot"
     },
     {
       "key": "herdr-tokens.token.selection.hex",
@@ -445,12 +456,13 @@
     },
     {
       "key": "herdr-tokens.token.blocked.ichor-name",
-      "value": "alarm",
+      "value": "#ff4545",
       "unit": "text",
       "file": "apps.html",
       "line": 1186,
       "snippet": "['blocked','alarm','#ff4545','needs you card, heading and words']",
-      "expression": "'alarm'"
+      "expression": "'alarm'",
+      "token": "alarm"
     },
     {
       "key": "herdr-tokens.token.blocked.hex",
@@ -507,15 +519,6 @@
       "expression": "'deleted lines, files and counts'"
     },
     {
-      "key": "herdr-tokens.table.value-format",
-      "value": "<name> <hex>, preceded by a swatch of the hex",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1189,
-      "snippet": "<td class=\"v\"><i style=\"background:${c}\"></i>${n} ${c}</td>",
-      "expression": "${n} ${c}"
-    },
-    {
       "key": "herdr-tokens.table.margin-top",
       "value": 22,
       "unit": "px",
@@ -552,9 +555,18 @@
       "expression": "border-bottom:1px solid #1b181c"
     },
     {
-      "key": "herdr-tokens.table.header.font",
-      "value": "500 11.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-tokens.table.header.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 762,
+      "snippet": ".hd-tk th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-tokens.table.header.font.weight",
+      "value": 500,
+      "unit": "weight",
       "file": "apps.html",
       "line": 762,
       "snippet": ".hd-tk th{font:500 11.5px var(--mono);color:#5c5459}",
@@ -571,17 +583,18 @@
     },
     {
       "key": "herdr-tokens.table.cell.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 763,
       "snippet": ".hd-tk td{color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
-      "key": "herdr-tokens.table.key.font",
-      "value": "12px var(--mono)",
-      "unit": "css",
+      "key": "herdr-tokens.table.key.font.size",
+      "value": 12,
+      "unit": "px",
       "file": "apps.html",
       "line": 764,
       "snippet": ".hd-tk td.k{font:12px var(--mono);color:var(--bone)}",
@@ -589,21 +602,23 @@
     },
     {
       "key": "herdr-tokens.table.key.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 764,
       "snippet": ".hd-tk td.k{font:12px var(--mono);color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-tokens.table.value.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 765,
       "snippet": ".hd-tk td.v{white-space:nowrap;color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-tokens.table.swatch.size",
@@ -649,15 +664,6 @@
       "line": 834,
       "snippet": "themes/ichor.json sets every Herdr token",
       "expression": "themes/ichor.json"
-    },
-    {
-      "key": "herdr-tokens.theme.palette-source",
-      "value": "Desktop tab palette",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 834,
-      "snippet": "Values are the Desktop tab's palette",
-      "expression": "Desktop tab's palette"
     }
   ],
   "behaviours": [
@@ -711,6 +717,42 @@
     "Light-theme variants (none)"
   ],
   "derived": [
+    {
+      "key": "herdr-tokens.table.value-format",
+      "value": "<name> <hex>, preceded by a swatch of the hex",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1189,
+      "snippet": "<td class=\"v\"><i style=\"background:${c}\"></i>${n} ${c}</td>",
+      "expression": "${n} ${c}"
+    },
+    {
+      "key": "herdr-tokens.table.header.font",
+      "value": "500 11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 762,
+      "snippet": ".hd-tk th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-tokens.table.key.font",
+      "value": "12px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 764,
+      "snippet": ".hd-tk td.k{font:12px var(--mono);color:var(--bone)}",
+      "expression": "font:12px var(--mono)"
+    },
+    {
+      "key": "herdr-tokens.theme.palette-source",
+      "value": "Desktop tab palette",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 834,
+      "snippet": "Values are the Desktop tab's palette",
+      "expression": "Desktop tab's palette"
+    },
     {
       "key": "herdr-tokens.table.columns",
       "value": "Herdr token, Ichor, Where",

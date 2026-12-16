@@ -772,38 +772,6 @@
       "snippet": "Selected row: smoke"
     },
     {
-      "key": "geometry.focus.selection.fill",
-      "value": "#3d0c12",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 349,
-      "snippet": "Clot fill, ivory text"
-    },
-    {
-      "key": "geometry.focus.selection.text",
-      "value": "#f2ebe9",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 349,
-      "snippet": "Clot fill, ivory text"
-    },
-    {
-      "key": "geometry.motion.claude_code_spinner.verb",
-      "value": "#d42a35",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 353,
-      "snippet": "Its own shimmer: verb arterial, shimmer bone"
-    },
-    {
-      "key": "geometry.motion.claude_code_spinner.shimmer",
-      "value": "#d9cfcf",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 353,
-      "snippet": "Its own shimmer: verb arterial, shimmer bone"
-    },
-    {
       "key": "geometry.motion.status_bar_glint.cell_count",
       "value": 1,
       "unit": "text",
@@ -818,14 +786,6 @@
       "file": "desktop.html",
       "line": 354,
       "snippet": "one cell a second"
-    },
-    {
-      "key": "geometry.motion.status_bar_glint.color",
-      "value": "#d42a35",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 354,
-      "snippet": "One arterial cell glints along the oxblood fill"
     },
     {
       "key": "geometry.motion.status_bar_glint.fill",
@@ -876,20 +836,20 @@
       "snippet": "Two arterial dots fade 100 to 45% once a second"
     },
     {
-      "key": "geometry.motion.lock_colon.period",
-      "value": 1,
-      "unit": "s",
-      "file": "desktop.html",
-      "line": 356,
-      "snippet": "Two arterial dots fade 100 to 45% once a second"
-    },
-    {
       "key": "geometry.motion.lock_colon.color",
       "value": "#d42a35",
       "unit": "hex",
       "file": "desktop.html",
       "line": 356,
       "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "key": "geometry.glass.demo.panel.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "border:1px solid var(--gline)"
     }
   ],
   "behaviours": [
@@ -985,6 +945,54 @@
     "Inactive window title/outline handling beyond 1 px black outline"
   ],
   "derived": [
+    {
+      "key": "geometry.focus.selection.fill",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "Clot fill, ivory text"
+    },
+    {
+      "key": "geometry.focus.selection.text",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "Clot fill, ivory text"
+    },
+    {
+      "key": "geometry.motion.claude_code_spinner.verb",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 353,
+      "snippet": "Its own shimmer: verb arterial, shimmer bone"
+    },
+    {
+      "key": "geometry.motion.claude_code_spinner.shimmer",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 353,
+      "snippet": "Its own shimmer: verb arterial, shimmer bone"
+    },
+    {
+      "key": "geometry.motion.status_bar_glint.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "One arterial cell glints along the oxblood fill"
+    },
+    {
+      "key": "geometry.motion.lock_colon.period",
+      "value": 1,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
     {
       "key": "geometry.radius.toggle",
       "value": "pill",

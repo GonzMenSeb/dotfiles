@@ -12,15 +12,6 @@
       "expression": "0.1.21"
     },
     {
-      "key": "herdr-install.requirements.herdr.constraint",
-      "value": ">= 0.1.21",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 840,
-      "snippet": "Needs Herdr 0.1.21 or newer and git on the PATH.",
-      "expression": "0.1.21 or newer"
-    },
-    {
       "key": "herdr-install.requirements.git",
       "value": "git on the PATH",
       "unit": "text",
@@ -92,15 +83,6 @@
       "expression": "restart Herdr once"
     },
     {
-      "key": "herdr-install.copy.layouts.files",
-      "value": "layouts/ichor.json, layouts/ichor.svg",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1194,
-      "snippet": "cp layouts/ichor.json layouts/ichor.svg ~/.config/herdr-app/layouts/",
-      "expression": "layouts/ichor.json layouts/ichor.svg"
-    },
-    {
       "key": "herdr-install.copy.layouts.dest",
       "value": "~/.config/herdr-app/layouts/",
       "unit": "text",
@@ -146,15 +128,6 @@
       "expression": "~/.config/herdr-app/mods/"
     },
     {
-      "key": "herdr-install.copy.mods.flag",
-      "value": "cp -r (recursive)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1196,
-      "snippet": "cp -r mods/ichor-* ~/.config/herdr-app/mods/",
-      "expression": "cp -r"
-    },
-    {
       "key": "herdr-install.programs.file",
       "value": "programs.ichor.json",
       "unit": "text",
@@ -173,15 +146,6 @@
       "expression": "~/.config/herdr-app/programs.json"
     },
     {
-      "key": "herdr-install.programs.step",
-      "value": "optional: merge, not copy",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1197,
-      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
-      "expression": "# optional: merge"
-    },
-    {
       "key": "herdr-install.config.root",
       "value": "~/.config/herdr-app",
       "unit": "text",
@@ -198,24 +162,6 @@
       "line": 842,
       "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
       "expression": "400 commits"
-    },
-    {
-      "key": "herdr-install.limits.tree.entries",
-      "value": 5000,
-      "unit": "count",
-      "file": "apps.html",
-      "line": 842,
-      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
-      "expression": "5,000 entries"
-    },
-    {
-      "key": "herdr-install.limits.blame.lines",
-      "value": 20000,
-      "unit": "count",
-      "file": "apps.html",
-      "line": 842,
-      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
-      "expression": "20,000 lines"
     },
     {
       "key": "herdr-install.limits.state-source",
@@ -259,15 +205,6 @@
       "line": 843,
       "snippet": "Credits: sidebar, tab bar, pane header and layout adapted from Herdr 0.1.21",
       "expression": "sidebar, tab bar, pane header and layout"
-    },
-    {
-      "key": "herdr-install.credits.blame-parser.source",
-      "value": "vscode-gitblame (https://github.com/Sertion/vscode-gitblame)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 843,
-      "snippet": "blame parser ported from <a href=\"https://github.com/Sertion/vscode-gitblame\">vscode-gitblame</a> (MIT)",
-      "expression": "https://github.com/Sertion/vscode-gitblame"
     },
     {
       "key": "herdr-install.credits.blame-parser.license",
@@ -378,9 +315,18 @@
       "expression": "padding:12px 14px"
     },
     {
-      "key": "herdr-install.pre.font",
-      "value": "12px/1.6 var(--mono)",
-      "unit": "css",
+      "key": "herdr-install.pre.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "font:12px/1.6 var(--mono)"
+    },
+    {
+      "key": "herdr-install.pre.font.line_height",
+      "value": 1.6,
+      "unit": "ratio",
       "file": "apps.html",
       "line": 731,
       "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
@@ -388,12 +334,13 @@
     },
     {
       "key": "herdr-install.pre.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 731,
       "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-install.pre.margin-top",
@@ -433,12 +380,13 @@
     },
     {
       "key": "herdr-install.credits.color",
-      "value": "var(--mute)",
+      "value": "#5c5459",
       "unit": "token",
       "file": "apps.html",
       "line": 567,
       "snippet": ".hd-src{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:none;line-height:1.7}",
-      "expression": "color:var(--mute)"
+      "expression": "color:var(--mute)",
+      "token": "mute"
     },
     {
       "key": "herdr-install.credits.line-height",
@@ -451,21 +399,23 @@
     },
     {
       "key": "herdr-install.credits.link.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 568,
       "snippet": ".hd-src a{color:var(--fog);text-decoration-color:var(--seam)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-install.credits.link.underline",
-      "value": "var(--seam)",
+      "value": "#2e292f",
       "unit": "token",
       "file": "apps.html",
       "line": 568,
       "snippet": ".hd-src a{color:var(--fog);text-decoration-color:var(--seam)}",
-      "expression": "text-decoration-color:var(--seam)"
+      "expression": "text-decoration-color:var(--seam)",
+      "token": "seam"
     }
   ],
   "behaviours": [
@@ -526,5 +476,78 @@
     "Behaviour if Herdr is older than 0.1.21",
     "Where the pinned commit b00501b is required in the install steps (clone is unpinned in the chart)"
   ],
-  "derived": []
+  "derived": [
+    {
+      "key": "herdr-install.requirements.herdr.constraint",
+      "value": ">= 0.1.21",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Needs Herdr 0.1.21 or newer and git on the PATH.",
+      "expression": "0.1.21 or newer"
+    },
+    {
+      "key": "herdr-install.copy.layouts.files",
+      "value": "layouts/ichor.json, layouts/ichor.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1194,
+      "snippet": "cp layouts/ichor.json layouts/ichor.svg ~/.config/herdr-app/layouts/",
+      "expression": "layouts/ichor.json layouts/ichor.svg"
+    },
+    {
+      "key": "herdr-install.copy.mods.flag",
+      "value": "cp -r (recursive)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1196,
+      "snippet": "cp -r mods/ichor-* ~/.config/herdr-app/mods/",
+      "expression": "cp -r"
+    },
+    {
+      "key": "herdr-install.programs.step",
+      "value": "optional: merge, not copy",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
+      "expression": "# optional: merge"
+    },
+    {
+      "key": "herdr-install.limits.tree.entries",
+      "value": 5000,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
+      "expression": "5,000 entries"
+    },
+    {
+      "key": "herdr-install.limits.blame.lines",
+      "value": 20000,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
+      "expression": "20,000 lines"
+    },
+    {
+      "key": "herdr-install.credits.blame-parser.source",
+      "value": "vscode-gitblame (https://github.com/Sertion/vscode-gitblame)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "blame parser ported from <a href=\"https://github.com/Sertion/vscode-gitblame\">vscode-gitblame</a> (MIT)",
+      "expression": "https://github.com/Sertion/vscode-gitblame"
+    },
+    {
+      "key": "herdr-install.pre.font",
+      "value": "12px/1.6 var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "font:12px/1.6 var(--mono)"
+    }
+  ]
 }

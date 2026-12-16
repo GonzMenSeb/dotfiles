@@ -58,9 +58,10 @@ def tile(paths, top, bottom, colour, stroke, bead):
 def build():
     glyphs = js_object("desktop.html", "I")
     files = {f"symbolic/{name}.svg": symbolic(paths) for name, paths in glyphs.items()}
+    folder = tile(glyphs["folder"], "#7a1520", "#4a0b12", "#f2ebe9", "1.6", bead=False)
     for glyph, _ in js_object("desktop.html", "AP"):
-        files[f"apps/{glyph}.svg"] = tile(glyphs[glyph], "#211d22", "#121014", BONE, "1.5", bead=True)
-    files["places/folder.svg"] = tile(glyphs["folder"], "#7a1520", "#4a0b12", "#f2ebe9", "1.6", bead=False)
+        files[f"apps/{glyph}.svg"] = folder if glyph == "folder" else tile(glyphs[glyph], "#211d22", "#121014", BONE, "1.5", bead=True)
+    files["places/folder.svg"] = folder
     return files
 
 

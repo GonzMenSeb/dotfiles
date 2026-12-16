@@ -43,14 +43,6 @@
       "snippet": "style=\"width:1240px;height:560px\""
     },
     {
-      "key": "cc.spinner.verb.colour",
-      "value": "#d42a35",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2589,
-      "snippet": "The spinner verb is the one red thing that moves (arterial, with a bone shimmer)"
-    },
-    {
       "key": "cc.mode_line.hint.text",
       "value": "(shift+tab to cycle)",
       "unit": "text",
@@ -1028,39 +1020,12 @@
       "snippet": "class=\"cc-wbox\" style=\"left:16px;right:16px;top:${PAD+10}px;height:${8*20}px\""
     },
     {
-      "key": "cc.hero.welcome.box.top",
-      "value": 24,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2774,
-      "snippet": "top:${PAD+10}px;height:${8*20}px",
-      "expression": "${PAD+10}"
-    },
-    {
-      "key": "cc.hero.welcome.box.height",
-      "value": 160,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2774,
-      "snippet": "top:${PAD+10}px;height:${8*20}px",
-      "expression": "${8*20}"
-    },
-    {
       "key": "cc.hero.welcome.box.rows",
       "value": 8,
       "unit": "text",
       "file": "terminal.html",
       "line": 2774,
       "snippet": "height:${8*20}px\"><span class=\"cc-wtitle\">"
-    },
-    {
-      "key": "cc.hero.welcome.box.divider_left",
-      "value": "calc(50ch - 1.5ch)",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2774,
-      "snippet": "style=\"left:calc(${rx}ch - 1.5ch)\"></i>",
-      "expression": "calc(${rx}ch - 1.5ch)"
     },
     {
       "key": "cc.hero.mascot.colour",
@@ -1085,24 +1050,6 @@
       "file": "terminal.html",
       "line": 2775,
       "snippet": "${mascot(K.art,'9ch',54)}"
-    },
-    {
-      "key": "cc.hero.mascot.top",
-      "value": 77,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2775,
-      "snippet": "top:${PAD+3*20+3}px\">${mascot(",
-      "expression": "${PAD+3*20+3}"
-    },
-    {
-      "key": "cc.hero.mascot.left",
-      "value": "calc(16px + 2ch + 17.5ch)",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2775,
-      "snippet": "left:calc(16px + 2ch + ${(lw-9)/2}ch)",
-      "expression": "${(lw-9)/2}"
     },
     {
       "key": "cc.hero.mascot.art.row1",
@@ -1455,15 +1402,6 @@
       "file": "terminal.html",
       "line": 2773,
       "snippet": "<div class=\"cc-term cc-t\" style=\"top:32px;bottom:0\">"
-    },
-    {
-      "key": "cc.hero.pins.left",
-      "value": 1082,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2780,
-      "snippet": "left:${X+W+38}px;top:${yOf(p[0])-8}px",
-      "expression": "${X+W+38}"
     },
     {
       "key": "cc.hero.pins.top_offset",
@@ -1954,15 +1892,6 @@
       "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;"
     },
     {
-      "key": "cc.modes.mini.top_offset",
-      "value": -6,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2799,
-      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;",
-      "expression": "${y-6}"
-    },
-    {
       "key": "cc.modes.mini.width",
       "value": 560,
       "unit": "px",
@@ -2218,6 +2147,158 @@
       "file": "terminal.html",
       "line": 2793,
       "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    },
+    {
+      "key": "cc.pin.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2501,
+      "snippet": ".cc-pin{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc.pin.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2501,
+      "snippet": ".cc-pin{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc.pin.name.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2502,
+      "snippet": ".cc-pin b{display:block;font:500 12px/1.35 var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc.pin.name.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2502,
+      "snippet": ".cc-pin b{display:block;font:500 12px/1.35 var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc.pin.name.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2502,
+      "snippet": ".cc-pin b{display:block;font:500 12px/1.35 var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc.hero.welcome.divider.size",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2716,
+      "snippet": "border-top:1px solid ${K.mute}\"></i>"
+    },
+    {
+      "key": "cc.hero.diff.marker.removed.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "kind==='+'?K.lichen:kind==='-'?K.red:K.mute"
+    },
+    {
+      "key": "cc.hero.mode_line.glyph.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.hero.mode_line.text.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.hero.prompt.rules.count",
+      "value": 2,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2764,
+      "snippet": "R.push(rule(K.seam));"
+    },
+    {
+      "key": "cc.win.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog);position:relative"
+    },
+    {
+      "key": "cc.win.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog);position:relative"
+    },
+    {
+      "key": "cc.modes.label.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.token.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "<span style=\"font:12px var(--mono)\">${tok}</span>"
+    },
+    {
+      "key": "cc.modes.note.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "width:390px;font:13px/1.45 var(--ui);color:${on?"
+    },
+    {
+      "key": "cc.modes.note.font.line_height",
+      "value": 1.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "width:390px;font:13px/1.45 var(--ui);color:${on?"
+    },
+    {
+      "key": "cc.modes.dont_ask.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
     }
   ],
   "behaviours": [
@@ -2315,6 +2396,77 @@
     "Mascot rendering in the real terminal uses block characters; the SVG scale is a chart approximation"
   ],
   "derived": [
+    {
+      "key": "cc.spinner.verb.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2589,
+      "snippet": "The spinner verb is the one red thing that moves (arterial, with a bone shimmer)"
+    },
+    {
+      "key": "cc.hero.welcome.box.top",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "top:${PAD+10}px;height:${8*20}px",
+      "expression": "${PAD+10}"
+    },
+    {
+      "key": "cc.hero.welcome.box.height",
+      "value": 160,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "top:${PAD+10}px;height:${8*20}px",
+      "expression": "${8*20}"
+    },
+    {
+      "key": "cc.hero.welcome.box.divider_left",
+      "value": "calc(50ch - 1.5ch)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "style=\"left:calc(${rx}ch - 1.5ch)\"></i>",
+      "expression": "calc(${rx}ch - 1.5ch)"
+    },
+    {
+      "key": "cc.hero.mascot.top",
+      "value": 77,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "top:${PAD+3*20+3}px\">${mascot(",
+      "expression": "${PAD+3*20+3}"
+    },
+    {
+      "key": "cc.hero.mascot.left",
+      "value": "calc(16px + 2ch + 17.5ch)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "left:calc(16px + 2ch + ${(lw-9)/2}ch)",
+      "expression": "${(lw-9)/2}"
+    },
+    {
+      "key": "cc.hero.pins.left",
+      "value": 1082,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2780,
+      "snippet": "left:${X+W+38}px;top:${yOf(p[0])-8}px",
+      "expression": "${X+W+38}"
+    },
+    {
+      "key": "cc.modes.mini.top_offset",
+      "value": -6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;",
+      "expression": "${y-6}"
+    },
     {
       "key": "cc.term.ligatures",
       "value": "off",
@@ -2468,14 +2620,6 @@
       "snippet": "t('Read ',K.fog)+t('96',K.bone,1)"
     },
     {
-      "key": "cc.hero.diff.marker.removed.colour",
-      "value": "#d23f48",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2737,
-      "snippet": "kind==='+'?K.lichen:kind==='-'?K.red:K.mute"
-    },
-    {
       "key": "cc.hero.spinner.status.format",
       "value": "(<elapsed> · ↓ <tokens> tokens · esc to interrupt)",
       "unit": "text",
@@ -2492,25 +2636,9 @@
       "snippet": "<span class=\"cc-cur\"> </span>'));"
     },
     {
-      "key": "cc.hero.mode_line.glyph.colour",
-      "value": "#d23f48",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2769,
-      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
-    },
-    {
       "key": "cc.hero.mode_line.glyph",
       "value": "play play",
       "unit": "text",
-      "file": "terminal.html",
-      "line": 2769,
-      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
-    },
-    {
-      "key": "cc.hero.mode_line.text.colour",
-      "value": "#d23f48",
-      "unit": "hex",
       "file": "terminal.html",
       "line": 2769,
       "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
@@ -2538,14 +2666,6 @@
       "file": "terminal.html",
       "line": 2767,
       "snippet": "const sl=slRows('cc-tpl-mid');"
-    },
-    {
-      "key": "cc.hero.prompt.rules.count",
-      "value": 2,
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2764,
-      "snippet": "R.push(rule(K.seam));"
     },
     {
       "key": "cc.win.tab.font",
@@ -2628,28 +2748,12 @@
       "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
     },
     {
-      "key": "cc.modes.dont_ask.colour",
-      "value": "#d23f48",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2792,
-      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
-    },
-    {
       "key": "cc.modes.dont_ask.glyph",
       "value": "play play",
       "unit": "text",
       "file": "terminal.html",
       "line": 2792,
       "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
-    },
-    {
-      "key": "cc.modes.bypass.colour",
-      "value": "#d23f48",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2793,
-      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
     },
     {
       "key": "cc.modes.bypass.glyph",

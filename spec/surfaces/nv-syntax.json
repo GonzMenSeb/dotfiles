@@ -212,35 +212,39 @@
     },
     {
       "key": "nv-syntax.hue.keywords",
-      "value": "plum",
+      "value": "#b46b9e",
       "unit": "text",
       "file": "terminal.html",
       "line": 2077,
-      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values",
+      "token": "plum"
     },
     {
       "key": "nv-syntax.hue.calls",
-      "value": "dusk",
+      "value": "#7b86a8",
       "unit": "text",
       "file": "terminal.html",
       "line": 2077,
-      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values",
+      "token": "dusk"
     },
     {
       "key": "nv-syntax.hue.strings",
-      "value": "lichen",
+      "value": "#7f9a6a",
       "unit": "text",
       "file": "terminal.html",
       "line": 2077,
-      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values",
+      "token": "lichen"
     },
     {
       "key": "nv-syntax.hue.literals",
-      "value": "copper",
+      "value": "#c46a3c",
       "unit": "text",
       "file": "terminal.html",
       "line": 2077,
-      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values",
+      "token": "copper"
     },
     {
       "key": "nv-syntax.hue.count",
@@ -881,6 +885,70 @@
       "file": "terminal.html",
       "line": 2303,
       "snippet": "statusline({mode:m[0],label:m[1],file:'health.go',right:false})"
+    },
+    {
+      "key": "nv-syntax.row.tag.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2043,
+      "snippet": ".nv-si header small{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "nv-syntax.row.example.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": ".nv-ex{font:13px/1.5 var(--term);white-space:pre;background:var(--void)"
+    },
+    {
+      "key": "nv-syntax.row.example.font.line_height",
+      "value": 1.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": ".nv-ex{font:13px/1.5 var(--term);white-space:pre;background:var(--void)"
+    },
+    {
+      "key": "nv-syntax.share.key.value.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2032,
+      "snippet": ".nv-skey b{color:var(--ivory);font-weight:500;font-family:var(--mono);font-size:12px;margin-left:4px}"
+    },
+    {
+      "key": "nv-syntax.share.key.value.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2032,
+      "snippet": ".nv-skey b{color:var(--ivory);font-weight:500;font-family:var(--mono);font-size:12px;margin-left:4px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2036,
+      "snippet": ".nv-mc .nv-sl{font:13px/20px var(--term);white-space:pre;border-radius:4px;overflow:hidden}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2036,
+      "snippet": ".nv-mc .nv-sl{font:13px/20px var(--term);white-space:pre;border-radius:4px;overflow:hidden}"
+    },
+    {
+      "key": "nv-syntax.mode.card.hint.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2038,
+      "snippet": ".nv-mc small{display:block;margin-top:6px;color:var(--fog);font:12px var(--mono)}"
     }
   ],
   "behaviours": [

@@ -44,6 +44,9 @@ class AppTiles(unittest.TestCase):
         self.assertIn('<circle cx="38.16" cy="9.84" r="2.16" fill="#d42a35"/>', tile)
         self.assertIn(GLYPHS["term"], tile)
 
+    def test_dolphin_uses_the_oxblood_folder_tile(self):
+        self.assertEqual((ICONS / "apps" / "folder.svg").read_text(), (ICONS / "places" / "folder.svg").read_text())
+
     def test_folder_tile_is_oxblood_without_bead(self):
         folder = (ICONS / "places" / "folder.svg").read_text()
         self.assertIn('stop-color="#7a1520"', folder)

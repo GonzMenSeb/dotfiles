@@ -395,14 +395,6 @@
       "snippet": "Contours mute on the floor"
     },
     {
-      "key": "gr.latency.grid.color",
-      "value": "#2e292f",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1662,
-      "snippet": "grid seam, labels MonaspiceNe 9 pt in fog"
-    },
-    {
       "key": "gr.latency.labels.font",
       "value": "MonaspiceNe",
       "unit": "font",
@@ -430,14 +422,6 @@
       "key": "gr.latency.palette.arterial.color",
       "value": "#d42a35",
       "unit": "hex",
-      "file": "terminal.html",
-      "line": 1673,
-      "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
-    },
-    {
-      "key": "gr.latency.palette.arterial.position",
-      "value": 1.0,
-      "unit": "ratio",
       "file": "terminal.html",
       "line": 1673,
       "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
@@ -510,14 +494,6 @@
       "key": "gr.latency.palette.ash.color",
       "value": "#1a171b",
       "unit": "hex",
-      "file": "terminal.html",
-      "line": 1678,
-      "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
-    },
-    {
-      "key": "gr.latency.palette.ash.position",
-      "value": 0.0,
-      "unit": "ratio",
       "file": "terminal.html",
       "line": 1678,
       "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
@@ -921,30 +897,6 @@
       "file": "terminal.html",
       "line": 1694,
       "snippet": "so a 73-column pane gives 146 × 120 dots"
-    },
-    {
-      "key": "gr.braille.depth.near.color",
-      "value": "#d9cfcf",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1694,
-      "snippet": "near bone, middle fog, far mute"
-    },
-    {
-      "key": "gr.braille.depth.middle.color",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1694,
-      "snippet": "near bone, middle fog, far mute"
-    },
-    {
-      "key": "gr.braille.depth.far.color",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1694,
-      "snippet": "near bone, middle fog, far mute"
     },
     {
       "key": "gr.braille.red.threshold",
@@ -1729,6 +1681,94 @@
       "file": "terminal.html",
       "line": 171,
       "snippet": ".tabs>div>svg:first-child{display:none}"
+    },
+    {
+      "key": "gr.terminal.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr.terminal.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr.note.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1604,
+      "snippet": ".gr-note{position:absolute;font:12.5px/1.5 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "gr.note.font.line_height",
+      "value": 1.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1604,
+      "snippet": ".gr-note{position:absolute;font:12.5px/1.5 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "gr.note.palette.value.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1608,
+      "snippet": ".gr-pal code{background:none;padding:0;font:12px var(--term);color:var(--bone)}"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gr.chrome.window.controls.overview-menu.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gr.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr.chrome.tab.close.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -1846,6 +1886,54 @@
     "Palette stop for exact colour interpolation mode (linear, steps) in gnuplot is not stated"
   ],
   "derived": [
+    {
+      "key": "gr.latency.grid.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "grid seam, labels MonaspiceNe 9 pt in fog"
+    },
+    {
+      "key": "gr.latency.palette.arterial.position",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1673,
+      "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
+    },
+    {
+      "key": "gr.latency.palette.ash.position",
+      "value": 0.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1678,
+      "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
+    },
+    {
+      "key": "gr.braille.depth.near.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
+    {
+      "key": "gr.braille.depth.middle.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
+    {
+      "key": "gr.braille.depth.far.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
     {
       "key": "gr.latency.window.tabs.count",
       "value": 3,
@@ -1983,44 +2071,12 @@
       "snippet": "for(let d=0;d<=6;d+=0.5)seg(0,d,23,d,620,0);"
     },
     {
-      "key": "gr.chrome.window.controls.new-tab-button.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
-      "key": "gr.chrome.window.controls.new-tab-button.chevron.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "gr.chrome.window.controls.overview-menu.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "gr.chrome.tab.font",
       "value": "400 12px Geist",
       "unit": "font",
       "file": "terminal.html",
       "line": 170,
       "snippet": "font:400 12px var(--ui);color:var(--fog)"
-    },
-    {
-      "key": "gr.chrome.tab.close.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

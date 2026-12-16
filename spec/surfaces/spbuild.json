@@ -44,11 +44,12 @@
     },
     {
       "key": "spbuild.colorini.text.token",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "d9cfcf:'bone'"
+      "snippet": "d9cfcf:'bone'",
+      "token": "bone"
     },
     {
       "key": "spbuild.colorini.subtext.where",
@@ -60,11 +61,12 @@
     },
     {
       "key": "spbuild.colorini.subtext.token",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'8f8589':'fog'"
+      "snippet": "'8f8589':'fog'",
+      "token": "fog"
     },
     {
       "key": "spbuild.colorini.main.where",
@@ -76,11 +78,12 @@
     },
     {
       "key": "spbuild.colorini.main.token",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'0b0a0c':'void'"
+      "snippet": "'0b0a0c':'void'",
+      "token": "void"
     },
     {
       "key": "spbuild.colorini.main-elevated.where",
@@ -92,11 +95,12 @@
     },
     {
       "key": "spbuild.colorini.main-elevated.token",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'1a171b':'ash'"
+      "snippet": "'1a171b':'ash'",
+      "token": "ash"
     },
     {
       "key": "spbuild.colorini.highlight.where",
@@ -108,11 +112,12 @@
     },
     {
       "key": "spbuild.colorini.highlight.token",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'1a171b':'ash'"
+      "snippet": "'1a171b':'ash'",
+      "token": "ash"
     },
     {
       "key": "spbuild.colorini.highlight-elevated.where",
@@ -124,11 +129,12 @@
     },
     {
       "key": "spbuild.colorini.highlight-elevated.token",
-      "value": "smoke",
+      "value": "#252126",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'252126':'smoke'"
+      "snippet": "'252126':'smoke'",
+      "token": "smoke"
     },
     {
       "key": "spbuild.colorini.sidebar.where",
@@ -140,11 +146,12 @@
     },
     {
       "key": "spbuild.colorini.sidebar.token",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'121014':'crypt'"
+      "snippet": "'121014':'crypt'",
+      "token": "crypt"
     },
     {
       "key": "spbuild.colorini.player.where",
@@ -156,11 +163,12 @@
     },
     {
       "key": "spbuild.colorini.player.token",
-      "value": "abyss",
+      "value": "#060506",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'060506':'abyss'"
+      "snippet": "'060506':'abyss'",
+      "token": "abyss"
     },
     {
       "key": "spbuild.colorini.card.where",
@@ -172,11 +180,12 @@
     },
     {
       "key": "spbuild.colorini.card.token",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'121014':'crypt'"
+      "snippet": "'121014':'crypt'",
+      "token": "crypt"
     },
     {
       "key": "spbuild.colorini.shadow.where",
@@ -204,11 +213,12 @@
     },
     {
       "key": "spbuild.colorini.selected-row.token",
-      "value": "clot",
+      "value": "#3d0c12",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'3d0c12':'clot'"
+      "snippet": "'3d0c12':'clot'",
+      "token": "clot"
     },
     {
       "key": "spbuild.colorini.button.where",
@@ -220,11 +230,12 @@
     },
     {
       "key": "spbuild.colorini.button.token",
-      "value": "blood",
+      "value": "#a3121f",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "a3121f:'blood'"
+      "snippet": "a3121f:'blood'",
+      "token": "blood"
     },
     {
       "key": "spbuild.colorini.button-active.where",
@@ -252,11 +263,12 @@
     },
     {
       "key": "spbuild.colorini.button-disabled.token",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'5c5459':'mute'"
+      "snippet": "'5c5459':'mute'",
+      "token": "mute"
     },
     {
       "key": "spbuild.colorini.tab-active.where",
@@ -268,11 +280,12 @@
     },
     {
       "key": "spbuild.colorini.tab-active.token",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'2e292f':'seam'"
+      "snippet": "'2e292f':'seam'",
+      "token": "seam"
     },
     {
       "key": "spbuild.colorini.notification.where",
@@ -284,11 +297,12 @@
     },
     {
       "key": "spbuild.colorini.notification.token",
-      "value": "smoke",
+      "value": "#252126",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'252126':'smoke'"
+      "snippet": "'252126':'smoke'",
+      "token": "smoke"
     },
     {
       "key": "spbuild.colorini.notification-error.where",
@@ -300,11 +314,12 @@
     },
     {
       "key": "spbuild.colorini.notification-error.token",
-      "value": "alarm",
+      "value": "#ff4545",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "ff4545:'alarm'"
+      "snippet": "ff4545:'alarm'",
+      "token": "alarm"
     },
     {
       "key": "spbuild.colorini.misc.where",
@@ -316,11 +331,12 @@
     },
     {
       "key": "spbuild.colorini.misc.token",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "apps.html",
       "line": 1579,
-      "snippet": "'5c5459':'mute'"
+      "snippet": "'5c5459':'mute'",
+      "token": "mute"
     },
     {
       "key": "spbuild.colorini.view.swatch.width",
@@ -871,6 +887,30 @@
       "file": "apps.html",
       "line": 1274,
       "snippet": ".sp-pre .r{color:#e0868c}"
+    },
+    {
+      "key": "spbuild.colorini.view.value.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1277,
+      "snippet": ".sp-tok td:nth-child(2){white-space:nowrap;font:12.5px var(--mono);color:var(--bone)}"
+    },
+    {
+      "key": "spbuild.view.pre.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": "overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--bone);white-space:pre}"
+    },
+    {
+      "key": "spbuild.view.pre.font.line_height",
+      "value": 1.65,
+      "unit": "ratio",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": "overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--bone);white-space:pre}"
     }
   ],
   "behaviours": [

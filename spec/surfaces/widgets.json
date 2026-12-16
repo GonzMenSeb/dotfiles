@@ -650,14 +650,6 @@
       "snippet": ".inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
     },
     {
-      "key": "widgets.input.focus.ring_opacity",
-      "value": 22,
-      "unit": "%",
-      "file": "desktop.html",
-      "line": 187,
-      "snippet": "box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
-    },
-    {
       "key": "widgets.input.focus.color.ivory",
       "value": "#f2ebe9",
       "unit": "hex",
@@ -1547,15 +1539,6 @@
       "snippet": "r[2]==='foc'?'box-shadow:inset 0 0 0 1.5px rgba(212,42,53,.7)'"
     },
     {
-      "key": "widgets.list.row.focus.ring_opacity",
-      "value": 70,
-      "unit": "%",
-      "file": "desktop.html",
-      "line": 809,
-      "snippet": "r[2]==='foc'?'box-shadow:inset 0 0 0 1.5px rgba(212,42,53,.7)'",
-      "expression": ".7"
-    },
-    {
       "key": "widgets.scrollbar.right",
       "value": 3,
       "unit": "px",
@@ -2316,6 +2299,23 @@
     "Qt/Kvantum or Klassy configuration keys that realise these control colours"
   ],
   "derived": [
+    {
+      "key": "widgets.input.focus.ring_opacity",
+      "value": 22,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 187,
+      "snippet": "box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
+    },
+    {
+      "key": "widgets.list.row.focus.ring_opacity",
+      "value": 70,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 809,
+      "snippet": "r[2]==='foc'?'box-shadow:inset 0 0 0 1.5px rgba(212,42,53,.7)'",
+      "expression": ".7"
+    },
     {
       "key": "widgets.button.focus.ring",
       "value": "0 0 0 2px var(--void),0 0 0 4px var(--art)",

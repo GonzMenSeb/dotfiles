@@ -3,24 +3,6 @@
   "file": "apps.html",
   "entries": [
     {
-      "key": "herdr-views.views.names",
-      "value": "Changes tree, Commit graph, Blame, File viewer",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1082,
-      "snippet": "vhead('tree','Changes tree'",
-      "expression": "'Changes tree'"
-    },
-    {
-      "key": "herdr-views.views.panel.buttons",
-      "value": "Tree, Graph (plus Files, Changes)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 825,
-      "snippet": "sit in the right panel behind the Tree and Graph buttons",
-      "expression": "Tree and Graph buttons"
-    },
-    {
       "key": "herdr-views.idle.release.minutes",
       "value": 5,
       "unit": "min",
@@ -37,15 +19,6 @@
       "line": 825,
       "snippet": "vim-style keys: j k, g G, enter, r, b for blame, n p between blame runs, y to copy a hash",
       "expression": "j k"
-    },
-    {
-      "key": "herdr-views.keys.list",
-      "value": "j k, g G, enter, r, b, n p, y",
-      "unit": "key",
-      "file": "apps.html",
-      "line": 825,
-      "snippet": "vim-style keys: j k, g G, enter, r, b for blame, n p between blame runs, y to copy a hash",
-      "expression": "j k, g G, enter, r, b for blame, n p between blame runs, y to copy a hash"
     },
     {
       "key": "herdr-views.keys.blame",
@@ -138,15 +111,6 @@
       "expression": "gap:14px"
     },
     {
-      "key": "herdr-views.vhead.glyphs",
-      "value": "tree, graph, blame, vfile",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1166,
-      "snippet": "vhead('vfile','File viewer'",
-      "expression": "'vfile'"
-    },
-    {
       "key": "herdr-views.block.margin-top",
       "value": 48,
       "unit": "px",
@@ -172,33 +136,6 @@
       "line": 1077,
       "snippet": "background:#060506;padding:6px\">${inner}</div></div>`;",
       "expression": "background:#060506"
-    },
-    {
-      "key": "herdr-views.stage.graph.size",
-      "value": "1152 x 340",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1117,
-      "snippet": "vstage(1152,340,",
-      "expression": "vstage(1152,340"
-    },
-    {
-      "key": "herdr-views.stage.blame.size",
-      "value": "1152 x 450",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1148,
-      "snippet": "vstage(1152,450,blame)",
-      "expression": "vstage(1152,450"
-    },
-    {
-      "key": "herdr-views.stage.viewer.size",
-      "value": "1152 x 500",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1167,
-      "snippet": "vstage(1152,500,viewer)",
-      "expression": "vstage(1152,500"
     },
     {
       "key": "herdr-views.stage.graph.grid",
@@ -292,12 +229,13 @@
     },
     {
       "key": "herdr-views.panel.header.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 652,
       "snippet": "padding:0 12px;font-size:11px;color:var(--fog);border-bottom:1px solid #1a171b;white-space:nowrap}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.panel.header.border-bottom",
@@ -418,12 +356,13 @@
     },
     {
       "key": "herdr-views.segment.item.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 656,
       "snippet": ".hd-sgm span{font-size:11.5px;color:var(--fog);padding:0 8px;height:20px",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.segment.item.selected.background",
@@ -436,12 +375,13 @@
     },
     {
       "key": "herdr-views.segment.item.selected.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 657,
       "snippet": ".hd-sgm span.on{background:#252126;color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.tree.title",
@@ -451,24 +391,6 @@
       "line": 999,
       "snippet": "<span class=\"hd-cap\">CHANGES TREE</span>",
       "expression": "CHANGES TREE"
-    },
-    {
-      "key": "herdr-views.tree.header.summary",
-      "value": "file count, +added, −removed",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 999,
-      "snippet": "${fl.length} files</span><span class=\"hd-plus2\">+${A}</span><span class=\"hd-del\">−${Dd}</span>",
-      "expression": "${fl.length} files"
-    },
-    {
-      "key": "herdr-views.tree.scope.options",
-      "value": "Working, Staged, Both, Branch",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1000,
-      "snippet": "['Working','Staged','Both','Branch'].map(x=>",
-      "expression": "['Working','Staged','Both','Branch']"
     },
     {
       "key": "herdr-views.tree.scope.default",
@@ -516,9 +438,9 @@
       "expression": "border-bottom:1px solid #1a171b"
     },
     {
-      "key": "herdr-views.tree.scope.right.font",
-      "value": "11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.tree.scope.right.font.size",
+      "value": 11,
+      "unit": "px",
       "file": "apps.html",
       "line": 659,
       "snippet": ".hd-scope .hd-r{margin-left:auto;white-space:nowrap;font:11px var(--mono);color:#5c5459;display:flex;gap:10px}",
@@ -532,15 +454,6 @@
       "line": 659,
       "snippet": ".hd-scope .hd-r{margin-left:auto;white-space:nowrap;font:11px var(--mono);color:#5c5459;display:flex;gap:10px}",
       "expression": "color:#5c5459"
-    },
-    {
-      "key": "herdr-views.tree.scope.right.content",
-      "value": "branch name and ahead count",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1000,
-      "snippet": "<span class=\"hd-r\"><span>fix/drain-dead</span><span>↑2</span></span></div>",
-      "expression": "↑2"
     },
     {
       "key": "herdr-views.tree.list.padding-top",
@@ -598,12 +511,13 @@
     },
     {
       "key": "herdr-views.tree.row.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 660,
       "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone);white-space:nowrap}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.tree.row.selected.background",
@@ -751,12 +665,13 @@
     },
     {
       "key": "herdr-views.tree.folder.icon.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 667,
       "snippet": ".hd-tr .hd-ico{width:16px;flex:none;display:flex;justify-content:center;color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.tree.folder.icon.size",
@@ -786,9 +701,18 @@
       "expression": "width:16px"
     },
     {
-      "key": "herdr-views.tree.status-letter.font",
-      "value": "500 11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.tree.status-letter.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 668,
+      "snippet": ".hd-tr .hd-sl{width:16px;flex:none;text-align:center;font:500 11px var(--mono)}",
+      "expression": "font:500 11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.tree.status-letter.font.weight",
+      "value": 500,
+      "unit": "weight",
       "file": "apps.html",
       "line": 668,
       "snippet": ".hd-tr .hd-sl{width:16px;flex:none;text-align:center;font:500 11px var(--mono)}",
@@ -831,9 +755,9 @@
       "expression": "text-decoration:line-through"
     },
     {
-      "key": "herdr-views.tree.folder.count.font",
-      "value": "11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.tree.folder.count.font.size",
+      "value": 11,
+      "unit": "px",
       "file": "apps.html",
       "line": 671,
       "snippet": ".hd-tr .hd-cnt{font:11px var(--mono);color:#5c5459}",
@@ -885,15 +809,6 @@
       "expression": "width:14px"
     },
     {
-      "key": "herdr-views.tree.stage-dot.shape",
-      "value": "circle (border-radius 50%)",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 674,
-      "snippet": ".hd-tr .hd-sd i{display:block;border-radius:50%}",
-      "expression": "border-radius:50%"
-    },
-    {
       "key": "herdr-views.tree.stage-dot.staged.size",
       "value": 6,
       "unit": "px",
@@ -919,15 +834,6 @@
       "line": 943,
       "snippet": "k==='p'?`<i style=\"width:7px;height:7px;box-shadow:inset 0 0 0 1px ${FOG};display:flex;align-items:center;justify-content:center\">",
       "expression": "width:7px;height:7px"
-    },
-    {
-      "key": "herdr-views.tree.stage-dot.partial.ring",
-      "value": "inset 0 0 0 1px #8f8589",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 943,
-      "snippet": "k==='p'?`<i style=\"width:7px;height:7px;box-shadow:inset 0 0 0 1px ${FOG};display:flex;align-items:center;justify-content:center\">",
-      "expression": "box-shadow:inset 0 0 0 1px ${FOG}"
     },
     {
       "key": "herdr-views.tree.stage-dot.partial.centre.size",
@@ -957,15 +863,6 @@
       "expression": "width:7px;height:7px"
     },
     {
-      "key": "herdr-views.tree.stage-dot.unstaged.ring",
-      "value": "inset 0 0 0 1px #5c5459",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 943,
-      "snippet": "`<i style=\"width:7px;height:7px;box-shadow:inset 0 0 0 1px ${MUTE}\"></i>`",
-      "expression": "box-shadow:inset 0 0 0 1px ${MUTE}"
-    },
-    {
       "key": "herdr-views.tree.counts.width",
       "value": 70,
       "unit": "px",
@@ -984,9 +881,9 @@
       "expression": "gap:6px"
     },
     {
-      "key": "herdr-views.tree.counts.font",
-      "value": "11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.tree.counts.font.size",
+      "value": 11,
+      "unit": "px",
       "file": "apps.html",
       "line": 675,
       "snippet": ".hd-tr .hd-nums{width:70px;flex:none;display:flex;justify-content:flex-end;gap:6px;font:11px var(--mono)}",
@@ -1082,15 +979,6 @@
       "snippet": "a 40 x 2 px bar split lichen and red on a seam track"
     },
     {
-      "key": "herdr-views.tree.bar.scale",
-      "value": "log scale: fill = max(3, round(40*log1p(t)/log1p(TMAX)))",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 992,
-      "snippet": "const fill=Math.max(3,Math.round(40*Math.log1p(t)/Math.log1p(TMAX)))",
-      "expression": "Math.max(3,Math.round(40*Math.log1p(t)/Math.log1p(TMAX)))"
-    },
-    {
       "key": "herdr-views.tree.bar.min-fill",
       "value": 3,
       "unit": "px",
@@ -1098,24 +986,6 @@
       "line": 992,
       "snippet": "const fill=Math.max(3,Math.round(40*Math.log1p(t)/Math.log1p(TMAX)))",
       "expression": "Math.max(3,"
-    },
-    {
-      "key": "herdr-views.tree.bar.added.color",
-      "value": "#7f9a6a",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 992,
-      "snippet": "<i style=\"width:${a}px;background:${LICH}\"></i>",
-      "expression": "background:${LICH}"
-    },
-    {
-      "key": "herdr-views.tree.bar.removed.color",
-      "value": "#d23f48",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 992,
-      "snippet": "<i style=\"width:${fill-a}px;background:${RED}\"></i>",
-      "expression": "background:${RED}"
     },
     {
       "key": "herdr-views.tree.bar.rule",
@@ -1135,15 +1005,6 @@
       "expression": "#6f7fa8"
     },
     {
-      "key": "herdr-views.tree.status.a.color",
-      "value": "#7f9a6a",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 977,
-      "snippet": "const SCOL={M:DUSK,A:LICH,D:RED,R:COPPER,'?':FOG};",
-      "expression": "A:LICH"
-    },
-    {
       "key": "herdr-views.tree.status.d.color",
       "value": "#d23f48",
       "unit": "hex",
@@ -1160,24 +1021,6 @@
       "line": 1083,
       "snippet": "R amber #c9a46b with ← the old name",
       "expression": "#c9a46b"
-    },
-    {
-      "key": "herdr-views.tree.status.untracked.color",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 977,
-      "snippet": "const SCOL={M:DUSK,A:LICH,D:RED,R:COPPER,'?':FOG};",
-      "expression": "'?':FOG"
-    },
-    {
-      "key": "herdr-views.tree.status.u.color",
-      "value": "#ff4545",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 1083,
-      "snippet": "? fog, U alarm for a conflict",
-      "expression": "U alarm for a conflict"
     },
     {
       "key": "herdr-views.tree.status.m.letter",
@@ -1243,21 +1086,13 @@
     },
     {
       "key": "herdr-views.graph.header.branch.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 1114,
       "snippet": "<span style=\"color:var(--bone);font-size:12.5px\">fix/drain-dead</span>",
-      "expression": "color:var(--bone)"
-    },
-    {
-      "key": "herdr-views.graph.scope.options",
-      "value": "Branch, All",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1114,
-      "snippet": "<span class=\"hd-sgm\"><span class=\"on\">Branch</span><span>All</span></span>",
-      "expression": "Branch</span><span>All"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.graph.refresh.size",
@@ -1342,12 +1177,13 @@
     },
     {
       "key": "herdr-views.graph.row.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 682,
       "snippet": ".hd-gr{display:flex;align-items:center;height:26px;padding-right:10px;font-size:13px;color:var(--bone);white-space:nowrap}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.graph.row.selected.background",
@@ -1385,9 +1221,9 @@
       "expression": "gap:6px"
     },
     {
-      "key": "herdr-views.graph.row.hash.font",
-      "value": "11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.graph.row.hash.font.size",
+      "value": 11,
+      "unit": "px",
       "file": "apps.html",
       "line": 688,
       "snippet": ".hd-gr .hd-hs{font:11px var(--mono);color:#5c5459;flex:none;margin-left:10px}",
@@ -1422,12 +1258,13 @@
     },
     {
       "key": "herdr-views.graph.row.age.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 689,
       "snippet": ".hd-gr .hd-ag2{font-size:11px;color:var(--fog);flex:none;width:30px;text-align:right}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.graph.row.age.width",
@@ -1475,15 +1312,6 @@
       "expression": "14 px apart"
     },
     {
-      "key": "herdr-views.graph.svg.width",
-      "value": "10+lanes*14",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1103,
-      "snippet": "const nl=Math.max(...rows.map(r=>r.l))+1;const w=10+nl*14;",
-      "expression": "w=10+nl*14"
-    },
-    {
       "key": "herdr-views.graph.path.width",
       "value": 1.5,
       "unit": "px",
@@ -1500,15 +1328,6 @@
       "line": 1106,
       "snippet": "s+=`<path d=\"${d}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>`;}",
       "expression": "stroke-linecap=\"round\""
-    },
-    {
-      "key": "herdr-views.graph.path.colour-rule",
-      "value": "path takes the colour of the higher-index lane of its two ends",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1104,
-      "snippet": "const col=LC[Math.max(c.l,tl)];",
-      "expression": "LC[Math.max(c.l,tl)]"
     },
     {
       "key": "herdr-views.graph.path.width.caption",
@@ -1727,12 +1546,13 @@
     },
     {
       "key": "herdr-views.graph.pill.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 690,
       "snippet": ".hd-pl{height:17px;display:inline-flex;align-items:center;gap:4px;font-size:11px;border-radius:4px;padding:0 6px;background:#252126;color:var(--bone);flex:none}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.graph.pill.lane.background",
@@ -1798,12 +1618,13 @@
     },
     {
       "key": "herdr-views.graph.pill.tag.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 692,
       "snippet": ".hd-pl.tag{background:none;padding:0 5px;color:var(--fog);box-shadow:inset 0 0 0 1px #2e292f}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.graph.pill.tag.outline",
@@ -1825,21 +1646,23 @@
     },
     {
       "key": "herdr-views.graph.pill.remote.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 693,
       "snippet": ".hd-pl.rem{background:none;padding:0 1px;color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.graph.pill.origin.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 694,
       "snippet": ".hd-pl .hd-org{color:var(--fog);font-weight:400}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.graph.pill.origin.weight",
@@ -2027,15 +1850,6 @@
       "snippet": "tags fog text with a seam outline"
     },
     {
-      "key": "herdr-views.graph.lanes.count.sample",
-      "value": "5 lane colours in cycle",
-      "unit": "count",
-      "file": "apps.html",
-      "line": 1086,
-      "snippet": "const LC=[",
-      "expression": "LC=["
-    },
-    {
       "key": "herdr-views.blame.header.height",
       "value": 32,
       "unit": "px",
@@ -2082,21 +1896,23 @@
     },
     {
       "key": "herdr-views.blame.header.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 701,
       "snippet": "ight:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #1a171b;font-size:12.5px;color:var(--fog);white-space:nowrap}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-views.blame.header.file.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 702,
       "snippet": ".hd-cvh b{font-weight:500;color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.blame.header.file.weight",
@@ -2135,9 +1951,9 @@
       "expression": "gap:10px"
     },
     {
-      "key": "herdr-views.blame.header.separator",
-      "value": "1px x 14px #2e292f",
-      "unit": "css",
+      "key": "herdr-views.blame.header.separator.size",
+      "value": 1,
+      "unit": "px",
       "file": "apps.html",
       "line": 705,
       "snippet": ".hd-cvh .hd-vsep{width:1px;height:14px;background:#2e292f}",
@@ -2162,15 +1978,6 @@
       "expression": "BLAME"
     },
     {
-      "key": "herdr-views.blame.header.mode.options",
-      "value": "Group, Every line",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1144,
-      "snippet": "<span class=\"hd-sgm\"><span class=\"on\">Group</span><span>Every line</span></span>",
-      "expression": "Group</span><span>Every line"
-    },
-    {
       "key": "herdr-views.blame.header.open.glyph",
       "value": "open",
       "unit": "text",
@@ -2178,15 +1985,6 @@
       "line": 1144,
       "snippet": "<span>Every line</span></span>${gl('open',14,FOG)}",
       "expression": "gl('open',14,FOG)"
-    },
-    {
-      "key": "herdr-views.blame.header.commits-count",
-      "value": "N commits",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1144,
-      "snippet": "<span style=\"font-size:12px\">5 commits</span>",
-      "expression": "5 commits"
     },
     {
       "key": "herdr-views.blame.header.commits-count.font-size",
@@ -2198,9 +1996,18 @@
       "expression": "font-size:12px"
     },
     {
-      "key": "herdr-views.blame.code.font",
-      "value": "12px/20px var(--term)",
-      "unit": "css",
+      "key": "herdr-views.blame.code.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 706,
+      "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term);font-variant-ligatures:none;white-space:pre}",
+      "expression": "font:12px/20px var(--term)"
+    },
+    {
+      "key": "herdr-views.blame.code.font.line_height",
+      "value": 20,
+      "unit": "px",
       "file": "apps.html",
       "line": 706,
       "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term);font-variant-ligatures:none;white-space:pre}",
@@ -2271,12 +2078,13 @@
     },
     {
       "key": "herdr-views.blame.line-number.current.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 710,
       "snippet": ".hd-cl2.cur .hd-n{color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.blame.gutter.width",
@@ -2306,9 +2114,9 @@
       "expression": "border-right:1px solid #1a171b"
     },
     {
-      "key": "herdr-views.blame.gutter.font",
-      "value": "12px var(--ui)",
-      "unit": "css",
+      "key": "herdr-views.blame.gutter.font.size",
+      "value": 12,
+      "unit": "px",
       "file": "apps.html",
       "line": 711,
       "snippet": ".hd-bg2{width:220px;flex:none;display:flex;align-items:center;gap:0;font:12px var(--ui);border-right:1px solid #1a171b;position:relative;overflow:hidden}",
@@ -2331,24 +2139,6 @@
       "line": 1149,
       "snippet": "['age bar','3 px, ivory for the newest commit down to seam for the oldest",
       "expression": "3 px"
-    },
-    {
-      "key": "herdr-views.blame.gutter.age-bar.colors",
-      "value": "ivory (newest), bone, fog, mute, seam (oldest)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1138,
-      "snippet": "const AGE=[IVORY,BONE,FOG,MUTE];",
-      "expression": "[IVORY,BONE,FOG,MUTE]"
-    },
-    {
-      "key": "herdr-views.blame.gutter.age-bar.fallback",
-      "value": "#2e292f",
-      "unit": "hex",
-      "file": "apps.html",
-      "line": 1141,
-      "snippet": "const ageC=unc?DUSK:AGE[rank]||SEAM;",
-      "expression": "AGE[rank]||SEAM"
     },
     {
       "key": "herdr-views.blame.gutter.age-bar.caption.colors",
@@ -2387,9 +2177,9 @@
       "expression": "color:#6f7fa8"
     },
     {
-      "key": "herdr-views.blame.gutter.hash.font",
-      "value": "11px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.blame.gutter.hash.font.size",
+      "value": 11,
+      "unit": "px",
       "file": "apps.html",
       "line": 713,
       "snippet": ".hd-bg2 .hd-bh{font:11px var(--mono);color:#5c5459;width:62px;padding-left:9px;flex:none}",
@@ -2424,12 +2214,13 @@
     },
     {
       "key": "herdr-views.blame.gutter.author.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 714,
       "snippet": ".hd-bg2 .hd-ba{color:var(--bone);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.blame.gutter.age.font-size",
@@ -2568,12 +2359,13 @@
     },
     {
       "key": "herdr-views.blame.strip.summary.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 720,
       "snippet": ".hd-strip b{font-weight:500;color:var(--bone);font-size:13px}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.blame.strip.actions.gap",
@@ -2585,33 +2377,6 @@
       "expression": "gap:16px"
     },
     {
-      "key": "herdr-views.blame.strip.actions",
-      "value": "Show commit, File at commit, close",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1146,
-      "snippet": "<span>${gl('graph',14,FOG)}Show commit</span><span>${gl('vfile',14,FOG)}File at commit</span>${ic('x',13)}",
-      "expression": "Show commit</span><span>${gl('vfile',14,FOG)}File at commit"
-    },
-    {
-      "key": "herdr-views.blame.strip.show-commit.glyph",
-      "value": "graph, 14",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1146,
-      "snippet": "<span>${gl('graph',14,FOG)}Show commit</span>",
-      "expression": "gl('graph',14,FOG)"
-    },
-    {
-      "key": "herdr-views.blame.strip.file-at-commit.glyph",
-      "value": "vfile, 14",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1146,
-      "snippet": "<span>${gl('vfile',14,FOG)}File at commit</span>",
-      "expression": "gl('vfile',14,FOG)"
-    },
-    {
       "key": "herdr-views.blame.strip.close.size",
       "value": 13,
       "unit": "px",
@@ -2621,9 +2386,9 @@
       "expression": "ic('x',13)"
     },
     {
-      "key": "herdr-views.blame.strip.hash.font",
-      "value": "11.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-views.blame.strip.hash.font.size",
+      "value": 11.5,
+      "unit": "px",
       "file": "apps.html",
       "line": 1146,
       "snippet": "font-family:var(--mono);font-size:11.5px;color:${MUTE}\">a41c9e2</span>",
@@ -2637,24 +2402,6 @@
       "line": 1146,
       "snippet": "font-family:var(--mono);font-size:11.5px;color:${MUTE}\">a41c9e2</span>",
       "expression": "color:${MUTE}"
-    },
-    {
-      "key": "herdr-views.blame.strip.date-format",
-      "value": "D Mon YYYY",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1146,
-      "snippet": "15 Dec 2026 · 1 line here",
-      "expression": "15 Dec 2026"
-    },
-    {
-      "key": "herdr-views.blame.pane.focused",
-      "value": "true",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1144,
-      "snippet": "<div class=\"hd-pane f\" style=\"height:100%\"><div class=\"hd-cvh\">${gl('blame',14,FOG)}",
-      "expression": "hd-pane f"
     },
     {
       "key": "herdr-views.viewer.header.glyph.size",
@@ -2675,33 +2422,6 @@
       "expression": "BASH"
     },
     {
-      "key": "herdr-views.viewer.header.line-count",
-      "value": "N lines",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1164,
-      "snippet": "<span class=\"hd-cap\">${VL.length} lines</span>",
-      "expression": "${VL.length} lines"
-    },
-    {
-      "key": "herdr-views.viewer.header.actions",
-      "value": "Blame, Wrap, Copy path",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1164,
-      "snippet": "<span class=\"hd-r\">${gl('blame',14,FOG)}<span class=\"hd-vsep\"></span>${gl('wrap',14,FOG)}${gl('copy',14,FOG)}</span>",
-      "expression": "gl('blame',14,FOG)"
-    },
-    {
-      "key": "herdr-views.viewer.header.actions.glyphs",
-      "value": "blame, wrap, copy at 14px",
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1164,
-      "snippet": "${gl('wrap',14,FOG)}${gl('copy',14,FOG)}",
-      "expression": "gl('wrap',14,FOG)"
-    },
-    {
       "key": "herdr-views.viewer.header.caption",
       "value": "file, folder, language, line count, then Blame, Wrap and Copy path",
       "unit": "text",
@@ -2719,24 +2439,6 @@
       "expression": "locked read-only"
     },
     {
-      "key": "herdr-views.viewer.italic",
-      "value": "none",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "no italic",
-      "expression": "no italic"
-    },
-    {
-      "key": "herdr-views.syntax.keyword",
-      "value": "plum #b46b9e",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "keyword plum, function ANSI blue",
-      "expression": "keyword plum"
-    },
-    {
       "key": "herdr-views.syntax.keyword.hex",
       "value": "#b46b9e",
       "unit": "hex",
@@ -2746,15 +2448,6 @@
       "expression": "PLUM='#b46b9e'"
     },
     {
-      "key": "herdr-views.syntax.function",
-      "value": "ANSI blue #6f7fa8",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "function ANSI blue",
-      "expression": "function ANSI blue"
-    },
-    {
       "key": "herdr-views.syntax.function.hex",
       "value": "#6f7fa8",
       "unit": "hex",
@@ -2762,15 +2455,6 @@
       "line": 928,
       "snippet": "DUSK='#6f7fa8'",
       "expression": "DUSK='#6f7fa8'"
-    },
-    {
-      "key": "herdr-views.syntax.string",
-      "value": "lichen #7f9a6a",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "string lichen",
-      "expression": "string lichen"
     },
     {
       "key": "herdr-views.syntax.string.hex",
@@ -2800,15 +2484,6 @@
       "expression": "COPPER='#c9a46b'"
     },
     {
-      "key": "herdr-views.syntax.constant-type",
-      "value": "ivory #f2ebe9",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "constant and type ivory",
-      "expression": "constant and type ivory"
-    },
-    {
       "key": "herdr-views.syntax.constant-type.hex",
       "value": "#f2ebe9",
       "unit": "hex",
@@ -2816,15 +2491,6 @@
       "line": 928,
       "snippet": "IVORY='#f2ebe9'",
       "expression": "IVORY='#f2ebe9'"
-    },
-    {
-      "key": "herdr-views.syntax.operator-property",
-      "value": "fog #8f8589",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "operator and property fog",
-      "expression": "operator and property fog"
     },
     {
       "key": "herdr-views.syntax.operator-property.hex",
@@ -2836,15 +2502,6 @@
       "expression": "FOG='#8f8589'"
     },
     {
-      "key": "herdr-views.syntax.comment-punctuation",
-      "value": "mute #5c5459",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "comment and punctuation mute",
-      "expression": "comment and punctuation mute"
-    },
-    {
       "key": "herdr-views.syntax.comment-punctuation.hex",
       "value": "#5c5459",
       "unit": "hex",
@@ -2852,15 +2509,6 @@
       "line": 928,
       "snippet": "MUTE='#5c5459'",
       "expression": "MUTE='#5c5459'"
-    },
-    {
-      "key": "herdr-views.syntax.variable",
-      "value": "bone #d9cfcf",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1168,
-      "snippet": "variable bone",
-      "expression": "variable bone"
     },
     {
       "key": "herdr-views.syntax.variable.hex",
@@ -2872,18 +2520,18 @@
       "expression": "BONE='#d9cfcf'"
     },
     {
-      "key": "herdr-views.syntax.token-map",
-      "value": "k plum, s lichen, n amber, c mute, fn ANSI blue, ty ivory, op fog, p mute, v bone, pr fog",
-      "unit": "text",
+      "key": "herdr-views.viewer.code.font.size",
+      "value": 12,
+      "unit": "px",
       "file": "apps.html",
-      "line": 1121,
-      "snippet": "const tk={k:t=>C(PLUM,t),s:t=>C(LICH,t),n:t=>C(COPPER,t),c:t=>C(MUTE,t),fn:t=>C(DUSK,t),ty:t=>C(IVORY,t),op:t=>C(FOG,t),p:t=>C(MUTE,t),v:t=>C(BONE,t),pr:t=>C(FO",
-      "expression": "k:t=>C(PLUM,t)"
+      "line": 706,
+      "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term)",
+      "expression": "font:12px/20px var(--term)"
     },
     {
-      "key": "herdr-views.viewer.code.font",
-      "value": "12px/20px var(--term)",
-      "unit": "css",
+      "key": "herdr-views.viewer.code.font.line_height",
+      "value": 20,
+      "unit": "px",
       "file": "apps.html",
       "line": 706,
       "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term)",
@@ -2891,21 +2539,13 @@
     },
     {
       "key": "herdr-views.viewer.code.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 706,
       "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0",
-      "expression": "color:var(--bone)"
-    },
-    {
-      "key": "herdr-views.viewer.code.wrap",
-      "value": "pre (no wrap by default)",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 706,
-      "snippet": "font-variant-ligatures:none;white-space:pre}",
-      "expression": "white-space:pre"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-views.viewer.code.ligatures",
@@ -3092,6 +2732,510 @@
     "Syntax highlighting languages beyond Bash and HCL (the chart shows only bash and terraform samples)"
   ],
   "derived": [
+    {
+      "key": "herdr-views.views.names",
+      "value": "Changes tree, Commit graph, Blame, File viewer",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1082,
+      "snippet": "vhead('tree','Changes tree'",
+      "expression": "'Changes tree'"
+    },
+    {
+      "key": "herdr-views.views.panel.buttons",
+      "value": "Tree, Graph (plus Files, Changes)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 825,
+      "snippet": "sit in the right panel behind the Tree and Graph buttons",
+      "expression": "Tree and Graph buttons"
+    },
+    {
+      "key": "herdr-views.keys.list",
+      "value": "j k, g G, enter, r, b, n p, y",
+      "unit": "key",
+      "file": "apps.html",
+      "line": 825,
+      "snippet": "vim-style keys: j k, g G, enter, r, b for blame, n p between blame runs, y to copy a hash",
+      "expression": "j k, g G, enter, r, b for blame, n p between blame runs, y to copy a hash"
+    },
+    {
+      "key": "herdr-views.vhead.glyphs",
+      "value": "tree, graph, blame, vfile",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1166,
+      "snippet": "vhead('vfile','File viewer'",
+      "expression": "'vfile'"
+    },
+    {
+      "key": "herdr-views.stage.graph.size",
+      "value": "1152 x 340",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1117,
+      "snippet": "vstage(1152,340,",
+      "expression": "vstage(1152,340"
+    },
+    {
+      "key": "herdr-views.stage.blame.size",
+      "value": "1152 x 450",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1148,
+      "snippet": "vstage(1152,450,blame)",
+      "expression": "vstage(1152,450"
+    },
+    {
+      "key": "herdr-views.stage.viewer.size",
+      "value": "1152 x 500",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1167,
+      "snippet": "vstage(1152,500,viewer)",
+      "expression": "vstage(1152,500"
+    },
+    {
+      "key": "herdr-views.tree.header.summary",
+      "value": "file count, +added, −removed",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 999,
+      "snippet": "${fl.length} files</span><span class=\"hd-plus2\">+${A}</span><span class=\"hd-del\">−${Dd}</span>",
+      "expression": "${fl.length} files"
+    },
+    {
+      "key": "herdr-views.tree.scope.options",
+      "value": "Working, Staged, Both, Branch",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1000,
+      "snippet": "['Working','Staged','Both','Branch'].map(x=>",
+      "expression": "['Working','Staged','Both','Branch']"
+    },
+    {
+      "key": "herdr-views.tree.scope.right.font",
+      "value": "11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 659,
+      "snippet": ".hd-scope .hd-r{margin-left:auto;white-space:nowrap;font:11px var(--mono);color:#5c5459;display:flex;gap:10px}",
+      "expression": "font:11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.tree.scope.right.content",
+      "value": "branch name and ahead count",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1000,
+      "snippet": "<span class=\"hd-r\"><span>fix/drain-dead</span><span>↑2</span></span></div>",
+      "expression": "↑2"
+    },
+    {
+      "key": "herdr-views.tree.status-letter.font",
+      "value": "500 11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 668,
+      "snippet": ".hd-tr .hd-sl{width:16px;flex:none;text-align:center;font:500 11px var(--mono)}",
+      "expression": "font:500 11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.tree.folder.count.font",
+      "value": "11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 671,
+      "snippet": ".hd-tr .hd-cnt{font:11px var(--mono);color:#5c5459}",
+      "expression": "font:11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.tree.stage-dot.shape",
+      "value": "circle (border-radius 50%)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 674,
+      "snippet": ".hd-tr .hd-sd i{display:block;border-radius:50%}",
+      "expression": "border-radius:50%"
+    },
+    {
+      "key": "herdr-views.tree.stage-dot.partial.ring",
+      "value": "inset 0 0 0 1px #8f8589",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 943,
+      "snippet": "k==='p'?`<i style=\"width:7px;height:7px;box-shadow:inset 0 0 0 1px ${FOG};display:flex;align-items:center;justify-content:center\">",
+      "expression": "box-shadow:inset 0 0 0 1px ${FOG}"
+    },
+    {
+      "key": "herdr-views.tree.stage-dot.unstaged.ring",
+      "value": "inset 0 0 0 1px #5c5459",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 943,
+      "snippet": "`<i style=\"width:7px;height:7px;box-shadow:inset 0 0 0 1px ${MUTE}\"></i>`",
+      "expression": "box-shadow:inset 0 0 0 1px ${MUTE}"
+    },
+    {
+      "key": "herdr-views.tree.counts.font",
+      "value": "11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 675,
+      "snippet": ".hd-tr .hd-nums{width:70px;flex:none;display:flex;justify-content:flex-end;gap:6px;font:11px var(--mono)}",
+      "expression": "font:11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.tree.bar.scale",
+      "value": "log scale: fill = max(3, round(40*log1p(t)/log1p(TMAX)))",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 992,
+      "snippet": "const fill=Math.max(3,Math.round(40*Math.log1p(t)/Math.log1p(TMAX)))",
+      "expression": "Math.max(3,Math.round(40*Math.log1p(t)/Math.log1p(TMAX)))"
+    },
+    {
+      "key": "herdr-views.tree.bar.added.color",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 992,
+      "snippet": "<i style=\"width:${a}px;background:${LICH}\"></i>",
+      "expression": "background:${LICH}"
+    },
+    {
+      "key": "herdr-views.tree.bar.removed.color",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 992,
+      "snippet": "<i style=\"width:${fill-a}px;background:${RED}\"></i>",
+      "expression": "background:${RED}"
+    },
+    {
+      "key": "herdr-views.tree.status.a.color",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 977,
+      "snippet": "const SCOL={M:DUSK,A:LICH,D:RED,R:COPPER,'?':FOG};",
+      "expression": "A:LICH"
+    },
+    {
+      "key": "herdr-views.tree.status.untracked.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 977,
+      "snippet": "const SCOL={M:DUSK,A:LICH,D:RED,R:COPPER,'?':FOG};",
+      "expression": "'?':FOG"
+    },
+    {
+      "key": "herdr-views.tree.status.u.color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1083,
+      "snippet": "? fog, U alarm for a conflict",
+      "expression": "U alarm for a conflict"
+    },
+    {
+      "key": "herdr-views.graph.scope.options",
+      "value": "Branch, All",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1114,
+      "snippet": "<span class=\"hd-sgm\"><span class=\"on\">Branch</span><span>All</span></span>",
+      "expression": "Branch</span><span>All"
+    },
+    {
+      "key": "herdr-views.graph.row.hash.font",
+      "value": "11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 688,
+      "snippet": ".hd-gr .hd-hs{font:11px var(--mono);color:#5c5459;flex:none;margin-left:10px}",
+      "expression": "font:11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.graph.svg.width",
+      "value": "10+lanes*14",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1103,
+      "snippet": "const nl=Math.max(...rows.map(r=>r.l))+1;const w=10+nl*14;",
+      "expression": "w=10+nl*14"
+    },
+    {
+      "key": "herdr-views.graph.path.colour-rule",
+      "value": "path takes the colour of the higher-index lane of its two ends",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1104,
+      "snippet": "const col=LC[Math.max(c.l,tl)];",
+      "expression": "LC[Math.max(c.l,tl)]"
+    },
+    {
+      "key": "herdr-views.graph.lanes.count.sample",
+      "value": "5 lane colours in cycle",
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1086,
+      "snippet": "const LC=[",
+      "expression": "LC=["
+    },
+    {
+      "key": "herdr-views.blame.header.separator",
+      "value": "1px x 14px #2e292f",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 705,
+      "snippet": ".hd-cvh .hd-vsep{width:1px;height:14px;background:#2e292f}",
+      "expression": "width:1px;height:14px;background:#2e292f"
+    },
+    {
+      "key": "herdr-views.blame.header.mode.options",
+      "value": "Group, Every line",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1144,
+      "snippet": "<span class=\"hd-sgm\"><span class=\"on\">Group</span><span>Every line</span></span>",
+      "expression": "Group</span><span>Every line"
+    },
+    {
+      "key": "herdr-views.blame.header.commits-count",
+      "value": "N commits",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1144,
+      "snippet": "<span style=\"font-size:12px\">5 commits</span>",
+      "expression": "5 commits"
+    },
+    {
+      "key": "herdr-views.blame.code.font",
+      "value": "12px/20px var(--term)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 706,
+      "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term);font-variant-ligatures:none;white-space:pre}",
+      "expression": "font:12px/20px var(--term)"
+    },
+    {
+      "key": "herdr-views.blame.gutter.font",
+      "value": "12px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 711,
+      "snippet": ".hd-bg2{width:220px;flex:none;display:flex;align-items:center;gap:0;font:12px var(--ui);border-right:1px solid #1a171b;position:relative;overflow:hidden}",
+      "expression": "font:12px var(--ui)"
+    },
+    {
+      "key": "herdr-views.blame.gutter.age-bar.colors",
+      "value": "ivory (newest), bone, fog, mute, seam (oldest)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1138,
+      "snippet": "const AGE=[IVORY,BONE,FOG,MUTE];",
+      "expression": "[IVORY,BONE,FOG,MUTE]"
+    },
+    {
+      "key": "herdr-views.blame.gutter.age-bar.fallback",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1141,
+      "snippet": "const ageC=unc?DUSK:AGE[rank]||SEAM;",
+      "expression": "AGE[rank]||SEAM"
+    },
+    {
+      "key": "herdr-views.blame.gutter.hash.font",
+      "value": "11px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 713,
+      "snippet": ".hd-bg2 .hd-bh{font:11px var(--mono);color:#5c5459;width:62px;padding-left:9px;flex:none}",
+      "expression": "font:11px var(--mono)"
+    },
+    {
+      "key": "herdr-views.blame.strip.actions",
+      "value": "Show commit, File at commit, close",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1146,
+      "snippet": "<span>${gl('graph',14,FOG)}Show commit</span><span>${gl('vfile',14,FOG)}File at commit</span>${ic('x',13)}",
+      "expression": "Show commit</span><span>${gl('vfile',14,FOG)}File at commit"
+    },
+    {
+      "key": "herdr-views.blame.strip.show-commit.glyph",
+      "value": "graph, 14",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1146,
+      "snippet": "<span>${gl('graph',14,FOG)}Show commit</span>",
+      "expression": "gl('graph',14,FOG)"
+    },
+    {
+      "key": "herdr-views.blame.strip.file-at-commit.glyph",
+      "value": "vfile, 14",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1146,
+      "snippet": "<span>${gl('vfile',14,FOG)}File at commit</span>",
+      "expression": "gl('vfile',14,FOG)"
+    },
+    {
+      "key": "herdr-views.blame.strip.hash.font",
+      "value": "11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 1146,
+      "snippet": "font-family:var(--mono);font-size:11.5px;color:${MUTE}\">a41c9e2</span>",
+      "expression": "font-size:11.5px"
+    },
+    {
+      "key": "herdr-views.blame.strip.date-format",
+      "value": "D Mon YYYY",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1146,
+      "snippet": "15 Dec 2026 · 1 line here",
+      "expression": "15 Dec 2026"
+    },
+    {
+      "key": "herdr-views.blame.pane.focused",
+      "value": "true",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1144,
+      "snippet": "<div class=\"hd-pane f\" style=\"height:100%\"><div class=\"hd-cvh\">${gl('blame',14,FOG)}",
+      "expression": "hd-pane f"
+    },
+    {
+      "key": "herdr-views.viewer.header.line-count",
+      "value": "N lines",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1164,
+      "snippet": "<span class=\"hd-cap\">${VL.length} lines</span>",
+      "expression": "${VL.length} lines"
+    },
+    {
+      "key": "herdr-views.viewer.header.actions",
+      "value": "Blame, Wrap, Copy path",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1164,
+      "snippet": "<span class=\"hd-r\">${gl('blame',14,FOG)}<span class=\"hd-vsep\"></span>${gl('wrap',14,FOG)}${gl('copy',14,FOG)}</span>",
+      "expression": "gl('blame',14,FOG)"
+    },
+    {
+      "key": "herdr-views.viewer.header.actions.glyphs",
+      "value": "blame, wrap, copy at 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1164,
+      "snippet": "${gl('wrap',14,FOG)}${gl('copy',14,FOG)}",
+      "expression": "gl('wrap',14,FOG)"
+    },
+    {
+      "key": "herdr-views.viewer.italic",
+      "value": "none",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "no italic",
+      "expression": "no italic"
+    },
+    {
+      "key": "herdr-views.syntax.keyword",
+      "value": "plum #b46b9e",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "keyword plum, function ANSI blue",
+      "expression": "keyword plum"
+    },
+    {
+      "key": "herdr-views.syntax.function",
+      "value": "ANSI blue #6f7fa8",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "function ANSI blue",
+      "expression": "function ANSI blue"
+    },
+    {
+      "key": "herdr-views.syntax.string",
+      "value": "lichen #7f9a6a",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "string lichen",
+      "expression": "string lichen"
+    },
+    {
+      "key": "herdr-views.syntax.constant-type",
+      "value": "ivory #f2ebe9",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "constant and type ivory",
+      "expression": "constant and type ivory"
+    },
+    {
+      "key": "herdr-views.syntax.operator-property",
+      "value": "fog #8f8589",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "operator and property fog",
+      "expression": "operator and property fog"
+    },
+    {
+      "key": "herdr-views.syntax.comment-punctuation",
+      "value": "mute #5c5459",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "comment and punctuation mute",
+      "expression": "comment and punctuation mute"
+    },
+    {
+      "key": "herdr-views.syntax.variable",
+      "value": "bone #d9cfcf",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1168,
+      "snippet": "variable bone",
+      "expression": "variable bone"
+    },
+    {
+      "key": "herdr-views.syntax.token-map",
+      "value": "k plum, s lichen, n amber, c mute, fn ANSI blue, ty ivory, op fog, p mute, v bone, pr fog",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1121,
+      "snippet": "const tk={k:t=>C(PLUM,t),s:t=>C(LICH,t),n:t=>C(COPPER,t),c:t=>C(MUTE,t),fn:t=>C(DUSK,t),ty:t=>C(IVORY,t),op:t=>C(FOG,t),p:t=>C(MUTE,t),v:t=>C(BONE,t),pr:t=>C(FO",
+      "expression": "k:t=>C(PLUM,t)"
+    },
+    {
+      "key": "herdr-views.viewer.code.font",
+      "value": "12px/20px var(--term)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 706,
+      "snippet": ".hd-code{color:var(--bone);flex:1;min-height:0;overflow:hidden;font:12px/20px var(--term)",
+      "expression": "font:12px/20px var(--term)"
+    },
+    {
+      "key": "herdr-views.viewer.code.wrap",
+      "value": "pre (no wrap by default)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 706,
+      "snippet": "font-variant-ligatures:none;white-space:pre}",
+      "expression": "white-space:pre"
+    },
     {
       "key": "herdr-views.tree.stage-dot.rule",
       "value": "filled: staged; ring with a centre: partly staged; plain ring: not staged",

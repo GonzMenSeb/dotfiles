@@ -699,15 +699,6 @@
       "snippet": "0 4px 10px rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}"
     },
     {
-      "key": "launcher.tile.icon.size",
-      "value": 22,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "${ic(n,Math.round(s*.5),'currentColor',",
-      "expression": "Math.round(s*.5)"
-    },
-    {
       "key": "launcher.tile.icon.stroke-width",
       "value": 1.5,
       "unit": "px",
@@ -724,15 +715,6 @@
       "line": 542,
       "snippet": "width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px;right:${s*.16}px;top:${s*.16}px",
       "expression": "Math.max(4,s*.09)"
-    },
-    {
-      "key": "launcher.tile.bead.offset",
-      "value": 7.04,
-      "unit": "px",
-      "file": "desktop.html",
-      "line": 542,
-      "snippet": "right:${s*.16}px;top:${s*.16}px",
-      "expression": "s*.16"
     },
     {
       "key": "launcher.tile.bead.colour.art",
@@ -1429,6 +1411,22 @@
       "file": "desktop.html",
       "line": 465,
       "snippet": "<path d=\"M4 7h9M18 7h2M4 17h3M12 17h8\"/><circle cx=\"15.5\" cy=\"7\" r=\"2.3\"/><circle cx=\"9.5\" cy=\"17\" r=\"2.3\"/>"
+    },
+    {
+      "key": "launcher.mi.kbd.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "launcher.kickoff.footer.border-top.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div class=\"row\" style=\"border-top:1px solid var(--gline);margin-top:12px;padding-top:12px\">"
     }
   ],
   "behaviours": [
@@ -1524,6 +1522,24 @@
     "How Kickoff and KRunner are dismissed (Escape or focus loss) and their stacking when both are triggered"
   ],
   "derived": [
+    {
+      "key": "launcher.tile.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "${ic(n,Math.round(s*.5),'currentColor',",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "launcher.tile.bead.offset",
+      "value": 7.04,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
     {
       "key": "launcher.kickoff.shortcut",
       "value": "Mark click",

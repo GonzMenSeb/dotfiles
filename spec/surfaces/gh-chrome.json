@@ -20,11 +20,12 @@
     },
     {
       "key": "gh-chrome.header.surface",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "terminal.html",
       "line": 334,
-      "snippet": "a 34 px crypt strip"
+      "snippet": "a 34 px crypt strip",
+      "token": "crypt"
     },
     {
       "key": "gh-chrome.header.title.font",
@@ -60,11 +61,12 @@
     },
     {
       "key": "gh-chrome.tabbar.surface",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "terminal.html",
       "line": 334,
-      "snippet": "The 32 px tab bar sits on the same crypt with no line between"
+      "snippet": "The 32 px tab bar sits on the same crypt with no line between",
+      "token": "crypt"
     },
     {
       "key": "gh-chrome.tabbar.active-line.height",
@@ -1090,6 +1092,102 @@
       "file": "terminal.html",
       "line": 18,
       "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    },
+    {
+      "key": "gh-chrome.setting.bold-is-bright",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 527,
+      "snippet": "['bold-is-bright','true'"
+    },
+    {
+      "key": "gh-chrome.setting.background-blur",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 528,
+      "snippet": "['background-opacity, background-blur','0.94, true'"
+    },
+    {
+      "key": "gh-chrome.setting.window-padding-balance",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "['window-padding-x, -y, -balance','11, 9, true'"
+    },
+    {
+      "key": "gh-chrome.setting.cursor-style-blink",
+      "value": false,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 530,
+      "snippet": "['cursor-style, cursor-style-blink','block, false'"
+    },
+    {
+      "key": "gh-chrome.setting.gtk-wide-tabs",
+      "value": false,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 533,
+      "snippet": "['window-show-tab-bar, gtk-wide-tabs','auto, false'"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -1200,46 +1298,6 @@
       "snippet": "the only red is the 2 px line on the active tab"
     },
     {
-      "key": "gh-chrome.setting.bold-is-bright",
-      "value": true,
-      "unit": "bool",
-      "file": "terminal.html",
-      "line": 527,
-      "snippet": "['bold-is-bright','true'"
-    },
-    {
-      "key": "gh-chrome.setting.background-blur",
-      "value": true,
-      "unit": "bool",
-      "file": "terminal.html",
-      "line": 528,
-      "snippet": "['background-opacity, background-blur','0.94, true'"
-    },
-    {
-      "key": "gh-chrome.setting.window-padding-balance",
-      "value": true,
-      "unit": "bool",
-      "file": "terminal.html",
-      "line": 529,
-      "snippet": "['window-padding-x, -y, -balance','11, 9, true'"
-    },
-    {
-      "key": "gh-chrome.setting.cursor-style-blink",
-      "value": false,
-      "unit": "bool",
-      "file": "terminal.html",
-      "line": 530,
-      "snippet": "['cursor-style, cursor-style-blink','block, false'"
-    },
-    {
-      "key": "gh-chrome.setting.gtk-wide-tabs",
-      "value": false,
-      "unit": "bool",
-      "file": "terminal.html",
-      "line": 533,
-      "snippet": "['window-show-tab-bar, gtk-wide-tabs','auto, false'"
-    },
-    {
       "key": "gh-chrome.setting.cell.size",
       "value": "8 x 20 px at 96 dpi",
       "unit": "text",
@@ -1280,14 +1338,6 @@
       "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
     },
     {
-      "key": "gh-chrome.chrome.newtab-button.plus.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
       "key": "gh-chrome.chrome.newtab-button.divider.size",
       "value": "1x12",
       "unit": "px",
@@ -1296,36 +1346,12 @@
       "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
     },
     {
-      "key": "gh-chrome.chrome.newtab-button.arrow.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "gh-chrome.chrome.right-buttons.overview.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "gh-chrome.chrome.right-buttons.overview.glyph",
       "value": "2x2 grid of 7px rounded squares",
       "unit": "text",
       "file": "terminal.html",
       "line": 157,
       "snippet": "rx='1.6'"
-    },
-    {
-      "key": "gh-chrome.chrome.right-buttons.menu.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
     },
     {
       "key": "gh-chrome.chrome.right-buttons.menu.glyph",
@@ -1350,14 +1376,6 @@
       "file": "terminal.html",
       "line": 172,
       "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
-    },
-    {
-      "key": "gh-chrome.chrome.tab.close.glyph.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

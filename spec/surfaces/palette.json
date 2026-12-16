@@ -420,11 +420,12 @@
     },
     {
       "key": "palette.contrast.reference",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "desktop.html",
       "line": 272,
-      "snippet": "Ratios are WCAG 2 against void"
+      "snippet": "Ratios are WCAG 2 against void",
+      "token": "void"
     },
     {
       "key": "palette.share.abyss",
@@ -1260,19 +1261,21 @@
     },
     {
       "key": "palette.terminal.background",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "desktop.html",
       "line": 288,
-      "snippet": "Background void, foreground bone, cursor arterial block, selection clot with ivory text."
+      "snippet": "Background void, foreground bone, cursor arterial block, selection clot with ivory text.",
+      "token": "void"
     },
     {
       "key": "palette.terminal.foreground",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "desktop.html",
       "line": 288,
-      "snippet": "Background void, foreground bone, cursor arterial block"
+      "snippet": "Background void, foreground bone, cursor arterial block",
+      "token": "bone"
     },
     {
       "key": "palette.terminal.cursor",
@@ -1289,6 +1292,54 @@
       "file": "desktop.html",
       "line": 288,
       "snippet": "Bright black is held near 3.5:1 for comments."
+    },
+    {
+      "key": "palette.swatch.chip.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": "font:500 12px var(--mono)}"
+    },
+    {
+      "key": "palette.swatch.chip.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": "font:500 12px var(--mono)}"
+    },
+    {
+      "key": "palette.swatch.ratio.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 67,
+      "snippet": ".sw .meta span{color:var(--fog);font-family:var(--mono);font-size:12px}"
+    },
+    {
+      "key": "palette.ansi.cell.font.size",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": "font:500 10px/1.3 var(--mono);display:flex"
+    },
+    {
+      "key": "palette.ansi.cell.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": "font:500 10px/1.3 var(--mono);display:flex"
+    },
+    {
+      "key": "palette.ansi.cell.font.line_height",
+      "value": 1.3,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": "font:500 10px/1.3 var(--mono);display:flex"
     }
   ],
   "behaviours": [

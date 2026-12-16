@@ -1337,6 +1337,54 @@
       "file": "desktop.html",
       "line": 646,
       "snippet": "<div class=\"row\" style=\"height:32px;border-bottom:1px solid var(--gline);font-size:12.5px\">"
+    },
+    {
+      "key": "bar.vitals.card.header.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">${t}</span>"
+    },
+    {
+      "key": "bar.vitals.card.header.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">${t}</span>"
+    },
+    {
+      "key": "bar.vitals.cpu.value.font.size",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div style=\"font:300 34px/1 var(--ui);color:var(--ivory)\">34"
+    },
+    {
+      "key": "bar.vitals.cpu.value.font.weight",
+      "value": 300,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div style=\"font:300 34px/1 var(--ui);color:var(--ivory)\">34"
+    },
+    {
+      "key": "bar.vitals.cpu.value.font.line_height",
+      "value": 1,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div style=\"font:300 34px/1 var(--ui);color:var(--ivory)\">34"
+    },
+    {
+      "key": "bar.vitals.net.row.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
     }
   ],
   "behaviours": [

@@ -252,11 +252,12 @@
     },
     {
       "key": "windows.title.color.active.token",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "desktop.html",
       "line": 735,
-      "snippet": "bone when active"
+      "snippet": "bone when active",
+      "token": "bone"
     },
     {
       "key": "windows.title.color.inactive",
@@ -268,11 +269,12 @@
     },
     {
       "key": "windows.title.color.inactive.token",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "desktop.html",
       "line": 735,
-      "snippet": "mute when inactive"
+      "snippet": "mute when inactive",
+      "token": "mute"
     },
     {
       "key": "windows.buttons.count",
@@ -1297,6 +1299,95 @@
       "file": "desktop.html",
       "line": 407,
       "snippet": "Windows: one surface from title to toolbar, three ring buttons"
+    },
+    {
+      "key": "windows.titlebar.background.var",
+      "value": "#121014",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": "padding:0 12px;background:var(--crypt)",
+      "token": "crypt"
+    },
+    {
+      "key": "windows.states.heading.font.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 731,
+      "snippet": "font:500 14px var(--ui);color:var(--ivory);margin-bottom:12px"
+    },
+    {
+      "key": "windows.states.heading.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 731,
+      "snippet": "font:500 14px var(--ui);color:var(--ivory);margin-bottom:12px"
+    },
+    {
+      "key": "windows.term.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "windows.term.font.line_height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "windows.ghostty.newtab.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "windows.ghostty.right.menu_icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "windows.ghostty.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "windows.ghostty.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
     }
   ],
   "behaviours": [
@@ -1415,14 +1506,6 @@
       "snippet": "no coloured glow"
     },
     {
-      "key": "windows.titlebar.background.var",
-      "value": "var(--crypt)",
-      "unit": "text",
-      "file": "desktop.html",
-      "line": 143,
-      "snippet": "padding:0 12px;background:var(--crypt)"
-    },
-    {
       "key": "windows.titlebar.separator",
       "value": "none",
       "unit": "text",
@@ -1477,38 +1560,6 @@
       "file": "desktop.html",
       "line": 157,
       "snippet": ".wc{flex:1;position:relative;overflow:hidden;min-height:0}"
-    },
-    {
-      "key": "windows.ghostty.newtab.plus.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 154,
-      "snippet": "width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
-      "key": "windows.ghostty.newtab.chevron.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 154,
-      "snippet": "width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "windows.ghostty.right.overview_icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 155,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
-      "key": "windows.ghostty.right.menu_icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "desktop.html",
-      "line": 155,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
     },
     {
       "key": "windows.ghostty.tab.font",

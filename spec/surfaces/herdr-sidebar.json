@@ -21,12 +21,13 @@
     },
     {
       "key": "herdr-sidebar.column.background.token",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "token",
       "file": "apps.html",
       "line": 795,
       "snippet": "255 px of crypt with a 1 px ash line",
-      "expression": "crypt"
+      "expression": "crypt",
+      "token": "crypt"
     },
     {
       "key": "herdr-sidebar.column.border-right",
@@ -232,12 +233,13 @@
     },
     {
       "key": "herdr-sidebar.fold-button.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 269,
       "snippet": "align-items:center;justify-content:center;color:var(--fog);flex:none}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.headings.case",
@@ -267,9 +269,18 @@
       "expression": "#6e6469"
     },
     {
-      "key": "herdr-sidebar.headings.font",
-      "value": "400 12.5px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.headings.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 598,
+      "snippet": ".hd-h0{display:flex;align-items:center;gap:8px;padding:16px 14px 8px 16px;font:400 12.5px var(--ui);color:#6e6469}",
+      "expression": "font:400 12.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.font.weight",
+      "value": 400,
+      "unit": "weight",
       "file": "apps.html",
       "line": 598,
       "snippet": ".hd-h0{display:flex;align-items:center;gap:8px;padding:16px 14px 8px 16px;font:400 12.5px var(--ui);color:#6e6469}",
@@ -294,9 +305,18 @@
       "expression": "gap:8px"
     },
     {
-      "key": "herdr-sidebar.headings.count.font",
-      "value": "400 11.5px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.headings.count.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 599,
+      "snippet": ".hd-h0 small{font:400 11.5px var(--ui);color:#4d464b}",
+      "expression": "font:400 11.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.count.font.weight",
+      "value": 400,
+      "unit": "weight",
       "file": "apps.html",
       "line": 599,
       "snippet": ".hd-h0 small{font:400 11.5px var(--ui);color:#4d464b}",
@@ -355,15 +375,6 @@
       "line": 958,
       "snippet": "h0('Spaces',6,ic('plus',14))",
       "expression": "ic('plus',14)"
-    },
-    {
-      "key": "herdr-sidebar.headings.agents.button",
-      "value": "clock (sort)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 962,
-      "snippet": "h0('Agents',6,gl('clock',14,MUTE))",
-      "expression": "gl('clock',14,MUTE)"
     },
     {
       "key": "herdr-sidebar.headings.agents.button.size",
@@ -473,9 +484,18 @@
       "expression": "padding:0 10px 0 11px"
     },
     {
-      "key": "herdr-sidebar.machine-card.header.font",
-      "value": "500 12px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.machine-card.header.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
+      "expression": "font:500 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.font.weight",
+      "value": 500,
+      "unit": "weight",
       "file": "apps.html",
       "line": 603,
       "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
@@ -492,21 +512,23 @@
     },
     {
       "key": "herdr-sidebar.machine-card.name.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 603,
       "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-sidebar.machine-card.glyph.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 604,
       "snippet": ".hd-mh>.ic{color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.machine-card.glyph.size",
@@ -545,9 +567,27 @@
       "expression": "SSH"
     },
     {
-      "key": "herdr-sidebar.machine-card.ssh-pill.font",
-      "value": "600 9px/14px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.machine-card.ssh-pill.font.size",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
+      "expression": "font:600 9px/14px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
+      "expression": "font:600 9px/14px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.font.line_height",
+      "value": 14,
+      "unit": "px",
       "file": "apps.html",
       "line": 605,
       "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
@@ -564,12 +604,13 @@
     },
     {
       "key": "herdr-sidebar.machine-card.ssh-pill.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 605,
       "snippet": "letter-spacing:.07em;color:var(--fog);border:1px solid #2e292f",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.machine-card.ssh-pill.border",
@@ -608,9 +649,18 @@
       "expression": "gap:7px"
     },
     {
-      "key": "herdr-sidebar.machine-card.right.font",
-      "value": "400 11px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.machine-card.right.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 606,
+      "snippet": "gap:7px;font:400 11px var(--ui);color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "font:400 11px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.font.weight",
+      "value": 400,
+      "unit": "weight",
       "file": "apps.html",
       "line": 606,
       "snippet": "gap:7px;font:400 11px var(--ui);color:#5c5459;font-variant-numeric:tabular-nums}",
@@ -677,15 +727,6 @@
       "line": 607,
       "snippet": "box-shadow:0 0 0 3px rgba(159,184,137,.12)}",
       "expression": "box-shadow:0 0 0 3px rgba(159,184,137,.12)"
-    },
-    {
-      "key": "herdr-sidebar.machine-card.dot.offline",
-      "value": "mute ring: inset 0 0 0 1.2px #5c5459",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 608,
-      "snippet": ".hd-mh .hd-cdot.off{background:none;box-shadow:inset 0 0 0 1.2px #5c5459}",
-      "expression": "box-shadow:inset 0 0 0 1.2px #5c5459"
     },
     {
       "key": "herdr-sidebar.machine-card.dot.offline.caption",
@@ -805,12 +846,13 @@
     },
     {
       "key": "herdr-sidebar.space-row.name.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 610,
       "snippet": "border-radius:6px;font-size:13px;color:var(--bone);white-space:nowrap}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-sidebar.space-row.name.caption",
@@ -848,9 +890,27 @@
       "expression": "border-radius:5px"
     },
     {
-      "key": "herdr-sidebar.space-row.tile.font",
-      "value": "600 10.5px/18px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.space-row.tile.font.size",
+      "value": 10.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "font:600 10.5px/18px var(--ui);font-style:normal;text-align:center}",
+      "expression": "font:600 10.5px/18px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "font:600 10.5px/18px var(--ui);font-style:normal;text-align:center}",
+      "expression": "font:600 10.5px/18px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.font.line_height",
+      "value": 18,
+      "unit": "px",
       "file": "apps.html",
       "line": 611,
       "snippet": "font:600 10.5px/18px var(--ui);font-style:normal;text-align:center}",
@@ -875,15 +935,6 @@
       "expression": "color:var(--sl)"
     },
     {
-      "key": "herdr-sidebar.space-row.tile.letter",
-      "value": "first letter of the space name, uppercased",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 949,
-      "snippet": "const L1=n=>n[0].toUpperCase()",
-      "expression": "n[0].toUpperCase()"
-    },
-    {
       "key": "herdr-sidebar.space-row.selected.background",
       "value": "#252126",
       "unit": "hex",
@@ -894,12 +945,13 @@
     },
     {
       "key": "herdr-sidebar.space-row.selected.color",
-      "value": "var(--ivory)",
+      "value": "#f2ebe9",
       "unit": "token",
       "file": "apps.html",
       "line": 615,
       "snippet": ".hd-sr.sel{background:#252126;color:var(--ivory)}",
-      "expression": "color:var(--ivory)"
+      "expression": "color:var(--ivory)",
+      "token": "ivory"
     },
     {
       "key": "herdr-sidebar.space-row.selected.tile-ring",
@@ -920,21 +972,13 @@
     },
     {
       "key": "herdr-sidebar.space-row.ahead.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 614,
       "snippet": ".hd-sr .hd-m.up{color:var(--fog)}",
-      "expression": "color:var(--fog)"
-    },
-    {
-      "key": "herdr-sidebar.space-row.ahead.caption",
-      "value": "Ahead ↑N in fog",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 798,
-      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
-      "expression": "Ahead ↑2 in fog"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.space-row.behind.color",
@@ -944,15 +988,6 @@
       "line": 613,
       "snippet": ".hd-sr .hd-m{margin-left:auto;font-size:11px;color:#5c5459",
       "expression": "color:#5c5459"
-    },
-    {
-      "key": "herdr-sidebar.space-row.behind.caption",
-      "value": "behind ↓N in mute",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 798,
-      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
-      "expression": "behind ↓1 in mute"
     },
     {
       "key": "herdr-sidebar.space-row.counter.font-size",
@@ -1019,12 +1054,13 @@
     },
     {
       "key": "herdr-sidebar.worktree.name.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 616,
       "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px;font-size:12.5px;color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.worktree.glyph.color",
@@ -1234,15 +1270,6 @@
       "expression": "color:rgba(255,69,69,.7)"
     },
     {
-      "key": "herdr-sidebar.needs-you.row.margin",
-      "value": "0 5px",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 626,
-      "snippet": ".hd-nyc .hd-ar2{margin-left:5px;margin-right:5px}",
-      "expression": "margin-left:5px;margin-right:5px"
-    },
-    {
       "key": "herdr-sidebar.needs-you.heading.caption",
       "value": "heading in alarm",
       "unit": "text",
@@ -1287,9 +1314,18 @@
       "expression": "padding:0 14px 0 18px"
     },
     {
-      "key": "herdr-sidebar.group-heading.font",
-      "value": "400 12px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.group-heading.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
+      "expression": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.font.weight",
+      "value": 400,
+      "unit": "weight",
       "file": "apps.html",
       "line": 620,
       "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
@@ -1330,15 +1366,6 @@
       "line": 622,
       "snippet": ".hd-ah .hd-chv{margin-left:auto;display:flex;color:#5c5459}",
       "expression": "color:#5c5459"
-    },
-    {
-      "key": "herdr-sidebar.group-heading.order",
-      "value": "Needs you, Done, Working, Idle",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 964,
-      "snippet": "ah('Done',1)",
-      "expression": "ah('Done',1)"
     },
     {
       "key": "herdr-sidebar.group-heading.idle.folded",
@@ -1467,12 +1494,13 @@
     },
     {
       "key": "herdr-sidebar.agent-row.task.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 629,
       "snippet": ".hd-ar2 .hd-atk{font-size:13px;color:var(--bone);overflow:hidden;text-overflow:ellipsis}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-sidebar.agent-row.time.font-size",
@@ -1520,15 +1548,6 @@
       "expression": "'needs you'"
     },
     {
-      "key": "herdr-sidebar.agent-row.space.grid",
-      "value": "2/4 on row 2",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 632,
-      "snippet": ".hd-ar2 .hd-asp{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:6px;font-size:11.5px",
-      "expression": "grid-column:2/4;grid-row:2"
-    },
-    {
       "key": "herdr-sidebar.agent-row.space.gap",
       "value": 6,
       "unit": "px",
@@ -1548,12 +1567,13 @@
     },
     {
       "key": "herdr-sidebar.agent-row.space.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 632,
       "snippet": "gap:6px;font-size:11.5px;color:var(--fog);overflow:hidden;text-overflow:ellipsis}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.agent-row.space.tile.size",
@@ -1583,9 +1603,27 @@
       "expression": "border-radius:3.5px"
     },
     {
-      "key": "herdr-sidebar.agent-row.space.tile.font",
-      "value": "600 8px/13px var(--ui)",
-      "unit": "css",
+      "key": "herdr-sidebar.agent-row.space.tile.font.size",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": "color:var(--sl);font:600 8px/13px var(--ui);font-style:normal;text-align:center;flex:none}",
+      "expression": "font:600 8px/13px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": "color:var(--sl);font:600 8px/13px var(--ui);font-style:normal;text-align:center;flex:none}",
+      "expression": "font:600 8px/13px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.font.line_height",
+      "value": 13,
+      "unit": "px",
       "file": "apps.html",
       "line": 633,
       "snippet": "color:var(--sl);font:600 8px/13px var(--ui);font-style:normal;text-align:center;flex:none}",
@@ -1602,12 +1640,13 @@
     },
     {
       "key": "herdr-sidebar.agent-row.selected.task.color",
-      "value": "var(--ivory)",
+      "value": "#f2ebe9",
       "unit": "token",
       "file": "apps.html",
       "line": 635,
       "snippet": ".hd-ar2.sel .hd-atk{color:var(--ivory)}",
-      "expression": "color:var(--ivory)"
+      "expression": "color:var(--ivory)",
+      "token": "ivory"
     },
     {
       "key": "herdr-sidebar.agent-row.idle.color",
@@ -1682,12 +1721,13 @@
     },
     {
       "key": "herdr-sidebar.footer.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 303,
       "snippet": "border-top:1px solid #1a171b;font-size:12px;color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-sidebar.footer.contents",
@@ -1962,6 +2002,150 @@
     "Machine card fold/collapse state visuals (chevron rotation)"
   ],
   "derived": [
+    {
+      "key": "herdr-sidebar.headings.font",
+      "value": "400 12.5px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 598,
+      "snippet": ".hd-h0{display:flex;align-items:center;gap:8px;padding:16px 14px 8px 16px;font:400 12.5px var(--ui);color:#6e6469}",
+      "expression": "font:400 12.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.count.font",
+      "value": "400 11.5px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 599,
+      "snippet": ".hd-h0 small{font:400 11.5px var(--ui);color:#4d464b}",
+      "expression": "font:400 11.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.agents.button",
+      "value": "clock (sort)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 962,
+      "snippet": "h0('Agents',6,gl('clock',14,MUTE))",
+      "expression": "gl('clock',14,MUTE)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.font",
+      "value": "500 12px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
+      "expression": "font:500 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.font",
+      "value": "600 9px/14px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
+      "expression": "font:600 9px/14px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.font",
+      "value": "400 11px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 606,
+      "snippet": "gap:7px;font:400 11px var(--ui);color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "font:400 11px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.offline",
+      "value": "mute ring: inset 0 0 0 1.2px #5c5459",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 608,
+      "snippet": ".hd-mh .hd-cdot.off{background:none;box-shadow:inset 0 0 0 1.2px #5c5459}",
+      "expression": "box-shadow:inset 0 0 0 1.2px #5c5459"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.font",
+      "value": "600 10.5px/18px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "font:600 10.5px/18px var(--ui);font-style:normal;text-align:center}",
+      "expression": "font:600 10.5px/18px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.letter",
+      "value": "first letter of the space name, uppercased",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 949,
+      "snippet": "const L1=n=>n[0].toUpperCase()",
+      "expression": "n[0].toUpperCase()"
+    },
+    {
+      "key": "herdr-sidebar.space-row.ahead.caption",
+      "value": "Ahead ↑N in fog",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
+      "expression": "Ahead ↑2 in fog"
+    },
+    {
+      "key": "herdr-sidebar.space-row.behind.caption",
+      "value": "behind ↓N in mute",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
+      "expression": "behind ↓1 in mute"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.row.margin",
+      "value": "0 5px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 626,
+      "snippet": ".hd-nyc .hd-ar2{margin-left:5px;margin-right:5px}",
+      "expression": "margin-left:5px;margin-right:5px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.font",
+      "value": "400 12px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
+      "expression": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.order",
+      "value": "Needs you, Done, Working, Idle",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 964,
+      "snippet": "ah('Done',1)",
+      "expression": "ah('Done',1)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.grid",
+      "value": "2/4 on row 2",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 632,
+      "snippet": ".hd-ar2 .hd-asp{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:6px;font-size:11.5px",
+      "expression": "grid-column:2/4;grid-row:2"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.font",
+      "value": "600 8px/13px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": "color:var(--sl);font:600 8px/13px var(--ui);font-style:normal;text-align:center;flex:none}",
+      "expression": "font:600 8px/13px var(--ui)"
+    },
     {
       "key": "herdr-sidebar.headings.names",
       "value": "Spaces, Agents",

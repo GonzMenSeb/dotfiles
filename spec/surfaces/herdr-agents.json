@@ -531,15 +531,6 @@
       "snippet": "\"icon\": \"mods/ichor-side/icons/devin.svg\", \"logo\": \"devin\""
     },
     {
-      "key": "herdr-agents.table.split",
-      "value": "two tables, first half then second half, ceil(count/2) rows in the first",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1036,
-      "snippet": "const half=Math.ceil(AG.length/2);",
-      "expression": "Math.ceil(AG.length/2)"
-    },
-    {
       "key": "herdr-agents.table.logo.size",
       "value": 16,
       "unit": "px",
@@ -648,9 +639,18 @@
       "expression": "border-bottom:1px solid #1b181c"
     },
     {
-      "key": "herdr-agents.table.header.font",
-      "value": "500 11.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-agents.table.header.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 755,
+      "snippet": ".hd-agt th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-agents.table.header.font.weight",
+      "value": 500,
+      "unit": "weight",
       "file": "apps.html",
       "line": 755,
       "snippet": ".hd-agt th{font:500 11.5px var(--mono);color:#5c5459}",
@@ -667,17 +667,18 @@
     },
     {
       "key": "herdr-agents.table.cell.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 756,
       "snippet": ".hd-agt td{color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
-      "key": "herdr-agents.table.process.font",
-      "value": "12px var(--mono)",
-      "unit": "css",
+      "key": "herdr-agents.table.process.font.size",
+      "value": 12,
+      "unit": "px",
       "file": "apps.html",
       "line": 757,
       "snippet": ".hd-agt td.m{font:12px var(--mono);color:var(--fog);white-space:normal}",
@@ -685,21 +686,23 @@
     },
     {
       "key": "herdr-agents.table.process.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 757,
       "snippet": ".hd-agt td.m{font:12px var(--mono);color:var(--fog);white-space:normal}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-agents.table.source.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 758,
       "snippet": ".hd-agt td.f{color:var(--fog);font-size:12.5px}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-agents.table.source.font-size",
@@ -721,21 +724,23 @@
     },
     {
       "key": "herdr-agents.logo.mark.color.sidebar",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 819,
       "snippet": "a one-colour mark in the text colour (bone on a sidebar row",
-      "expression": "bone on a sidebar row"
+      "expression": "bone on a sidebar row",
+      "token": "bone"
     },
     {
       "key": "herdr-agents.logo.mark.color.tab",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 819,
       "snippet": "fog on a tab or an unfocused pane header",
-      "expression": "fog on a tab or an unfocused pane header"
+      "expression": "fog on a tab or an unfocused pane header",
+      "token": "fog"
     },
     {
       "key": "herdr-agents.logo.mark.color.tab.hex",
@@ -774,24 +779,6 @@
       "expression": "color:#d9cfcf"
     },
     {
-      "key": "herdr-agents.logo.mark.rendering",
-      "value": "CSS mask filled with currentColor",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 353,
-      "snippet": ".hd-lg>i.t{background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
-      "expression": "background-color:currentColor"
-    },
-    {
-      "key": "herdr-agents.logo.picture.rendering",
-      "value": "background-image, contain, centred",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 352,
-      "snippet": "background-position:center;background-size:contain;background-repeat:no-repeat;transform-origin:50% 50%}",
-      "expression": "background-size:contain"
-    },
-    {
       "key": "herdr-agents.logo.fallback",
       "value": "agent",
       "unit": "text",
@@ -808,15 +795,6 @@
       "line": 870,
       "snippet": "\"icon\": \"icons/agent.svg\", \"logo\": \"agent\"",
       "expression": "icons/agent.svg"
-    },
-    {
-      "key": "herdr-agents.logo.generic.source",
-      "value": "Lucide bot glyph, drawn as a mark",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 868,
-      "snippet": "<svg class=\\\"lucide lucide-bot\\\"",
-      "expression": "lucide-bot"
     },
     {
       "key": "herdr-agents.logo.generic.stroke-width",
@@ -844,24 +822,6 @@
       "line": 819,
       "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code",
       "expression": "programs.ichor.json"
-    },
-    {
-      "key": "herdr-agents.programs.additions.lobehub",
-      "value": "Qwen Code, Cline, Devin, Kilo Code",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 819,
-      "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code with LobeHub logos (MIT)",
-      "expression": "Qwen Code, Cline, Devin and Kilo Code"
-    },
-    {
-      "key": "herdr-agents.programs.additions.generic",
-      "value": "Aider, Droid",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 819,
-      "snippet": "and Aider and Droid with Herdr's generic agent mark",
-      "expression": "Aider and Droid"
     },
     {
       "key": "herdr-agents.programs.lobehub.license",
@@ -942,6 +902,78 @@
     "Logo hover/focus states in the table"
   ],
   "derived": [
+    {
+      "key": "herdr-agents.table.split",
+      "value": "two tables, first half then second half, ceil(count/2) rows in the first",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1036,
+      "snippet": "const half=Math.ceil(AG.length/2);",
+      "expression": "Math.ceil(AG.length/2)"
+    },
+    {
+      "key": "herdr-agents.table.header.font",
+      "value": "500 11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 755,
+      "snippet": ".hd-agt th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-agents.table.process.font",
+      "value": "12px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 757,
+      "snippet": ".hd-agt td.m{font:12px var(--mono);color:var(--fog);white-space:normal}",
+      "expression": "font:12px var(--mono)"
+    },
+    {
+      "key": "herdr-agents.logo.mark.rendering",
+      "value": "CSS mask filled with currentColor",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 353,
+      "snippet": ".hd-lg>i.t{background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
+      "expression": "background-color:currentColor"
+    },
+    {
+      "key": "herdr-agents.logo.picture.rendering",
+      "value": "background-image, contain, centred",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 352,
+      "snippet": "background-position:center;background-size:contain;background-repeat:no-repeat;transform-origin:50% 50%}",
+      "expression": "background-size:contain"
+    },
+    {
+      "key": "herdr-agents.logo.generic.source",
+      "value": "Lucide bot glyph, drawn as a mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 868,
+      "snippet": "<svg class=\\\"lucide lucide-bot\\\"",
+      "expression": "lucide-bot"
+    },
+    {
+      "key": "herdr-agents.programs.additions.lobehub",
+      "value": "Qwen Code, Cline, Devin, Kilo Code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code with LobeHub logos (MIT)",
+      "expression": "Qwen Code, Cline, Devin and Kilo Code"
+    },
+    {
+      "key": "herdr-agents.programs.additions.generic",
+      "value": "Aider, Droid",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "and Aider and Droid with Herdr's generic agent mark",
+      "expression": "Aider and Droid"
+    },
     {
       "key": "herdr-agents.agent.claude.logo-from",
       "value": "Herdr",

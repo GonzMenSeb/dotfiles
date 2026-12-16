@@ -555,14 +555,6 @@
       "snippet": "border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);"
     },
     {
-      "key": "wallpapers.overlay.window.tint",
-      "value": 86,
-      "unit": "%",
-      "file": "wallpapers.html",
-      "line": 19,
-      "snippet": "border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);"
-    },
-    {
       "key": "wallpapers.overlay.window.blur",
       "value": 14,
       "unit": "px",
@@ -2012,6 +2004,238 @@
       "file": "wallpapers.html",
       "line": 120,
       "snippet": "show('strata');"
+    },
+    {
+      "key": "wallpapers.eyebrow.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 11,
+      "snippet": ".eyebrow{font:500 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}"
+    },
+    {
+      "key": "wallpapers.eyebrow.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 11,
+      "snippet": ".eyebrow{font:500 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}"
+    },
+    {
+      "key": "wallpapers.h1.font.size",
+      "value": 52,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.h1.font.weight",
+      "value": 200,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.h1.font.line_height",
+      "value": 1.05,
+      "unit": "ratio",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.overlay.window.button.border.size",
+      "value": 1.5,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 21,
+      "snippet": ".win .tb i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--fog)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.title.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 22,
+      "snippet": ".win .tb span{margin-left:auto;margin-right:auto;font:500 11px var(--ui);color:var(--bone)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.title.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 22,
+      "snippet": ".win .tb span{margin-left:auto;margin-right:auto;font:500 11px var(--ui);color:var(--bone)}"
+    },
+    {
+      "key": "wallpapers.caption.title.font.size",
+      "value": 26,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 26,
+      "snippet": ".cap h2{font:300 26px var(--ui);color:var(--ivory);margin:0}"
+    },
+    {
+      "key": "wallpapers.caption.title.font.weight",
+      "value": 300,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 26,
+      "snippet": ".cap h2{font:300 26px var(--ui);color:var(--ivory);margin:0}"
+    },
+    {
+      "key": "wallpapers.button.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": ".btn{font:500 12px var(--ui);letter-spacing:.04em;color:var(--bone);background:var(--crypt);"
+    },
+    {
+      "key": "wallpapers.button.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": ".btn{font:500 12px var(--ui);letter-spacing:.04em;color:var(--bone);background:var(--crypt);"
+    },
+    {
+      "key": "wallpapers.button.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "background:var(--crypt);border:1px solid var(--seam);border-radius:8px;padding:8px 14px;"
+    },
+    {
+      "key": "wallpapers.card.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": ".card{background:var(--void);border:1px solid var(--ash);border-radius:12px;"
+    },
+    {
+      "key": "wallpapers.card.name.font.size",
+      "value": 15,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 43,
+      "snippet": ".card .n{display:flex;align-items:center;gap:10px;font:500 15px var(--ui);color:var(--ivory)}"
+    },
+    {
+      "key": "wallpapers.card.name.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 43,
+      "snippet": ".card .n{display:flex;align-items:center;gap:10px;font:500 15px var(--ui);color:var(--ivory)}"
+    },
+    {
+      "key": "wallpapers.card.resolution.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 44,
+      "snippet": ".card .n em{font:400 11px var(--mono);font-style:normal;color:var(--mute);margin-left:auto}"
+    },
+    {
+      "key": "wallpapers.card.resolution.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 44,
+      "snippet": ".card .n em{font:400 11px var(--mono);font-style:normal;color:var(--mute);margin-left:auto}"
+    },
+    {
+      "key": "wallpapers.tag.font.size",
+      "value": 10.5,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": ".tag{display:inline-block;font:500 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--fog);"
+    },
+    {
+      "key": "wallpapers.tag.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": ".tag{display:inline-block;font:500 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--fog);"
+    },
+    {
+      "key": "wallpapers.tag.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "color:var(--fog);border:1px solid var(--seam);border-radius:20px;padding:2px 8px}"
+    },
+    {
+      "key": "wallpapers.plasma.heading.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 47,
+      "snippet": "h3{font:500 12px var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--fog);margin:0 0 14px}"
+    },
+    {
+      "key": "wallpapers.plasma.heading.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 47,
+      "snippet": "h3{font:500 12px var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--fog);margin:0 0 14px}"
+    },
+    {
+      "key": "wallpapers.table.cell.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 49,
+      "snippet": "td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ash);vertical-align:top}"
+    },
+    {
+      "key": "wallpapers.table.header.font.size",
+      "value": 11,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 50,
+      "snippet": "th{font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}"
+    },
+    {
+      "key": "wallpapers.table.header.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 50,
+      "snippet": "th{font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}"
+    },
+    {
+      "key": "wallpapers.code.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "code{font:400 13px var(--mono);color:var(--bone);background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
+    },
+    {
+      "key": "wallpapers.code.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "code{font:400 13px var(--mono);color:var(--bone);background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
+    },
+    {
+      "key": "wallpapers.code.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
     }
   ],
   "behaviours": [
@@ -2148,6 +2372,14 @@
     "Pixel positions of the red focal point per wallpaper"
   ],
   "derived": [
+    {
+      "key": "wallpapers.overlay.window.tint",
+      "value": 86,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);"
+    },
     {
       "key": "wallpapers.count",
       "value": 19,

@@ -14,12 +14,22 @@ def line_of(file, snippet):
     return [number for number, line in enumerate(source(file).splitlines(), 1) if snippet in line]
 
 
-def js_object(file: str, name: str) -> Any:
+def js_object(file: str, name: str, before_line: int | None = None) -> Any:
     text = source(file)
-    match = re.search(rf"^const {re.escape(name)}=", text, re.M)
-    if not match:
-        raise KeyError(f"no const {name} in {file}")
-    return _Literal(text, match.end(), lambda ident: js_object(file, ident)).value()
+    starts = [m.end() for m in re.finditer(rf"(?:^|[\s;{{(])const {re.escape(name)}=", text, re.M)]
+    if before_line is not None:
+        starts = [start for start in starts if text.count("\n", 0, start) < before_line]
+    parsed = []
+    for start in starts:
+        try:
+            parsed.append(_Literal(text, start, lambda ident: js_object(file, ident, text.count("\n", 0, start) + 1)).value())
+        except (ValueError, IndexError, KeyError):
+            continue
+    if not parsed:
+        raise KeyError(f"no literal const {name} in {file}")
+    if before_line is None and any(value != parsed[0] for value in parsed):
+        raise ValueError(f"const {name} is defined differently more than once in {file}; give before_line")
+    return parsed[-1]
 
 
 class _Literal:
@@ -59,7 +69,10 @@ class _Literal:
             if key_char in "'\"":
                 key = self._string(key_char)
             else:
-                key = re.compile(r"[A-Za-z_$][\w$]*").match(self.text, self.pos).group()
+                match = re.compile(r"[A-Za-z_$][\w$]*").match(self.text, self.pos)
+                if not match:
+                    raise ValueError(f"unexpected object key at {self.text[self.pos:self.pos + 20]!r}")
+                key = match.group()
                 self.pos += len(key)
             self._expect(":")
             result[key] = self.value()
@@ -102,5 +115,6 @@ class _Literal:
         self.pos += 1
 
 
-def load_surface(section: str) -> Any:
-    return json.loads((CHART.parent / "spec" / "surfaces" / f"{section}.json").read_text())
+def load_surface(section: str) -> dict[str, Any]:
+    surface = json.loads((CHART.parent / "spec" / "surfaces" / f"{section}.json").read_text())
+    return {entry["key"]: entry["value"] for entry in surface["entries"]}

@@ -225,15 +225,6 @@
       "expression": "will-change:transform"
     },
     {
-      "key": "herdr-states.beat.curve.formula",
-      "value": "1+(PEAK-1)*x*x*x, x = triangle wave over the period",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1043,
-      "snippet": "return 1+(PEAK-1)*x*x*x};",
-      "expression": "1+(PEAK-1)*x*x*x"
-    },
-    {
       "key": "herdr-states.beat.slot.sidebar.logo",
       "value": 16,
       "unit": "px",
@@ -296,15 +287,6 @@
       "snippet": "it runs only while that agent waits for you"
     },
     {
-      "key": "herdr-states.logo.slot.display",
-      "value": "inline-flex centred, flex:none",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 351,
-      "snippet": ".hd-lg{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;color:#d9cfcf",
-      "expression": "display:inline-flex;flex:none;align-items:center;justify-content:center"
-    },
-    {
       "key": "herdr-states.logo.mark.color",
       "value": "#d9cfcf",
       "unit": "hex",
@@ -312,24 +294,6 @@
       "line": 351,
       "snippet": ".hd-lg{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;color:#d9cfcf",
       "expression": "color:#d9cfcf"
-    },
-    {
-      "key": "herdr-states.logo.mark.rendering",
-      "value": "background-color:currentColor with mask",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 353,
-      "snippet": ".hd-lg>i.t{background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
-      "expression": "background-color:currentColor"
-    },
-    {
-      "key": "herdr-states.logo.picture.rendering",
-      "value": "background-image, contain, centred, no-repeat",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 352,
-      "snippet": ".hd-lg>i{display:block;width:100%;height:100%;flex:none;background-position:center;background-size:contain;background-repeat:no-repeat",
-      "expression": "background-size:contain"
     },
     {
       "key": "herdr-states.matrix.columns",
@@ -359,9 +323,18 @@
       "expression": "padding:10px 14px"
     },
     {
-      "key": "herdr-states.matrix.header.font",
-      "value": "500 11.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-states.matrix.header.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 409,
+      "snippet": ".hd-mxr.hd-mh>div{font:500 11.5px var(--mono);color:#5c5459;padding:10px 14px}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-states.matrix.header.font.weight",
+      "value": 500,
+      "unit": "weight",
       "file": "apps.html",
       "line": 409,
       "snippet": ".hd-mxr.hd-mh>div{font:500 11.5px var(--mono);color:#5c5459;padding:10px 14px}",
@@ -387,12 +360,13 @@
     },
     {
       "key": "herdr-states.matrix.state.name.color",
-      "value": "var(--ivory)",
+      "value": "#f2ebe9",
       "unit": "token",
       "file": "apps.html",
       "line": 411,
       "snippet": ".hd-mxr .hd-sl b{display:block;font-weight:500;color:var(--ivory)}",
-      "expression": "color:var(--ivory)"
+      "expression": "color:var(--ivory)",
+      "token": "ivory"
     },
     {
       "key": "herdr-states.matrix.state.name.weight",
@@ -404,9 +378,9 @@
       "expression": "font-weight:500"
     },
     {
-      "key": "herdr-states.matrix.state.caption.font",
-      "value": "11.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-states.matrix.state.caption.font.size",
+      "value": 11.5,
+      "unit": "px",
       "file": "apps.html",
       "line": 412,
       "snippet": ".hd-mxr .hd-sl span{font:11.5px var(--mono);color:#5c5459}",
@@ -468,21 +442,13 @@
     },
     {
       "key": "herdr-states.matrix.container.background",
-      "value": "var(--void)",
+      "value": "#0b0a0c",
       "unit": "token",
       "file": "apps.html",
       "line": 405,
       "snippet": "border-radius:14px;overflow:hidden;background:var(--void)}",
-      "expression": "background:var(--void)"
-    },
-    {
-      "key": "herdr-states.matrix.sidebar-row.needs-you.wrapper",
-      "value": "hd-nyc card, margin 0",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1054,
-      "snippet": "<div class=\"hd-nyc\" style=\"margin:0\">",
-      "expression": "style=\"margin:0\""
+      "expression": "background:var(--void)",
+      "token": "void"
     },
     {
       "key": "herdr-states.matrix.sidebar-row.idle.class",
@@ -492,15 +458,6 @@
       "line": 1054,
       "snippet": "s==='i'?'idle':''",
       "expression": "'idle'"
-    },
-    {
-      "key": "herdr-states.matrix.tab.cell",
-      "value": "tab row on #121014",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 431,
-      "snippet": ".hd-tabrow{display:flex;gap:4px;align-items:center;background:#121014;padding:7px 8px;border-radius:8px;border:1px solid #1a171b;flex-wrap:wrap}",
-      "expression": "background:#121014"
     },
     {
       "key": "herdr-states.matrix.tab.row.gap",
@@ -600,24 +557,6 @@
       "line": 574,
       "snippet": ".hd-pane.f .hd-ph .hd-lg,.hd-ph.solo .hd-lg{color:#d9cfcf}",
       "expression": "color:#d9cfcf"
-    },
-    {
-      "key": "herdr-states.matrix.pane-header.meta",
-      "value": "~/src/<space>",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1056,
-      "snippet": "<span class=\"hd-mt\">~/src/${sp}</span>",
-      "expression": "~/src/${sp}"
-    },
-    {
-      "key": "herdr-states.matrix.pane-header.chip",
-      "value": "needs you chip only on the needs-you row",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 930,
-      "snippet": "const chip=s=>s==='b'?`<span class=\"hd-chip b\">needs you</span>`:''",
-      "expression": "s==='b'"
     },
     {
       "key": "herdr-states.menu.logo.size",
@@ -738,12 +677,13 @@
     },
     {
       "key": "herdr-states.menu.row.color",
-      "value": "var(--fog)",
+      "value": "#8f8589",
       "unit": "token",
       "file": "apps.html",
       "line": 725,
       "snippet": "padding:0 9px;border-radius:6px;font-size:12.5px;color:var(--fog)}",
-      "expression": "color:var(--fog)"
+      "expression": "color:var(--fog)",
+      "token": "fog"
     },
     {
       "key": "herdr-states.menu.row.selected.background",
@@ -756,12 +696,13 @@
     },
     {
       "key": "herdr-states.menu.row.selected.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 726,
       "snippet": ".hd-htm div.on{background:#252126;color:var(--bone)}",
-      "expression": "color:var(--bone)"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     },
     {
       "key": "herdr-states.menu.name",
@@ -782,22 +723,14 @@
       "expression": "padding:3px"
     },
     {
-      "key": "herdr-states.heartbeat.card.layout",
-      "value": "1.25fr / 1fr",
-      "unit": "css",
-      "file": "apps.html",
-      "line": 767,
-      "snippet": ".hd-hb1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:22px}",
-      "expression": "minmax(0,1.25fr) minmax(0,1fr)"
-    },
-    {
       "key": "herdr-states.heartbeat.card.background",
-      "value": "var(--void)",
+      "value": "#0b0a0c",
       "unit": "token",
       "file": "apps.html",
       "line": 436,
       "snippet": ".hd-hbc{background:var(--void);border:1px solid #1d191e;border-radius:14px",
-      "expression": "background:var(--void)"
+      "expression": "background:var(--void)",
+      "token": "void"
     },
     {
       "key": "herdr-states.heartbeat.card.border",
@@ -935,15 +868,6 @@
       "expression": "1.40"
     },
     {
-      "key": "herdr-states.curve.gridlines",
-      "value": "1, 1.18, 1.36",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1066,
-      "snippet": "const gl_=[1,1.18,1.36].map(",
-      "expression": "[1,1.18,1.36]"
-    },
-    {
       "key": "herdr-states.curve.gridline.color",
       "value": "#1d191e",
       "unit": "hex",
@@ -962,15 +886,6 @@
       "expression": "'3 3'"
     },
     {
-      "key": "herdr-states.curve.gridline.baseline.dash",
-      "value": "solid at 1.00",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1066,
-      "snippet": "stroke=\"#1d191e\" stroke-dasharray=\"${v===1?'':'3 3'}\"",
-      "expression": "v===1"
-    },
-    {
       "key": "herdr-states.curve.axis.label.size",
       "value": 10.5,
       "unit": "px",
@@ -987,24 +902,6 @@
       "line": 1066,
       "snippet": "font-size=\"10.5\" fill=\"${MUTE}\" font-family=\"var(--mono)\">${v.toFixed(2)}",
       "expression": "fill=\"${MUTE}\""
-    },
-    {
-      "key": "herdr-states.curve.axis.label.font",
-      "value": "var(--mono)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 1066,
-      "snippet": "font-size=\"10.5\" fill=\"${MUTE}\" font-family=\"var(--mono)\">${v.toFixed(2)}",
-      "expression": "font-family=\"var(--mono)\""
-    },
-    {
-      "key": "herdr-states.curve.x.ticks",
-      "value": "0, 275, 550, 825, 1100 ms",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1067,
-      "snippet": "const xt=[0,275,550,825,1100].map(",
-      "expression": "[0,275,550,825,1100]"
     },
     {
       "key": "herdr-states.curve.x.tick.length",
@@ -1086,15 +983,6 @@
       "line": 1068,
       "snippet": "font-size=\"11\" fill=\"${BONE}\" font-family=\"var(--ui)\">136 % at 550 ms",
       "expression": "fill=\"${BONE}\""
-    },
-    {
-      "key": "herdr-states.frames.times",
-      "value": "0, 138, 275, 413, 550, 688, 825, 963, 1100 ms",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1070,
-      "snippet": "const FR=[0,138,275,413,550,688,825,963,1100];",
-      "expression": "[0,138,275,413,550,688,825,963,1100]"
     },
     {
       "key": "herdr-states.frames.count",
@@ -1196,9 +1084,9 @@
       "expression": "border-radius:3px"
     },
     {
-      "key": "herdr-states.frames.label.font",
-      "value": "10.5px var(--mono)",
-      "unit": "css",
+      "key": "herdr-states.frames.label.font.size",
+      "value": 10.5,
+      "unit": "px",
       "file": "apps.html",
       "line": 442,
       "snippet": ".hd-fr>div{display:flex;flex-direction:column;align-items:center;gap:6px;font:10.5px var(--mono);color:#5c5459}",
@@ -1215,30 +1103,13 @@
     },
     {
       "key": "herdr-states.frames.percent.color",
-      "value": "var(--bone)",
+      "value": "#d9cfcf",
       "unit": "token",
       "file": "apps.html",
       "line": 445,
       "snippet": ".hd-fr b{font-weight:500;color:var(--bone)}",
-      "expression": "color:var(--bone)"
-    },
-    {
-      "key": "herdr-states.frames.scale.rounding",
-      "value": "percent rounded, 3-decimals scale",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1071,
-      "snippet": "<b>${Math.round(v*100)} %</b>",
-      "expression": "Math.round(v*100)"
-    },
-    {
-      "key": "herdr-states.frames.scale.last-frame",
-      "value": "1100 ms is drawn as 0 ms (scale 1)",
-      "unit": "text",
-      "file": "apps.html",
-      "line": 1071,
-      "snippet": "beatAt(ms===1100?0:ms)",
-      "expression": "ms===1100?0:ms"
+      "expression": "color:var(--bone)",
+      "token": "bone"
     }
   ],
   "behaviours": [
@@ -1323,6 +1194,177 @@
     "Done state: any \"seen/unseen\" distinction"
   ],
   "derived": [
+    {
+      "key": "herdr-states.beat.curve.formula",
+      "value": "1+(PEAK-1)*x*x*x, x = triangle wave over the period",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1043,
+      "snippet": "return 1+(PEAK-1)*x*x*x};",
+      "expression": "1+(PEAK-1)*x*x*x"
+    },
+    {
+      "key": "herdr-states.logo.slot.display",
+      "value": "inline-flex centred, flex:none",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 351,
+      "snippet": ".hd-lg{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;color:#d9cfcf",
+      "expression": "display:inline-flex;flex:none;align-items:center;justify-content:center"
+    },
+    {
+      "key": "herdr-states.logo.mark.rendering",
+      "value": "background-color:currentColor with mask",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 353,
+      "snippet": ".hd-lg>i.t{background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
+      "expression": "background-color:currentColor"
+    },
+    {
+      "key": "herdr-states.logo.picture.rendering",
+      "value": "background-image, contain, centred, no-repeat",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 352,
+      "snippet": ".hd-lg>i{display:block;width:100%;height:100%;flex:none;background-position:center;background-size:contain;background-repeat:no-repeat",
+      "expression": "background-size:contain"
+    },
+    {
+      "key": "herdr-states.matrix.header.font",
+      "value": "500 11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 409,
+      "snippet": ".hd-mxr.hd-mh>div{font:500 11.5px var(--mono);color:#5c5459;padding:10px 14px}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-states.matrix.state.caption.font",
+      "value": "11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 412,
+      "snippet": ".hd-mxr .hd-sl span{font:11.5px var(--mono);color:#5c5459}",
+      "expression": "font:11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-states.matrix.sidebar-row.needs-you.wrapper",
+      "value": "hd-nyc card, margin 0",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1054,
+      "snippet": "<div class=\"hd-nyc\" style=\"margin:0\">",
+      "expression": "style=\"margin:0\""
+    },
+    {
+      "key": "herdr-states.matrix.tab.cell",
+      "value": "tab row on #121014",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 431,
+      "snippet": ".hd-tabrow{display:flex;gap:4px;align-items:center;background:#121014;padding:7px 8px;border-radius:8px;border:1px solid #1a171b;flex-wrap:wrap}",
+      "expression": "background:#121014"
+    },
+    {
+      "key": "herdr-states.matrix.pane-header.meta",
+      "value": "~/src/<space>",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1056,
+      "snippet": "<span class=\"hd-mt\">~/src/${sp}</span>",
+      "expression": "~/src/${sp}"
+    },
+    {
+      "key": "herdr-states.matrix.pane-header.chip",
+      "value": "needs you chip only on the needs-you row",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 930,
+      "snippet": "const chip=s=>s==='b'?`<span class=\"hd-chip b\">needs you</span>`:''",
+      "expression": "s==='b'"
+    },
+    {
+      "key": "herdr-states.heartbeat.card.layout",
+      "value": "1.25fr / 1fr",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 767,
+      "snippet": ".hd-hb1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:22px}",
+      "expression": "minmax(0,1.25fr) minmax(0,1fr)"
+    },
+    {
+      "key": "herdr-states.curve.gridlines",
+      "value": "1, 1.18, 1.36",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1066,
+      "snippet": "const gl_=[1,1.18,1.36].map(",
+      "expression": "[1,1.18,1.36]"
+    },
+    {
+      "key": "herdr-states.curve.gridline.baseline.dash",
+      "value": "solid at 1.00",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1066,
+      "snippet": "stroke=\"#1d191e\" stroke-dasharray=\"${v===1?'':'3 3'}\"",
+      "expression": "v===1"
+    },
+    {
+      "key": "herdr-states.curve.axis.label.font",
+      "value": "var(--mono)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 1066,
+      "snippet": "font-size=\"10.5\" fill=\"${MUTE}\" font-family=\"var(--mono)\">${v.toFixed(2)}",
+      "expression": "font-family=\"var(--mono)\""
+    },
+    {
+      "key": "herdr-states.curve.x.ticks",
+      "value": "0, 275, 550, 825, 1100 ms",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1067,
+      "snippet": "const xt=[0,275,550,825,1100].map(",
+      "expression": "[0,275,550,825,1100]"
+    },
+    {
+      "key": "herdr-states.frames.times",
+      "value": "0, 138, 275, 413, 550, 688, 825, 963, 1100 ms",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1070,
+      "snippet": "const FR=[0,138,275,413,550,688,825,963,1100];",
+      "expression": "[0,138,275,413,550,688,825,963,1100]"
+    },
+    {
+      "key": "herdr-states.frames.label.font",
+      "value": "10.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 442,
+      "snippet": ".hd-fr>div{display:flex;flex-direction:column;align-items:center;gap:6px;font:10.5px var(--mono);color:#5c5459}",
+      "expression": "font:10.5px var(--mono)"
+    },
+    {
+      "key": "herdr-states.frames.scale.rounding",
+      "value": "percent rounded, 3-decimals scale",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1071,
+      "snippet": "<b>${Math.round(v*100)} %</b>",
+      "expression": "Math.round(v*100)"
+    },
+    {
+      "key": "herdr-states.frames.scale.last-frame",
+      "value": "1100 ms is drawn as 0 ms (scale 1)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1071,
+      "snippet": "beatAt(ms===1100?0:ms)",
+      "expression": "ms===1100?0:ms"
+    },
     {
       "key": "herdr-states.states.names",
       "value": "Needs you, Working, Done, Idle",

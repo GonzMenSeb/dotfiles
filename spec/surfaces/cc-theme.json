@@ -36,11 +36,12 @@
     },
     {
       "key": "cc-theme.token.claude.var",
-      "value": "art",
+      "value": "#d42a35",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['claude',K.art,'Spinner, assistant accent']"
+      "snippet": "['claude',K.art,'Spinner, assistant accent']",
+      "token": "art"
     },
     {
       "key": "cc-theme.token.claudeshimmer",
@@ -60,11 +61,12 @@
     },
     {
       "key": "cc-theme.token.claudeshimmer.var",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['claudeShimmer',K.bone,'Reflection across the spinner verb']"
+      "snippet": "['claudeShimmer',K.bone,'Reflection across the spinner verb']",
+      "token": "bone"
     },
     {
       "key": "cc-theme.token.text",
@@ -84,11 +86,12 @@
     },
     {
       "key": "cc-theme.token.text.var",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['text',K.bone,'Default text']"
+      "snippet": "['text',K.bone,'Default text']",
+      "token": "bone"
     },
     {
       "key": "cc-theme.token.inactive",
@@ -108,11 +111,12 @@
     },
     {
       "key": "cc-theme.token.inactive.var",
-      "value": "fog",
+      "value": "#8f8589",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['inactive',K.fog,'Hints, timestamps, manual mode']"
+      "snippet": "['inactive',K.fog,'Hints, timestamps, manual mode']",
+      "token": "fog"
     },
     {
       "key": "cc-theme.token.subtle",
@@ -132,23 +136,16 @@
     },
     {
       "key": "cc-theme.token.subtle.var",
-      "value": "mute",
+      "value": "#5c5459",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['subtle',K.mute,'Faint borders and connectors']"
+      "snippet": "['subtle',K.mute,'Faint borders and connectors']",
+      "token": "mute"
     },
     {
       "key": "cc-theme.token.suggestion.role",
       "value": "Autocomplete and picker highlight",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2818,
-      "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
-    },
-    {
-      "key": "cc-theme.token.suggestion.var",
-      "value": "blueB",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
@@ -172,11 +169,12 @@
     },
     {
       "key": "cc-theme.token.remember.var",
-      "value": "dusk",
+      "value": "#7b86a8",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['remember',K.dusk,'Memory and CLAUDE.md']"
+      "snippet": "['remember',K.dusk,'Memory and CLAUDE.md']",
+      "token": "dusk"
     },
     {
       "key": "cc-theme.token.inversetext",
@@ -196,11 +194,12 @@
     },
     {
       "key": "cc-theme.token.inversetext.var",
-      "value": "void",
+      "value": "#0b0a0c",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['inverseText',K.void,'Text on coloured badges']"
+      "snippet": "['inverseText',K.void,'Text on coloured badges']",
+      "token": "void"
     },
     {
       "key": "cc-theme.token.brieflabelclaude",
@@ -220,11 +219,12 @@
     },
     {
       "key": "cc-theme.token.brieflabelclaude.var",
-      "value": "bone",
+      "value": "#d9cfcf",
       "unit": "text",
       "file": "terminal.html",
       "line": 2818,
-      "snippet": "['briefLabelClaude',K.bone,'The Claude label on replies']"
+      "snippet": "['briefLabelClaude',K.bone,'The Claude label on replies']",
+      "token": "bone"
     },
     {
       "key": "cc-theme.token.success",
@@ -244,19 +244,12 @@
     },
     {
       "key": "cc-theme.token.success.var",
-      "value": "lichen",
+      "value": "#7f9a6a",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['success',K.lichen,'Finished tool calls']"
-    },
-    {
-      "key": "cc-theme.token.error.var",
-      "value": "red",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2819,
-      "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+      "snippet": "['success',K.lichen,'Finished tool calls']",
+      "token": "lichen"
     },
     {
       "key": "cc-theme.token.warning",
@@ -276,11 +269,12 @@
     },
     {
       "key": "cc-theme.token.warning.var",
-      "value": "copper",
+      "value": "#c46a3c",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['warning',K.copper,'Warnings and auto mode']"
+      "snippet": "['warning',K.copper,'Warnings and auto mode']",
+      "token": "copper"
     },
     {
       "key": "cc-theme.token.permission",
@@ -300,11 +294,12 @@
     },
     {
       "key": "cc-theme.token.permission.var",
-      "value": "blood",
+      "value": "#a3121f",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['permission',K.blood,'Permission prompt border']"
+      "snippet": "['permission',K.blood,'Permission prompt border']",
+      "token": "blood"
     },
     {
       "key": "cc-theme.token.autoaccept",
@@ -324,11 +319,12 @@
     },
     {
       "key": "cc-theme.token.autoaccept.var",
-      "value": "plum",
+      "value": "#b46b9e",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['autoAccept',K.plum,'Accept edits']"
+      "snippet": "['autoAccept',K.plum,'Accept edits']",
+      "token": "plum"
     },
     {
       "key": "cc-theme.token.planmode",
@@ -348,23 +344,16 @@
     },
     {
       "key": "cc-theme.token.planmode.var",
-      "value": "teal",
+      "value": "#6f9a99",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['planMode',K.teal,'Plan mode']"
+      "snippet": "['planMode',K.teal,'Plan mode']",
+      "token": "teal"
     },
     {
       "key": "cc-theme.token.bashborder.role",
       "value": "Input border for ! commands",
-      "unit": "text",
-      "file": "terminal.html",
-      "line": 2819,
-      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
-    },
-    {
-      "key": "cc-theme.token.bashborder.var",
-      "value": "ochre",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
@@ -388,11 +377,12 @@
     },
     {
       "key": "cc-theme.token.promptborder.var",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['promptBorder',K.seam,'Input box rules']"
+      "snippet": "['promptBorder',K.seam,'Input box rules']",
+      "token": "seam"
     },
     {
       "key": "cc-theme.token.merged",
@@ -412,11 +402,12 @@
     },
     {
       "key": "cc-theme.token.merged.var",
-      "value": "plum",
+      "value": "#b46b9e",
       "unit": "text",
       "file": "terminal.html",
       "line": 2819,
-      "snippet": "['merged',K.plum,'Merged pull request']"
+      "snippet": "['merged',K.plum,'Merged pull request']",
+      "token": "plum"
     },
     {
       "key": "cc-theme.token.usermessagebackground",
@@ -436,11 +427,12 @@
     },
     {
       "key": "cc-theme.token.usermessagebackground.var",
-      "value": "ash",
+      "value": "#1a171b",
       "unit": "text",
       "file": "terminal.html",
       "line": 2820,
-      "snippet": "['userMessageBackground',K.ash,'Behind your messages']"
+      "snippet": "['userMessageBackground',K.ash,'Behind your messages']",
+      "token": "ash"
     },
     {
       "key": "cc-theme.token.diffadded",
@@ -524,11 +516,12 @@
     },
     {
       "key": "cc-theme.token.selectionbg.var",
-      "value": "clot",
+      "value": "#3d0c12",
       "unit": "text",
       "file": "terminal.html",
       "line": 2820,
-      "snippet": "['selectionBg',K.clot,'Mouse selection']"
+      "snippet": "['selectionBg',K.clot,'Mouse selection']",
+      "token": "clot"
     },
     {
       "key": "cc-theme.token.rate_limit_fill",
@@ -548,11 +541,12 @@
     },
     {
       "key": "cc-theme.token.rate_limit_fill.var",
-      "value": "ox",
+      "value": "#6e0f17",
       "unit": "text",
       "file": "terminal.html",
       "line": 2820,
-      "snippet": "['rate_limit_fill',K.ox,'/usage meter fill']"
+      "snippet": "['rate_limit_fill',K.ox,'/usage meter fill']",
+      "token": "ox"
     },
     {
       "key": "cc-theme.token.rate_limit_empty",
@@ -572,11 +566,12 @@
     },
     {
       "key": "cc-theme.token.rate_limit_empty.var",
-      "value": "seam",
+      "value": "#2e292f",
       "unit": "text",
       "file": "terminal.html",
       "line": 2820,
-      "snippet": "['rate_limit_empty',K.seam,'/usage meter track']"
+      "snippet": "['rate_limit_empty',K.seam,'/usage meter track']",
+      "token": "seam"
     },
     {
       "key": "cc-theme.token.bashmessagebackgroundcolor",
@@ -596,11 +591,12 @@
     },
     {
       "key": "cc-theme.token.bashmessagebackgroundcolor.var",
-      "value": "crypt",
+      "value": "#121014",
       "unit": "text",
       "file": "terminal.html",
       "line": 2820,
-      "snippet": "['bashMessageBackgroundColor',K.crypt,'Behind ! shell entries']"
+      "snippet": "['bashMessageBackgroundColor',K.crypt,'Behind ! shell entries']",
+      "token": "crypt"
     },
     {
       "key": "cc-theme.diff.added.lichen_blend",
@@ -1105,6 +1101,54 @@
       "file": "terminal.html",
       "line": 2583,
       "snippet": ".cc-how{margin-top:40px;font-size:14px;color:var(--bone);max-width:none;border-top:1px solid #1b181c;padding-top:18px}"
+    },
+    {
+      "key": "cc-theme.token.suggestion",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
+    },
+    {
+      "key": "cc-theme.token.error",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+    },
+    {
+      "key": "cc-theme.token.bashborder",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
+    },
+    {
+      "key": "cc-theme.token_name.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2577,
+      "snippet": ".cc-tk b{display:block;font:500 12.5px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-theme.token_name.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2577,
+      "snippet": ".cc-tk b{display:block;font:500 12.5px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": ".cc-verbs span{font:12.5px var(--term);color:var(--bone);background:var(--ash);border:1px solid var(--seam);border-radius:6px;padding:4px 10px}"
     }
   ],
   "behaviours": [
@@ -1180,20 +1224,28 @@
   ],
   "derived": [
     {
-      "key": "cc-theme.token.suggestion",
-      "value": "#929fc6",
-      "unit": "hex",
+      "key": "cc-theme.token.suggestion.var",
+      "value": "blueB",
+      "unit": "text",
       "file": "terminal.html",
       "line": 2818,
       "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
     },
     {
-      "key": "cc-theme.token.error",
-      "value": "#d23f48",
-      "unit": "hex",
+      "key": "cc-theme.token.error.var",
+      "value": "red",
+      "unit": "text",
       "file": "terminal.html",
       "line": 2819,
       "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+    },
+    {
+      "key": "cc-theme.token.bashborder.var",
+      "value": "ochre",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
     },
     {
       "key": "cc-theme.token.error.role",
@@ -1202,14 +1254,6 @@
       "file": "terminal.html",
       "line": 2819,
       "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
-    },
-    {
-      "key": "cc-theme.token.bashborder",
-      "value": "#c9a46b",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2819,
-      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
     },
     {
       "key": "cc-theme.group.text_and_accents.count",

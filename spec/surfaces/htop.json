@@ -388,393 +388,6 @@
       "snippet": "(s.B?pal[s.f+8]:pal[s.f])"
     },
     {
-      "key": "htop.scheme.nord.role.def",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "DEF:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.reset",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "RESET:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.fbar",
-      "value": "fg 0 bg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "FBAR:p(0,6)",
-      "expression": "p(0,6)"
-    },
-    {
-      "key": "htop.scheme.nord.role.fkey",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "FKEY:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.hdr",
-      "value": "fg 0 bg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "HDR:p(0,6)",
-      "expression": "p(0,6)"
-    },
-    {
-      "key": "htop.scheme.nord.role.sel",
-      "value": "fg 0 bg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "SEL:p(0,6)",
-      "expression": "p(0,6)"
-    },
-    {
-      "key": "htop.scheme.nord.role.mtxt",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "MTXT:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.mval",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "MVAL:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.mshd",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "MSHD:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.bbrd",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "BBRD:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.bshd",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1025,
-      "snippet": "BSHD:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.cnice",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "CNICE:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.cnorm",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "CNORM:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.csys",
-      "value": "bold fg 3",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "CSYS:bp(3)",
-      "expression": "bp(3)"
-    },
-    {
-      "key": "htop.scheme.nord.role.cguest",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "CGUEST:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.m1",
-      "value": "bold fg 3",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "M1:bp(3)",
-      "expression": "bp(3)"
-    },
-    {
-      "key": "htop.scheme.nord.role.m2",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "M2:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.m3",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "M3:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.m4",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "M4:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.m5",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "M5:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.swap",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "SWAP:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.swc",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "SWC:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.g1",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "G1:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.g2",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "G2:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.trun",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "TRUN:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.l1",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "L1:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.l5",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "L5:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.l15",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "L15:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.upt",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "UPT:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.host",
-      "value": "bold fg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "HOST:bp(6)",
-      "expression": "bp(6)"
-    },
-    {
-      "key": "htop.scheme.nord.role.clock",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "CLOCK:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.proc",
-      "value": "default",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PROC:n()",
-      "expression": "n()"
-    },
-    {
-      "key": "htop.scheme.nord.role.pshd",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PSHD:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.pmeg",
-      "value": "bold fg 7",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PMEG:bp(7)",
-      "expression": "bp(7)"
-    },
-    {
-      "key": "htop.scheme.nord.role.pgig",
-      "value": "bold fg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PGIG:bp(6)",
-      "expression": "bp(6)"
-    },
-    {
-      "key": "htop.scheme.nord.role.plrg",
-      "value": "bold fg 3",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PLRG:bp(3)",
-      "expression": "bp(3)"
-    },
-    {
-      "key": "htop.scheme.nord.role.pbase",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PBASE:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.ptree",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PTREE:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.run",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1026,
-      "snippet": "RUN:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.dst",
-      "value": "bold fg 3",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "DST:bp(3)",
-      "expression": "bp(3)"
-    },
-    {
-      "key": "htop.scheme.nord.role.hip",
-      "value": "bold",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "HIP:b()",
-      "expression": "b()"
-    },
-    {
-      "key": "htop.scheme.nord.role.lop",
-      "value": "bold grey",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "LOP:gr()",
-      "expression": "gr()"
-    },
-    {
-      "key": "htop.scheme.nord.role.priv",
-      "value": "bold fg 6",
-      "unit": "htop-attr",
-      "file": "terminal.html",
-      "line": 1027,
-      "snippet": "PRIV:bp(6)",
-      "expression": "bp(6)"
-    },
-    {
       "key": "htop.screen.cols",
       "value": 128,
       "unit": "cells",
@@ -917,15 +530,6 @@
       "file": "terminal.html",
       "line": 1166,
       "snippet": "PROCS.forEach((r,i)=>procRow(S,12+i,r,{pid:1,priv:1}));"
-    },
-    {
-      "key": "htop.screen.fbar.row",
-      "value": 39,
-      "unit": "row",
-      "file": "terminal.html",
-      "line": 1167,
-      "snippet": "fbar(S,ROWS-1,1);return{S,D3};",
-      "expression": "ROWS-1"
     },
     {
       "key": "htop.meter.cap.width",
@@ -1543,15 +1147,6 @@
       "file": "terminal.html",
       "line": 948,
       "snippet": ".ht-term{position:relative;background:rgba(11,10,12,.94);padding:12px 14px;"
-    },
-    {
-      "key": "htop.term.opacity.pct",
-      "value": 94,
-      "unit": "%",
-      "file": "terminal.html",
-      "line": 948,
-      "snippet": ".ht-term{position:relative;background:rgba(11,10,12,.94);padding:12px 14px;",
-      "expression": "rgba(11,10,12,.94)"
     },
     {
       "key": "htop.term.padding",
@@ -2487,6 +2082,134 @@
       "file": "terminal.html",
       "line": 1283,
       "snippet": "'bold grey → #6e6469'"
+    },
+    {
+      "key": "htop.term.cell.width.measure_font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1256,
+      "snippet": "font:13px var(--term);font-feature-settings:\"calt\" 0"
+    },
+    {
+      "key": "htop.cols.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 963,
+      "snippet": ".ht-cols{position:relative;height:58px;margin-top:14px;font:12px/1.4 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "htop.cols.font.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 963,
+      "snippet": ".ht-cols{position:relative;height:58px;margin-top:14px;font:12px/1.4 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "htop.cols.meter_kind.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 968,
+      "snippet": ".ht-cols i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-left:6px}"
+    },
+    {
+      "key": "htop.seg.button.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 970,
+      "snippet": ".ht-seg button{font:500 13px var(--ui);color:var(--fog);"
+    },
+    {
+      "key": "htop.seg.button.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 970,
+      "snippet": ".ht-seg button{font:500 13px var(--ui);color:var(--fog);"
+    },
+    {
+      "key": "htop.legend.group.title.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 977,
+      "snippet": ".ht-lg h4{margin:0 0 10px;font:500 12px var(--ui);color:var(--fog);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "key": "htop.legend.group.title.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 977,
+      "snippet": ".ht-lg h4{margin:0 0 10px;font:500 12px var(--ui);color:var(--fog);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "key": "htop.legend.item.columns.size",
+      "value": 72,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 978,
+      "snippet": ".ht-li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "htop.legend.sw.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 981,
+      "snippet": ".ht-sw{font:13px/24px var(--term);height:24px;border-radius:5px;padding:0 6px;"
+    },
+    {
+      "key": "htop.legend.sw.font.line_height",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 981,
+      "snippet": ".ht-sw{font:13px/24px var(--term);height:24px;border-radius:5px;padding:0 6px;"
+    },
+    {
+      "key": "htop.legend.label.font.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 982,
+      "snippet": ".ht-li b{display:block;font-weight:400;color:var(--bone);font-size:13.5px;line-height:1.35}"
+    },
+    {
+      "key": "htop.legend.label.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 982,
+      "snippet": ".ht-li b{display:block;font-weight:400;color:var(--bone);font-size:13.5px;line-height:1.35}"
+    },
+    {
+      "key": "htop.legend.label.font.line_height",
+      "value": 1.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 982,
+      "snippet": ".ht-li b{display:block;font-weight:400;color:var(--bone);font-size:13.5px;line-height:1.35}"
+    },
+    {
+      "key": "htop.legend.source.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 983,
+      "snippet": ".ht-li small{display:block;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:2px}"
+    },
+    {
+      "key": "htop.legend.source.font.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 983,
+      "snippet": ".ht-li small{display:block;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:2px}"
     }
   ],
   "behaviours": [
@@ -2652,6 +2375,411 @@
     "CPU meter detailed-time display settings, count-from-1, and show-CPU-frequency are not stated"
   ],
   "derived": [
+    {
+      "key": "htop.scheme.nord.role.def",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "DEF:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.reset",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "RESET:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.fbar",
+      "value": "fg 0 bg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "FBAR:p(0,6)",
+      "expression": "p(0,6)"
+    },
+    {
+      "key": "htop.scheme.nord.role.fkey",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "FKEY:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.hdr",
+      "value": "fg 0 bg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "HDR:p(0,6)",
+      "expression": "p(0,6)"
+    },
+    {
+      "key": "htop.scheme.nord.role.sel",
+      "value": "fg 0 bg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "SEL:p(0,6)",
+      "expression": "p(0,6)"
+    },
+    {
+      "key": "htop.scheme.nord.role.mtxt",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "MTXT:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.mval",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "MVAL:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.mshd",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "MSHD:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.bbrd",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "BBRD:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.bshd",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1025,
+      "snippet": "BSHD:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.cnice",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "CNICE:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.cnorm",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "CNORM:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.csys",
+      "value": "bold fg 3",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "CSYS:bp(3)",
+      "expression": "bp(3)"
+    },
+    {
+      "key": "htop.scheme.nord.role.cguest",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "CGUEST:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.m1",
+      "value": "bold fg 3",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "M1:bp(3)",
+      "expression": "bp(3)"
+    },
+    {
+      "key": "htop.scheme.nord.role.m2",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "M2:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.m3",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "M3:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.m4",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "M4:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.m5",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "M5:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.swap",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "SWAP:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.swc",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "SWC:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.g1",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "G1:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.g2",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "G2:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.trun",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "TRUN:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.l1",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "L1:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.l5",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "L5:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.l15",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "L15:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.upt",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "UPT:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.host",
+      "value": "bold fg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "HOST:bp(6)",
+      "expression": "bp(6)"
+    },
+    {
+      "key": "htop.scheme.nord.role.clock",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "CLOCK:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.proc",
+      "value": "default",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PROC:n()",
+      "expression": "n()"
+    },
+    {
+      "key": "htop.scheme.nord.role.pshd",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PSHD:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.pmeg",
+      "value": "bold fg 7",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PMEG:bp(7)",
+      "expression": "bp(7)"
+    },
+    {
+      "key": "htop.scheme.nord.role.pgig",
+      "value": "bold fg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PGIG:bp(6)",
+      "expression": "bp(6)"
+    },
+    {
+      "key": "htop.scheme.nord.role.plrg",
+      "value": "bold fg 3",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PLRG:bp(3)",
+      "expression": "bp(3)"
+    },
+    {
+      "key": "htop.scheme.nord.role.pbase",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PBASE:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.ptree",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PTREE:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.run",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1026,
+      "snippet": "RUN:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.dst",
+      "value": "bold fg 3",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "DST:bp(3)",
+      "expression": "bp(3)"
+    },
+    {
+      "key": "htop.scheme.nord.role.hip",
+      "value": "bold",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "HIP:b()",
+      "expression": "b()"
+    },
+    {
+      "key": "htop.scheme.nord.role.lop",
+      "value": "bold grey",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "LOP:gr()",
+      "expression": "gr()"
+    },
+    {
+      "key": "htop.scheme.nord.role.priv",
+      "value": "bold fg 6",
+      "unit": "htop-attr",
+      "file": "terminal.html",
+      "line": 1027,
+      "snippet": "PRIV:bp(6)",
+      "expression": "bp(6)"
+    },
+    {
+      "key": "htop.screen.fbar.row",
+      "value": 39,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1167,
+      "snippet": "fbar(S,ROWS-1,1);return{S,D3};",
+      "expression": "ROWS-1"
+    },
+    {
+      "key": "htop.term.opacity.pct",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 948,
+      "snippet": ".ht-term{position:relative;background:rgba(11,10,12,.94);padding:12px 14px;",
+      "expression": "rgba(11,10,12,.94)"
+    },
     {
       "key": "htop.scheme.hex_support",
       "value": "none (no hex colours or theme files)",

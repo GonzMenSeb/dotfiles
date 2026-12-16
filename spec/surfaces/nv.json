@@ -164,15 +164,6 @@
       "expression": "W-44"
     },
     {
-      "key": "nv.window.height",
-      "value": 896,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2292,
-      "snippet": "win('health.go : nvim',`<div class=\"nv-kon\">${scr}</div>`,22,22,W-44,H-44,tabs);",
-      "expression": "H-44"
-    },
-    {
       "key": "nv.window.content.background",
       "value": "transparent",
       "unit": "css",
@@ -291,22 +282,6 @@
       "file": "terminal.html",
       "line": 2062,
       "snippet": "floats keep a solid ash fill"
-    },
-    {
-      "key": "nv.syntax.names-defined.color",
-      "value": "#f2ebe9",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2062,
-      "snippet": "names you define ivory, the code you read bone"
-    },
-    {
-      "key": "nv.syntax.code-read.color",
-      "value": "#d9cfcf",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2062,
-      "snippet": "names you define ivory, the code you read bone"
     },
     {
       "key": "nv.syntax.fields-packages-operators.color",
@@ -437,9 +412,9 @@
       "snippet": ".nv-off{display:flex;align-items:center;justify-content:center;color:#8f8589;flex:none}"
     },
     {
-      "key": "nv.bufferline.offset.separator",
-      "value": "1px #2e292f",
-      "unit": "css",
+      "key": "nv.bufferline.offset.separator.size",
+      "value": 1,
+      "unit": "px",
       "file": "terminal.html",
       "line": 2191,
       "snippet": "<div style=\"width:1px;background:${P.seam}\"></div>",
@@ -1096,22 +1071,6 @@
       "snippet": "${dg.sev==='e'?'✕':'▲'}"
     },
     {
-      "key": "nv.diagnostic.info.color",
-      "value": "#7b86a8",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2069,
-      "snippet": "Info dusk, hint fog."
-    },
-    {
-      "key": "nv.diagnostic.hint.color",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 2069,
-      "snippet": "Info dusk, hint fog."
-    },
-    {
       "key": "nv.diagnostic.hero.warning.line",
       "value": 33,
       "unit": "count",
@@ -1135,15 +1094,6 @@
       "line": 2286,
       "snippet": "top:${(23-4+1)*20}px",
       "expression": "(23-4+1)*20"
-    },
-    {
-      "key": "nv.hover.left",
-      "value": "calc(33ch - 1ch - 1px)",
-      "unit": "css",
-      "file": "terminal.html",
-      "line": 2286,
-      "snippet": "left:calc(${6+27}ch - 1ch - 1px)",
-      "expression": "${6+27}"
     },
     {
       "key": "nv.hover.width",
@@ -1345,14 +1295,6 @@
       "line": 2188,
       "snippet": "<span style=\"color:${P.bone}\">●</span>",
       "expression": "P.bone"
-    },
-    {
-      "key": "nv.statusline.branch.icon.size",
-      "value": 12,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2176,
-      "snippet": "<circle cx=\"4.5\" cy=\"12.5\" r=\"1.5\"/><circle cx=\"11.5\" cy=\"5.5\" r=\"1.5\"/>"
     },
     {
       "key": "nv.statusline.right.encoding",
@@ -1923,6 +1865,70 @@
       "file": "terminal.html",
       "line": 171,
       "snippet": ".tabs>div>svg:first-child{display:none}"
+    },
+    {
+      "key": "nv.terminal.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1955,
+      "snippet": ".nv-scr{position:relative;font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "nv.terminal.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1955,
+      "snippet": ".nv-scr{position:relative;font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "nv.chrome.window.controls.new-tab-button.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "nv.chrome.window.controls.new-tab-button.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "nv.chrome.window.controls.overview-menu.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "nv.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "nv.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "nv.chrome.tab.close.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -2072,6 +2078,73 @@
   ],
   "derived": [
     {
+      "key": "nv.window.height",
+      "value": 896,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2292,
+      "snippet": "win('health.go : nvim',`<div class=\"nv-kon\">${scr}</div>`,22,22,W-44,H-44,tabs);",
+      "expression": "H-44"
+    },
+    {
+      "key": "nv.syntax.names-defined.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2062,
+      "snippet": "names you define ivory, the code you read bone"
+    },
+    {
+      "key": "nv.syntax.code-read.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2062,
+      "snippet": "names you define ivory, the code you read bone"
+    },
+    {
+      "key": "nv.bufferline.offset.separator",
+      "value": "1px #2e292f",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2191,
+      "snippet": "<div style=\"width:1px;background:${P.seam}\"></div>",
+      "expression": "P.seam"
+    },
+    {
+      "key": "nv.diagnostic.info.color",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2069,
+      "snippet": "Info dusk, hint fog."
+    },
+    {
+      "key": "nv.diagnostic.hint.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2069,
+      "snippet": "Info dusk, hint fog."
+    },
+    {
+      "key": "nv.hover.left",
+      "value": "calc(33ch - 1ch - 1px)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2286,
+      "snippet": "left:calc(${6+27}ch - 1ch - 1px)",
+      "expression": "${6+27}"
+    },
+    {
+      "key": "nv.statusline.branch.icon.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2176,
+      "snippet": "<circle cx=\"4.5\" cy=\"12.5\" r=\"1.5\"/><circle cx=\"11.5\" cy=\"5.5\" r=\"1.5\"/>"
+    },
+    {
       "key": "nv.wall.bands.colors",
       "value": "#0e0c0f,#110d11,#0d0b0e,#140e12,#0f0c0f,#0a090b",
       "unit": "text",
@@ -2192,44 +2265,12 @@
       "snippet": "<div><b>Tabline</b><span>bufferline on crypt."
     },
     {
-      "key": "nv.chrome.window.controls.new-tab-button.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
-      "key": "nv.chrome.window.controls.new-tab-button.chevron.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "nv.chrome.window.controls.overview-menu.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "nv.chrome.tab.font",
       "value": "400 12px Geist",
       "unit": "font",
       "file": "terminal.html",
       "line": 170,
       "snippet": "font:400 12px var(--ui);color:var(--fog)"
-    },
-    {
-      "key": "nv.chrome.tab.close.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }

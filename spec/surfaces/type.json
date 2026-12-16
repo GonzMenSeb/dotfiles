@@ -721,6 +721,30 @@
       "file": "desktop.html",
       "line": 74,
       "snippet": "td code{white-space:nowrap}"
+    },
+    {
+      "key": "type.body.font.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "font:16px/1.6 var(--ui)"
+    },
+    {
+      "key": "type.body.font.line_height",
+      "value": 1.6,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "font:16px/1.6 var(--ui)"
+    },
+    {
+      "key": "type.spec.label.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 86,
+      "snippet": ".spec small{color:var(--fog);font-size:13px;font-family:var(--mono)}"
     }
   ],
   "behaviours": [

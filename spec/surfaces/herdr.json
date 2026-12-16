@@ -1041,15 +1041,6 @@
       "expression": "WX-29"
     },
     {
-      "key": "herdr.pin.1.top",
-      "value": 131,
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1027,
-      "snippet": "pin(1,WX-29,WY+109)",
-      "expression": "WY+109"
-    },
-    {
       "key": "herdr.pin.2.left",
       "value": 5,
       "unit": "px",
@@ -1059,15 +1050,6 @@
       "expression": "WX-29"
     },
     {
-      "key": "herdr.pin.2.top",
-      "value": 449,
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1027,
-      "snippet": "pin(2,WX-29,WY+427)",
-      "expression": "WY+427"
-    },
-    {
       "key": "herdr.pin.3.left",
       "value": 5,
       "unit": "px",
@@ -1075,15 +1057,6 @@
       "line": 1027,
       "snippet": "pin(3,WX-29,WY+599)",
       "expression": "WX-29"
-    },
-    {
-      "key": "herdr.pin.3.top",
-      "value": 621,
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1027,
-      "snippet": "pin(3,WX-29,WY+599)",
-      "expression": "WY+599"
     },
     {
       "key": "herdr.pin.4.left",
@@ -1113,15 +1086,6 @@
       "expression": "WX+690"
     },
     {
-      "key": "herdr.pin.5.top",
-      "value": 68,
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1027,
-      "snippet": "pin(5,WX+690,WY+46)",
-      "expression": "WY+46"
-    },
-    {
       "key": "herdr.pin.6.left",
       "value": 1127,
       "unit": "px",
@@ -1129,15 +1093,6 @@
       "line": 1027,
       "snippet": "pin(6,WX+1093,WY+275)",
       "expression": "WX+1093"
-    },
-    {
-      "key": "herdr.pin.6.top",
-      "value": 297,
-      "unit": "px",
-      "file": "apps.html",
-      "line": 1027,
-      "snippet": "pin(6,WX+1093,WY+275)",
-      "expression": "WY+275"
     },
     {
       "key": "herdr.key.pin.size",
@@ -1402,6 +1357,152 @@
       "file": "apps.html",
       "line": 785,
       "snippet": "Deleted lines and files stay red #d23f48"
+    },
+    {
+      "key": "herdr.tabbar.tab.active.color",
+      "value": "#d9cfcf",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 576,
+      "snippet": ".hd-tab.on{background:#0b0a0c;border-color:#2e292f;color:var(--bone)}",
+      "token": "bone"
+    },
+    {
+      "key": "herdr.tabbar.panel-button.color",
+      "value": "#8f8589",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 647,
+      "snippet": "border-radius:6px;font-size:12px;color:var(--fog);flex:none}",
+      "token": "fog"
+    },
+    {
+      "key": "herdr.tabbar.panel-button.active.color",
+      "value": "#d9cfcf",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 648,
+      "snippet": ".hd-pbtn.on{background:#252126;color:var(--bone)}",
+      "token": "bone"
+    },
+    {
+      "key": "herdr.tabbar.window-buttons.border-color",
+      "value": "#8f8589",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 312,
+      "snippet": "border:1.5px solid var(--fog)",
+      "token": "fog"
+    },
+    {
+      "key": "herdr.pane.header.name.color",
+      "value": "#8f8589",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 319,
+      "snippet": ".hd-ph b{font-weight:500;color:var(--fog)}",
+      "token": "fog"
+    },
+    {
+      "key": "herdr.pane.header.focused.name.color",
+      "value": "#d9cfcf",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 320,
+      "snippet": ".hd-pane.f .hd-ph b{color:var(--bone)}",
+      "token": "bone"
+    },
+    {
+      "key": "herdr.pane.header.focused.color",
+      "value": "#8f8589",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 321,
+      "snippet": ".hd-pane.f .hd-ph{color:var(--fog)}",
+      "token": "fog"
+    },
+    {
+      "key": "herdr.pin.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "background:rgba(6,5,6,.94);border:1px solid var(--fog)"
+    },
+    {
+      "key": "herdr.pin.color",
+      "value": "#f2ebe9",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "border:1px solid var(--fog);color:var(--ivory);font:500 11.5px/20px var(--ui)",
+      "token": "ivory"
+    },
+    {
+      "key": "herdr.pin.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "font:500 11.5px/20px var(--ui);text-align:center;z-index:9"
+    },
+    {
+      "key": "herdr.pin.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "font:500 11.5px/20px var(--ui);text-align:center;z-index:9"
+    },
+    {
+      "key": "herdr.pin.font.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "font:500 11.5px/20px var(--ui);text-align:center;z-index:9"
+    },
+    {
+      "key": "herdr.key.pin.border.size",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 257,
+      "snippet": "border-radius:50%;border:1px solid var(--fog);color:var(--ivory);font-size:11px"
+    },
+    {
+      "key": "herdr.tag.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 245,
+      "snippet": ".hd-tag{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono)"
+    },
+    {
+      "key": "herdr.tag.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 245,
+      "snippet": ".hd-tag{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono)"
+    },
+    {
+      "key": "herdr.tag.background",
+      "value": "#0b0a0c",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 245,
+      "snippet": "color:var(--fog);background:var(--void);border:1px solid #1d191e;border-radius:999px",
+      "token": "void"
+    },
+    {
+      "key": "herdr.tag.dot.color",
+      "value": "#8f8589",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 246,
+      "snippet": ".hd-tag i{width:7px;height:7px;border-radius:50%;background:var(--fog)",
+      "token": "fog"
     }
   ],
   "behaviours": [
@@ -1493,6 +1594,51 @@
   ],
   "derived": [
     {
+      "key": "herdr.pin.1.top",
+      "value": 131,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1027,
+      "snippet": "pin(1,WX-29,WY+109)",
+      "expression": "WY+109"
+    },
+    {
+      "key": "herdr.pin.2.top",
+      "value": 449,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1027,
+      "snippet": "pin(2,WX-29,WY+427)",
+      "expression": "WY+427"
+    },
+    {
+      "key": "herdr.pin.3.top",
+      "value": 621,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1027,
+      "snippet": "pin(3,WX-29,WY+599)",
+      "expression": "WY+599"
+    },
+    {
+      "key": "herdr.pin.5.top",
+      "value": 68,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1027,
+      "snippet": "pin(5,WX+690,WY+46)",
+      "expression": "WY+46"
+    },
+    {
+      "key": "herdr.pin.6.top",
+      "value": 297,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1027,
+      "snippet": "pin(6,WX+1093,WY+275)",
+      "expression": "WY+275"
+    },
+    {
       "key": "herdr.window.font",
       "value": "var(--ui)",
       "unit": "text",
@@ -1517,68 +1663,12 @@
       "snippet": "${tab('b','pools','on',true,'gemini')}"
     },
     {
-      "key": "herdr.tabbar.tab.active.color",
-      "value": "var(--bone)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 576,
-      "snippet": ".hd-tab.on{background:#0b0a0c;border-color:#2e292f;color:var(--bone)}"
-    },
-    {
       "key": "herdr.tabbar.panel-buttons.names",
       "value": "Files, Changes, Tree, Graph",
       "unit": "text",
       "file": "apps.html",
       "line": 942,
       "snippet": "[['hfile','Files'],['hchanges','Changes'],['tree','Tree'],['graph','Graph']]"
-    },
-    {
-      "key": "herdr.tabbar.panel-button.color",
-      "value": "var(--fog)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 647,
-      "snippet": "border-radius:6px;font-size:12px;color:var(--fog);flex:none}"
-    },
-    {
-      "key": "herdr.tabbar.panel-button.active.color",
-      "value": "var(--bone)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 648,
-      "snippet": ".hd-pbtn.on{background:#252126;color:var(--bone)}"
-    },
-    {
-      "key": "herdr.tabbar.window-buttons.border-color",
-      "value": "var(--fog)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 312,
-      "snippet": "border:1.5px solid var(--fog)"
-    },
-    {
-      "key": "herdr.pane.header.name.color",
-      "value": "var(--fog)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 319,
-      "snippet": ".hd-ph b{font-weight:500;color:var(--fog)}"
-    },
-    {
-      "key": "herdr.pane.header.focused.name.color",
-      "value": "var(--bone)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 320,
-      "snippet": ".hd-pane.f .hd-ph b{color:var(--bone)}"
-    },
-    {
-      "key": "herdr.pane.header.focused.color",
-      "value": "var(--fog)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 321,
-      "snippet": ".hd-pane.f .hd-ph{color:var(--fog)}"
     },
     {
       "key": "herdr.terminal.font",
@@ -1595,14 +1685,6 @@
       "file": "apps.html",
       "line": 254,
       "snippet": "background:rgba(6,5,6,.94);border:1px solid var(--fog)"
-    },
-    {
-      "key": "herdr.pin.color",
-      "value": "var(--ivory)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 254,
-      "snippet": "border:1px solid var(--fog);color:var(--ivory);font:500 11.5px/20px var(--ui)"
     },
     {
       "key": "herdr.pin.font",
@@ -1627,22 +1709,6 @@
       "file": "apps.html",
       "line": 245,
       "snippet": ".hd-tag{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono)"
-    },
-    {
-      "key": "herdr.tag.background",
-      "value": "var(--void)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 245,
-      "snippet": "color:var(--fog);background:var(--void);border:1px solid #1d191e;border-radius:999px"
-    },
-    {
-      "key": "herdr.tag.dot.color",
-      "value": "var(--fog)",
-      "unit": "token",
-      "file": "apps.html",
-      "line": 246,
-      "snippet": ".hd-tag i{width:7px;height:7px;border-radius:50%;background:var(--fog)"
     },
     {
       "key": "herdr.sidebar.agent-sections",

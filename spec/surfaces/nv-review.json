@@ -44,15 +44,6 @@
       "expression": "W-44"
     },
     {
-      "key": "nv-review.diff.window.height",
-      "value": 796,
-      "unit": "px",
-      "file": "terminal.html",
-      "line": 2416,
-      "snippet": "win('pool.go : nvim -d',`<div class=\"nv-kon\">${scr}</div>`,22,22,W-44,H-44,tabs)",
-      "expression": "H-44"
-    },
-    {
       "key": "nv-review.diff.command",
       "value": "nvim -d",
       "unit": "text",
@@ -528,30 +519,12 @@
       "snippet": "preview at 55% width"
     },
     {
-      "key": "nv-review.find.telescope.preview.width",
-      "value": 65,
-      "unit": "ch",
-      "file": "terminal.html",
-      "line": 2444,
-      "snippet": "box(X0+RW+1,Y0,FW-RW-1,FH,' Grep Preview ',pv)",
-      "expression": "FW-RW-1"
-    },
-    {
       "key": "nv-review.find.telescope.prompt.height",
       "value": 3,
       "unit": "rows",
       "file": "terminal.html",
       "line": 2444,
       "snippet": "box(X0,Y0+FH-3,RW,3,' Live Grep ',prompt)"
-    },
-    {
-      "key": "nv-review.find.telescope.results.height",
-      "value": 23,
-      "unit": "rows",
-      "file": "terminal.html",
-      "line": 2444,
-      "snippet": "box(X0,Y0,RW,FH-3,' Results ',res)",
-      "expression": "FH-3"
     },
     {
       "key": "nv-review.find.telescope.results.title",
@@ -1228,6 +1201,62 @@
       "file": "terminal.html",
       "line": 171,
       "snippet": ".tabs>div>svg:first-child{display:none}"
+    },
+    {
+      "key": "nv-review.diff.legend.hint.font.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2049,
+      "snippet": ".nv-dl small{font:11.5px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "nv-review.chrome.window.controls.new-tab-button.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "nv-review.chrome.window.controls.new-tab-button.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "nv-review.chrome.window.controls.overview-menu.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "nv-review.chrome.tab.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "nv-review.chrome.tab.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "nv-review.chrome.tab.close.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ],
   "behaviours": [
@@ -1350,6 +1379,33 @@
     "Key mappings to open diff or live grep are not given"
   ],
   "derived": [
+    {
+      "key": "nv-review.diff.window.height",
+      "value": 796,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2416,
+      "snippet": "win('pool.go : nvim -d',`<div class=\"nv-kon\">${scr}</div>`,22,22,W-44,H-44,tabs)",
+      "expression": "H-44"
+    },
+    {
+      "key": "nv-review.find.telescope.preview.width",
+      "value": 65,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2444,
+      "snippet": "box(X0+RW+1,Y0,FW-RW-1,FH,' Grep Preview ',pv)",
+      "expression": "FW-RW-1"
+    },
+    {
+      "key": "nv-review.find.telescope.results.height",
+      "value": 23,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 2444,
+      "snippet": "box(X0,Y0,RW,FH-3,' Results ',res)",
+      "expression": "FH-3"
+    },
     {
       "key": "nv-review.diff.window.title",
       "value": "pool.go : nvim -d — Ghostty",
@@ -1527,44 +1583,12 @@
       "snippet": "bufferline('',[{n:'health.go',on:1,mod:1},{n:'pool.go',mod:1},{n:'main.tf'}])"
     },
     {
-      "key": "nv-review.chrome.window.controls.new-tab-button.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
-    },
-    {
-      "key": "nv-review.chrome.window.controls.new-tab-button.chevron.stroke",
-      "value": "#5c5459",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 156,
-      "snippet": "stroke='%235c5459' stroke-width='2.4'"
-    },
-    {
-      "key": "nv-review.chrome.window.controls.overview-menu.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 157,
-      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
-    },
-    {
       "key": "nv-review.chrome.tab.font",
       "value": "400 12px Geist",
       "unit": "font",
       "file": "terminal.html",
       "line": 170,
       "snippet": "font:400 12px var(--ui);color:var(--fog)"
-    },
-    {
-      "key": "nv-review.chrome.tab.close.icon.stroke",
-      "value": "#8f8589",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 176,
-      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
     }
   ]
 }
