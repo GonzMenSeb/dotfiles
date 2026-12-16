@@ -22,9 +22,13 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 
 - [x] **01 Test bench and install skeleton**: done. Final review fixes are in dotfiles 9818232 and fce38ba, and pc-setup 8ccda97 and 3795233 (pushed). VM suite 5/5 green.
 - [x] **02 Spec**: done in 3a620c0, review fixes in 0fcf846. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), and 9 real contradictions in `spec/conflicts.json`, each side cited by line. Icons are in `icons/ichor/`. `generate.chart.load_surface(id)` returns `{key: value}` from entries only.
-- [ ] **03 Packages and lock**: the `packages/` builder and cache (Klassy and Darkly patched, Qt6), the local repo, the archive of COPR RPMs (BBDX and Rounded Corners), and `versionlock.toml` for the KWin-coupled set.
-  - Research: `.superpowers/research/packages.json` and `.superpowers/research/files/`.
-  - Task 1 is a compile spike. Docker is on the host, so the spike can use a fedora:45 container without holding the VM.
+- [ ] **03 Packages and lock** (`docs/superpowers/plans/2026-12-15-ichor-03-packages-and-lock.md`, ledger `.superpowers/sdd/2026-12-15-ichor-03-packages-and-lock/progress.md`)
+  - [x] Task 1, builder (3f1f758)
+  - [x] Task 2, `tests/bench/prebuild` (b86fa5a). This is a fedora:45 container with 2 CPUs and the guard. The host cache is `~/.cache/ichor-vm/{downloads,rpms}`.
+  - [x] Task 3, Klassy (5720fb8). Keys: `ShadowCss*`, `ButtonOutlineWidth`, `TitleBarHeightFromButtons`.
+  - [x] Task 4, Darkly (28b5484). Keys: `ControlRadius`, `CheckBoxRadius`, `Menu*`, `ShadowCss*`.
+  - [x] Task 5, the local repo, installs and versionlock (016be3c). `tests/run` now uses the newest Python 3.
+  - [ ] Task 6: the `20-packages` step is committed and the VM suite is running. Log: scratchpad `vm-suite.log`; the run is detached, so check it by hand. Then do the final review.
 - [ ] **03b Desktop look config**: colour scheme (from the chart's fragment plus the palette roles), Klassy and Darkly config, effect settings, cursor, icon theme, fonts.
   - Rule on 10 pt (13.33 px) vs the 12.5 px mocks.
   - The Darkly menu background and row hover come from spec keys (patch adds kcfg Color keys), not hard-coded.
