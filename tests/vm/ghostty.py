@@ -5,6 +5,7 @@ import shlex
 import time
 
 from generate import ghostty as chart
+from generate.look import channels as css_colour
 from generate.shadow import alpha, padding, parse
 from tests.vm import vm
 from tests.vm.pictures import channels, close_to, luminance, settle
@@ -20,6 +21,14 @@ RENDER_SETTLE = 1.5
 PARK_GAP = 150
 BACKDROP_GAP = 300
 LAYER_BREAK = re.compile(r",(?![^()]*\))")
+
+F12_KEY = 16777275
+SHORTCUT_KEYS = "busctl --user -j call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel shortcutKeys as 4 ichor-quick-terminal.desktop _launch '' ''"
+SLIDING_POPUPS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s slidingpopups"
+PANE_SETTLE = 0.7
+OVERVIEW_SETTLE = 1.0
+DESKTOP_WAIT = 240
+IDLE_COMMAND = "sleep 600"
 
 BLOCK = "█"
 WHITE_ROW, BOLD_ROW, ANSI_ROW = 0, 1, 2
@@ -224,6 +233,11 @@ def corner_offset(radius, row):
     return radius - math.sqrt(radius * radius - (radius - row - 0.5) ** 2)
 
 
+def fit_radius(seen, candidates=range(4, 21)):
+    errors = {r: sum(abs(seen[k] - corner_offset(r, k)) for k in range(len(seen))) for r in candidates}
+    return min(errors, key=errors.get)
+
+
 def corner_radius(picture, frame, outside, inside, side, candidates=range(4, 21)):
     midpoint = (brightness(outside) + brightness(inside)) / 2
     direction = 1 if side == "left" else -1
@@ -233,8 +247,24 @@ def corner_radius(picture, frame, outside, inside, side, candidates=range(4, 21)
     top = first_dark(picture, frame["x"] + frame["width"] // 2, frame["y"] - 6, 0, 1, midpoint)[1]
     reach = max(candidates) + 2
     seen = [abs(first_dark(picture, edge, top + k, direction, 0, midpoint)[0] - edge) for k in range(reach)]
-    errors = {r: sum(abs(seen[k] - corner_offset(r, k)) for k in range(reach)) for r in candidates}
-    return min(errors, key=errors.get)
+    return fit_radius(seen, candidates)
+
+
+def first_lit(picture, x, y, dx, dy, threshold, limit=60):
+    for _ in range(limit):
+        if luminance(picture.pixel(x, y)) >= threshold:
+            return x, y
+        x, y = x + dx, y + dy
+    raise RuntimeError(f"no lit pixel within {limit} px of {(x, y)}")
+
+
+def ringed_corner_radius(picture, box, threshold, candidates=range(4, 21)):
+    middle_x, middle_y = box["x"] + box["width"] // 2, box["y"] + box["height"] // 2
+    edge = first_lit(picture, box["x"] - 8, middle_y, 1, 0, threshold)[0]
+    top = first_lit(picture, middle_x, box["y"] - 8, 0, 1, threshold)[1]
+    reach = max(candidates) + 2
+    seen = [first_lit(picture, edge - 2, top + k, 1, 0, threshold)[0] - edge for k in range(reach)]
+    return fit_radius(seen, candidates)
 
 
 def fixture_lines():
@@ -257,3 +287,85 @@ def grid_origin(picture, frame, tabs, search=48):
     if not hits:
         raise RuntimeError(f"no bright block within {search} px of the terminal's top-left {(left, top)}")
     return min(x for x, _ in hits), min(y for _, y in hits)
+
+
+def over(css, under):
+    colour, opacity = css_colour(css)
+    return blend(colour, opacity, under)
+
+
+def seam_columns(picture, frame, row, colour, tolerance=2, margin=40):
+    return [x for x in range(frame["x"] + margin, frame["x"] + frame["width"] - margin) if close_to(picture.pixel(x, row), colour, tolerance)]
+
+
+def extent(picture, left, top, width, height, colour, tolerance):
+    hits = [(x, y) for y in range(top, top + height) for x in range(left, left + width) if close_to(picture.pixel(x, y), colour, tolerance)]
+    if not hits:
+        return None
+    return min(x for x, _ in hits), min(y for _, y in hits), max(x for x, _ in hits), max(y for _, y in hits)
+
+
+def ring_edges(picture, frame, colour, tolerance=6, stride=8, minimum=20):
+    rows = [y for y in range(frame["y"], frame["y"] + frame["height"])
+            if sum(close_to(picture.pixel(x, y), colour, tolerance)
+                   for x in range(frame["x"], frame["x"] + frame["width"], stride)) >= minimum]
+    return clusters(rows, 1)
+
+
+def find_hollow_cell(picture, left, top, width, height, colour, tolerance, cell):
+    cell_width, cell_height = cell
+
+    def inked(x, y):
+        return close_to(picture.pixel(x, y), colour, tolerance)
+
+    for y in range(top, top + height - cell_height):
+        for x in range(left, left + width - cell_width):
+            if (inked(x, y) and all(inked(x + dx, y) and inked(x + dx, y + cell_height - 1) for dx in range(cell_width))
+                    and all(inked(x, y + dy) and inked(x + cell_width - 1, y + dy) for dy in range(cell_height))
+                    and not inked(x + cell_width // 2, y + cell_height // 2)):
+                return x, y
+    return None
+
+
+def f12_registered():
+    return str(F12_KEY) in vm.in_session(SHORTCUT_KEYS)
+
+
+def sliding_popups_loaded():
+    return vm.in_session(SLIDING_POPUPS) == "b true"
+
+
+def desktop_ready():
+    try:
+        return bool(windows("w.desktopWindow"))
+    except (RuntimeError, ValueError, IndexError):
+        return False
+
+
+def wait_for_desktop():
+    if not vm.wait_until(desktop_ready, DESKTOP_WAIT):
+        raise RuntimeError(f"the desktop did not come back within {DESKTOP_WAIT} s")
+
+
+def toggle_quick_terminal():
+    known = {w["id"] for w in windows("true")}
+    vm.key("tap", "f12")
+    fresh = []
+
+    def appeared():
+        nonlocal fresh
+        fresh = [w for w in windows("true") if w["id"] not in known]
+        return bool(fresh)
+
+    settle(appeared, "the quick terminal")
+    return fresh[0]
+
+
+def assert_quick_terminal(case):
+    shown = toggle_quick_terminal()
+    output = output_at(shown["x"], shown["y"])
+    case.assertEqual(shown["width"], output["width"])
+    case.assertEqual(shown["y"], output["y"])
+    case.assertAlmostEqual(shown["height"], round(chart.setting("quick-terminal-size") / 100 * output["height"]), delta=1)
+    vm.key("tap", "f12")
+    settle(lambda: not windows(f'String(w.internalId) === "{shown["id"]}"'), "the quick terminal to hide")

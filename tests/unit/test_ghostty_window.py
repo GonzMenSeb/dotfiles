@@ -125,5 +125,62 @@ class Corners(unittest.TestCase):
                 self.assertAlmostEqual(self.fit(radius, side), radius, delta=1, msg=f"{side} {radius}")
 
 
+class Dots:
+    def __init__(self, width, height, drawn, background="#111111"):
+        self.width, self.height, self.drawn, self.background = width, height, drawn, background
+
+    def pixel(self, x, y):
+        return self.drawn.get((x, y), self.background)
+
+
+def outline(left, top, width, height, colour):
+    edge = {(x, y): colour for x in range(left, left + width) for y in (top, top + height - 1)}
+    return edge | {(x, y): colour for y in range(top, top + height) for x in (left, left + width - 1)}
+
+
+class Finders(unittest.TestCase):
+    art = "#d42a35"
+
+    def test_glass_is_the_css_colour_over_what_is_underneath(self):
+        self.assertEqual(window.over("rgba(10,20,30,.5)", [100, 100, 100]), [55, 60, 65])
+
+    def test_extent_is_the_box_of_matching_pixels(self):
+        picture = Dots(40, 40, outline(5, 8, 10, 6, self.art))
+        self.assertEqual(window.extent(picture, 0, 0, 40, 40, self.art, 2), (5, 8, 14, 13))
+        self.assertIsNone(window.extent(picture, 20, 20, 10, 10, self.art, 2))
+
+    def test_a_hollow_cell_needs_four_edges_and_an_empty_middle(self):
+        hollow = Dots(40, 40, outline(5, 8, 8, 20, self.art))
+        solid = Dots(40, 40, {(x, y): self.art for x in range(5, 13) for y in range(8, 28)})
+        self.assertEqual(window.find_hollow_cell(hollow, 0, 0, 40, 40, self.art, 4, (8, 20)), (5, 8))
+        self.assertIsNone(window.find_hollow_cell(solid, 0, 0, 40, 40, self.art, 4, (8, 20)))
+
+    def test_ring_edges_are_runs_of_long_lines_only(self):
+        lines = {(x, y): self.art for y in (10, 11, 50, 51) for x in range(8, 300)}
+        short = {(x, 30): self.art for x in range(8, 60)}
+        picture = Dots(320, 80, lines | short)
+        frame = {"x": 0, "y": 0, "width": 320, "height": 80}
+        self.assertEqual(window.ring_edges(picture, frame, self.art), [[10, 11], [50, 51]])
+
+
+class RingedPicture:
+    def __init__(self, frame, radius):
+        shrunk = {"x": frame["x"] + 1, "y": frame["y"] + 1, "width": frame["width"] - 2, "height": frame["height"] - 2}
+        self.outer = Picture(frame, radius, outside="#121014", inside="#303030")
+        self.inner = Picture(shrunk, radius - 1, outside="#303030", inside="#121014")
+
+    def pixel(self, x, y):
+        return self.inner.pixel(x, y) if self.outer.pixel(x, y) == "#303030" else "#121014"
+
+
+class RingedCorners(unittest.TestCase):
+    frame = {"x": 100, "y": 100, "width": 240, "height": 124}
+
+    def test_the_border_ring_gives_the_radius(self):
+        for radius in (6, 10, 14):
+            fitted = window.ringed_corner_radius(RingedPicture(self.frame, radius), self.frame, 0x20)
+            self.assertAlmostEqual(fitted, radius, delta=1, msg=radius)
+
+
 if __name__ == "__main__":
     unittest.main()
