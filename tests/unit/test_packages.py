@@ -45,6 +45,7 @@ while [ $# -gt 0 ]; do
 done
 mkdir -p "$topdir/RPMS/x86_64"
 ls "$topdir/SOURCES" > "$FAKES/sources"
+(cd "$topdir/SOURCES" && find . -type f | sort) >> "$FAKES/source-tree"
 : > "$topdir/RPMS/x86_64/demo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debuginfo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debugsource-1-1.x86_64.rpm"
@@ -227,6 +228,14 @@ class PackageBuilder(unittest.TestCase):
         self.assertEqual(self.bench.build().returncode, 0)
         shipped = (self.bench.fakes / "sources").read_text().split()
         self.assertEqual(sorted(shipped), ["abi.rpms", "demo-1.tar.gz", "extra.qml", "ichor.patch"])
+
+    def test_build_keeps_nested_package_files_in_sources(self):
+        (self.bench.package / "overlay" / "a").mkdir(parents=True)
+        (self.bench.package / "overlay" / "a" / "b.txt").write_text("nested\n")
+        self.assertEqual(self.bench.build().returncode, 0)
+        shipped = (self.bench.fakes / "source-tree").read_text().split()
+        self.assertIn("./overlay/a/b.txt", shipped)
+        self.assertNotIn("./demo.spec", shipped)
 
     def test_packaged_qml_matches_the_generated_constants(self):
         package = REPO / "packages/ichor-notifications"

@@ -1,20 +1,25 @@
 import argparse
 import json
 import re
+import shutil
 import sys
 from functools import cache
 from pathlib import Path
 
 from generate import icons
+from generate.bar import POINTS_PER_PIXEL
 from generate.chart import js_object, load_surface
 from generate.icontheme import APP_TILES
 from generate.look import Setting, palette, px
+
+PACKAGE = Path(__file__).resolve().parents[1] / "plasmoids" / "org.ichor.launcher"
 
 FREE_FLOATING = Setting("krunnerrc", "General", "FreeFloating", "true")
 GROUP_PATTERNS = ("^exec://", "^file://", "^krunner_systemsettings_")
 GROUPS = ("applications", "files", "settings")
 HINTS = ("01", "02", "03", "04")
 POWER = ("01", "02", "03", "04")
+POWER_ACTIONS = ("lock-screen", "suspend", "reboot", "shutdown")
 
 PINNED_DESKTOP_IDS = {
     "Firefox": ["org.mozilla.firefox.desktop"],
@@ -86,6 +91,7 @@ KICKOFF = {
     "labelColor": "launcher.kickoff.pinned.label.colour.idle.bone",
     "labelSelectedColor": "launcher.kickoff.pinned.label.colour.selected.ivory",
     "recentTitle": "launcher.kickoff.recent.title",
+    "recentSeparator": "launcher.kickoff.recent.separator",
     "recentCount": "launcher.kickoff.recent.count",
     "recentRowHeight": "launcher.kickoff.recent.row.height",
     "recentIconSize": "launcher.kickoff.recent.icon.size",
@@ -184,6 +190,11 @@ def row_values():
     }
 
 
+def with_point_sizes(values):
+    return values | {name.replace("FontSize", "PointSize"): size * POINTS_PER_PIXEL
+                     for name, size in values.items() if name.endswith("FontSize")}
+
+
 def kickoff_values():
     s, b = spec(), bar_spec()
     ring = re.fullmatch(r"0 0 0 (\d+)px (rgba\(.*\))", s["launcher.kickoff.search.focus.ring"])
@@ -191,7 +202,8 @@ def kickoff_values():
     angle, avatar_top, avatar_bottom = gradient(s["launcher.kickoff.user.avatar.background"])
     hot_y, hot_x = px(b["bar.hot.inset"])
     by_id = {candidate: slot["glyph"] for slot in pinned() for candidate in slot["candidates"]}
-    return {
+    power_icons = [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER]
+    return with_point_sizes({
         **named(KICKOFF),
         **row_values(),
         "focusRingWidth": int(ring.group(1)),
@@ -204,7 +216,10 @@ def kickoff_values():
         "avatarAngle": angle,
         "avatarTop": avatar_top,
         "avatarBottom": avatar_bottom,
-        "powerIcons": [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER],
+        "avatarCanvas": s["launcher.kickoff.user.avatar.size"] + 2 * s["launcher.kickoff.user.avatar.ring.width"],
+        "powerIcons": power_icons,
+        "powerActions": list(POWER_ACTIONS),
+        "powerGlyphById": dict(zip(POWER_ACTIONS, power_icons)),
         "markSize": b["bar.mark.size"],
         "hotInsetX": hot_x,
         "hotInsetY": hot_y,
@@ -212,20 +227,20 @@ def kickoff_values():
         "hotColor": b["bar.hot.background"],
         "pinned": pinned(),
         "glyphByDesktopId": by_id,
-    }
+    })
 
 
 def krunner_values():
     s = spec()
     divider_margins = px(s["launcher.krunner.divider.margin"])
     footer_padding = px(s["launcher.krunner.footer.padding"])
-    return {
+    return with_point_sizes({
         **named(KRUNNER),
         **row_values(),
         "dividerMargins": divider_margins,
         "footerPadding": footer_padding,
         "hints": [s[f"launcher.krunner.footer.hint.{number}"] for number in HINTS],
-    }
+    })
 
 
 def qml_literal(value):
@@ -267,6 +282,25 @@ def tile_image(glyph, size, bead):
     return icons.tile(chart_glyphs()[glyph], top, bottom, s["launcher.tile.colour.bone"], icons.tile_stroke(size), bead, size)
 
 
+def avatar_image():
+    s = spec()
+    angle, top, bottom = gradient(s["launcher.kickoff.user.avatar.background"])
+    size, ring = s["launcher.kickoff.user.avatar.size"], s["launcher.kickoff.user.avatar.ring.width"]
+    glyph = s["launcher.kickoff.user.avatar.icon.size"]
+    line = " ".join(f'{k}="{icons.number(v)}"' for k, v in icons.css_gradient_line(angle).items())
+    canvas, middle = icons.number(size + 2 * ring), icons.number(size / 2)
+    bone = palette()["bone"]
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{canvas}" viewBox="{icons.number(-ring)} {icons.number(-ring)} {canvas} {canvas}">'
+        f'<defs><linearGradient id="face" {line}><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>'
+        f'<circle cx="{middle}" cy="{middle}" r="{icons.number(size / 2 + ring / 2)}" fill="none" '
+        f'stroke="{s["launcher.kickoff.user.avatar.ring.colour.ox"]}" stroke-width="{icons.number(ring)}"/>'
+        f'<circle cx="{middle}" cy="{middle}" r="{middle}" fill="url(#face)"/>'
+        f'<svg x="{icons.number((size - glyph) / 2)}" y="{icons.number((size - glyph) / 2)}" width="{glyph}" height="{glyph}" viewBox="0 0 24 24" '
+        f'fill="none" stroke="{bone}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{chart_glyphs()["user"]}</svg></svg>\n'
+    )
+
+
 def images(kind):
     if kind not in ("kickoff", "krunner"):
         raise ValueError(kind)
@@ -281,6 +315,7 @@ def images(kind):
             files[f"tile-{glyph}-{values['tileSize']}-bead.svg"] = tile_image(glyph, values["tileSize"], True)
     if kind == "kickoff":
         mark = bar_spec()
+        files["avatar.svg"] = avatar_image()
         files["mark.svg"] = icons.symbolic(mark["bar.icon.mark.svg"]).replace("currentColor", mark["bar.mark.colour.bone"])
     return files
 
@@ -334,6 +369,18 @@ def without_keys(current, removed):
     return [sequence[0] for sequence in current if sequence[0] not in removed]
 
 
+def stage_kickoff(target):
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(PACKAGE, target)
+    write_files(target, kickoff_files())
+
+
+def kickoff_files():
+    return {"contents/ui/Chart.qml": chart_qml(kickoff_values()),
+            **{f"contents/images/{name}": text for name, text in images("kickoff").items()}}
+
+
 def write_files(target, files):
     for name, text in files.items():
         path = target / name
@@ -345,14 +392,16 @@ def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--kickoff", type=Path, metavar="DIR")
+    choice.add_argument("--stage-kickoff", type=Path, metavar="DIR")
     choice.add_argument("--krunner-overlay", type=Path, metavar="DIR")
     choice.add_argument("--settings", action="store_true")
     choice.add_argument("--krunner-keys", action="store_true")
     choice.add_argument("--launcher-keys-without-krunner", action="store_true")
     args = parser.parse_args()
     if args.kickoff:
-        write_files(args.kickoff, {"contents/ui/Chart.qml": chart_qml(kickoff_values()),
-                                   **{f"contents/images/{name}": text for name, text in images("kickoff").items()}})
+        write_files(args.kickoff, kickoff_files())
+    elif args.stage_kickoff:
+        stage_kickoff(args.stage_kickoff)
     elif args.krunner_overlay:
         write_files(args.krunner_overlay, {"qml/Chart.qml": chart_qml(krunner_values()),
                                            **{f"qml/images/{name}": text for name, text in images("krunner").items()}})
