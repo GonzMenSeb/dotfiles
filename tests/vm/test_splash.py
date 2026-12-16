@@ -8,7 +8,7 @@ from pathlib import Path
 
 from generate import lookandfeel
 from tests.vm import vm
-from tests.vm.bench import first_install
+from tests.vm.bench import exit_code, first_install, run_install
 from tests.vm.pictures import runs, shot
 from tests.vm.pixels import Picture, channels, close_to
 
@@ -17,6 +17,9 @@ PACKAGE = "/usr/local/share/plasma/look-and-feel/org.ichor.desktop/contents/spla
 IS_LOADED = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s"
 STAGE_FILLS = (3, 4, 5)
 TEST_DROPIN = "~/.config/systemd/user/plasma-ksplash.service.d/zz-ichor-test.conf"
+OWN_PATHS = ("sddm/themes/ichor", "org.ichor.lockscreen", "org.ichor.desktop", "ichor_login")
+QML_FAULT = re.compile(r"Error|TypeError|ReferenceError|is not defined")
+WATCHED_COMMS = r'comm="(sddm|kwin_wayland|kscreenlocker_g|ichor-greeter-f)'
 CLOCK = re.compile(r"\d\d:\d\d:\d\d\.\d+")
 
 
@@ -135,6 +138,36 @@ class Splash(unittest.TestCase):
         stages = [line for line in journal.splitlines() if "Loading stage" in line]
         self.assertGreaterEqual(len(stages), 5, journal)
         print("splash stage times:\n" + "\n".join(f"{CLOCK.search(line).group()} {line.split('Loading stage', 1)[1].strip()}" for line in stages))
+
+
+class TrailingReliability(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.first = first_install()
+
+    def test_no_cores_and_no_qml_errors(self):
+        cores = guest("sudo coredumpctl list --since today --no-legend 2>/dev/null")
+        for crashed in ("sddm-greeter-qt6", "kscreenlocker_greet", "ksplashqml"):
+            self.assertNotIn(crashed, cores, cores)
+        logs = guest("sudo journalctl -b --no-pager -o cat; journalctl --user -b --no-pager -o cat")
+        faults = [line for line in logs.splitlines() if any(path in line for path in OWN_PATHS) and QML_FAULT.search(line)]
+        self.assertEqual(faults, [])
+
+    def test_no_denials_since_boot(self):
+        denials = guest("sudo ausearch -m avc -ts boot 2>/dev/null")
+        for line in denials.splitlines():
+            self.assertNotRegex(line, WATCHED_COMMS, line)
+
+    def test_full_second_install_is_silent(self):
+        history = "dnf history list 2>/dev/null | wc -l"
+        before, since = guest(history), guest("date '+%Y-%m-%d %H:%M:%S'")
+        second = run_install()
+        self.assertEqual(exit_code(second), 0, second)
+        self.assertRegex(second, r"ichor: system changed=0 ok=\d+")
+        self.assertIn("ichor: session changed=0", second)
+        self.assertEqual(guest(history), before)
+        enabled = guest(f"sudo journalctl --since '{since}' --no-pager -o cat _COMM=sudo | grep -E 'COMMAND=.*systemctl +(--[a-z-]+ +)*(enable|disable)'")
+        self.assertEqual(enabled, "")
 
 
 if __name__ == "__main__":
