@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Date and Time",
+        "Description": "Date and time in two colours, with the month calendar as its popup",
+        "FormFactors": ["desktop"],
+        "Icon": "preferences-system-time",
+        "Id": "org.ichor.clock",
+        "Name": "Ichor Clock"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

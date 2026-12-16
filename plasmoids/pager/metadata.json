@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Windows and Tasks",
+        "Description": "Virtual desktops as dots, the current one as a pill",
+        "FormFactors": ["desktop"],
+        "Icon": "preferences-desktop-virtual",
+        "Id": "org.ichor.pager",
+        "Name": "Ichor Pager"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
