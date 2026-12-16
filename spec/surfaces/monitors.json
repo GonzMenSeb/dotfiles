@@ -1,0 +1,1161 @@
+{
+  "section": "monitors",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "monitors.stage.width",
+      "value": 1880,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 445,
+      "snippet": "<div class=\"fit\" data-w=\"1880\" data-h=\"620\"><div class=\"stage\" style=\"width:1880px;height:620px\" data-m=\"monitors\">"
+    },
+    {
+      "key": "monitors.stage.height",
+      "value": 620,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 445,
+      "snippet": "<div class=\"fit\" data-w=\"1880\" data-h=\"620\"><div class=\"stage\" style=\"width:1880px;height:620px\" data-m=\"monitors\">"
+    },
+    {
+      "key": "monitors.stage.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui)",
+      "expression": "var(--ui)"
+    },
+    {
+      "key": "monitors.stage.font_family_stack",
+      "value": "\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "monitors.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "monitors.stage.line_height",
+      "value": 1.4,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "monitors.stage.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone)",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "monitors.stage.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 114,
+      "snippet": ".stage *{letter-spacing:0}"
+    },
+    {
+      "key": "monitors.wallpaper.image",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "monitors.wallpaper.image.width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "monitors.wallpaper.image.height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "monitors.wallpaper.panorama_size",
+      "value": "5760x1080",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 545,
+      "snippet": "panorama 5760x1080"
+    },
+    {
+      "key": "monitors.wallpaper.floor_fill",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<rect x=\"-200\" y=\"-200\" width=\"6200\" height=\"2400\" fill=\"#060506\"/>"
+    },
+    {
+      "key": "monitors.wallpaper.slice_mode",
+      "value": "xMidYMid slice",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<svg viewBox=\"${x} ${y} ${w} ${h}\" preserveAspectRatio=\"xMidYMid slice\">"
+    },
+    {
+      "key": "monitors.grain.opacity",
+      "value": 0.07,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": ".grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07",
+      "expression": ".07"
+    },
+    {
+      "key": "monitors.grain.base_frequency",
+      "value": 0.9,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'",
+      "expression": ".9"
+    },
+    {
+      "key": "monitors.grain.octaves",
+      "value": 2,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'"
+    },
+    {
+      "key": "monitors.grain.tile_size",
+      "value": 160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "width='160' height='160'%3E%3Cfilter id='n'"
+    },
+    {
+      "key": "monitors.icon.viewbox",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"${w}\""
+    },
+    {
+      "key": "monitors.icon.default_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "monitors.icon.default_stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "monitors.icon.linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "monitors.icon.linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "monitors.icon.fill",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\""
+    },
+    {
+      "key": "monitors.wallpaper.opacity",
+      "value": 1,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "const wall=(x,y,w,h,dim=1,blur=0)=>"
+    },
+    {
+      "key": "monitors.wallpaper.center_monitor_x_range",
+      "value": "1920..3840",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 548,
+      "snippet": "center monitor is x 1920..3840"
+    },
+    {
+      "key": "monitors.bezel.width",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e\">${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.bezel.color",
+      "value": "#050405",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e\">${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.bezel.outline_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e\">${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.bezel.outline_color",
+      "value": "#1d191e",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e\">${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.screen.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "width:540px;height:304px;border-radius:6px;overflow:hidden;box-shadow"
+    },
+    {
+      "key": "monitors.left.thumb.left",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:30px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "monitors.left.thumb.top",
+      "value": 140,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:30px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "monitors.left.thumb.width",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:30px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "monitors.left.thumb.height",
+      "value": 304,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:30px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "monitors.left.wallpaper.x",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.left.wallpaper.width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.left.wallpaper.height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "${wall(0,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.left.bar.opacity",
+      "value": 0.35,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div class=\"bar\" style=\"opacity:.35\"><div class=\"l\"><span class=\"pg\">",
+      "expression": ".35"
+    },
+    {
+      "key": "monitors.left.callout.left",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 821,
+      "snippet": "<div class=\"callout big\" style=\"left:30px;top:466px\"><b>Left</b>"
+    },
+    {
+      "key": "monitors.left.callout.top",
+      "value": 466,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 821,
+      "snippet": "<div class=\"callout big\" style=\"left:30px;top:466px\"><b>Left</b>"
+    },
+    {
+      "key": "monitors.primary.thumb.left",
+      "value": 610,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "<div style=\"position:absolute;left:610px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "monitors.primary.thumb.top",
+      "value": 80,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "<div style=\"position:absolute;left:610px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "monitors.primary.thumb.width",
+      "value": 760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "<div style=\"position:absolute;left:610px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "monitors.primary.thumb.height",
+      "value": 428,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "<div style=\"position:absolute;left:610px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "monitors.primary.wallpaper.x",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "${wall(1920,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.primary.wallpaper.width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "${wall(1920,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.primary.wallpaper.height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "${wall(1920,0,1920,1080)}"
+    },
+    {
+      "key": "monitors.primary.bar.opacity",
+      "value": 1,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 819,
+      "snippet": "${bar({style:'opacity:1'})}"
+    },
+    {
+      "key": "monitors.primary.callout.left",
+      "value": 610,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 822,
+      "snippet": "<div class=\"callout big\" style=\"left:610px;top:530px\"><b>Primary</b>"
+    },
+    {
+      "key": "monitors.primary.callout.top",
+      "value": 530,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 822,
+      "snippet": "<div class=\"callout big\" style=\"left:610px;top:530px\"><b>Primary</b>"
+    },
+    {
+      "key": "monitors.right.thumb.left",
+      "value": 1410,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "<div style=\"position:absolute;left:1410px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "monitors.right.thumb.top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "<div style=\"position:absolute;left:1410px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "monitors.right.thumb.width",
+      "value": 304,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "<div style=\"position:absolute;left:1410px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "monitors.right.thumb.height",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "<div style=\"position:absolute;left:1410px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "monitors.right.wallpaper.x",
+      "value": 3840,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "${wall(3840,0,1080,1920)}"
+    },
+    {
+      "key": "monitors.right.wallpaper.width",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "${wall(3840,0,1080,1920)}"
+    },
+    {
+      "key": "monitors.right.wallpaper.height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 820,
+      "snippet": "${wall(3840,0,1080,1920)}"
+    },
+    {
+      "key": "monitors.right.orientation",
+      "value": "portrait",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 823,
+      "snippet": "<b>Right</b> · portrait, bar hidden until its own edge"
+    },
+    {
+      "key": "monitors.right.callout.left",
+      "value": 1410,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 823,
+      "snippet": "<div class=\"callout big\" style=\"left:1410px;top:576px\"><b>Right</b>"
+    },
+    {
+      "key": "monitors.right.callout.top",
+      "value": 576,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 823,
+      "snippet": "<div class=\"callout big\" style=\"left:1410px;top:576px\"><b>Right</b>"
+    },
+    {
+      "key": "monitors.callout.font_size",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 224,
+      "snippet": ".big{font-size:20px}"
+    },
+    {
+      "key": "monitors.callout.line_height",
+      "value": 1.35,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "monitors.callout.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "monitors.callout.label.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 218,
+      "snippet": ".callout b{color:var(--ivory);font-weight:500}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "monitors.callout.label.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 218,
+      "snippet": ".callout b{color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "monitors.bar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": ".bar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;padding:0 10px"
+    },
+    {
+      "key": "monitors.bar.height_text",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 447,
+      "snippet": "Each monitor has its own hidden 30 px bar."
+    },
+    {
+      "key": "monitors.bar.padding",
+      "value": "0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "top:0;height:30px;display:flex;align-items:center;padding:0 10px;background:var(--gbar)"
+    },
+    {
+      "key": "monitors.bar.background.gbar",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "monitors.bar.border_bottom",
+      "value": "1px solid rgba(242,235,233,.06)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "border-bottom:1px solid rgba(242,235,233,.06);backdrop-filter:blur(16px) saturate(120%)"
+    },
+    {
+      "key": "monitors.bar.blur",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "monitors.bar.saturate",
+      "value": 120,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "monitors.bar.z_index",
+      "value": 5,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "saturate(120%);z-index:5;color:var(--bone)}"
+    },
+    {
+      "key": "monitors.bar.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "saturate(120%);z-index:5;color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "monitors.bar.left.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 128,
+      "snippet": ".bar .l,.bar .r{flex:1;display:flex;align-items:center;gap:12px}"
+    },
+    {
+      "key": "monitors.bar.right.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 129,
+      "snippet": ".bar .r{justify-content:flex-end;gap:14px}"
+    },
+    {
+      "key": "monitors.bar.right.align",
+      "value": "flex-end",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 129,
+      "snippet": ".bar .r{justify-content:flex-end;gap:14px}"
+    },
+    {
+      "key": "monitors.bar.clock.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "monitors.bar.clock.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "monitors.bar.clock.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "monitors.bar.clock.date.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "monitors.bar.clock.date.font_weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "monitors.bar.clock.date.margin_right",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "monitors.bar.launcher_icon",
+      "value": "mark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('mark',17)}</span><span class=\"pg\">"
+    },
+    {
+      "key": "monitors.bar.launcher_icon_size",
+      "value": 17,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('mark',17)}</span><span class=\"pg\">"
+    },
+    {
+      "key": "monitors.bar.launcher_icon_color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span class=\"${o.hm?'hot':''}\" style=\"color:var(--bone)\">${ic('mark',17)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "monitors.pager.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 132,
+      "snippet": ".pg{display:flex;gap:6px;align-items:center}"
+    },
+    {
+      "key": "monitors.pager.dot.size",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "monitors.pager.dot.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "monitors.pager.dot.border",
+      "value": "1.5px solid #8f8589",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}",
+      "expression": "1.5px solid var(--fog)"
+    },
+    {
+      "key": "monitors.pager.dot_occupied.background.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 134,
+      "snippet": ".pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "monitors.pager.dot_occupied.opacity",
+      "value": 0.55,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 134,
+      "snippet": ".pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}",
+      "expression": ".55"
+    },
+    {
+      "key": "monitors.pager.dot_active.width",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 135,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
+    },
+    {
+      "key": "monitors.pager.dot_active.background.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 135,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "monitors.bar.right.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span class=\"${o.ha?'hot':''}\">${ic('vol',16)}</span>"
+    },
+    {
+      "key": "monitors.bar.right.network_icon",
+      "value": "wifi",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}</span><span class=\"${o.ha?'hot':''}\">"
+    },
+    {
+      "key": "monitors.bar.right.volume_icon",
+      "value": "vol",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('vol',16)}</span><span class=\"${o.hp?'hot':''}\">"
+    },
+    {
+      "key": "monitors.bar.right.power_icon",
+      "value": "bolt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('bolt',16)}</span><span class=\"bdg"
+    },
+    {
+      "key": "monitors.bar.right.notification_icon",
+      "value": "bell",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('bell',16)}</span>`:''}</div></div>`;};"
+    },
+    {
+      "key": "monitors.bar.right.vitals_icon",
+      "value": "pulse",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('pulse',16)}</span><span style=\"width:1px"
+    },
+    {
+      "key": "monitors.bar.right.vitals_color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "style=\"color:${o.load||'var(--bone)'}\">${ic('pulse',16)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "monitors.bar.separator.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "monitors.bar.separator.height",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "monitors.bar.separator.color",
+      "value": "rgba(242,235,233,.12)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "monitors.bar.mic_indicator.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"color:var(--art)\">${ic('mic',15)}</span>",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "monitors.bar.mic_indicator.icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"color:var(--art)\">${ic('mic',15)}</span>"
+    },
+    {
+      "key": "monitors.bar.badge.size",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "key": "monitors.bar.badge.right",
+      "value": -1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "key": "monitors.bar.badge.top",
+      "value": -1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "key": "monitors.bar.badge.background.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "border-radius:50%;background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}",
+      "expression": "var(--alarm)"
+    },
+    {
+      "key": "monitors.bar.badge.ring",
+      "value": "0 0 0 2px #121014",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}"
+    },
+    {
+      "key": "monitors.bar.badge.ring_color.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "box-shadow:0 0 0 2px #121014;z-index:1}"
+    },
+    {
+      "key": "monitors.bar.hover.inset",
+      "value": "-5px -6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "monitors.bar.hover.radius",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "monitors.bar.hover.background",
+      "value": "rgba(242,235,233,.07)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "monitors.mockup.bar_scale",
+      "value": 0.62,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:0;right:0;top:0;height:30px;transform:scale(.62);transform-origin:top left;width:161%\"><div class=\"bar\" style=\"opacity:.35\">",
+      "expression": ".62"
+    },
+    {
+      "key": "monitors.mockup.bar_width",
+      "value": 161,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 818,
+      "snippet": "<div style=\"position:absolute;left:0;right:0;top:0;height:30px;transform:scale(.62);transform-origin:top left;width:161%\"><div class=\"bar\" style=\"opacity:.35\">"
+    },
+    {
+      "key": "monitors.token.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--abyss:#060506"
+    },
+    {
+      "key": "monitors.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "monitors.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "monitors.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "monitors.token.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--smoke:#252126"
+    },
+    {
+      "key": "monitors.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "monitors.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "monitors.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "monitors.token.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--bone:#d9cfcf"
+    },
+    {
+      "key": "monitors.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "monitors.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "monitors.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "monitors.token.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--alarm:#ff4545"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Wallpaper is one panorama across all monitors, each monitor has its own bar, and the tray appears once (on the primary).",
+      "file": "desktop.html",
+      "line": 444,
+      "snippet": "Multi-monitor: one wallpaper across all screens, a bar on each, the tray once"
+    },
+    {
+      "text": "Each monitor has its own hidden 30 px bar; the primary has the full set of items, the others show the pager and clock only.",
+      "file": "desktop.html",
+      "line": 447,
+      "snippet": "Each monitor has its own hidden 30 px bar. The primary has the full set; the others show the pager and clock only."
+    },
+    {
+      "text": "Wallpaper is one panorama cut into a slice per monitor at the layout pixel offsets so Strata contours carry across the bezels.",
+      "file": "desktop.html",
+      "line": 448,
+      "snippet": "One panorama cut into a slice per monitor at your layout's pixel offsets, so Strata's contours carry across the bezels."
+    },
+    {
+      "text": "Launcher, KRunner, Alt+Tab, OSD and new windows open on the monitor under the pointer.",
+      "file": "desktop.html",
+      "line": 449,
+      "snippet": "Launcher, KRunner, Alt+Tab, OSD and new windows open on the monitor under the pointer."
+    },
+    {
+      "text": "Notifications appear on the primary monitor; Overview is shown on all monitors.",
+      "file": "desktop.html",
+      "line": 449,
+      "snippet": "Notifications on the primary. Overview on all."
+    },
+    {
+      "text": "Left monitor: hidden bar with pager and clock only (shown faint in the chart).",
+      "file": "desktop.html",
+      "line": 821,
+      "snippet": "<b>Left</b> · hidden bar, pager and clock only (shown faint)"
+    },
+    {
+      "text": "Primary monitor: full bar with tray, vitals and notifications.",
+      "file": "desktop.html",
+      "line": 822,
+      "snippet": "<b>Primary</b> · full bar with tray, vitals, notifications"
+    },
+    {
+      "text": "Right monitor is portrait; its bar stays hidden until the pointer reaches its own edge.",
+      "file": "desktop.html",
+      "line": 823,
+      "snippet": "<b>Right</b> · portrait, bar hidden until its own edge"
+    },
+    {
+      "text": "Microphone indicator appears in the primary bar in arterial red when the mic is in use (micon option).",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${o.micon?`<span style=\"color:var(--art)\">${ic('mic',15)}</span>`:''}"
+    },
+    {
+      "text": "Notification badge: a 6 px alarm dot on the bell icon, ringed in crypt.",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "text": "Hovered bar items get a 7% ivory rounded highlight.",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "text": "Pager is four dots per bar: the active desktop is a 16 px arterial pill, occupied desktops are filled fog at 55%, empty ones are fog rings.",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span class=\"pg\"><i class=\"a\"></i><i class=\"o\"></i><i class=\"o\"></i><i></i></span>"
+    }
+  ],
+  "unknowns": [
+    "Monitor resolutions, scale factors and refresh rates (chart shows 1920x1080 x2 and a 1080x1920 portrait only as wallpaper slices)",
+    "Vertical alignment and pixel offsets of the three monitors in the layout (chart shows them top-aligned in thumbnails only)",
+    "Actual panorama pixel size and format (chart code draws the image at 5760x1920, comment says 5760x1080) and how slices are cut",
+    "How the primary monitor is chosen or configured",
+    "Bar reveal mechanism on non-primary monitors: edge trigger, delay, animation duration, hide delay",
+    "Pager semantics on non-primary monitors: shared virtual desktops vs per-monitor, and number of desktops (chart shows 4)",
+    "Whether bars on secondary monitors are dimmed (chart draws left at 35% opacity as a mockup device) or fully opaque when revealed",
+    "Right (portrait) monitor bar content when revealed",
+    "Plasma panel/applet configuration keys for per-screen panels and where the tray lives",
+    "Rotation direction for the portrait monitor",
+    "Wallpaper slice file names and per-monitor wallpaper plugin config"
+  ],
+  "derived": []
+}

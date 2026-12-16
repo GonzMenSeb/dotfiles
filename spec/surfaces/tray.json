@@ -1,0 +1,1997 @@
+{
+  "section": "tray",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "tray.popup.background",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "tray.popup.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "border:1px solid var(--gline)"
+    },
+    {
+      "key": "tray.popup.border_color_gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "tray.popup.highlight_inset",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04)"
+    },
+    {
+      "key": "tray.popup.shadow",
+      "value": "0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "tray.popup.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "tray.popup.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "blur(18px) saturate(125%)"
+    },
+    {
+      "key": "tray.popup.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "tray.popup.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "tray.popup.padding",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "style=\"position:absolute;left:20px;top:44px;width:360px;padding:16px\">"
+    },
+    {
+      "key": "tray.popup.padding_rule",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36"
+    },
+    {
+      "key": "tray.popup.width",
+      "value": 360,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "style=\"position:absolute;left:20px;top:44px;width:360px;padding:16px\">"
+    },
+    {
+      "key": "tray.popup.top_offset",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "style=\"position:absolute;left:20px;top:44px;width:360px;padding:16px\">"
+    },
+    {
+      "key": "tray.popup.radius_rule",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD."
+    },
+    {
+      "key": "tray.bar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 680,
+      "snippet": "style=\"position:absolute;left:0;right:0;top:0;height:30px\">${bar({ha:1})}</div>"
+    },
+    {
+      "key": "tray.bar.background",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "tray.bar.tint",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%"
+    },
+    {
+      "key": "tray.bar.right_icon_gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 129,
+      "snippet": ".bar .r{justify-content:flex-end;gap:14px}"
+    },
+    {
+      "key": "tray.bar.tray_icon_count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "Right: vitals and four tray icons."
+    },
+    {
+      "key": "tray.bar.tray_icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}</span><span class=\"${o.ha?'hot':''}\">${ic('vol',16)}</span><span class=\"${o.hp?'hot':''}\">${ic('bolt',16)}"
+    },
+    {
+      "key": "tray.bar.icon_active_highlight.inset",
+      "value": "-5px -6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "tray.bar.icon_active_highlight.radius",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": "inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "tray.bar.icon_active_highlight.background",
+      "value": "rgba(242,235,233,.07)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": "border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "tray.bar.bell_badge.size",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%;background:var(--alarm)"
+    },
+    {
+      "key": "tray.bar.bell_badge.offset",
+      "value": -1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;"
+    },
+    {
+      "key": "tray.bar.bell_badge.color_alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "border-radius:50%;background:var(--alarm);box-shadow:0 0 0 2px #121014"
+    },
+    {
+      "key": "tray.bar.bell_badge.ring",
+      "value": "0 0 0 2px #121014",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "box-shadow:0 0 0 2px #121014"
+    },
+    {
+      "key": "tray.header.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "font:600 13px var(--ui);color:var(--ivory)\">${t}</span>${right}</div>`"
+    },
+    {
+      "key": "tray.header.margin_bottom",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "justify-content:space-between;margin-bottom:12px\"><span style=\"font:600 13px"
+    },
+    {
+      "key": "tray.btn.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px"
+    },
+    {
+      "key": "tray.btn.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "justify-content:center;gap:6px;height:30px"
+    },
+    {
+      "key": "tray.btn.padding",
+      "value": "0 14px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "height:30px;padding:0 14px"
+    },
+    {
+      "key": "tray.btn.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "tray.btn.background_ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border-radius:6px;background:var(--ash)"
+    },
+    {
+      "key": "tray.btn.border",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "tray.btn.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "tray.btn_primary.background_blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 180,
+      "snippet": ".btn.p{background:var(--blood);border-color:var(--blood);color:var(--ivory)}"
+    },
+    {
+      "key": "tray.btn_primary.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 180,
+      "snippet": "border-color:var(--blood);color:var(--ivory)}"
+    },
+    {
+      "key": "tray.btn_ghost.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "tray.btn_ghost.color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": "border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "tray.toggle.width",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 189,
+      "snippet": ".tg{width:34px;height:18px;border-radius:9px"
+    },
+    {
+      "key": "tray.toggle.height",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 189,
+      "snippet": ".tg{width:34px;height:18px;border-radius:9px"
+    },
+    {
+      "key": "tray.toggle.radius",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 189,
+      "snippet": "height:18px;border-radius:9px;background:var(--smoke)"
+    },
+    {
+      "key": "tray.toggle.off_background_smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 189,
+      "snippet": "border-radius:9px;background:var(--smoke);border:1px solid var(--seam)"
+    },
+    {
+      "key": "tray.toggle.border",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 189,
+      "snippet": "background:var(--smoke);border:1px solid var(--seam);position:relative"
+    },
+    {
+      "key": "tray.toggle.knob_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 190,
+      "snippet": "top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fog)"
+    },
+    {
+      "key": "tray.toggle.knob_inset",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 190,
+      "snippet": "top:2px;left:2px;width:12px"
+    },
+    {
+      "key": "tray.toggle.knob_off_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 190,
+      "snippet": "height:12px;border-radius:50%;background:var(--fog)}"
+    },
+    {
+      "key": "tray.toggle.on_background_blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 191,
+      "snippet": ".tg.on{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "tray.toggle.knob_on_left",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 192,
+      "snippet": ".tg.on::after{left:18px;background:var(--ivory)}"
+    },
+    {
+      "key": "tray.toggle.knob_on_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 192,
+      "snippet": ".tg.on::after{left:18px;background:var(--ivory)}"
+    },
+    {
+      "key": "tray.slider.height",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 198,
+      "snippet": ".sl{height:4px;border-radius:2px;background:var(--smoke)"
+    },
+    {
+      "key": "tray.slider.radius",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 198,
+      "snippet": "height:4px;border-radius:2px;background:var(--smoke)"
+    },
+    {
+      "key": "tray.slider.track_smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 198,
+      "snippet": "border-radius:2px;background:var(--smoke);position:relative;flex:1}"
+    },
+    {
+      "key": "tray.slider.fill_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 199,
+      "snippet": ".sl b{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--bone)}"
+    },
+    {
+      "key": "tray.slider.thumb_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 200,
+      "snippet": "width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ivory)"
+    },
+    {
+      "key": "tray.slider.thumb_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 200,
+      "snippet": "border-radius:50%;background:var(--ivory);box-shadow:0 1px 4px rgba(0,0,0,.6)}"
+    },
+    {
+      "key": "tray.slider.thumb_shadow",
+      "value": "0 1px 4px rgba(0,0,0,.6)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 200,
+      "snippet": "box-shadow:0 1px 4px rgba(0,0,0,.6)}"
+    },
+    {
+      "key": "tray.section_label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "tray.section_label.color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500"
+    },
+    {
+      "key": "tray.section_label.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": "color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "tray.section_label.margin",
+      "value": "4px 0 8px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": "font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "tray.label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "tray.label.color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "tray.row.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 203,
+      "snippet": ".row{display:flex;align-items:center;gap:10px}"
+    },
+    {
+      "key": "tray.row_item.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px"
+    },
+    {
+      "key": "tray.row_item.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px"
+    },
+    {
+      "key": "tray.row_item.padding",
+      "value": "0 10px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "height:28px;padding:0 10px;border-radius:6px;font-size:12.5px"
+    },
+    {
+      "key": "tray.row_item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "padding:0 10px;border-radius:6px;font-size:12.5px"
+    },
+    {
+      "key": "tray.row_item.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "tray.row_item.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "tray.row_item.right_text.color_mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": "font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "tray.row_item.icon_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 211,
+      "snippet": ".mi .ic{color:var(--fog)}"
+    },
+    {
+      "key": "tray.tile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%"
+    },
+    {
+      "key": "tray.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "tray.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "tray.tile.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}"
+    },
+    {
+      "key": "tray.tile.stroke_width",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "tray.tile.icon_size_ratio",
+      "value": 0.5,
+      "unit": "ratio of tile size, rounded",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "tray.row_item.height_list",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36"
+    },
+    {
+      "key": "tray.audio.master_toggle",
+      "value": "on",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "${hdr('Audio','<span class=\"tg on\"></span>')}"
+    },
+    {
+      "key": "tray.audio.master.icon_size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('vol',18)}</span>${sl(64)}"
+    },
+    {
+      "key": "tray.audio.master.icon_color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('vol',18)}</span>"
+    },
+    {
+      "key": "tray.audio.master.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<div class=\"row\" style=\"gap:12px\"><span style=\"color:var(--bone)\">"
+    },
+    {
+      "key": "tray.audio.master.percent_width",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:34px;text-align:right\">"
+    },
+    {
+      "key": "tray.audio.output.label_margin_top",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 683,
+      "snippet": "<div class=\"sec\" style=\"margin-top:16px\">Output</div>"
+    },
+    {
+      "key": "tray.audio.output.selected_background_clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 684,
+      "snippet": "<div class=\"mi\" style=\"background:var(--clot);color:var(--ivory)\">${ic('display',15)}"
+    },
+    {
+      "key": "tray.audio.output.selected_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 684,
+      "snippet": "<div class=\"mi\" style=\"background:var(--clot);color:var(--ivory)\">${ic('display',15)}"
+    },
+    {
+      "key": "tray.audio.output.icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 684,
+      "snippet": "${ic('display',15)}<span>Speakers"
+    },
+    {
+      "key": "tray.audio.output.check_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 684,
+      "snippet": "${ic('check',14)}</div>"
+    },
+    {
+      "key": "tray.audio.output.headphones_icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 685,
+      "snippet": "${ic('head',15)}<span>Headphones"
+    },
+    {
+      "key": "tray.audio.apps.label_margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 686,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">Apps</div>"
+    },
+    {
+      "key": "tray.audio.apps.row_height",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "<div class=\"row\" style=\"height:34px;gap:10px\">"
+    },
+    {
+      "key": "tray.audio.apps.row_gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "<div class=\"row\" style=\"height:34px;gap:10px\">"
+    },
+    {
+      "key": "tray.audio.apps.tile_size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "${tile(a[0],22,0)}"
+    },
+    {
+      "key": "tray.audio.apps.name_width",
+      "value": 62,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "<span style=\"width:62px;font-size:12px\">${a[1]}</span>"
+    },
+    {
+      "key": "tray.audio.apps.name_font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "<span style=\"width:62px;font-size:12px\">${a[1]}</span>"
+    },
+    {
+      "key": "tray.audio.input.label_margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 688,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">Input</div>"
+    },
+    {
+      "key": "tray.audio.input.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 689,
+      "snippet": "<span style=\"color:var(--fog)\">${ic('mic',16)}</span>"
+    },
+    {
+      "key": "tray.audio.input.icon_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 689,
+      "snippet": "<span style=\"color:var(--fog)\">${ic('mic',16)}</span>"
+    },
+    {
+      "key": "tray.audio.input.percent_width",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 689,
+      "snippet": "<span class=\"lab\" style=\"width:34px;text-align:right\">80%</span>"
+    },
+    {
+      "key": "tray.network.left",
+      "value": 410,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 690,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:410px;top:44px;width:360px;padding:16px\">"
+    },
+    {
+      "key": "tray.network.master_toggle",
+      "value": "on",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 690,
+      "snippet": "${hdr('Network','<span class=\"tg on\"></span>')}"
+    },
+    {
+      "key": "tray.network.connected.height",
+      "value": 52,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 691,
+      "snippet": "<div class=\"mi\" style=\"height:52px;background:var(--clot);color:var(--ivory)\">"
+    },
+    {
+      "key": "tray.network.connected.background_clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 691,
+      "snippet": "<div class=\"mi\" style=\"height:52px;background:var(--clot);color:var(--ivory)\">"
+    },
+    {
+      "key": "tray.network.connected.icon_size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 691,
+      "snippet": "<span>${ic('net',18)}</span>"
+    },
+    {
+      "key": "tray.network.connected.detail_color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 691,
+      "snippet": "<div class=\"lab\" style=\"color:var(--bone)\">Connected"
+    },
+    {
+      "key": "tray.network.wifi.label_margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 692,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">Wi-Fi</div>"
+    },
+    {
+      "key": "tray.network.wifi.row_height",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 693,
+      "snippet": "<div class=\"mi\" style=\"height:38px\">${ic(n[0],16)}<span>${n[1]}</span><kbd>${n[2]}</kbd></div>"
+    },
+    {
+      "key": "tray.network.wifi.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 693,
+      "snippet": "<div class=\"mi\" style=\"height:38px\">${ic(n[0],16)}<span>${n[1]}</span><kbd>${n[2]}</kbd></div>"
+    },
+    {
+      "key": "tray.network.vpn.label_margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 694,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">VPN</div>"
+    },
+    {
+      "key": "tray.network.vpn.row_height",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 695,
+      "snippet": "<div class=\"mi\" style=\"height:38px\">${ic('shield',16)}<span>Tailscale</span>"
+    },
+    {
+      "key": "tray.network.vpn.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 695,
+      "snippet": "<div class=\"mi\" style=\"height:38px\">${ic('shield',16)}<span>Tailscale</span>"
+    },
+    {
+      "key": "tray.network.settings_button.margin_top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 696,
+      "snippet": "<div class=\"row\" style=\"margin-top:12px\"><span class=\"btn\" style=\"flex:1\">"
+    },
+    {
+      "key": "tray.network.settings_button.icon_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 696,
+      "snippet": "${ic('sliders',14)} Network settings"
+    },
+    {
+      "key": "tray.network.settings_button.label",
+      "value": "Network settings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 696,
+      "snippet": "${ic('sliders',14)} Network settings"
+    },
+    {
+      "key": "tray.power.left",
+      "value": 800,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 697,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:800px;top:44px;width:360px;padding:16px\">"
+    },
+    {
+      "key": "tray.power.profile.label",
+      "value": "Power profile",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 698,
+      "snippet": "<div class=\"sec\">Power profile</div>"
+    },
+    {
+      "key": "tray.power.profile.columns",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ash);padding:3px;border-radius:8px"
+    },
+    {
+      "key": "tray.power.profile.gap",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ash);padding:3px"
+    },
+    {
+      "key": "tray.power.profile.background_ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "gap:4px;background:var(--ash);padding:3px;border-radius:8px"
+    },
+    {
+      "key": "tray.power.profile.padding",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "background:var(--ash);padding:3px;border-radius:8px"
+    },
+    {
+      "key": "tray.power.profile.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "background:var(--ash);padding:3px;border-radius:8px"
+    },
+    {
+      "key": "tray.power.profile.option_height",
+      "value": 54,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "<div style=\"height:54px;border-radius:6px;display:flex;flex-direction:column"
+    },
+    {
+      "key": "tray.power.profile.option_radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "<div style=\"height:54px;border-radius:6px;display:flex;flex-direction:column"
+    },
+    {
+      "key": "tray.power.profile.option_gap",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "align-items:center;justify-content:center;gap:4px;font-size:11.5px;"
+    },
+    {
+      "key": "tray.power.profile.option_font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "align-items:center;justify-content:center;gap:4px;font-size:11.5px;"
+    },
+    {
+      "key": "tray.power.profile.option_icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "${ic(p[0],16)}${p[1]}</div>"
+    },
+    {
+      "key": "tray.power.profile.selected_background_blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "p[2]?'background:var(--blood);color:var(--ivory)':'color:var(--fog)'"
+    },
+    {
+      "key": "tray.power.profile.selected_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "p[2]?'background:var(--blood);color:var(--ivory)':'color:var(--fog)'"
+    },
+    {
+      "key": "tray.power.profile.unselected_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "p[2]?'background:var(--blood);color:var(--ivory)':'color:var(--fog)'"
+    },
+    {
+      "key": "tray.power.brightness.label",
+      "value": "Screen brightness",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 700,
+      "snippet": "<div class=\"sec\" style=\"margin-top:16px\">Screen brightness</div>"
+    },
+    {
+      "key": "tray.power.brightness.label_margin_top",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 700,
+      "snippet": "<div class=\"sec\" style=\"margin-top:16px\">Screen brightness</div>"
+    },
+    {
+      "key": "tray.power.brightness.block_margin_bottom",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 701,
+      "snippet": "<div style=\"margin-bottom:10px\"><div class=\"lab\" style=\"margin-bottom:6px\">"
+    },
+    {
+      "key": "tray.power.brightness.name_margin_bottom",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 701,
+      "snippet": "<div class=\"lab\" style=\"margin-bottom:6px\">${m[0]}</div>"
+    },
+    {
+      "key": "tray.power.brightness.icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 701,
+      "snippet": "${ic('sun',15,'var(--fog)')}${sl(m[1])}"
+    },
+    {
+      "key": "tray.power.brightness.icon_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 701,
+      "snippet": "${ic('sun',15,'var(--fog)')}"
+    },
+    {
+      "key": "tray.power.keep_awake.label",
+      "value": "Keep awake",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "<span style=\"font-size:12.5px\">Keep awake</span><span class=\"tg\"></span>"
+    },
+    {
+      "key": "tray.power.keep_awake.margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--gline)"
+    },
+    {
+      "key": "tray.power.keep_awake.padding_top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "margin-top:14px;padding-top:12px;border-top:1px solid var(--gline)"
+    },
+    {
+      "key": "tray.power.keep_awake.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "<span style=\"font-size:12.5px\">Keep awake</span>"
+    },
+    {
+      "key": "tray.power.night_light.label",
+      "value": "Night light · 3400 K after sunset",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "Night light · 3400 K after sunset"
+    },
+    {
+      "key": "tray.power.night_light.temperature",
+      "value": 3400,
+      "unit": "K",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "3400 K after sunset"
+    },
+    {
+      "key": "tray.power.night_light.schedule",
+      "value": "after sunset",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "3400 K after sunset"
+    },
+    {
+      "key": "tray.power.night_light.margin_top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "<div class=\"row\" style=\"justify-content:space-between;margin-top:12px\"><span style=\"font-size:12.5px\">Night light"
+    },
+    {
+      "key": "tray.power.night_light.state_default",
+      "value": "on",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "after sunset</span><span class=\"tg on\"></span>"
+    },
+    {
+      "key": "tray.notifications.left",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:20px;top:560px;width:560px;padding:16px\">"
+    },
+    {
+      "key": "tray.notifications.top",
+      "value": 560,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:20px;top:560px;width:560px;padding:16px\">"
+    },
+    {
+      "key": "tray.notifications.width",
+      "value": 560,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:20px;top:560px;width:560px;padding:16px\">"
+    },
+    {
+      "key": "tray.notifications.dnd_label",
+      "value": "Do not disturb",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<span class=\"lab\">Do not disturb</span><span class=\"tg\"></span>"
+    },
+    {
+      "key": "tray.notifications.dnd_gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<span class=\"row\" style=\"gap:10px\"><span class=\"lab\">Do not disturb</span>"
+    },
+    {
+      "key": "tray.notifications.item.padding",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "style=\"display:flex;gap:12px;padding:12px;border-radius:10px;background:rgba(242,235,233,.035);margin-bottom:6px\""
+    },
+    {
+      "key": "tray.notifications.item.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "style=\"display:flex;gap:12px;padding:12px;border-radius:10px;"
+    },
+    {
+      "key": "tray.notifications.item.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "padding:12px;border-radius:10px;background:rgba(242,235,233,.035)"
+    },
+    {
+      "key": "tray.notifications.item.background",
+      "value": "rgba(242,235,233,.035)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "border-radius:10px;background:rgba(242,235,233,.035);margin-bottom:6px"
+    },
+    {
+      "key": "tray.notifications.item.margin_bottom",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "background:rgba(242,235,233,.035);margin-bottom:6px"
+    },
+    {
+      "key": "tray.notifications.item.tile_size",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "${tile(n[0],32,0)}"
+    },
+    {
+      "key": "tray.notifications.item.title_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">${n[2]}</span>"
+    },
+    {
+      "key": "tray.notifications.item.body_font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<div style=\"font-size:12px;color:var(--bone);margin-top:2px\">${n[3]}</div>"
+    },
+    {
+      "key": "tray.notifications.item.body_color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<div style=\"font-size:12px;color:var(--bone);margin-top:2px\">${n[3]}</div>"
+    },
+    {
+      "key": "tray.notifications.item.body_margin_top",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<div style=\"font-size:12px;color:var(--bone);margin-top:2px\">${n[3]}</div>"
+    },
+    {
+      "key": "tray.notifications.item.app_name_margin_top",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<div class=\"lab\" style=\"margin-top:4px\">${n[1]}</div>"
+    },
+    {
+      "key": "tray.notifications.unread_dot.size",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<i style=\"width:7px;height:7px;border-radius:50%;background:var(--alarm);margin-top:4px;flex:none\"></i>"
+    },
+    {
+      "key": "tray.notifications.unread_dot.color_alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<i style=\"width:7px;height:7px;border-radius:50%;background:var(--alarm);margin-top:4px;flex:none\"></i>"
+    },
+    {
+      "key": "tray.notifications.unread_dot.margin_top",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<i style=\"width:7px;height:7px;border-radius:50%;background:var(--alarm);margin-top:4px;flex:none\"></i>"
+    },
+    {
+      "key": "tray.notifications.clear_all.label",
+      "value": "Clear all",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 706,
+      "snippet": "<span class=\"btn g\">Clear all</span>"
+    },
+    {
+      "key": "tray.notifications.clear_all.margin_top",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 706,
+      "snippet": "<div class=\"row\" style=\"justify-content:flex-end;margin-top:6px\"><span class=\"btn g\">Clear all</span>"
+    },
+    {
+      "key": "tray.calendar.left",
+      "value": 610,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 707,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:610px;top:560px;width:550px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px\">"
+    },
+    {
+      "key": "tray.calendar.width",
+      "value": 550,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 707,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:610px;top:560px;width:550px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px\">"
+    },
+    {
+      "key": "tray.calendar.column_gap",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 707,
+      "snippet": "padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px\">"
+    },
+    {
+      "key": "tray.calendar.clock.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.date.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div class=\"lab\" style=\"margin-top:4px;font-size:12px\">Monday 14 December 2026</div>"
+    },
+    {
+      "key": "tray.calendar.date.margin_top",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div class=\"lab\" style=\"margin-top:4px;font-size:12px\">Monday 14 December 2026</div>"
+    },
+    {
+      "key": "tray.calendar.month_header.margin",
+      "value": "18px 0 8px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<div class=\"row\" style=\"justify-content:space-between;margin:18px 0 8px\">"
+    },
+    {
+      "key": "tray.calendar.month_header.nav_icon_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "${ic('back',14)}${ic('chev',14)}</span></div>"
+    },
+    {
+      "key": "tray.calendar.month_header.nav_gap",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<span class=\"row\" style=\"gap:2px;color:var(--fog)\">"
+    },
+    {
+      "key": "tray.calendar.month_header.nav_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<span class=\"row\" style=\"gap:2px;color:var(--fog)\">"
+    },
+    {
+      "key": "tray.calendar.weekdays.columns",
+      "value": 7,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "<div style=\"display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--mute);margin-bottom:2px\">"
+    },
+    {
+      "key": "tray.calendar.weekdays.font_size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "text-align:center;font-size:11px;color:var(--mute);margin-bottom:2px\">"
+    },
+    {
+      "key": "tray.calendar.weekdays.color_mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "text-align:center;font-size:11px;color:var(--mute);margin-bottom:2px\">"
+    },
+    {
+      "key": "tray.calendar.weekdays.margin_bottom",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "text-align:center;font-size:11px;color:var(--mute);margin-bottom:2px\">"
+    },
+    {
+      "key": "tray.calendar.day.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "<span style=\"height:30px;display:flex;align-items:center;justify-content:center;border-radius:15px;font-size:12px;position:relative;"
+    },
+    {
+      "key": "tray.calendar.day.radius",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "justify-content:center;border-radius:15px;font-size:12px;position:relative;"
+    },
+    {
+      "key": "tray.calendar.day.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "justify-content:center;border-radius:15px;font-size:12px;position:relative;"
+    },
+    {
+      "key": "tray.calendar.day.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 711,
+      "snippet": "<div style=\"display:grid;grid-template-columns:repeat(7,1fr);color:var(--bone)\">${days()}</div></div>"
+    },
+    {
+      "key": "tray.calendar.day_today.background_blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "background:var(--blood);color:var(--ivory);font-weight:600"
+    },
+    {
+      "key": "tray.calendar.day_today.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "background:var(--blood);color:var(--ivory);font-weight:600"
+    },
+    {
+      "key": "tray.calendar.day_today.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "color:var(--ivory);font-weight:600"
+    },
+    {
+      "key": "tray.calendar.day_event_dot.size",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "bottom:3px;width:3px;height:3px;border-radius:50%;background:var(--art)"
+    },
+    {
+      "key": "tray.calendar.day_event_dot.bottom",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "position:absolute;bottom:3px;width:3px;height:3px"
+    },
+    {
+      "key": "tray.calendar.day_event_dot.color_art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "height:3px;border-radius:50%;background:var(--art)"
+    },
+    {
+      "key": "tray.calendar.agenda.padding_left",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 712,
+      "snippet": "<div style=\"border-left:1px solid var(--gline);padding-left:18px\">"
+    },
+    {
+      "key": "tray.calendar.agenda.event_padding",
+      "value": "10px 0",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div style=\"padding:10px 0;border-bottom:1px solid var(--gline)\">"
+    },
+    {
+      "key": "tray.calendar.agenda.event_title_font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div style=\"font-size:12.5px;color:var(--ivory)\">${e[1]}</div></div>"
+    },
+    {
+      "key": "tray.calendar.agenda.event_title_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div style=\"font-size:12.5px;color:var(--ivory)\">${e[1]}</div></div>"
+    },
+    {
+      "key": "tray.calendar.agenda.next_group_margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 714,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">Thursday</div>"
+    },
+    {
+      "key": "tray.calendar.agenda.next_group_event_padding",
+      "value": "8px 0",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 714,
+      "snippet": "<div style=\"padding:8px 0\"><div class=\"lab\">19:00 · 2 h</div>"
+    },
+    {
+      "key": "tray.calendar.agenda.timezone_footer_margin_top",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 715,
+      "snippet": "<div class=\"lab\" style=\"margin-top:8px\">Bogotá · UTC−5</div>"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Tray popups share one glass: same corners, same slider, same toggle; the layout inside each popup is Plasma's own",
+      "file": "desktop.html",
+      "line": 397,
+      "snippet": "Same glass, corners and slider; the layout inside each popup is Plasma's own."
+    },
+    {
+      "text": "Red is used only for what is on or selected: toggles on and selected profile are blood, selected output row is clot",
+      "file": "desktop.html",
+      "line": 396,
+      "snippet": "red only for what is on or selected"
+    },
+    {
+      "text": "Levels such as volume and brightness stay bone (slider fill is bone, not red)",
+      "file": "desktop.html",
+      "line": 397,
+      "snippet": "Levels such as volume and brightness stay bone."
+    },
+    {
+      "text": "In the mockup the volume icon in the bar carries the hot highlight (ha:1) above the popups, which sit below the 30 px bar",
+      "file": "desktop.html",
+      "line": 680,
+      "snippet": "${bar({ha:1})}"
+    },
+    {
+      "text": "Bar right side holds vitals and exactly four tray icons; no task list",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "Right: vitals and four tray icons. No task list."
+    },
+    {
+      "text": "Bell icon carries a red alarm badge dot when there are notifications",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;"
+    },
+    {
+      "text": "Audio popup: master toggle in header, master volume slider, output device list with selected row in clot and a check, per-app volume sliders, input slider",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "${hdr('Audio','<span class=\"tg on\"></span>')}"
+    },
+    {
+      "text": "Network popup: connected wired row highlighted in clot, Wi-Fi list with signal-strength icons and Saved/Secured text, VPN row with toggle, full-width Network settings button",
+      "file": "desktop.html",
+      "line": 694,
+      "snippet": "<div class=\"sec\" style=\"margin-top:14px\">VPN</div>"
+    },
+    {
+      "text": "Power popup: three-way power profile segmented control (Saver, Balanced, Performance) with the active one filled blood; one brightness slider per monitor; Keep awake and Night light toggles",
+      "file": "desktop.html",
+      "line": 698,
+      "snippet": "<div class=\"sec\">Power profile</div>"
+    },
+    {
+      "text": "Night light toggle is on by default in the mockup and warms to 3400 K after sunset",
+      "file": "desktop.html",
+      "line": 703,
+      "snippet": "Night light · 3400 K after sunset"
+    },
+    {
+      "text": "Notifications popup lists notifications with an unread red dot for unread items, a Do not disturb toggle in the header and Clear all at the bottom",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<span class=\"lab\">Do not disturb</span><span class=\"tg\"></span>"
+    },
+    {
+      "text": "Calendar popup: large light clock, long date, month grid starting on Monday with today filled blood and event days marked by a 3 px arterial dot (not on today), agenda on the right",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "const t=d===14,ev=[3,9,17,22].includes(d)"
+    },
+    {
+      "text": "Event dot is hidden on the current day (today fill takes precedence)",
+      "file": "desktop.html",
+      "line": 679,
+      "snippet": "${ev&&!t?'<i style="
+    },
+    {
+      "text": "Agenda groups events by day (Today, then next day with events) and shows start time and duration",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div class=\"lab\">${e[0]} · ${e[2]}</div>"
+    },
+    {
+      "text": "Calendar footer shows the timezone line",
+      "file": "desktop.html",
+      "line": 715,
+      "snippet": "Bogotá · UTC−5"
+    },
+    {
+      "text": "The mockup devices, networks and events are samples",
+      "file": "desktop.html",
+      "line": 716,
+      "snippet": "Sample devices, networks and events."
+    },
+    {
+      "text": "Popup glass is 80% tint over Better Blur DX frost, 14 px corners, 1 px ivory 8% edge with a 4% top highlight",
+      "file": "desktop.html",
+      "line": 334,
+      "snippet": "Glass</td><td>1 px ivory at 8% plus a 4% top highlight"
+    }
+  ],
+  "unknowns": [
+    "Popup positions and anchoring offsets: chart places them at fixed pixels, but the layout is Plasma's own",
+    "Popup open/close animation and duration are not specified",
+    "Slider hover/pressed/focus states and thumb-active styling are not specified",
+    "Toggle disabled state is not specified",
+    "Scrolling behaviour and max height of device and notification lists are not given",
+    "Exact Plasma widget (plasmoid) configuration, panel entries and the order of the four tray icons beyond the bar mockup are not given",
+    "Row hover style inside tray lists (Wi-Fi, outputs) is not shown; whether the menu .mi.h blood fill applies is not stated",
+    "Calendar day hover, week-number column and month navigation behaviour are not specified",
+    "Whether the tray popup uses the 80% popup tint or the 90% menu tint is stated only via mockup (popup = 80%)",
+    "Keyboard navigation and focus ring inside tray popups are not specified"
+  ],
+  "derived": [
+    {
+      "key": "tray.popup.background_token",
+      "value": "var(--gpop)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop)"
+    },
+    {
+      "key": "tray.popup.blur_engine",
+      "value": "Better Blur DX strength 4 of 15, noise 3",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "tray.bar.tray_icon.order",
+      "value": "wifi, vol, bolt, bell",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}</span><span class=\"${o.ha?'hot':''}\">${ic('vol',16)}</span><span class=\"${o.hp?'hot':''}\">${ic('bolt',16)}"
+    },
+    {
+      "key": "tray.header.font",
+      "value": "600 13px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "font:600 13px var(--ui);color:var(--ivory)\">${t}</span>${right}</div>`"
+    },
+    {
+      "key": "tray.header.titles",
+      "value": "Audio, Network, Power, Notifications",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 681,
+      "snippet": "${hdr('Audio','<span class=\"tg on\"></span>')}"
+    },
+    {
+      "key": "tray.btn.font",
+      "value": "500 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "tray.row_item.right_text.font",
+      "value": "11px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "tray.audio.master.percent_font",
+      "value": "500 12px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 682,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:34px;text-align:right\">"
+    },
+    {
+      "key": "tray.audio.apps.tile_bead",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 687,
+      "snippet": "${tile(a[0],22,0)}"
+    },
+    {
+      "key": "tray.audio.sections",
+      "value": "Output, Apps, Input",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 683,
+      "snippet": "<div class=\"sec\" style=\"margin-top:16px\">Output</div>"
+    },
+    {
+      "key": "tray.network.connected.detail_format",
+      "value": "Connected · speed · address",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 691,
+      "snippet": "Connected · 1 Gb/s · 192.168.1.40"
+    },
+    {
+      "key": "tray.network.wifi.status_labels",
+      "value": "Saved, Secured",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 693,
+      "snippet": "['wifi','Casa-5G','Saved',1],['wifi2','Casa-2.4','Saved'],['wifi2','Oficina','Secured'],['wifi1','Vecinos','Secured']"
+    },
+    {
+      "key": "tray.network.wifi.signal_icons",
+      "value": "wifi (full), wifi2 (two arcs), wifi1 (one arc)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 693,
+      "snippet": "['wifi','Casa-5G','Saved',1],['wifi2','Casa-2.4','Saved']"
+    },
+    {
+      "key": "tray.network.vpn.toggle_placement",
+      "value": "right, margin-left auto",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 695,
+      "snippet": "<span class=\"tg on\" style=\"margin-left:auto\"></span>"
+    },
+    {
+      "key": "tray.network.settings_button.width",
+      "value": "full (flex:1)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 696,
+      "snippet": "<span class=\"btn\" style=\"flex:1\">${ic('sliders',14)} Network settings</span>"
+    },
+    {
+      "key": "tray.power.profile.options",
+      "value": "Saver (leaf), Balanced (bolt), Performance (pulse)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 699,
+      "snippet": "[['leaf','Saver'],['bolt','Balanced',1],['pulse','Performance']]"
+    },
+    {
+      "key": "tray.power.brightness.per_monitor",
+      "value": "one slider per monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 701,
+      "snippet": "[['LG 27GP850',70],['Dell P2422H',55],['Dell P2422H · portrait',55]]"
+    },
+    {
+      "key": "tray.power.keep_awake.state_default",
+      "value": "off",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "<span style=\"font-size:12.5px\">Keep awake</span><span class=\"tg\"></span>"
+    },
+    {
+      "key": "tray.power.keep_awake.border_top",
+      "value": "1px solid var(--gline)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 702,
+      "snippet": "padding-top:12px;border-top:1px solid var(--gline)"
+    },
+    {
+      "key": "tray.notifications.dnd_default",
+      "value": "off",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 704,
+      "snippet": "<span class=\"lab\">Do not disturb</span><span class=\"tg\"></span>"
+    },
+    {
+      "key": "tray.notifications.item.title_font",
+      "value": "600 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">${n[2]}</span><span class=\"lab\">${n[4]}</span>"
+    },
+    {
+      "key": "tray.notifications.item.time_class",
+      "value": "lab (11.5px fog)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<span class=\"lab\">${n[4]}</span>"
+    },
+    {
+      "key": "tray.notifications.item.layout",
+      "value": "tile, then title+time row, body, app name",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 705,
+      "snippet": "<div style=\"flex:1\"><div class=\"row\" style=\"justify-content:space-between\">"
+    },
+    {
+      "key": "tray.notifications.clear_all.style",
+      "value": "ghost button, right-aligned",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 706,
+      "snippet": "<div class=\"row\" style=\"justify-content:flex-end;margin-top:6px\"><span class=\"btn g\">Clear all</span></div>"
+    },
+    {
+      "key": "tray.calendar.columns",
+      "value": "2 (1fr 1fr)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 707,
+      "snippet": "padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px\">"
+    },
+    {
+      "key": "tray.calendar.clock.font",
+      "value": "200 44px/1 Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.clock.format",
+      "value": "HH:MM 24-hour",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "<div style=\"font:200 44px/1 var(--ui);color:var(--ivory)\">22:40</div>"
+    },
+    {
+      "key": "tray.calendar.date.format",
+      "value": "Weekday D Month YYYY",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 708,
+      "snippet": "Monday 14 December 2026"
+    },
+    {
+      "key": "tray.calendar.month_header.font",
+      "value": "600 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "<span style=\"font:600 12.5px var(--ui);color:var(--ivory)\">December</span>"
+    },
+    {
+      "key": "tray.calendar.month_header.nav_icons",
+      "value": "back, chev",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 709,
+      "snippet": "${ic('back',14)}${ic('chev',14)}</span></div>"
+    },
+    {
+      "key": "tray.calendar.weekdays.letters",
+      "value": "M T W T F S S",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "['M','T','W','T','F','S','S']"
+    },
+    {
+      "key": "tray.calendar.week_start",
+      "value": "Monday",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 710,
+      "snippet": "['M','T','W','T','F','S','S']"
+    },
+    {
+      "key": "tray.calendar.agenda.divider",
+      "value": "1px solid var(--gline)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 712,
+      "snippet": "<div style=\"border-left:1px solid var(--gline);padding-left:18px\">"
+    },
+    {
+      "key": "tray.calendar.agenda.group_labels",
+      "value": "Today, Thursday",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 712,
+      "snippet": "<div class=\"sec\">Today</div>"
+    },
+    {
+      "key": "tray.calendar.agenda.event_divider",
+      "value": "1px solid var(--gline)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div style=\"padding:10px 0;border-bottom:1px solid var(--gline)\">"
+    },
+    {
+      "key": "tray.calendar.agenda.event_meta_format",
+      "value": "HH:MM · duration",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 713,
+      "snippet": "<div class=\"lab\">${e[0]} · ${e[2]}</div>"
+    }
+  ]
+}

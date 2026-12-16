@@ -1,0 +1,1298 @@
+{
+  "section": "herdr-agents",
+  "file": "apps.html",
+  "entries": [
+    {
+      "key": "herdr-agents.agent.claude.name",
+      "value": "Claude Code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"claude\", \"name\": \"Claude Code\""
+    },
+    {
+      "key": "herdr-agents.agent.claude.process.run",
+      "value": "claude",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Claude Code\", \"run\": [\"claude\"]"
+    },
+    {
+      "key": "herdr-agents.agent.claude.process.match",
+      "value": "claude-code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"claude\"], \"match\": [\"claude-code\"]"
+    },
+    {
+      "key": "herdr-agents.agent.claude.icon",
+      "value": "icons/claude.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/claude.svg\", \"logo\": \"claude\""
+    },
+    {
+      "key": "herdr-agents.agent.codex.name",
+      "value": "Codex",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"codex\", \"name\": \"Codex\""
+    },
+    {
+      "key": "herdr-agents.agent.codex.process.run",
+      "value": "codex",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Codex\", \"run\": [\"codex\"]"
+    },
+    {
+      "key": "herdr-agents.agent.codex.icon",
+      "value": "icons/codex.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/codex.svg\", \"logo\": \"codex\""
+    },
+    {
+      "key": "herdr-agents.agent.pi.name",
+      "value": "Pi",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"pi\", \"name\": \"Pi\""
+    },
+    {
+      "key": "herdr-agents.agent.pi.process.run",
+      "value": "pi",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Pi\", \"run\": [\"pi\"]"
+    },
+    {
+      "key": "herdr-agents.agent.pi.icon",
+      "value": "icons/pi.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/pi.svg\", \"logo\": \"pi\""
+    },
+    {
+      "key": "herdr-agents.agent.opencode.name",
+      "value": "OpenCode",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"opencode\", \"name\": \"OpenCode\""
+    },
+    {
+      "key": "herdr-agents.agent.opencode.process.run",
+      "value": "opencode",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"OpenCode\", \"run\": [\"opencode\"]"
+    },
+    {
+      "key": "herdr-agents.agent.opencode.icon",
+      "value": "icons/opencode.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/opencode.svg\", \"logo\": \"opencode\""
+    },
+    {
+      "key": "herdr-agents.agent.antigravity.name",
+      "value": "Antigravity",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"antigravity\", \"name\": \"Antigravity\""
+    },
+    {
+      "key": "herdr-agents.agent.antigravity.process.run",
+      "value": "agy",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Antigravity\", \"run\": [\"agy\"]"
+    },
+    {
+      "key": "herdr-agents.agent.antigravity.icon",
+      "value": "icons/antigravity.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/antigravity.svg\", \"logo\": \"antigravity\""
+    },
+    {
+      "key": "herdr-agents.agent.gemini.name",
+      "value": "Gemini",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"gemini\", \"name\": \"Gemini\""
+    },
+    {
+      "key": "herdr-agents.agent.gemini.process.run",
+      "value": "gemini",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Gemini\", \"run\": [\"gemini\"]"
+    },
+    {
+      "key": "herdr-agents.agent.gemini.icon",
+      "value": "icons/gemini.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/gemini.svg\", \"logo\": \"gemini\""
+    },
+    {
+      "key": "herdr-agents.agent.aider.name",
+      "value": "Aider",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"aider\", \"name\": \"Aider\""
+    },
+    {
+      "key": "herdr-agents.agent.aider.process.run",
+      "value": "aider",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Aider\", \"run\": [\"aider\"]"
+    },
+    {
+      "key": "herdr-agents.agent.aider.icon",
+      "value": "icons/agent.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/agent.svg\", \"logo\": \"agent\""
+    },
+    {
+      "key": "herdr-agents.agent.amp.name",
+      "value": "Amp",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"amp\", \"name\": \"Amp\""
+    },
+    {
+      "key": "herdr-agents.agent.amp.process.run",
+      "value": "amp",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Amp\", \"run\": [\"amp\"]"
+    },
+    {
+      "key": "herdr-agents.agent.amp.icon",
+      "value": "icons/amp.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/amp.svg\", \"logo\": \"amp\""
+    },
+    {
+      "key": "herdr-agents.agent.cursor.name",
+      "value": "Cursor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"cursor\", \"name\": \"Cursor\""
+    },
+    {
+      "key": "herdr-agents.agent.cursor.process.run",
+      "value": "agent",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Cursor\", \"run\": [\"agent\"]"
+    },
+    {
+      "key": "herdr-agents.agent.cursor.process.match",
+      "value": "cursor-agent",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"agent\"], \"match\": [\"cursor-agent\"]"
+    },
+    {
+      "key": "herdr-agents.agent.cursor.icon",
+      "value": "icons/cursor.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/cursor.svg\", \"logo\": \"cursor\""
+    },
+    {
+      "key": "herdr-agents.agent.goose.name",
+      "value": "goose",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"goose\", \"name\": \"goose\""
+    },
+    {
+      "key": "herdr-agents.agent.goose.process.run",
+      "value": "goose",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"goose\", \"run\": [\"goose\"]"
+    },
+    {
+      "key": "herdr-agents.agent.goose.icon",
+      "value": "icons/goose.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/goose.svg\", \"logo\": \"goose\""
+    },
+    {
+      "key": "herdr-agents.agent.crush.name",
+      "value": "Crush",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"crush\", \"name\": \"Crush\""
+    },
+    {
+      "key": "herdr-agents.agent.crush.process.run",
+      "value": "crush",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Crush\", \"run\": [\"crush\"]"
+    },
+    {
+      "key": "herdr-agents.agent.crush.icon",
+      "value": "icons/crush.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/crush.svg\", \"logo\": \"crush\""
+    },
+    {
+      "key": "herdr-agents.agent.copilot.name",
+      "value": "Copilot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"copilot\", \"name\": \"Copilot\""
+    },
+    {
+      "key": "herdr-agents.agent.copilot.process.run",
+      "value": "copilot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Copilot\", \"run\": [\"copilot\"]"
+    },
+    {
+      "key": "herdr-agents.agent.copilot.process.match",
+      "value": "github-copilot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"copilot\"], \"match\": [\"github-copilot\"]"
+    },
+    {
+      "key": "herdr-agents.agent.copilot.icon",
+      "value": "icons/copilot.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/copilot.svg\", \"logo\": \"copilot\""
+    },
+    {
+      "key": "herdr-agents.agent.qwen.name",
+      "value": "Qwen Code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"qwen\", \"name\": \"Qwen Code\""
+    },
+    {
+      "key": "herdr-agents.agent.qwen.process.run",
+      "value": "qwen",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Qwen Code\", \"run\": [\"qwen\"]"
+    },
+    {
+      "key": "herdr-agents.agent.qwen.process.match",
+      "value": "qwen-code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"qwen\"], \"match\": [\"qwen-code\"]"
+    },
+    {
+      "key": "herdr-agents.agent.qwen.icon",
+      "value": "mods/ichor-side/icons/qwen.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"mods/ichor-side/icons/qwen.svg\", \"logo\": \"qwen\""
+    },
+    {
+      "key": "herdr-agents.agent.kiro.name",
+      "value": "Kiro",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"kiro\", \"name\": \"Kiro\""
+    },
+    {
+      "key": "herdr-agents.agent.kiro.process.run",
+      "value": "kiro-cli",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Kiro\", \"run\": [\"kiro-cli\"]"
+    },
+    {
+      "key": "herdr-agents.agent.kiro.icon",
+      "value": "icons/kiro.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/kiro.svg\", \"logo\": \"kiro\""
+    },
+    {
+      "key": "herdr-agents.agent.droid.name",
+      "value": "Droid",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"droid\", \"name\": \"Droid\""
+    },
+    {
+      "key": "herdr-agents.agent.droid.process.run",
+      "value": "droid",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Droid\", \"run\": [\"droid\"]"
+    },
+    {
+      "key": "herdr-agents.agent.droid.icon",
+      "value": "icons/agent.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/agent.svg\", \"logo\": \"agent\""
+    },
+    {
+      "key": "herdr-agents.agent.grok.name",
+      "value": "Grok",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"grok\", \"name\": \"Grok\""
+    },
+    {
+      "key": "herdr-agents.agent.grok.process.run",
+      "value": "grok",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Grok\", \"run\": [\"grok\"]"
+    },
+    {
+      "key": "herdr-agents.agent.grok.process.match",
+      "value": "grok-build",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"grok\"], \"match\": [\"grok-build\"]"
+    },
+    {
+      "key": "herdr-agents.agent.grok.icon",
+      "value": "icons/grok.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/grok.svg\", \"logo\": \"grok\""
+    },
+    {
+      "key": "herdr-agents.agent.kimi.name",
+      "value": "Kimi",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"kimi\", \"name\": \"Kimi\""
+    },
+    {
+      "key": "herdr-agents.agent.kimi.process.run",
+      "value": "kimi",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Kimi\", \"run\": [\"kimi\"]"
+    },
+    {
+      "key": "herdr-agents.agent.kimi.icon",
+      "value": "icons/kimi.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/kimi.svg\", \"logo\": \"kimi\""
+    },
+    {
+      "key": "herdr-agents.agent.kilo.name",
+      "value": "Kilo Code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"kilo\", \"name\": \"Kilo Code\""
+    },
+    {
+      "key": "herdr-agents.agent.kilo.process.run",
+      "value": "kilo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Kilo Code\", \"run\": [\"kilo\"]"
+    },
+    {
+      "key": "herdr-agents.agent.kilo.process.match",
+      "value": "kilocode",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"kilo\"], \"match\": [\"kilocode\"]"
+    },
+    {
+      "key": "herdr-agents.agent.kilo.icon",
+      "value": "mods/ichor-side/icons/kilo.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"mods/ichor-side/icons/kilo.svg\", \"logo\": \"kilo\""
+    },
+    {
+      "key": "herdr-agents.agent.cline.name",
+      "value": "Cline",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"cline\", \"name\": \"Cline\""
+    },
+    {
+      "key": "herdr-agents.agent.cline.process.run",
+      "value": "cline",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Cline\", \"run\": [\"cline\"]"
+    },
+    {
+      "key": "herdr-agents.agent.cline.icon",
+      "value": "mods/ichor-side/icons/cline.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"mods/ichor-side/icons/cline.svg\", \"logo\": \"cline\""
+    },
+    {
+      "key": "herdr-agents.agent.devin.name",
+      "value": "Devin",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"id\": \"devin\", \"name\": \"Devin\""
+    },
+    {
+      "key": "herdr-agents.agent.devin.process.run",
+      "value": "devin",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"name\": \"Devin\", \"run\": [\"devin\"]"
+    },
+    {
+      "key": "herdr-agents.agent.devin.icon",
+      "value": "mods/ichor-side/icons/devin.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"mods/ichor-side/icons/devin.svg\", \"logo\": \"devin\""
+    },
+    {
+      "key": "herdr-agents.table.split",
+      "value": "two tables, first half then second half, ceil(count/2) rows in the first",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1036,
+      "snippet": "const half=Math.ceil(AG.length/2);",
+      "expression": "Math.ceil(AG.length/2)"
+    },
+    {
+      "key": "herdr-agents.table.logo.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1037,
+      "snippet": "<td>${lg(a.id,16)}</td><td>${a.name}</td>",
+      "expression": "lg(a.id,16)"
+    },
+    {
+      "key": "herdr-agents.table.drawn-as.mark",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1037,
+      "snippet": "${a.t?'mark':'picture'}",
+      "expression": "'mark'"
+    },
+    {
+      "key": "herdr-agents.table.drawn-as.picture",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1037,
+      "snippet": "${a.t?'mark':'picture'}",
+      "expression": "'picture'"
+    },
+    {
+      "key": "herdr-agents.table.source.herdr",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1035,
+      "snippet": "const SRC={herdr:'Herdr',repo:'this repo',generic:'this repo, generic'};",
+      "expression": "herdr:'Herdr'"
+    },
+    {
+      "key": "herdr-agents.table.source.repo",
+      "value": "this repo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1035,
+      "snippet": "const SRC={herdr:'Herdr',repo:'this repo',generic:'this repo, generic'};",
+      "expression": "repo:'this repo'"
+    },
+    {
+      "key": "herdr-agents.table.source.generic",
+      "value": "this repo, generic",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1035,
+      "snippet": "const SRC={herdr:'Herdr',repo:'this repo',generic:'this repo, generic'};",
+      "expression": "generic:'this repo, generic'"
+    },
+    {
+      "key": "herdr-agents.layout.grid.columns",
+      "value": "repeat(2,minmax(0,1fr))",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 752,
+      "snippet": ".hd-agt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:22px}",
+      "expression": "grid-template-columns:repeat(2,minmax(0,1fr))"
+    },
+    {
+      "key": "herdr-agents.layout.gap",
+      "value": "0 36px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 752,
+      "snippet": ".hd-agt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:22px}",
+      "expression": "gap:0 36px"
+    },
+    {
+      "key": "herdr-agents.layout.margin-top",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 752,
+      "snippet": ".hd-agt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:22px}",
+      "expression": "margin-top:22px"
+    },
+    {
+      "key": "herdr-agents.table.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 753,
+      "snippet": ".hd-agt table{width:100%;border-collapse:collapse;font-size:13px}",
+      "expression": "font-size:13px"
+    },
+    {
+      "key": "herdr-agents.table.cell.padding",
+      "value": "6px 8px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 754,
+      "snippet": ".hd-agt td,.hd-agt th{padding:6px 8px;border-bottom:1px solid #1b181c;text-align:left;white-space:nowrap}",
+      "expression": "padding:6px 8px"
+    },
+    {
+      "key": "herdr-agents.table.cell.border-bottom",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 754,
+      "snippet": ".hd-agt td,.hd-agt th{padding:6px 8px;border-bottom:1px solid #1b181c;text-align:left;white-space:nowrap}",
+      "expression": "border-bottom:1px solid #1b181c"
+    },
+    {
+      "key": "herdr-agents.table.header.font",
+      "value": "500 11.5px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 755,
+      "snippet": ".hd-agt th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "font:500 11.5px var(--mono)"
+    },
+    {
+      "key": "herdr-agents.table.header.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 755,
+      "snippet": ".hd-agt th{font:500 11.5px var(--mono);color:#5c5459}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-agents.table.cell.color",
+      "value": "var(--bone)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 756,
+      "snippet": ".hd-agt td{color:var(--bone)}",
+      "expression": "color:var(--bone)"
+    },
+    {
+      "key": "herdr-agents.table.process.font",
+      "value": "12px var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 757,
+      "snippet": ".hd-agt td.m{font:12px var(--mono);color:var(--fog);white-space:normal}",
+      "expression": "font:12px var(--mono)"
+    },
+    {
+      "key": "herdr-agents.table.process.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 757,
+      "snippet": ".hd-agt td.m{font:12px var(--mono);color:var(--fog);white-space:normal}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-agents.table.source.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 758,
+      "snippet": ".hd-agt td.f{color:var(--fog);font-size:12.5px}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-agents.table.source.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 758,
+      "snippet": ".hd-agt td.f{color:var(--fog);font-size:12.5px}",
+      "expression": "font-size:12.5px"
+    },
+    {
+      "key": "herdr-agents.table.logo.vertical-align",
+      "value": -3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 759,
+      "snippet": ".hd-agt td .hd-lg{vertical-align:-3px}",
+      "expression": "vertical-align:-3px"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.sidebar",
+      "value": "bone",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "a one-colour mark in the text colour (bone on a sidebar row",
+      "expression": "bone on a sidebar row"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.tab",
+      "value": "fog",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "fog on a tab or an unfocused pane header",
+      "expression": "fog on a tab or an unfocused pane header"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.tab.hex",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 577,
+      "snippet": ".hd-tab .hd-lg{color:#8f8589}",
+      "expression": "color:#8f8589"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.unfocused-header.hex",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 573,
+      "snippet": ".hd-ph .hd-lg{color:#8f8589}",
+      "expression": "color:#8f8589"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.focused-header.hex",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 574,
+      "snippet": ".hd-pane.f .hd-ph .hd-lg,.hd-ph.solo .hd-lg{color:#d9cfcf}",
+      "expression": "color:#d9cfcf"
+    },
+    {
+      "key": "herdr-agents.logo.mark.color.default.hex",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 351,
+      "snippet": ".hd-lg{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;color:#d9cfcf",
+      "expression": "color:#d9cfcf"
+    },
+    {
+      "key": "herdr-agents.logo.mark.rendering",
+      "value": "CSS mask filled with currentColor",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 353,
+      "snippet": ".hd-lg>i.t{background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
+      "expression": "background-color:currentColor"
+    },
+    {
+      "key": "herdr-agents.logo.picture.rendering",
+      "value": "background-image, contain, centred",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 352,
+      "snippet": "background-position:center;background-size:contain;background-repeat:no-repeat;transform-origin:50% 50%}",
+      "expression": "background-size:contain"
+    },
+    {
+      "key": "herdr-agents.logo.fallback",
+      "value": "agent",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 925,
+      "snippet": "const k=LOGO[lgk(id)]?lgk(id):'agent';",
+      "expression": "'agent'"
+    },
+    {
+      "key": "herdr-agents.logo.generic.file",
+      "value": "icons/agent.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"icons/agent.svg\", \"logo\": \"agent\"",
+      "expression": "icons/agent.svg"
+    },
+    {
+      "key": "herdr-agents.logo.generic.source",
+      "value": "Lucide bot glyph, drawn as a mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 868,
+      "snippet": "<svg class=\\\"lucide lucide-bot\\\"",
+      "expression": "lucide-bot"
+    },
+    {
+      "key": "herdr-agents.logo.generic.stroke-width",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 868,
+      "snippet": "stroke-width=\\\"2\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\" xmlns:c2pa=\\\"http://c2pa.org/manifest\\\"> <path d=\\\"M12 8V4H8\\\"",
+      "expression": "stroke-width=\\\"2\\\""
+    },
+    {
+      "key": "herdr-agents.logo.repo.dir",
+      "value": "mods/ichor-side/icons/",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"icon\": \"mods/ichor-side/icons/qwen.svg\"",
+      "expression": "mods/ichor-side/icons/"
+    },
+    {
+      "key": "herdr-agents.programs.file",
+      "value": "programs.ichor.json",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code",
+      "expression": "programs.ichor.json"
+    },
+    {
+      "key": "herdr-agents.programs.additions.lobehub",
+      "value": "Qwen Code, Cline, Devin, Kilo Code",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code with LobeHub logos (MIT)",
+      "expression": "Qwen Code, Cline, Devin and Kilo Code"
+    },
+    {
+      "key": "herdr-agents.programs.additions.generic",
+      "value": "Aider, Droid",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "and Aider and Droid with Herdr's generic agent mark",
+      "expression": "Aider and Droid"
+    },
+    {
+      "key": "herdr-agents.programs.lobehub.license",
+      "value": "MIT",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "LobeHub logos (MIT)",
+      "expression": "MIT"
+    },
+    {
+      "key": "herdr-agents.programs.merge.target",
+      "value": "~/.config/herdr-app/programs.json",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
+      "expression": "~/.config/herdr-app/programs.json"
+    },
+    {
+      "key": "herdr-agents.logo.trademark.note",
+      "value": "Logos are their owners' trademarks.",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "Logos are their owners' trademarks."
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Herdr matches a pane's process against each program's names and shows that program's icon",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "Herdr matches a pane's process against each program's names and shows its icon"
+    },
+    {
+      "text": "An icon is either a picture in its own colours or a one-colour mark in the text colour",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "a picture in its own colours, or a one-colour mark in the text colour"
+    },
+    {
+      "text": "Mark colour: bone on a sidebar row, fog on a tab or an unfocused pane header",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "(bone on a sidebar row, fog on a tab or an unfocused pane header)"
+    },
+    {
+      "text": "Ichor adds no tint or frame to logos",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "Ichor adds no tint or frame."
+    },
+    {
+      "text": "programs.ichor.json adds Qwen Code, Cline, Devin, Kilo Code (LobeHub) and Aider, Droid (generic mark)",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "programs.ichor.json adds Qwen Code, Cline, Devin and Kilo Code with LobeHub logos (MIT), and Aider and Droid with Herdr's generic agent mark"
+    },
+    {
+      "text": "Process name is matched against the run names first, then the match names",
+      "file": "apps.html",
+      "line": 869,
+      "snippet": "/* id, name, process names (run, then match), logo source, tint, icon path in programs.json */"
+    },
+    {
+      "text": "Unknown agents fall back to the generic agent logo",
+      "file": "apps.html",
+      "line": 925,
+      "snippet": "const k=LOGO[lgk(id)]?lgk(id):'agent';"
+    }
+  ],
+  "unknowns": [
+    "Exact fields and schema of programs.ichor.json (the chart only lists the data it renders: id, name, run, match, src, t, icon)",
+    "Where programs.ichor.json is read from beyond the optional merge into ~/.config/herdr-app/programs.json",
+    "Whether match names are substring or exact matches",
+    "Icon file contents for LobeHub logos (SVG sources are embedded in the chart as data, not specified as files)",
+    "Logo hover/focus states in the table"
+  ],
+  "derived": [
+    {
+      "key": "herdr-agents.agent.claude.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/claude.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.claude.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/claude.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.codex.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/codex.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.codex.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/codex.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.pi.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/pi.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.pi.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/pi.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.opencode.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/opencode.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.opencode.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/opencode.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.antigravity.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/antigravity.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.antigravity.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/antigravity.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.gemini.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/gemini.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.gemini.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/gemini.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.aider.logo-from",
+      "value": "this repo, generic",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"generic\", \"t\": true, \"icon\": \"icons/agent.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.aider.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"generic\", \"t\": true, \"icon\": \"icons/agent.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.amp.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/amp.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.amp.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/amp.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.cursor.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/cursor.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.cursor.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/cursor.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.goose.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/goose.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.goose.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/goose.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.crush.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/crush.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.crush.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/crush.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.copilot.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/copilot.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.copilot.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/copilot.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.qwen.logo-from",
+      "value": "this repo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": false, \"icon\": \"mods/ichor-side/icons/qwen.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.qwen.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": false, \"icon\": \"mods/ichor-side/icons/qwen.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kiro.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/kiro.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kiro.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/kiro.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.droid.logo-from",
+      "value": "this repo, generic",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"generic\", \"t\": true, \"icon\": \"icons/agent.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.droid.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"generic\", \"t\": true, \"icon\": \"icons/agent.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.grok.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/grok.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.grok.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": true, \"icon\": \"icons/grok.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kimi.process.match",
+      "value": "kimi-code, kimicodecli",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"run\": [\"kimi\"], \"match\": [\"kimi-code\", \"kimicodecli\"]"
+    },
+    {
+      "key": "herdr-agents.agent.kimi.logo-from",
+      "value": "Herdr",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/kimi.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kimi.drawn-as",
+      "value": "picture",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"herdr\", \"t\": false, \"icon\": \"icons/kimi.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kilo.logo-from",
+      "value": "this repo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/kilo.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.kilo.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/kilo.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.cline.logo-from",
+      "value": "this repo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/cline.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.cline.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/cline.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.devin.logo-from",
+      "value": "this repo",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/devin.svg\""
+    },
+    {
+      "key": "herdr-agents.agent.devin.drawn-as",
+      "value": "mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 870,
+      "snippet": "\"src\": \"repo\", \"t\": true, \"icon\": \"mods/ichor-side/icons/devin.svg\""
+    },
+    {
+      "key": "herdr-agents.table.columns",
+      "value": "(logo), Agent, Process, Logo from, Drawn as",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1037,
+      "snippet": "<tr><th></th><th>Agent</th><th>Process</th><th>Logo from</th><th>Drawn as</th></tr>"
+    },
+    {
+      "key": "herdr-agents.table.process.join",
+      "value": "run names then match names, comma separated",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1037,
+      "snippet": "[...a.run,...a.match].join(', ')"
+    },
+    {
+      "key": "herdr-agents.logo.tint",
+      "value": "none: Ichor adds no tint or frame",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 819,
+      "snippet": "Ichor adds no tint or frame."
+    }
+  ]
+}

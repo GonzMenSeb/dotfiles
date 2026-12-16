@@ -1,0 +1,802 @@
+{
+  "section": "icons",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "icons.grid.size",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "24 px grid, 2 px safe margin"
+    },
+    {
+      "key": "icons.grid.safe_margin",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "24 px grid, 2 px safe margin"
+    },
+    {
+      "key": "icons.stroke.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "1.5 px stroke at 16 px"
+    },
+    {
+      "key": "icons.stroke.reference_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "1.5 px stroke at 16 px"
+    },
+    {
+      "key": "icons.stroke.caps",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "round caps and joins"
+    },
+    {
+      "key": "icons.stroke.joins",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "round caps and joins"
+    },
+    {
+      "key": "icons.corner_radius",
+      "value": 2.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "corner radius 2.5"
+    },
+    {
+      "key": "icons.color.rest",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "Bone at rest"
+    },
+    {
+      "key": "icons.color.off",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "fog when off"
+    },
+    {
+      "key": "icons.color.live",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "arterial when live (mic in use, recording)"
+    },
+    {
+      "key": "icons.color.live.examples",
+      "value": "mic in use, recording",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "arterial when live (mic in use, recording)"
+    },
+    {
+      "key": "icons.color.attention",
+      "value": "alarm with a dot when it needs you",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "alarm with a dot when it needs you"
+    },
+    {
+      "key": "icons.color.state_source",
+      "value": "drawn into the icon files",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "The state colours are drawn into the icon files"
+    },
+    {
+      "key": "icons.mark.description",
+      "value": "a drop with one arterial bead",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 367,
+      "snippet": "The mark, a drop with one arterial bead"
+    },
+    {
+      "key": "icons.mark.use",
+      "value": "launcher button",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 367,
+      "snippet": "is the launcher button and the only coloured icon at rest"
+    },
+    {
+      "key": "icons.mark.bead.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "fill=\"#d42a35\" stroke=\"none\"/>',"
+    },
+    {
+      "key": "icons.mark.bead.cx",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<circle cx=\"12\" cy=\"14.6\" r=\"1.9\""
+    },
+    {
+      "key": "icons.mark.bead.cy",
+      "value": 14.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<circle cx=\"12\" cy=\"14.6\" r=\"1.9\""
+    },
+    {
+      "key": "icons.mark.bead.r",
+      "value": 1.9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<circle cx=\"12\" cy=\"14.6\" r=\"1.9\""
+    },
+    {
+      "key": "icons.mark.path",
+      "value": "M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z"
+    },
+    {
+      "key": "icons.svg.viewbox",
+      "value": "0 0 24 24",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"${w}\""
+    },
+    {
+      "key": "icons.svg.default_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "icons.svg.default_stroke",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "icons.svg.default_color",
+      "value": "currentColor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "icons.symbolic.sheet_icon_size",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 844,
+      "snippet": "${ic(n,24)}<span>${n}</span>"
+    },
+    {
+      "key": "icons.symbolic.sheet.cell_min_width",
+      "value": 76,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 101,
+      "snippet": "grid-template-columns:repeat(auto-fill,minmax(76px,1fr))"
+    },
+    {
+      "key": "icons.symbolic.sheet.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 101,
+      "snippet": "minmax(76px,1fr));gap:6px"
+    },
+    {
+      "key": "icons.symbolic.sheet.cell_background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 102,
+      "snippet": "background:var(--void);border:1px solid #1d191e;border-radius:10px"
+    },
+    {
+      "key": "icons.symbolic.sheet.cell_border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 102,
+      "snippet": "border:1px solid #1d191e;border-radius:10px;padding:10px 4px 6px"
+    },
+    {
+      "key": "icons.symbolic.sheet.cell_radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 102,
+      "snippet": "border:1px solid #1d191e;border-radius:10px;padding:10px 4px 6px"
+    },
+    {
+      "key": "icons.symbolic.sheet.cell_padding",
+      "value": "10px 4px 6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 102,
+      "snippet": "padding:10px 4px 6px"
+    },
+    {
+      "key": "icons.symbolic.sheet.label_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 102,
+      "snippet": "color:var(--bone);font-size:12px}"
+    },
+    {
+      "key": "icons.symbolic.sheet.label_color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 103,
+      "snippet": "display:block;color:var(--fog);margin-top:8px"
+    },
+    {
+      "key": "icons.symbolic.sheet.label_gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 103,
+      "snippet": "display:block;color:var(--fog);margin-top:8px"
+    },
+    {
+      "key": "icons.anatomy.preview_size",
+      "value": 170,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "width=\"170\" height=\"170\" viewBox=\"0 0 24 24\""
+    },
+    {
+      "key": "icons.anatomy.example_icon",
+      "value": "bell",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "bell · 24 grid · 2 px safe area"
+    },
+    {
+      "key": "icons.anatomy.grid_line_color",
+      "value": "rgba(242,235,233,.06)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "rgba(242,235,233,.06) .95px 1px"
+    },
+    {
+      "key": "icons.anatomy.grid_line_opacity",
+      "value": 6,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "rgba(242,235,233,.06) .95px 1px"
+    },
+    {
+      "key": "icons.anatomy.grid_cell",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "transparent 0 .95px,rgba(242,235,233,.06) .95px 1px"
+    },
+    {
+      "key": "icons.anatomy.background_radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "border-radius:10px\"><rect x=\"2\""
+    },
+    {
+      "key": "icons.anatomy.safe_area.x",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "<rect x=\"2\" y=\"2\" width=\"20\" height=\"20\""
+    },
+    {
+      "key": "icons.anatomy.safe_area.size",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "<rect x=\"2\" y=\"2\" width=\"20\" height=\"20\""
+    },
+    {
+      "key": "icons.anatomy.safe_area.stroke",
+      "value": "rgba(212,42,53,.35)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "stroke=\"rgba(212,42,53,.35)\" stroke-width=\".08\" stroke-dasharray=\".4 .3\""
+    },
+    {
+      "key": "icons.anatomy.safe_area.stroke_width",
+      "value": 0.08,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "stroke-width=\".08\" stroke-dasharray=\".4 .3\""
+    },
+    {
+      "key": "icons.anatomy.safe_area.dash",
+      "value": ".4 .3",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "stroke-dasharray=\".4 .3\""
+    },
+    {
+      "key": "icons.anatomy.glyph.stroke",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "stroke=\"#d9cfcf\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\""
+    },
+    {
+      "key": "icons.anatomy.glyph.stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 845,
+      "snippet": "stroke=\"#d9cfcf\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\""
+    },
+    {
+      "key": "icons.anatomy.layout.preview_column_max",
+      "value": 260,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 104,
+      "snippet": "grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px"
+    },
+    {
+      "key": "icons.anatomy.layout.gap",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 104,
+      "snippet": "grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px"
+    },
+    {
+      "key": "icons.bell.path",
+      "value": "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 478,
+      "snippet": "bell:'<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/>"
+    },
+    {
+      "key": "icons.apptile.description",
+      "value": "dark squircle, glyph in bone, one arterial bead",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "dark squircle, glyph in bone, one arterial bead"
+    },
+    {
+      "key": "icons.apptile.base",
+      "value": "Papirus-Dark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "Monochrome tiles over Papirus-Dark"
+    },
+    {
+      "key": "icons.apptile.fallback",
+      "value": "Papirus-Dark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "Apps not drawn fall back to Papirus-Dark"
+    },
+    {
+      "key": "icons.apptile.size",
+      "value": 56,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 847,
+      "snippet": "${tile(a[0],56)}"
+    },
+    {
+      "key": "icons.apptile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "border-radius:24%;background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "icons.apptile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "icons.apptile.background.from",
+      "value": "#211d22",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "icons.apptile.background.to",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "icons.apptile.background.angle",
+      "value": 160,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "icons.apptile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "icons.apptile.glyph_color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "color:var(--bone);position:relative;flex:none"
+    },
+    {
+      "key": "icons.apptile.glyph_size",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "ic(n,Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "icons.apptile.glyph_size_ratio",
+      "value": 0.5,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.round(s*.5)"
+    },
+    {
+      "key": "icons.apptile.glyph_stroke",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5",
+      "expression": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "icons.apptile.glyph_stroke_thick_threshold",
+      "value": 1.9,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "icons.apptile.glyph_stroke_thick",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "icons.apptile.default_size",
+      "value": 48,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "const tile=(n,s=48,bead=true)"
+    },
+    {
+      "key": "icons.apptile.bead.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 215,
+      "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
+    },
+    {
+      "key": "icons.apptile.bead.size",
+      "value": 5.04,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px",
+      "expression": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "icons.apptile.bead.min_size",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "icons.apptile.bead.size_ratio",
+      "value": 0.09,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "icons.apptile.bead.right",
+      "value": 8.96,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
+    {
+      "key": "icons.apptile.bead.top",
+      "value": 8.96,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
+    {
+      "key": "icons.apptile.bead.offset_ratio",
+      "value": 0.16,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px"
+    },
+    {
+      "key": "icons.apptile.folder.background",
+      "value": "linear-gradient(160deg,#7a1520,#4a0b12)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12)"
+    },
+    {
+      "key": "icons.apptile.folder.from",
+      "value": "#7a1520",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "linear-gradient(160deg,#7a1520,#4a0b12)"
+    },
+    {
+      "key": "icons.apptile.folder.to",
+      "value": "#4a0b12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "linear-gradient(160deg,#7a1520,#4a0b12)"
+    },
+    {
+      "key": "icons.apptile.folder.line_color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "color:#f2ebe9\">${ic('folder'"
+    },
+    {
+      "key": "icons.apptile.folder.glyph_stroke",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "Math.round(s*.5),'currentColor',1.6)"
+    },
+    {
+      "key": "icons.apptile.folder.default_size",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "const ftile=(s=40)"
+    },
+    {
+      "key": "icons.apptile.folder.description",
+      "value": "oxblood tiles with a bone line",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "Folders are oxblood tiles with a bone line"
+    },
+    {
+      "key": "icons.apptile.grid.cell_min_width",
+      "value": 88,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 106,
+      "snippet": "minmax(88px,1fr));gap:10px"
+    },
+    {
+      "key": "icons.apptile.grid.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 106,
+      "snippet": "minmax(88px,1fr));gap:10px"
+    },
+    {
+      "key": "icons.apptile.label.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 107,
+      "snippet": "text-align:center;font-size:12px;color:var(--fog)"
+    },
+    {
+      "key": "icons.apptile.label.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 107,
+      "snippet": "text-align:center;font-size:12px;color:var(--fog)"
+    },
+    {
+      "key": "icons.apptile.label.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 847,
+      "snippet": "<div style=\"margin-top:8px\">${a[1]}</div>"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Icon colour encodes state only: bone at rest, fog when off, arterial when live",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "Bone at rest, fog when off, arterial when live"
+    },
+    {
+      "text": "Alarm icon gains a dot when it needs attention",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "alarm with a dot when it needs you"
+    },
+    {
+      "text": "The mark is the launcher button and the only coloured icon at rest",
+      "file": "desktop.html",
+      "line": 367,
+      "snippet": "is the launcher button and the only coloured icon at rest"
+    },
+    {
+      "text": "Icons are stroke-only; only status dots are filled",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "Nothing is filled except status dots"
+    },
+    {
+      "text": "Folder app icons are oxblood tiles with a bone line",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "Folders are oxblood tiles with a bone line"
+    },
+    {
+      "text": "Apps without a drawn tile fall back to Papirus-Dark",
+      "file": "desktop.html",
+      "line": 372,
+      "snippet": "Apps not drawn fall back to Papirus-Dark"
+    },
+    {
+      "text": "Tile glyph stroke thickens to 1.6 when the scaled stroke would exceed 1.9",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    }
+  ],
+  "unknowns": [
+    "Icon filenames and directory layout of the shipped icon theme (chart names glyphs, not files)",
+    "Path geometry for icons other than mark and bell lives in JS const I; no exported SVG filenames are pinned",
+    "Which state variants (e.g. mic live, bell with dot) exist as separate files",
+    "Size of the mark on the launcher button and exact launcher button size",
+    "Whether any app tile omits the bead (bead param defaults true)",
+    "Papirus-Dark version or override list beyond the 15 drawn apps",
+    "Icon sizes used at each surface (bar, menu, launcher) are defined in other sections"
+  ],
+  "derived": [
+    {
+      "key": "icons.fill.policy",
+      "value": "none except status dots",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 366,
+      "snippet": "Nothing is filled except status dots"
+    },
+    {
+      "key": "icons.symbolic.set",
+      "value": "mark,pulse,search,grid,wifi,net,vol,mute,mic,head,bt,batt,bolt,power,bell,belloff,cal,clock,sun,moon,display,kbd,lock,user,logout,restart,sliders,folder,home,doc,image,music,term,code,cpu,ram,gpu,temp,disk,down,up,dn,check,close,min,max,chev,plus,trash,copy,scissors,ext,info,alert,shield,play,pause,skip,star,palette",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 843,
+      "snippet": "const SET=['mark','pulse','search','grid','wifi','net'"
+    },
+    {
+      "key": "icons.symbolic.count",
+      "value": 60,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 843,
+      "snippet": "const SET=['mark','pulse','search','grid','wifi','net'"
+    },
+    {
+      "key": "icons.apptile.set",
+      "value": "term:Ghostty,folder:Dolphin,globe:Firefox,code:VS Code,hash:Slack,chat:Discord,waves:Spotify,pad:Steam,gem:Obsidian,pen:Kate,pulse:System Monitor,sliders:Settings,crop:Spectacle,image:Gwenview,doc:Okular",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 846,
+      "snippet": "const AP=[['term','Ghostty'],['folder','Dolphin'],['globe','Firefox']"
+    },
+    {
+      "key": "icons.apptile.count",
+      "value": 15,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 846,
+      "snippet": "const AP=[['term','Ghostty'],['folder','Dolphin'],['globe','Firefox']"
+    },
+    {
+      "key": "icons.apptile.bead.shape",
+      "value": "circle",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 215,
+      "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
+    }
+  ]
+}

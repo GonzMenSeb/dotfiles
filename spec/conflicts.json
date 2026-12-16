@@ -1,0 +1,58 @@
+[
+  {
+    "section": "btop",
+    "note": "Which gradient stops are used for cpu_start/mid/end versus per-graph theme keys in ichor.theme and the key names that implement the nine gradients"
+  },
+  {
+    "section": "geometry",
+    "note": "Opacity/colour of the focus halo beyond '3 px arterial at 22%' for non-desktop-control surfaces (e.g. Qt controls vs Plasma)"
+  },
+  {
+    "section": "herdr-install",
+    "note": "How the programs.json merge is done (manual vs tool)"
+  },
+  {
+    "section": "herdr-sidebar",
+    "note": "Order of machines and spaces (user order vs sorted)"
+  },
+  {
+    "section": "launcher",
+    "note": "Kickoff footer power button actions (sleep vs suspend for the moon icon) and confirmation behaviour"
+  },
+  {
+    "section": "lock",
+    "note": "Splash progress driver (real startup stages vs timed) and when the splash ends"
+  },
+  {
+    "section": "menus",
+    "note": "Separator treatment between menu groups in Darkly (inset 4 px each side per CSS) vs real Qt style not confirmed"
+  },
+  {
+    "section": "monitors",
+    "note": "Pager semantics on non-primary monitors: shared virtual desktops vs per-monitor, and number of desktops (chart shows 4)"
+  },
+  {
+    "section": "nv-syntax",
+    "note": "Exact Neovim highlight group names behind each colour (e.g. @keyword vs Keyword fallback links) are only listed by capture name"
+  },
+  {
+    "section": "nv",
+    "note": "Exact lualine section configuration (component order, separators as real glyphs vs the drawn round caps) is not given as config"
+  },
+  {
+    "section": "overview",
+    "note": "Right (portrait) screen mock height 540 vs source slice of 1080 x 1922.4 (1.78 factor) is a drawing choice; the real portrait resolution is not stated"
+  },
+  {
+    "section": "switcher",
+    "note": "Selection fill: the chart text calls it a 'clot fill' (#3d0c12) but the mock draws rgba(163,18,31,.22), i.e. blood at 22%; which is authoritative is not stated"
+  },
+  {
+    "section": "windows",
+    "note": "Distance between the title bar's right edge and the last ring (right padding is 12 px by .tb) vs Klassy margins not stated for real implementation"
+  },
+  {
+    "section": "windows",
+    "note": "Chart title says buttons are shown at 3x size but the mockup transform is scale(2.2)"
+  }
+]

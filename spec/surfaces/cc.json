@@ -1,0 +1,2663 @@
+{
+  "section": "cc",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "cc.hero.stage.width",
+      "value": 1300,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2590,
+      "snippet": "style=\"width:1300px;height:1190px\""
+    },
+    {
+      "key": "cc.hero.stage.height",
+      "value": 1190,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2590,
+      "snippet": "style=\"width:1300px;height:1190px\""
+    },
+    {
+      "key": "cc.hero.columns",
+      "value": 124,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2591,
+      "snippet": "124 columns. The labels"
+    },
+    {
+      "key": "cc.modes.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2593,
+      "snippet": "style=\"width:1240px;height:560px\""
+    },
+    {
+      "key": "cc.modes.stage.height",
+      "value": 560,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2593,
+      "snippet": "style=\"width:1240px;height:560px\""
+    },
+    {
+      "key": "cc.spinner.verb.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2589,
+      "snippet": "The spinner verb is the one red thing that moves (arterial, with a bone shimmer)"
+    },
+    {
+      "key": "cc.mode_line.hint.text",
+      "value": "(shift+tab to cycle)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "\"(shift+tab to cycle)\" hint is the same colour, dimmed"
+    },
+    {
+      "key": "cc.mode.plan.colour",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "Plan teal (<code>planMode</code>)"
+    },
+    {
+      "key": "cc.mode.plan.token",
+      "value": "planMode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "Plan teal (<code>planMode</code>)"
+    },
+    {
+      "key": "cc.mode.accept_edits.colour",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "accept edits plum (<code>autoAccept</code>)"
+    },
+    {
+      "key": "cc.mode.accept_edits.token",
+      "value": "autoAccept",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "accept edits plum (<code>autoAccept</code>)"
+    },
+    {
+      "key": "cc.mode.auto.colour",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "auto copper (<code>warning</code>)"
+    },
+    {
+      "key": "cc.mode.auto.token",
+      "value": "warning",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "auto copper (<code>warning</code>)"
+    },
+    {
+      "key": "cc.mode.dont_ask.token",
+      "value": "error",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "don't ask and bypass in the terminal red (<code>error</code>)"
+    },
+    {
+      "key": "cc.mode.bypass.token",
+      "value": "error",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "don't ask and bypass in the terminal red (<code>error</code>)"
+    },
+    {
+      "key": "cc.palette.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "void:'#0b0a0c'"
+    },
+    {
+      "key": "cc.palette.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "crypt:'#121014'"
+    },
+    {
+      "key": "cc.palette.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "ash:'#1a171b'"
+    },
+    {
+      "key": "cc.palette.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "smoke:'#252126'"
+    },
+    {
+      "key": "cc.palette.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "seam:'#2e292f'"
+    },
+    {
+      "key": "cc.palette.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "mute:'#5c5459'"
+    },
+    {
+      "key": "cc.palette.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "fog:'#8f8589'"
+    },
+    {
+      "key": "cc.palette.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "bone:'#d9cfcf'"
+    },
+    {
+      "key": "cc.palette.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2680,
+      "snippet": "ivory:'#f2ebe9'"
+    },
+    {
+      "key": "cc.palette.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "clot:'#3d0c12'"
+    },
+    {
+      "key": "cc.palette.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "ox:'#6e0f17'"
+    },
+    {
+      "key": "cc.palette.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "blood:'#a3121f'"
+    },
+    {
+      "key": "cc.palette.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "art:'#d42a35'"
+    },
+    {
+      "key": "cc.palette.plum",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "plum:'#b46b9e'"
+    },
+    {
+      "key": "cc.palette.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "copper:'#c46a3c'"
+    },
+    {
+      "key": "cc.palette.lichen",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "lichen:'#7f9a6a'"
+    },
+    {
+      "key": "cc.palette.dusk",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2681,
+      "snippet": "dusk:'#7b86a8'"
+    },
+    {
+      "key": "cc.palette.ochre",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "ochre:'#c9a46b'"
+    },
+    {
+      "key": "cc.palette.ochreb",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "ochreB:'#e0c08d'"
+    },
+    {
+      "key": "cc.palette.teal",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "teal:'#6f9a99'"
+    },
+    {
+      "key": "cc.palette.blue",
+      "value": "#6f7fa8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "blue:'#6f7fa8'"
+    },
+    {
+      "key": "cc.palette.blueb",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "blueB:'#929fc6'"
+    },
+    {
+      "key": "cc.palette.red",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "red:'#d23f48'"
+    },
+    {
+      "key": "cc.palette.redb",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "redB:'#ff5c63'"
+    },
+    {
+      "key": "cc.palette.greenb",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "greenB:'#9fb889'"
+    },
+    {
+      "key": "cc.palette.magb",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2682,
+      "snippet": "magB:'#d08cbc'"
+    },
+    {
+      "key": "cc.frame.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2460,
+      "snippet": ".cc-fit{position:relative;overflow:hidden;border-radius:14px"
+    },
+    {
+      "key": "cc.frame.background",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2460,
+      "snippet": "background:var(--abyss);margin-top:24px"
+    },
+    {
+      "key": "cc.frame.margin_top",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2460,
+      "snippet": "background:var(--abyss);margin-top:24px"
+    },
+    {
+      "key": "cc.frame.border",
+      "value": "1px solid #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2460,
+      "snippet": "border:1px solid #1a171b}"
+    },
+    {
+      "key": "cc.stage.font_family",
+      "value": "\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2461,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "cc.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2461,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "cc.stage.line_height",
+      "value": 1.4,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2461,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "cc.stage.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2462,
+      "snippet": ".cc-stage *,.cc-t *{letter-spacing:0}"
+    },
+    {
+      "key": "cc.stage.background.radial1",
+      "value": "radial-gradient(70% 60% at 22% 18%,#1b0d11 0%,rgba(6,5,6,0) 70%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2463,
+      "snippet": "radial-gradient(70% 60% at 22% 18%,#1b0d11 0%,rgba(6,5,6,0) 70%)"
+    },
+    {
+      "key": "cc.stage.background.radial2",
+      "value": "radial-gradient(60% 70% at 88% 92%,#140c10 0%,rgba(6,5,6,0) 70%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2463,
+      "snippet": "radial-gradient(60% 70% at 88% 92%,#140c10 0%,rgba(6,5,6,0) 70%)"
+    },
+    {
+      "key": "cc.stage.background.linear",
+      "value": "linear-gradient(160deg,#0d0a0d,#060506 70%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2463,
+      "snippet": "linear-gradient(160deg,#0d0a0d,#060506 70%)"
+    },
+    {
+      "key": "cc.term.font_family",
+      "value": "\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2465,
+      "snippet": ".cc-t{font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "cc.term.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2465,
+      "snippet": ".cc-t{font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "cc.term.row_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2465,
+      "snippet": ".cc-t{font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "cc.term.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2465,
+      "snippet": ".cc-t{font:13px/20px var(--term);color:#d9cfcf"
+    },
+    {
+      "key": "cc.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2466,
+      "snippet": ".cc-term{position:absolute;left:0;right:0;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "cc.term.padding",
+      "value": "14px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2466,
+      "snippet": "background:rgba(11,10,12,.94);padding:14px 16px;overflow:hidden}"
+    },
+    {
+      "key": "cc.row.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2467,
+      "snippet": ".cc-r{height:20px;position:relative;white-space:pre}"
+    },
+    {
+      "key": "cc.text.bold.weight",
+      "value": 600,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2468,
+      "snippet": ".cc-b{font-weight:600}"
+    },
+    {
+      "key": "cc.full_row.margin",
+      "value": "0 -16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2469,
+      "snippet": ".cc-full{margin:0 -16px;padding:0 16px}"
+    },
+    {
+      "key": "cc.cursor.background",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2470,
+      "snippet": ".cc-cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "cc.cursor.colour",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2470,
+      "snippet": ".cc-cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "cc.rule.top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2471,
+      "snippet": ".cc-rule{position:absolute;left:0;right:0;top:10px;height:0;border-top:1px solid}"
+    },
+    {
+      "key": "cc.rule.border",
+      "value": "1px solid",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2471,
+      "snippet": "height:0;border-top:1px solid}"
+    },
+    {
+      "key": "cc.glyph.width",
+      "value": "1ch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2473,
+      "snippet": ".cc-g{display:inline-block;width:1ch;height:20px"
+    },
+    {
+      "key": "cc.glyph.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2473,
+      "snippet": ".cc-g{display:inline-block;width:1ch;height:20px"
+    },
+    {
+      "key": "cc.glyph.on.height",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2475,
+      "snippet": ".cc-g-on::before{left:0;right:0;top:9px;height:3px"
+    },
+    {
+      "key": "cc.glyph.on.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2475,
+      "snippet": ".cc-g-on::before{left:0;right:0;top:9px;height:3px"
+    },
+    {
+      "key": "cc.glyph.off.height",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2476,
+      "snippet": ".cc-g-off::before{left:0;right:0;top:10px;height:1px"
+    },
+    {
+      "key": "cc.glyph.off.top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2476,
+      "snippet": ".cc-g-off::before{left:0;right:0;top:10px;height:1px"
+    },
+    {
+      "key": "cc.glyph.dot.size",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2477,
+      "snippet": ".cc-g-dot::before{left:calc(50% - 4px);top:6px;width:8px;height:8px;border-radius:50%"
+    },
+    {
+      "key": "cc.glyph.dot.top",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2477,
+      "snippet": ".cc-g-dot::before{left:calc(50% - 4px);top:6px;width:8px;height:8px;border-radius:50%"
+    },
+    {
+      "key": "cc.glyph.ring.size",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2478,
+      "snippet": ".cc-g-ring::before{left:calc(50% - 4px);top:6px;width:8px;height:8px"
+    },
+    {
+      "key": "cc.glyph.ring.stroke",
+      "value": 1.4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2478,
+      "snippet": "box-shadow:inset 0 0 0 1.4px currentColor}"
+    },
+    {
+      "key": "cc.glyph.rec.size",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2479,
+      "snippet": ".cc-g-rec::before{left:calc(50% - 4px);top:6px;width:8px;height:8px"
+    },
+    {
+      "key": "cc.glyph.elbow.width",
+      "value": "70%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2480,
+      "snippet": ".cc-g-elb::before{left:30%;top:0;width:70%;height:11px"
+    },
+    {
+      "key": "cc.glyph.elbow.left",
+      "value": "30%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2480,
+      "snippet": ".cc-g-elb::before{left:30%;top:0;width:70%;height:11px"
+    },
+    {
+      "key": "cc.glyph.elbow.height",
+      "value": 11,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2480,
+      "snippet": ".cc-g-elb::before{left:30%;top:0;width:70%;height:11px"
+    },
+    {
+      "key": "cc.glyph.elbow.border",
+      "value": "1px solid currentColor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2480,
+      "snippet": "border-left:1px solid currentColor;border-bottom:1px solid currentColor"
+    },
+    {
+      "key": "cc.glyph.play.shape",
+      "value": "M2 3.6l6.6 4.4L2 12.4z",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2488,
+      "snippet": "<path d='M2 3.6l6.6 4.4L2 12.4z'/>"
+    },
+    {
+      "key": "cc.shimmer.gradient",
+      "value": "linear-gradient(90deg,#d42a35 0%,#d42a35 38%,#d9cfcf 50%,#d42a35 62%,#d42a35 100%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2493,
+      "snippet": "linear-gradient(90deg,#d42a35 0%,#d42a35 38%,#d9cfcf 50%,#d42a35 62%,#d42a35 100%)"
+    },
+    {
+      "key": "cc.shimmer.background_size",
+      "value": "300% 100%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2493,
+      "snippet": "background-size:300% 100%;background-position:42% 0"
+    },
+    {
+      "key": "cc.shimmer.background_position_static",
+      "value": "42% 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2493,
+      "snippet": "background-size:300% 100%;background-position:42% 0"
+    },
+    {
+      "key": "cc.shimmer.duration",
+      "value": 2.6,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2494,
+      "snippet": "animation:cc-sweep 2.6s linear infinite"
+    },
+    {
+      "key": "cc.shimmer.easing",
+      "value": "linear",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2494,
+      "snippet": "animation:cc-sweep 2.6s linear infinite"
+    },
+    {
+      "key": "cc.welcome_box.border",
+      "value": "1px solid #d42a35",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2496,
+      "snippet": ".cc-wbox{position:absolute;border:1px solid #d42a35;border-radius:6px"
+    },
+    {
+      "key": "cc.welcome_box.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2496,
+      "snippet": "border:1px solid #d42a35;border-radius:6px;pointer-events:none"
+    },
+    {
+      "key": "cc.welcome_box.title.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2497,
+      "snippet": "color:#d42a35;font:13px/20px var(--term)}"
+    },
+    {
+      "key": "cc.welcome_box.title.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2497,
+      "snippet": "padding:0 1ch;background:#0b0a0c;color:#d42a35"
+    },
+    {
+      "key": "cc.welcome_box.title.top",
+      "value": -10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2497,
+      "snippet": ".cc-wtitle{position:absolute;top:-10px;left:2ch;padding:0 1ch"
+    },
+    {
+      "key": "cc.welcome_box.title.left",
+      "value": "2ch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2497,
+      "snippet": ".cc-wtitle{position:absolute;top:-10px;left:2ch;padding:0 1ch"
+    },
+    {
+      "key": "cc.welcome_box.title.padding",
+      "value": "0 1ch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2497,
+      "snippet": ".cc-wtitle{position:absolute;top:-10px;left:2ch;padding:0 1ch"
+    },
+    {
+      "key": "cc.welcome_box.divider",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2498,
+      "snippet": ".cc-wdiv{position:absolute;top:10px;bottom:10px;border-left:1px solid #2e292f}"
+    },
+    {
+      "key": "cc.welcome_box.divider.inset",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2498,
+      "snippet": ".cc-wdiv{position:absolute;top:10px;bottom:10px;border-left:1px solid #2e292f}"
+    },
+    {
+      "key": "cc.win.title.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2499,
+      "snippet": ".cc-win .tb .tt{font-size:12.5px}"
+    },
+    {
+      "key": "cc.pin.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2501,
+      "snippet": ".cc-pin{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc.pin.name.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2502,
+      "snippet": ".cc-pin b{display:block;font:500 12px/1.35 var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc.pin.line.left",
+      "value": -30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2503,
+      "snippet": ".cc-pin::before{content:\"\";position:absolute;left:-30px;top:8px;width:24px;border-top:1px solid rgba(143,133,137,.45)}"
+    },
+    {
+      "key": "cc.pin.line.width",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2503,
+      "snippet": ".cc-pin::before{content:\"\";position:absolute;left:-30px;top:8px;width:24px;border-top:1px solid rgba(143,133,137,.45)}"
+    },
+    {
+      "key": "cc.pin.line.colour",
+      "value": "rgba(143,133,137,.45)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2503,
+      "snippet": "border-top:1px solid rgba(143,133,137,.45)}"
+    },
+    {
+      "key": "cc.pin.dot.size",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2504,
+      "snippet": ".cc-pin::after{content:\"\";position:absolute;left:-33px;top:5px;width:6px;height:6px;border-radius:50%;background:#8f8589}"
+    },
+    {
+      "key": "cc.pin.dot.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2504,
+      "snippet": "width:6px;height:6px;border-radius:50%;background:#8f8589}"
+    },
+    {
+      "key": "cc.mini.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2506,
+      "snippet": ".cc-mini{position:relative;border-radius:10px;border:1px solid #1d191e"
+    },
+    {
+      "key": "cc.mini.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2506,
+      "snippet": "border-radius:10px;border:1px solid #1d191e;background:rgba(11,10,12,.94);padding:10px 16px"
+    },
+    {
+      "key": "cc.mini.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2506,
+      "snippet": "border:1px solid #1d191e;background:rgba(11,10,12,.94);padding:10px 16px"
+    },
+    {
+      "key": "cc.mini.padding",
+      "value": "10px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2506,
+      "snippet": "background:rgba(11,10,12,.94);padding:10px 16px;overflow:hidden}"
+    },
+    {
+      "key": "cc.hero.pad",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2709,
+      "snippet": "const PAD=14, W=1020, X=24, Y=24, tb=34+32, R=[];"
+    },
+    {
+      "key": "cc.hero.window.width",
+      "value": 1020,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2709,
+      "snippet": "const PAD=14, W=1020, X=24, Y=24, tb=34+32, R=[];"
+    },
+    {
+      "key": "cc.hero.window.x",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2709,
+      "snippet": "const PAD=14, W=1020, X=24, Y=24, tb=34+32, R=[];"
+    },
+    {
+      "key": "cc.hero.window.y",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2709,
+      "snippet": "const PAD=14, W=1020, X=24, Y=24, tb=34+32, R=[];"
+    },
+    {
+      "key": "cc.hero.chrome.height",
+      "value": 66,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2709,
+      "snippet": "tb=34+32",
+      "expression": "34+32"
+    },
+    {
+      "key": "cc.hero.window.height",
+      "value": "tb+PAD*2+nRows*20",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2772,
+      "snippet": "const H=tb+PAD*2+nRows*20;"
+    },
+    {
+      "key": "cc.hero.welcome.left_col_width",
+      "value": 44,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2711,
+      "snippet": "const lw=44, rx=50;"
+    },
+    {
+      "key": "cc.hero.welcome.right_col_offset",
+      "value": 50,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2711,
+      "snippet": "const lw=44, rx=50;"
+    },
+    {
+      "key": "cc.hero.welcome.left_indent",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2712,
+      "snippet": "const wl=(l,r)=>row(sp(2)+"
+    },
+    {
+      "key": "cc.hero.welcome.title.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2714,
+      "snippet": "t('Welcome back Mendo!',K.ivory,1)"
+    },
+    {
+      "key": "cc.hero.welcome.tips_heading.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2714,
+      "snippet": "t('Tips for getting started',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.welcome.tips_text.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2715,
+      "snippet": "t('Run /init to create a CLAUDE.md with instructions for Claude',K.fog)"
+    },
+    {
+      "key": "cc.hero.welcome.divider.right",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2716,
+      "snippet": "left:${rx}ch;right:3ch;top:10px"
+    },
+    {
+      "key": "cc.hero.welcome.divider.top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2716,
+      "snippet": "left:${rx}ch;right:3ch;top:10px"
+    },
+    {
+      "key": "cc.hero.welcome.recent_heading.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2717,
+      "snippet": "t('Recent activity',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.welcome.recent_time.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2718,
+      "snippet": "t('2h ago   ',K.mute)"
+    },
+    {
+      "key": "cc.hero.welcome.recent_text.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2718,
+      "snippet": "t('Tighten egress health checks',K.fog)"
+    },
+    {
+      "key": "cc.hero.welcome.resume_hint.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2720,
+      "snippet": "t('/resume for more',K.mute)"
+    },
+    {
+      "key": "cc.hero.welcome.plan_line.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2719,
+      "snippet": "t('Sonnet 5.5 · Claude Max',K.fog)"
+    },
+    {
+      "key": "cc.hero.welcome.cwd.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2720,
+      "snippet": "t('~/work/proxy-pool',K.fog)"
+    },
+    {
+      "key": "cc.hero.welcome.box.left",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "class=\"cc-wbox\" style=\"left:16px;right:16px;top:${PAD+10}px;height:${8*20}px\""
+    },
+    {
+      "key": "cc.hero.welcome.box.top",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "top:${PAD+10}px;height:${8*20}px",
+      "expression": "${PAD+10}"
+    },
+    {
+      "key": "cc.hero.welcome.box.height",
+      "value": 160,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "top:${PAD+10}px;height:${8*20}px",
+      "expression": "${8*20}"
+    },
+    {
+      "key": "cc.hero.welcome.box.rows",
+      "value": 8,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "height:${8*20}px\"><span class=\"cc-wtitle\">"
+    },
+    {
+      "key": "cc.hero.welcome.box.divider_left",
+      "value": "calc(50ch - 1.5ch)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2774,
+      "snippet": "style=\"left:calc(${rx}ch - 1.5ch)\"></i>",
+      "expression": "calc(${rx}ch - 1.5ch)"
+    },
+    {
+      "key": "cc.hero.mascot.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "${mascot(K.art,'9ch',54)}"
+    },
+    {
+      "key": "cc.hero.mascot.width",
+      "value": "9ch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "${mascot(K.art,'9ch',54)}"
+    },
+    {
+      "key": "cc.hero.mascot.height",
+      "value": 54,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "${mascot(K.art,'9ch',54)}"
+    },
+    {
+      "key": "cc.hero.mascot.top",
+      "value": 77,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "top:${PAD+3*20+3}px\">${mascot(",
+      "expression": "${PAD+3*20+3}"
+    },
+    {
+      "key": "cc.hero.mascot.left",
+      "value": "calc(16px + 2ch + 17.5ch)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2775,
+      "snippet": "left:calc(16px + 2ch + ${(lw-9)/2}ch)",
+      "expression": "${(lw-9)/2}"
+    },
+    {
+      "key": "cc.hero.mascot.art.row1",
+      "value": " ▐▛███▜▌ ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2700,
+      "snippet": "const L=[' ▐▛███▜▌ ','▝▜█████▛▘','  ▘▘ ▝▝  '];"
+    },
+    {
+      "key": "cc.hero.mascot.art.row2",
+      "value": "▝▜█████▛▘",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2700,
+      "snippet": "const L=[' ▐▛███▜▌ ','▝▜█████▛▘','  ▘▘ ▝▝  '];"
+    },
+    {
+      "key": "cc.hero.mascot.art.row3",
+      "value": "  ▘▘ ▝▝  ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2700,
+      "snippet": "const L=[' ▐▛███▜▌ ','▝▜█████▛▘','  ▘▘ ▝▝  '];"
+    },
+    {
+      "key": "cc.hero.mascot.viewbox",
+      "value": "0 0 18 6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2703,
+      "snippet": "viewBox=\"0 0 18 6\" preserveAspectRatio=\"none\" shape-rendering=\"crispEdges\""
+    },
+    {
+      "key": "cc.hero.user_message.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2723,
+      "snippet": "const ub=`background:${K.ash}`;"
+    },
+    {
+      "key": "cc.hero.user_message.chevron.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2724,
+      "snippet": "${g('chev',K.fog)} ${t('the health checker evicts"
+    },
+    {
+      "key": "cc.hero.user_message.text.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2724,
+      "snippet": "run the tests,',K.bone)}</div>`);"
+    },
+    {
+      "key": "cc.hero.assistant_text.bullet.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2727,
+      "snippet": "g('rec',K.bone)+' '+t(\"The eviction lives"
+    },
+    {
+      "key": "cc.hero.assistant_text.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2727,
+      "snippet": "I'll count misses per proxy and evict on the third.\",K.bone)"
+    },
+    {
+      "key": "cc.hero.tool_call.bullet.colour",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2729,
+      "snippet": "g('rec',K.lichen)+' '+t('Read',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.tool_call.name.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2729,
+      "snippet": "g('rec',K.lichen)+' '+t('Read',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.tool_call.args.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2729,
+      "snippet": "t('(proxy_pool/health.py)',K.bone)));"
+    },
+    {
+      "key": "cc.hero.tool_result.connector.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2730,
+      "snippet": "'  '+g('elb',K.mute)+'  '+t('Read ',K.fog)"
+    },
+    {
+      "key": "cc.hero.tool_result.text.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2730,
+      "snippet": "t('Read ',K.fog)+t('96',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.tool_result.number.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2730,
+      "snippet": "t('Read ',K.fog)+t('96',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.tool_result.output_indent",
+      "value": 5,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2754,
+      "snippet": "R.push(row(sp(5)+t('8 passed in 0.62s',K.fog)));"
+    },
+    {
+      "key": "cc.hero.diff.gutter.width",
+      "value": 5,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "left:5ch;right:-16px;top:0;bottom:0;background:${bg}"
+    },
+    {
+      "key": "cc.hero.diff.gutter.right",
+      "value": -16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "left:5ch;right:-16px;top:0;bottom:0;background:${bg}"
+    },
+    {
+      "key": "cc.hero.diff.added.background",
+      "value": "#20241d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2735,
+      "snippet": "const bg=kind==='+'?'#20241d':kind==='-'?'#260b0f':'transparent'"
+    },
+    {
+      "key": "cc.hero.diff.removed.background",
+      "value": "#260b0f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2735,
+      "snippet": "const bg=kind==='+'?'#20241d':kind==='-'?'#260b0f':'transparent'"
+    },
+    {
+      "key": "cc.hero.diff.context.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2735,
+      "snippet": "const bg=kind==='+'?'#20241d':kind==='-'?'#260b0f':'transparent'"
+    },
+    {
+      "key": "cc.hero.diff.added.word_background",
+      "value": "#353e2e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2735,
+      "snippet": "wbg=kind==='+'?'#353e2e':'#460d13'"
+    },
+    {
+      "key": "cc.hero.diff.removed.word_background",
+      "value": "#460d13",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2735,
+      "snippet": "wbg=kind==='+'?'#353e2e':'#460d13'"
+    },
+    {
+      "key": "cc.hero.diff.line_number.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "${t(String(n).padStart(3,' '),K.mute)}"
+    },
+    {
+      "key": "cc.hero.diff.line_number.width",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "${t(String(n).padStart(3,' '),K.mute)}"
+    },
+    {
+      "key": "cc.hero.diff.line_number.indent",
+      "value": 5,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "<span style=\"position:relative\">${sp(5)}${t(String(n)"
+    },
+    {
+      "key": "cc.hero.diff.marker.added.colour",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "kind==='+'?K.lichen:kind==='-'?K.red:K.mute"
+    },
+    {
+      "key": "cc.hero.diff.marker.context.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "kind==='+'?K.lichen:kind==='-'?K.red:K.mute"
+    },
+    {
+      "key": "cc.hero.diff.code.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "<span style=\"color:${K.bone}\">${c}</span></span></div>`;"
+    },
+    {
+      "key": "cc.hero.spinner.glyph",
+      "value": "star",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2761,
+      "snippet": "R.push(row(g('star',K.art)+' '+`<span class=\"cc-shim\">Clotting…</span>`"
+    },
+    {
+      "key": "cc.hero.spinner.glyph.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2761,
+      "snippet": "R.push(row(g('star',K.art)+' '+`<span class=\"cc-shim\">Clotting…</span>`"
+    },
+    {
+      "key": "cc.hero.spinner.status.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2761,
+      "snippet": "t('(1m 12s · ↓ 3.1k tokens · esc to interrupt)',K.fog)"
+    },
+    {
+      "key": "cc.hero.tip.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2762,
+      "snippet": "t('Ichor tip: ',K.fog)+t('The ctx percentage turns red at 90%. Run /compact before then.',K.fog)"
+    },
+    {
+      "key": "cc.hero.tip.label",
+      "value": "Ichor tip: ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2762,
+      "snippet": "t('Ichor tip: ',K.fog)"
+    },
+    {
+      "key": "cc.hero.tip.connector.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2762,
+      "snippet": "R.push(row('  '+g('elb',K.mute)+'  '+t('Ichor tip: ',K.fog)"
+    },
+    {
+      "key": "cc.hero.prompt.rule.colour",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2764,
+      "snippet": "R.push(rule(K.seam));"
+    },
+    {
+      "key": "cc.hero.prompt.chevron.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2765,
+      "snippet": "R.push(row(g('chev',K.fog)+' '+t('then bump the chart to 4 replicas',K.bone)"
+    },
+    {
+      "key": "cc.hero.prompt.text.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2765,
+      "snippet": "t('then bump the chart to 4 replicas',K.bone)"
+    },
+    {
+      "key": "cc.hero.mode_line.text",
+      "value": "bypass permissions on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.mode_line.hint.opacity",
+      "value": 0.55,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2694,
+      "snippet": "t('(shift+tab to cycle)',c,0,'opacity:.55')"
+    },
+    {
+      "key": "cc.mode_line.hint.text.js",
+      "value": "(shift+tab to cycle)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2694,
+      "snippet": "t('(shift+tab to cycle)',c,0,'opacity:.55')"
+    },
+    {
+      "key": "cc.hero.status_line.rows",
+      "value": 2,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2771,
+      "snippet": "const nRows=R.length+1;           // status line is two rows"
+    },
+    {
+      "key": "cc.hero.window.title",
+      "value": "claude : proxy-pool — Ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2781,
+      "snippet": "win('claude : proxy-pool — Ghostty'"
+    },
+    {
+      "key": "cc.hero.term.top",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2773,
+      "snippet": "<div class=\"cc-term cc-t\" style=\"top:32px;bottom:0\">"
+    },
+    {
+      "key": "cc.hero.pins.left",
+      "value": 1082,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2780,
+      "snippet": "left:${X+W+38}px;top:${yOf(p[0])-8}px",
+      "expression": "${X+W+38}"
+    },
+    {
+      "key": "cc.hero.pins.top_offset",
+      "value": -8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2780,
+      "snippet": "left:${X+W+38}px;top:${yOf(p[0])-8}px"
+    },
+    {
+      "key": "cc.hero.pins.row_y",
+      "value": "Y+tb+PAD+i*20+10",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2779,
+      "snippet": "const yOf=i=>Y+tb+PAD+i*20+10;"
+    },
+    {
+      "key": "cc.hero.pin.claude.row",
+      "value": 0,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[0,'claude','welcome border, mark and title']"
+    },
+    {
+      "key": "cc.hero.pin.claude.label",
+      "value": "welcome border, mark and title",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[0,'claude','welcome border, mark and title']"
+    },
+    {
+      "key": "cc.hero.pin.usermessagebackground.row",
+      "value": 10,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[10,'userMessageBackground','ash behind your messages']"
+    },
+    {
+      "key": "cc.hero.pin.usermessagebackground.label",
+      "value": "ash behind your messages",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[10,'userMessageBackground','ash behind your messages']"
+    },
+    {
+      "key": "cc.hero.pin.success.row",
+      "value": 15,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[15,'success · subtle','lichen dot, mute connector']"
+    },
+    {
+      "key": "cc.hero.pin.success.label",
+      "value": "lichen dot, mute connector",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[15,'success · subtle','lichen dot, mute connector']"
+    },
+    {
+      "key": "cc.hero.pin.diffremoved.row",
+      "value": 21,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[21,'diffRemoved · diffRemovedWord','oxblood at 25% and 60%']"
+    },
+    {
+      "key": "cc.hero.pin.diffremoved.label",
+      "value": "oxblood at 25% and 60%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[21,'diffRemoved · diffRemovedWord','oxblood at 25% and 60%']"
+    },
+    {
+      "key": "cc.hero.pin.diffadded.row",
+      "value": 25,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[25,'diffAdded · diffAddedWord','lichen at 18% and 36%']"
+    },
+    {
+      "key": "cc.hero.pin.diffadded.label",
+      "value": "lichen at 18% and 36%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[25,'diffAdded · diffAddedWord','lichen at 18% and 36%']"
+    },
+    {
+      "key": "cc.hero.pin.claudeshimmer.row",
+      "value": 42,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[42,'claude · claudeShimmer','arterial verb, bone reflection']"
+    },
+    {
+      "key": "cc.hero.pin.claudeshimmer.label",
+      "value": "arterial verb, bone reflection",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[42,'claude · claudeShimmer','arterial verb, bone reflection']"
+    },
+    {
+      "key": "cc.hero.pin.promptborder.row",
+      "value": 45,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[45,'promptBorder','seam rules around the input']"
+    },
+    {
+      "key": "cc.hero.pin.promptborder.label",
+      "value": "seam rules around the input",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[45,'promptBorder','seam rules around the input']"
+    },
+    {
+      "key": "cc.hero.pin.statusline.row",
+      "value": 48.5,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[48.5,'statusLine','statusline.sh, two lines']"
+    },
+    {
+      "key": "cc.hero.pin.statusline.label",
+      "value": "statusline.sh, two lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[48.5,'statusLine','statusline.sh, two lines']"
+    },
+    {
+      "key": "cc.hero.pin.error.row",
+      "value": 50,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[50,'error','bypass permissions on']"
+    },
+    {
+      "key": "cc.hero.pin.error.label",
+      "value": "bypass permissions on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[50,'error','bypass permissions on']"
+    },
+    {
+      "key": "cc.hero.pin.success.also_token",
+      "value": "subtle",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2776,
+      "snippet": "[15,'success · subtle','lichen dot, mute connector']"
+    },
+    {
+      "key": "cc.hero.pin.diffremoved.also_token",
+      "value": "diffRemovedWord",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[21,'diffRemoved · diffRemovedWord','oxblood at 25% and 60%']"
+    },
+    {
+      "key": "cc.hero.pin.diffadded.also_token",
+      "value": "diffAddedWord",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[25,'diffAdded · diffAddedWord','lichen at 18% and 36%']"
+    },
+    {
+      "key": "cc.hero.pin.claudeshimmer.also_token",
+      "value": "claude",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "[42,'claude · claudeShimmer','arterial verb, bone reflection']"
+    },
+    {
+      "key": "cc.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "cc.win.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "cc.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "cc.win.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px;flex:none;display:flex;align-items:center;padding:0 12px 0 10px"
+    },
+    {
+      "key": "cc.win.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt);position:relative}"
+    },
+    {
+      "key": "cc.win.titlebar.title.weight",
+      "value": 500,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "cc.win.titlebar.title.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "cc.win.titlebar.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "cc.win.titlebar.buttons.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "cc.win.titlebar.buttons.border",
+      "value": "1.5px solid #8f8589",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "cc.win.titlebar.buttons.icon_size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2697,
+      "snippet": "${ic('min',9)}"
+    },
+    {
+      "key": "cc.win.tabs.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "cc.win.tabs.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "cc.win.tab.min_width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "cc.win.tab.max_width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "cc.win.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "cc.win.tab.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog);position:relative"
+    },
+    {
+      "key": "cc.win.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "white-space:nowrap;border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "cc.win.tab.active.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "cc.win.tab.active.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "cc.win.tab.active.bar.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "cc.win.tab.active.bar.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "border-radius:0 0 2px 2px;background:var(--art)}"
+    },
+    {
+      "key": "cc.win.tab.active.bar.inset",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "cc.win.tab.icon_size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2698,
+      "snippet": "${ic('term',13)}"
+    },
+    {
+      "key": "cc.win.tab.icon_hidden",
+      "value": "display:none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 171,
+      "snippet": ".tabs>div>svg:first-child{display:none}"
+    },
+    {
+      "key": "cc.hero.tabs.first_active",
+      "value": "on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2698,
+      "snippet": "class=\"${i?'':'on'}\">${ic('term',13)}"
+    },
+    {
+      "key": "cc.grain.opacity",
+      "value": 0.07,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": ".grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07"
+    },
+    {
+      "key": "cc.modes.start_y",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2795,
+      "snippet": "let y=20,h='';"
+    },
+    {
+      "key": "cc.modes.row_pitch",
+      "value": 88,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2801,
+      "snippet": "y+=88;"
+    },
+    {
+      "key": "cc.modes.label.left",
+      "value": 28,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "style=\"position:absolute;left:28px;top:${y}px;width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.width",
+      "value": 200,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "style=\"position:absolute;left:28px;top:${y}px;width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.name.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "<b style=\"display:block;color:var(--ivory);font-weight:500;font-size:14px;margin-bottom:2px\">"
+    },
+    {
+      "key": "cc.modes.label.name.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "<b style=\"display:block;color:var(--ivory);font-weight:500;font-size:14px;margin-bottom:2px\">"
+    },
+    {
+      "key": "cc.modes.label.name.weight",
+      "value": 500,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "<b style=\"display:block;color:var(--ivory);font-weight:500;font-size:14px;margin-bottom:2px\">"
+    },
+    {
+      "key": "cc.modes.label.name.margin_bottom",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "font-weight:500;font-size:14px;margin-bottom:2px\">"
+    },
+    {
+      "key": "cc.modes.mini.left",
+      "value": 240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;"
+    },
+    {
+      "key": "cc.modes.mini.top_offset",
+      "value": -6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;",
+      "expression": "${y-6}"
+    },
+    {
+      "key": "cc.modes.mini.width",
+      "value": 560,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;"
+    },
+    {
+      "key": "cc.modes.mini.height",
+      "value": 62,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;"
+    },
+    {
+      "key": "cc.modes.mini.padding_top",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "style=\"position:absolute;left:240px;top:${y-6}px;width:560px;height:62px;padding-top:6px;"
+    },
+    {
+      "key": "cc.modes.mini.bypass.border_colour",
+      "value": "#3a1418",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "${on?'border-color:#3a1418':''}"
+    },
+    {
+      "key": "cc.modes.mini.rule.colour",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2799,
+      "snippet": "${rule(K.seam)}${rows.join('')}"
+    },
+    {
+      "key": "cc.modes.note.left",
+      "value": 826,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "style=\"position:absolute;left:826px;top:${y+4}px;width:390px;font:13px/1.45 var(--ui);"
+    },
+    {
+      "key": "cc.modes.note.top_offset",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "style=\"position:absolute;left:826px;top:${y+4}px;width:390px;font:13px/1.45 var(--ui);",
+      "expression": "${y+4}"
+    },
+    {
+      "key": "cc.modes.note.width",
+      "value": 390,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "style=\"position:absolute;left:826px;top:${y+4}px;width:390px;font:13px/1.45 var(--ui);"
+    },
+    {
+      "key": "cc.modes.note.colour.bypass",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "color:${on?'var(--bone)':'var(--fog)'}"
+    },
+    {
+      "key": "cc.modes.note.colour.other",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "color:${on?'var(--bone)':'var(--fog)'}"
+    },
+    {
+      "key": "cc.modes.manual.name",
+      "value": "Manual",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "['Manual','default · inactive',[modeLine(Z(K.fog),'manual mode on',K.fog)]"
+    },
+    {
+      "key": "cc.modes.manual.token",
+      "value": "default · inactive",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "['Manual','default · inactive',[modeLine(Z(K.fog),'manual mode on',K.fog)]"
+    },
+    {
+      "key": "cc.modes.manual.line",
+      "value": "manual mode on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "['Manual','default · inactive',[modeLine(Z(K.fog),'manual mode on',K.fog)]"
+    },
+    {
+      "key": "cc.modes.manual.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "['Manual','default · inactive',[modeLine(Z(K.fog),'manual mode on',K.fog)]"
+    },
+    {
+      "key": "cc.modes.accept_edits.name",
+      "value": "Accept edits",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "['Accept edits','autoAccept',[modeLine(P(K.plum),'accept edits on',K.plum)]"
+    },
+    {
+      "key": "cc.modes.accept_edits.token",
+      "value": "autoAccept",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "['Accept edits','autoAccept',[modeLine(P(K.plum),'accept edits on',K.plum)]"
+    },
+    {
+      "key": "cc.modes.accept_edits.line",
+      "value": "accept edits on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "['Accept edits','autoAccept',[modeLine(P(K.plum),'accept edits on',K.plum)]"
+    },
+    {
+      "key": "cc.modes.accept_edits.colour",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "['Accept edits','autoAccept',[modeLine(P(K.plum),'accept edits on',K.plum)]"
+    },
+    {
+      "key": "cc.modes.plan.name",
+      "value": "Plan mode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "['Plan mode','planMode',[modeLine(Z(K.teal),'plan mode on',K.teal)]"
+    },
+    {
+      "key": "cc.modes.plan.token",
+      "value": "planMode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "['Plan mode','planMode',[modeLine(Z(K.teal),'plan mode on',K.teal)]"
+    },
+    {
+      "key": "cc.modes.plan.line",
+      "value": "plan mode on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "['Plan mode','planMode',[modeLine(Z(K.teal),'plan mode on',K.teal)]"
+    },
+    {
+      "key": "cc.modes.plan.colour",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "['Plan mode','planMode',[modeLine(Z(K.teal),'plan mode on',K.teal)]"
+    },
+    {
+      "key": "cc.modes.auto.name",
+      "value": "Auto mode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
+    },
+    {
+      "key": "cc.modes.auto.token",
+      "value": "warning",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
+    },
+    {
+      "key": "cc.modes.auto.line",
+      "value": "auto mode on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
+    },
+    {
+      "key": "cc.modes.auto.colour",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
+    },
+    {
+      "key": "cc.modes.dont_ask.name",
+      "value": "Don't ask",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.dont_ask.token",
+      "value": "error",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.dont_ask.line",
+      "value": "don't ask on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.name",
+      "value": "Bypass permissions",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.token",
+      "value": "error",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.line",
+      "value": "bypass permissions on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Bypass permissions is the mode used most; the session is designed around it: text, tool calls and borders grey, spinner verb the only moving red, mode line takes the mode colour, two-line status line under the prompt",
+      "file": "terminal.html",
+      "line": 2589,
+      "snippet": "Bypass permissions is the mode Mendo runs most, so the session is designed around it"
+    },
+    {
+      "text": "Manual mode is grey; the shift+tab hint is the same colour as the mode line, dimmed",
+      "file": "terminal.html",
+      "line": 2594,
+      "snippet": "manual grey. The \"(shift+tab to cycle)\" hint is the same colour, dimmed"
+    },
+    {
+      "text": "Labels on the right of the hero name the theme token behind each colour",
+      "file": "terminal.html",
+      "line": 2591,
+      "snippet": "The labels on the right name the theme token behind each colour"
+    },
+    {
+      "text": "The spinner verb shimmer only animates when the user has no reduced-motion preference",
+      "file": "terminal.html",
+      "line": 2494,
+      "snippet": "@media (prefers-reduced-motion:no-preference){.cc-shim{animation:cc-sweep 2.6s linear infinite}}"
+    },
+    {
+      "text": "Manual mode asks before edits and commands",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "Asks before edits and commands. Grey: nothing unusual is allowed."
+    },
+    {
+      "text": "Accept edits lets edits in the working folder through without asking",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "Edits in the working folder go through without asking."
+    },
+    {
+      "text": "Plan mode reads and plans; teal also marks plan messages",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "Reads and plans; teal also marks plan messages."
+    },
+    {
+      "text": "Auto mode: a classifier reviews each action; copper is the rice caution colour",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "A classifier reviews each action. Copper, the rice\\'s caution colour."
+    },
+    {
+      "text": "Don't ask mode: only pre-approved tools run, the rest are denied",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "Only pre-approved tools run; the rest are denied."
+    },
+    {
+      "text": "Bypass mode: nearly everything runs at once; the usual mode; its card is highlighted (border #3a1418, note in bone)",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "Nearly everything runs at once. Mendo\\'s usual mode."
+    },
+    {
+      "text": "Pause glyph is used for manual and plan modes; double play glyph for accept edits, auto, dont ask, bypass",
+      "file": "terminal.html",
+      "line": 2786,
+      "snippet": "const P=c=>g('play',c)+g('play',c), Z=c=>g('pause',c);"
+    },
+    {
+      "text": "Hero is a mock after Claude Code 2.1.3xx",
+      "file": "terminal.html",
+      "line": 2591,
+      "snippet": "The Claude Code screen is a mock after 2.1.3xx"
+    },
+    {
+      "text": "The spinner verb is arterial with a bone shimmer sweep (claude + claudeShimmer tokens)",
+      "file": "terminal.html",
+      "line": 2778,
+      "snippet": "arterial verb, bone reflection"
+    },
+    {
+      "text": "Hero shows the sequence welcome box, user message on ash, tool calls with lichen bullets and mute elbow results, spinner line with tip, prompt between two seam rules, status line, mode line",
+      "file": "terminal.html",
+      "line": 2764,
+      "snippet": "R.push(rule(K.seam));"
+    }
+  ],
+  "unknowns": [
+    "Hero window titlebar button/tab hover states (hv class) are not shown in this section",
+    "Exact truncation behaviour of long lines in the Claude Code screen",
+    "The four other Ichor tips (only one is shown)",
+    "Colour of the tool-name for failed tool calls (error state of the bullet) is not drawn",
+    "Permission prompt (blood border) mock is not drawn in this section",
+    "Mascot rendering in the real terminal uses block characters; the SVG scale is a chart approximation"
+  ],
+  "derived": [
+    {
+      "key": "cc.term.ligatures",
+      "value": "off",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2465,
+      "snippet": "font-variant-ligatures:none;font-feature-settings:\"calt\" 0,\"liga\" 0"
+    },
+    {
+      "key": "cc.glyph.icon.dir_branch_tree.box",
+      "value": "calc(1ch + 5px) x 16px, left -2px, top 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2481,
+      "snippet": ".cc-g-dir::before,.cc-g-branch::before,.cc-g-tree::before{left:-2px;top:2px;width:calc(1ch + 5px);height:16px}"
+    },
+    {
+      "key": "cc.glyph.icon.arrows_play_pause_chev_star.box",
+      "value": "calc(1ch + 2px) x 16px, left -1px, top 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2482,
+      "snippet": "{left:-1px;top:2px;width:calc(1ch + 2px);height:16px}"
+    },
+    {
+      "key": "cc.glyph.pause.shape",
+      "value": "two rects 2.4x8.8 rx .6 at x 1.6 and 6, y 3.6 in 10x16",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2489,
+      "snippet": "<rect x='1.6' y='3.6' width='2.4' height='8.8' rx='.6'/><rect x='6' y='3.6' width='2.4' height='8.8' rx='.6'/>"
+    },
+    {
+      "key": "cc.glyph.chev.shape",
+      "value": "M2.6 3.8L7 8l-4.4 4.2 stroke 1.7 round",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2490,
+      "snippet": "stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M2.6 3.8L7 8l-4.4 4.2'/>"
+    },
+    {
+      "key": "cc.glyph.star.shape",
+      "value": "M5 3.2v9.6M.9 5.6l8.2 4.8M.9 10.4l8.2-4.8 stroke 1.6 round",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2491,
+      "snippet": "stroke-width='1.6' stroke-linecap='round'><path d='M5 3.2v9.6M.9 5.6l8.2 4.8M.9 10.4l8.2-4.8'/>"
+    },
+    {
+      "key": "cc.glyph.dir.shape",
+      "value": "folder path in 16x16",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2483,
+      "snippet": "<path d='M1 3.4c0-.8.5-1.3 1.3-1.3h3.9l1.6 1.8h5.9c.8 0 1.3.5 1.3 1.3v7.4c0 .8-.5 1.3-1.3 1.3H2.3c-.8 0-1.3-.5-1.3-1.3z'/>"
+    },
+    {
+      "key": "cc.glyph.branch.shape",
+      "value": "3 circles r 1.7 at (4.5,3.2) (4.5,12.8) (11.6,4.8), stroke 1.7",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2484,
+      "snippet": "<circle cx='4.5' cy='3.2' r='1.7'/><circle cx='4.5' cy='12.8' r='1.7'/><circle cx='11.6' cy='4.8' r='1.7'/>"
+    },
+    {
+      "key": "cc.glyph.tree.shape",
+      "value": "tree path in 16x16",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2485,
+      "snippet": "<path d='M8 .6l4.5 5.3h-2.1l3.8 4.8H9v4.7H7v-4.7H1.8l3.8-4.8H3.5z'/>"
+    },
+    {
+      "key": "cc.glyph.up.shape",
+      "value": "arrow up in 10x16, stroke 1.4",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2486,
+      "snippet": "<path d='M1.6 6.2L5 2.6l3.4 3.6M5 3.4v2.4M5 8.2v2M5 12.4v1.6'/>"
+    },
+    {
+      "key": "cc.glyph.down.shape",
+      "value": "arrow down in 10x16, stroke 1.4",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2487,
+      "snippet": "<path d='M1.6 9.8L5 13.4l3.4-3.6M5 12.6v-2.4M5 7.8v-2M5 3.6V2'/>"
+    },
+    {
+      "key": "cc.shimmer.keyframes",
+      "value": "background-position 100% 0 to 0% 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2495,
+      "snippet": "@keyframes cc-sweep{from{background-position:100% 0}to{background-position:0% 0}}"
+    },
+    {
+      "key": "cc.pin.font",
+      "value": "12px/1.35 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2501,
+      "snippet": ".cc-pin{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc.pin.name.font",
+      "value": "500 12px/1.35 Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2502,
+      "snippet": ".cc-pin b{display:block;font:500 12px/1.35 var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc.hero.welcome.title.weight",
+      "value": 600,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2714,
+      "snippet": "t('Welcome back Mendo!',K.ivory,1)"
+    },
+    {
+      "key": "cc.hero.welcome.divider",
+      "value": "1px solid #5c5459, left 50ch, right 3ch, top 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2716,
+      "snippet": "border-top:1px solid ${K.mute}\"></i>"
+    },
+    {
+      "key": "cc.hero.tool_call.name.weight",
+      "value": 600,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2729,
+      "snippet": "g('rec',K.lichen)+' '+t('Read',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.tool_result.indent",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2730,
+      "snippet": "'  '+g('elb',K.mute)+'  '+t('Read ',K.fog)"
+    },
+    {
+      "key": "cc.hero.tool_result.number.weight",
+      "value": 600,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2730,
+      "snippet": "t('Read ',K.fog)+t('96',K.bone,1)"
+    },
+    {
+      "key": "cc.hero.diff.marker.removed.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2737,
+      "snippet": "kind==='+'?K.lichen:kind==='-'?K.red:K.mute"
+    },
+    {
+      "key": "cc.hero.spinner.status.format",
+      "value": "(<elapsed> · ↓ <tokens> tokens · esc to interrupt)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2761,
+      "snippet": "t('(1m 12s · ↓ 3.1k tokens · esc to interrupt)',K.fog)"
+    },
+    {
+      "key": "cc.hero.prompt.cursor.background",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2765,
+      "snippet": "<span class=\"cc-cur\"> </span>'));"
+    },
+    {
+      "key": "cc.hero.mode_line.glyph.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.hero.mode_line.glyph",
+      "value": "play play",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.hero.mode_line.text.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2769,
+      "snippet": "modeLine(g('play',K.red)+g('play',K.red),'bypass permissions on',K.red)"
+    },
+    {
+      "key": "cc.mode_line.indent",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2694,
+      "snippet": "const modeLine=(glyph,word,c,hint=true)=>row('  '+glyph+' '"
+    },
+    {
+      "key": "cc.hero.status_line.indent",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2693,
+      "snippet": "const slRows=id=>tpl(id).replace(/<div class=\"cc-r\">/g,'<div class=\"cc-r\">  ');"
+    },
+    {
+      "key": "cc.hero.status_line.position",
+      "value": "between prompt rule and mode line",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2767,
+      "snippet": "const sl=slRows('cc-tpl-mid');"
+    },
+    {
+      "key": "cc.hero.prompt.rules.count",
+      "value": 2,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2764,
+      "snippet": "R.push(rule(K.seam));"
+    },
+    {
+      "key": "cc.win.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog);position:relative"
+    },
+    {
+      "key": "cc.hero.tabs.count",
+      "value": 3,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2781,
+      "snippet": "tabs(['proxy-pool','btop','ssh w1'])"
+    },
+    {
+      "key": "cc.modes.count",
+      "value": 6,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2787,
+      "snippet": "const L=["
+    },
+    {
+      "key": "cc.modes.label.font",
+      "value": "13px/1.35 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "width:200px;font:13px/1.35 var(--ui);color:var(--fog)\""
+    },
+    {
+      "key": "cc.modes.label.token.font",
+      "value": "12px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2798,
+      "snippet": "<span style=\"font:12px var(--mono)\">${tok}</span>"
+    },
+    {
+      "key": "cc.modes.note.font",
+      "value": "13px/1.45 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2800,
+      "snippet": "width:390px;font:13px/1.45 var(--ui);color:${on?"
+    },
+    {
+      "key": "cc.modes.manual.glyph",
+      "value": "pause",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2788,
+      "snippet": "['Manual','default · inactive',[modeLine(Z(K.fog),'manual mode on',K.fog)]"
+    },
+    {
+      "key": "cc.modes.accept_edits.glyph",
+      "value": "play play",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2789,
+      "snippet": "['Accept edits','autoAccept',[modeLine(P(K.plum),'accept edits on',K.plum)]"
+    },
+    {
+      "key": "cc.modes.plan.glyph",
+      "value": "pause",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2790,
+      "snippet": "['Plan mode','planMode',[modeLine(Z(K.teal),'plan mode on',K.teal)]"
+    },
+    {
+      "key": "cc.modes.auto.glyph",
+      "value": "play play",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2791,
+      "snippet": "['Auto mode','warning',[modeLine(P(K.copper),'auto mode on',K.copper)]"
+    },
+    {
+      "key": "cc.modes.dont_ask.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.dont_ask.glyph",
+      "value": "play play",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2792,
+      "snippet": "[\"Don't ask\",'error',[modeLine(P(K.red),\"don't ask on\",K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.colour",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    },
+    {
+      "key": "cc.modes.bypass.glyph",
+      "value": "play play",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2793,
+      "snippet": "['Bypass permissions','error',[modeLine(P(K.red),'bypass permissions on',K.red)]"
+    }
+  ]
+}

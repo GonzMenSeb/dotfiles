@@ -1,0 +1,1271 @@
+{
+  "section": "cc-theme",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "cc-theme.name",
+      "value": "custom:ichor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "<code>custom:ichor</code> on the dark base"
+    },
+    {
+      "key": "cc-theme.base",
+      "value": "dark",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "<code>custom:ichor</code> on the dark base"
+    },
+    {
+      "key": "cc-theme.token.claude",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claude',K.art,'Spinner, assistant accent']"
+    },
+    {
+      "key": "cc-theme.token.claude.role",
+      "value": "Spinner, assistant accent",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claude',K.art,'Spinner, assistant accent']"
+    },
+    {
+      "key": "cc-theme.token.claude.var",
+      "value": "art",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claude',K.art,'Spinner, assistant accent']"
+    },
+    {
+      "key": "cc-theme.token.claudeshimmer",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claudeShimmer',K.bone,'Reflection across the spinner verb']"
+    },
+    {
+      "key": "cc-theme.token.claudeshimmer.role",
+      "value": "Reflection across the spinner verb",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claudeShimmer',K.bone,'Reflection across the spinner verb']"
+    },
+    {
+      "key": "cc-theme.token.claudeshimmer.var",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['claudeShimmer',K.bone,'Reflection across the spinner verb']"
+    },
+    {
+      "key": "cc-theme.token.text",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['text',K.bone,'Default text']"
+    },
+    {
+      "key": "cc-theme.token.text.role",
+      "value": "Default text",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['text',K.bone,'Default text']"
+    },
+    {
+      "key": "cc-theme.token.text.var",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['text',K.bone,'Default text']"
+    },
+    {
+      "key": "cc-theme.token.inactive",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inactive',K.fog,'Hints, timestamps, manual mode']"
+    },
+    {
+      "key": "cc-theme.token.inactive.role",
+      "value": "Hints, timestamps, manual mode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inactive',K.fog,'Hints, timestamps, manual mode']"
+    },
+    {
+      "key": "cc-theme.token.inactive.var",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inactive',K.fog,'Hints, timestamps, manual mode']"
+    },
+    {
+      "key": "cc-theme.token.subtle",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['subtle',K.mute,'Faint borders and connectors']"
+    },
+    {
+      "key": "cc-theme.token.subtle.role",
+      "value": "Faint borders and connectors",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['subtle',K.mute,'Faint borders and connectors']"
+    },
+    {
+      "key": "cc-theme.token.subtle.var",
+      "value": "mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['subtle',K.mute,'Faint borders and connectors']"
+    },
+    {
+      "key": "cc-theme.token.suggestion.role",
+      "value": "Autocomplete and picker highlight",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
+    },
+    {
+      "key": "cc-theme.token.suggestion.var",
+      "value": "blueB",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
+    },
+    {
+      "key": "cc-theme.token.remember",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['remember',K.dusk,'Memory and CLAUDE.md']"
+    },
+    {
+      "key": "cc-theme.token.remember.role",
+      "value": "Memory and CLAUDE.md",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['remember',K.dusk,'Memory and CLAUDE.md']"
+    },
+    {
+      "key": "cc-theme.token.remember.var",
+      "value": "dusk",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['remember',K.dusk,'Memory and CLAUDE.md']"
+    },
+    {
+      "key": "cc-theme.token.inversetext",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inverseText',K.void,'Text on coloured badges']"
+    },
+    {
+      "key": "cc-theme.token.inversetext.role",
+      "value": "Text on coloured badges",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inverseText',K.void,'Text on coloured badges']"
+    },
+    {
+      "key": "cc-theme.token.inversetext.var",
+      "value": "void",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['inverseText',K.void,'Text on coloured badges']"
+    },
+    {
+      "key": "cc-theme.token.brieflabelclaude",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['briefLabelClaude',K.bone,'The Claude label on replies']"
+    },
+    {
+      "key": "cc-theme.token.brieflabelclaude.role",
+      "value": "The Claude label on replies",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['briefLabelClaude',K.bone,'The Claude label on replies']"
+    },
+    {
+      "key": "cc-theme.token.brieflabelclaude.var",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['briefLabelClaude',K.bone,'The Claude label on replies']"
+    },
+    {
+      "key": "cc-theme.token.success",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['success',K.lichen,'Finished tool calls']"
+    },
+    {
+      "key": "cc-theme.token.success.role",
+      "value": "Finished tool calls",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['success',K.lichen,'Finished tool calls']"
+    },
+    {
+      "key": "cc-theme.token.success.var",
+      "value": "lichen",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['success',K.lichen,'Finished tool calls']"
+    },
+    {
+      "key": "cc-theme.token.error.var",
+      "value": "red",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+    },
+    {
+      "key": "cc-theme.token.warning",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['warning',K.copper,'Warnings and auto mode']"
+    },
+    {
+      "key": "cc-theme.token.warning.role",
+      "value": "Warnings and auto mode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['warning',K.copper,'Warnings and auto mode']"
+    },
+    {
+      "key": "cc-theme.token.warning.var",
+      "value": "copper",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['warning',K.copper,'Warnings and auto mode']"
+    },
+    {
+      "key": "cc-theme.token.permission",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['permission',K.blood,'Permission prompt border']"
+    },
+    {
+      "key": "cc-theme.token.permission.role",
+      "value": "Permission prompt border",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['permission',K.blood,'Permission prompt border']"
+    },
+    {
+      "key": "cc-theme.token.permission.var",
+      "value": "blood",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['permission',K.blood,'Permission prompt border']"
+    },
+    {
+      "key": "cc-theme.token.autoaccept",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['autoAccept',K.plum,'Accept edits']"
+    },
+    {
+      "key": "cc-theme.token.autoaccept.role",
+      "value": "Accept edits",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['autoAccept',K.plum,'Accept edits']"
+    },
+    {
+      "key": "cc-theme.token.autoaccept.var",
+      "value": "plum",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['autoAccept',K.plum,'Accept edits']"
+    },
+    {
+      "key": "cc-theme.token.planmode",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['planMode',K.teal,'Plan mode']"
+    },
+    {
+      "key": "cc-theme.token.planmode.role",
+      "value": "Plan mode",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['planMode',K.teal,'Plan mode']"
+    },
+    {
+      "key": "cc-theme.token.planmode.var",
+      "value": "teal",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['planMode',K.teal,'Plan mode']"
+    },
+    {
+      "key": "cc-theme.token.bashborder.role",
+      "value": "Input border for ! commands",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
+    },
+    {
+      "key": "cc-theme.token.bashborder.var",
+      "value": "ochre",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
+    },
+    {
+      "key": "cc-theme.token.promptborder",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['promptBorder',K.seam,'Input box rules']"
+    },
+    {
+      "key": "cc-theme.token.promptborder.role",
+      "value": "Input box rules",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['promptBorder',K.seam,'Input box rules']"
+    },
+    {
+      "key": "cc-theme.token.promptborder.var",
+      "value": "seam",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['promptBorder',K.seam,'Input box rules']"
+    },
+    {
+      "key": "cc-theme.token.merged",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['merged',K.plum,'Merged pull request']"
+    },
+    {
+      "key": "cc-theme.token.merged.role",
+      "value": "Merged pull request",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['merged',K.plum,'Merged pull request']"
+    },
+    {
+      "key": "cc-theme.token.merged.var",
+      "value": "plum",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['merged',K.plum,'Merged pull request']"
+    },
+    {
+      "key": "cc-theme.token.usermessagebackground",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['userMessageBackground',K.ash,'Behind your messages']"
+    },
+    {
+      "key": "cc-theme.token.usermessagebackground.role",
+      "value": "Behind your messages",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['userMessageBackground',K.ash,'Behind your messages']"
+    },
+    {
+      "key": "cc-theme.token.usermessagebackground.var",
+      "value": "ash",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['userMessageBackground',K.ash,'Behind your messages']"
+    },
+    {
+      "key": "cc-theme.token.diffadded",
+      "value": "#20241d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffAdded','#20241d','Added lines, lichen at 18%']"
+    },
+    {
+      "key": "cc-theme.token.diffadded.role",
+      "value": "Added lines, lichen at 18%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffAdded','#20241d','Added lines, lichen at 18%']"
+    },
+    {
+      "key": "cc-theme.token.diffremoved",
+      "value": "#260b0f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffRemoved','#260b0f','Removed lines, oxblood at 25%']"
+    },
+    {
+      "key": "cc-theme.token.diffremoved.role",
+      "value": "Removed lines, oxblood at 25%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffRemoved','#260b0f','Removed lines, oxblood at 25%']"
+    },
+    {
+      "key": "cc-theme.token.diffaddedword",
+      "value": "#353e2e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffAddedWord','#353e2e','Changed words, added']"
+    },
+    {
+      "key": "cc-theme.token.diffaddedword.role",
+      "value": "Changed words, added",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffAddedWord','#353e2e','Changed words, added']"
+    },
+    {
+      "key": "cc-theme.token.diffremovedword",
+      "value": "#460d13",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffRemovedWord','#460d13','Changed words, removed']"
+    },
+    {
+      "key": "cc-theme.token.diffremovedword.role",
+      "value": "Changed words, removed",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['diffRemovedWord','#460d13','Changed words, removed']"
+    },
+    {
+      "key": "cc-theme.token.selectionbg",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['selectionBg',K.clot,'Mouse selection']"
+    },
+    {
+      "key": "cc-theme.token.selectionbg.role",
+      "value": "Mouse selection",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['selectionBg',K.clot,'Mouse selection']"
+    },
+    {
+      "key": "cc-theme.token.selectionbg.var",
+      "value": "clot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['selectionBg',K.clot,'Mouse selection']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_fill",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_fill',K.ox,'/usage meter fill']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_fill.role",
+      "value": "/usage meter fill",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_fill',K.ox,'/usage meter fill']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_fill.var",
+      "value": "ox",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_fill',K.ox,'/usage meter fill']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_empty",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_empty',K.seam,'/usage meter track']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_empty.role",
+      "value": "/usage meter track",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_empty',K.seam,'/usage meter track']"
+    },
+    {
+      "key": "cc-theme.token.rate_limit_empty.var",
+      "value": "seam",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['rate_limit_empty',K.seam,'/usage meter track']"
+    },
+    {
+      "key": "cc-theme.token.bashmessagebackgroundcolor",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['bashMessageBackgroundColor',K.crypt,'Behind ! shell entries']"
+    },
+    {
+      "key": "cc-theme.token.bashmessagebackgroundcolor.role",
+      "value": "Behind ! shell entries",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['bashMessageBackgroundColor',K.crypt,'Behind ! shell entries']"
+    },
+    {
+      "key": "cc-theme.token.bashmessagebackgroundcolor.var",
+      "value": "crypt",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['bashMessageBackgroundColor',K.crypt,'Behind ! shell entries']"
+    },
+    {
+      "key": "cc-theme.diff.added.lichen_blend",
+      "value": 18,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "lichen at 18% and 36%"
+    },
+    {
+      "key": "cc-theme.diff.added_word.lichen_blend",
+      "value": 36,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "lichen at 18% and 36%"
+    },
+    {
+      "key": "cc-theme.diff.removed.oxblood_blend",
+      "value": 25,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "oxblood at 25% and 60%"
+    },
+    {
+      "key": "cc-theme.diff.removed_word.oxblood_blend",
+      "value": 60,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "oxblood at 25% and 60%"
+    },
+    {
+      "key": "cc-theme.swatch.size",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2576,
+      "snippet": ".cc-tk i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-theme.swatch.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2576,
+      "snippet": ".cc-tk i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-theme.swatch.border",
+      "value": "1px solid rgba(242,235,233,.1)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2576,
+      "snippet": ".cc-tk i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-theme.grid.columns",
+      "value": "repeat(auto-fill,minmax(min(100%,360px),1fr))",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2574,
+      "snippet": ".cc-toks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 28px;margin-top:10px}"
+    },
+    {
+      "key": "cc-theme.grid.gap",
+      "value": "0 28px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2574,
+      "snippet": "minmax(min(100%,360px),1fr));gap:0 28px;margin-top:10px}"
+    },
+    {
+      "key": "cc-theme.row.padding",
+      "value": "7px 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2575,
+      "snippet": ".cc-tk{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "cc-theme.row.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2575,
+      "snippet": ".cc-tk{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center"
+    },
+    {
+      "key": "cc-theme.row.border",
+      "value": "1px solid #1b181c",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2575,
+      "snippet": "padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "cc-theme.token_name.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2577,
+      "snippet": ".cc-tk b{display:block;font:500 12.5px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-theme.token_desc.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2578,
+      "snippet": ".cc-tk span{font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "cc-theme.token_desc.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2578,
+      "snippet": ".cc-tk span{font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "cc-theme.token_hex.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2579,
+      "snippet": ".cc-tk b em{font-style:normal;font-weight:400;color:var(--mute);margin-left:8px}"
+    },
+    {
+      "key": "cc-theme.token_hex.margin_left",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2579,
+      "snippet": ".cc-tk b em{font-style:normal;font-weight:400;color:var(--mute);margin-left:8px}"
+    },
+    {
+      "key": "cc-theme.group_label.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2580,
+      "snippet": ".cc-tgrp{font-size:12px;font-weight:500;color:var(--fog);margin:26px 0 0;text-transform:uppercase;letter-spacing:.06em}"
+    },
+    {
+      "key": "cc-theme.group_label.weight",
+      "value": 500,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2580,
+      "snippet": ".cc-tgrp{font-size:12px;font-weight:500;color:var(--fog);margin:26px 0 0;text-transform:uppercase;letter-spacing:.06em}"
+    },
+    {
+      "key": "cc-theme.group_label.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2580,
+      "snippet": ".cc-tgrp{font-size:12px;font-weight:500;color:var(--fog);margin:26px 0 0"
+    },
+    {
+      "key": "cc-theme.group_label.letter_spacing",
+      "value": ".06em",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2580,
+      "snippet": "text-transform:uppercase;letter-spacing:.06em}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.01",
+      "value": "Clotting",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Clotting'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.02",
+      "value": "Coagulating",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Coagulating'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.03",
+      "value": "Draining",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Draining'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.04",
+      "value": "Distilling",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Distilling'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.05",
+      "value": "Decanting",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Decanting'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.06",
+      "value": "Transfusing",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Transfusing'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.07",
+      "value": "Circulating",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Circulating'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.08",
+      "value": "Suturing",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Suturing'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.09",
+      "value": "Cauterizing",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Cauterizing'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.10",
+      "value": "Bloodletting",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Bloodletting'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.11",
+      "value": "Taking a pulse",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Taking a pulse'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.12",
+      "value": "Steeping in the void",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Steeping in the void'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.13",
+      "value": "Reading the entrails",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Reading the entrails'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.14",
+      "value": "Embalming the logs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Embalming the logs'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.15",
+      "value": "Hemorrhaging tokens",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "'Hemorrhaging tokens'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.suffix",
+      "value": "…",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2824,
+      "snippet": "`<span>${E(v)}…</span>`"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": ".cc-verbs span{font:12.5px var(--term);color:var(--bone);background:var(--ash)"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": "color:var(--bone);background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.border",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": "background:var(--ash);border:1px solid var(--seam);border-radius:6px"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": "border:1px solid var(--seam);border-radius:6px;padding:4px 10px}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.padding",
+      "value": "4px 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": "border-radius:6px;padding:4px 10px}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.grid.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2581,
+      "snippet": ".cc-verbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.token",
+      "value": "claude",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "Each verb is drawn in <code>claude</code> with the <code>claudeShimmer</code> sweep"
+    },
+    {
+      "key": "cc-theme.spinner_verb.shimmer_token",
+      "value": "claudeShimmer",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "Each verb is drawn in <code>claude</code> with the <code>claudeShimmer</code> sweep"
+    },
+    {
+      "key": "cc-theme.spinner_verb.shimmer.max_seconds",
+      "value": 10,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "only in the first 10 seconds or so of thinking"
+    },
+    {
+      "key": "cc-theme.spinner_verb.late.after_seconds",
+      "value": 17,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "after about 17 seconds it draws the verb in <code>warning</code> copper without a shimmer"
+    },
+    {
+      "key": "cc-theme.spinner_verb.late.token",
+      "value": "warning",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "after about 17 seconds it draws the verb in <code>warning</code> copper without a shimmer"
+    },
+    {
+      "key": "cc-theme.tips.count",
+      "value": 5,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "Five tips appear under the label \"Ichor tip\"."
+    },
+    {
+      "key": "cc-theme.tips.label",
+      "value": "Ichor tip",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "Five tips appear under the label \"Ichor tip\"."
+    },
+    {
+      "key": "cc-theme.tips.example",
+      "value": "The ctx percentage turns red at 90%. Run /compact before then.",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2762,
+      "snippet": "t('The ctx percentage turns red at 90%. Run /compact before then.',K.fog)"
+    },
+    {
+      "key": "cc-theme.tips.example.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2762,
+      "snippet": "t('Ichor tip: ',K.fog)+t('The ctx percentage turns red at 90%. Run /compact before then.',K.fog)"
+    },
+    {
+      "key": "cc-theme.repo",
+      "value": "claude-code-ichor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "The claude-code-ichor repo: <code>install.sh</code>"
+    },
+    {
+      "key": "cc-theme.file.installer",
+      "value": "install.sh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "The claude-code-ichor repo: <code>install.sh</code> copies"
+    },
+    {
+      "key": "cc-theme.file.theme",
+      "value": "themes/ichor.json",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "<code>themes/ichor.json</code> and <code>statusline.sh</code>"
+    },
+    {
+      "key": "cc-theme.file.statusline",
+      "value": "statusline.sh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "<code>themes/ichor.json</code> and <code>statusline.sh</code>"
+    },
+    {
+      "key": "cc-theme.file.settings",
+      "value": "settings.ichor.json",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "merges <code>settings.ichor.json</code>"
+    },
+    {
+      "key": "cc-theme.file.tests",
+      "value": "test/run.sh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "<code>test/run.sh</code> builds the fixtures every strip on this page comes from"
+    },
+    {
+      "key": "cc-theme.file.theme_in_kit",
+      "value": "kit/claude-code/themes/ichor.json",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2816,
+      "snippet": "values match kit/claude-code/themes/ichor.json"
+    },
+    {
+      "key": "cc-theme.statusline.requirements",
+      "value": "bash 5, jq and git, no network",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "(bash 5, jq and git, no network, about 15 to 20 ms a run)"
+    },
+    {
+      "key": "cc-theme.statusline.run_time",
+      "value": "15 to 20",
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "about 15 to 20 ms a run"
+    },
+    {
+      "key": "cc-theme.settings.keys",
+      "value": "theme, status line refreshed every second, spinner verbs and tips",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "(theme, status line refreshed every second, spinner verbs and tips)"
+    },
+    {
+      "key": "cc-theme.how.margin_top",
+      "value": 40,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2583,
+      "snippet": ".cc-how{margin-top:40px;font-size:14px;color:var(--bone);max-width:none;border-top:1px solid #1b181c;padding-top:18px}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Theme custom:ichor sits on the dark base with every documented colour token set",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "<code>custom:ichor</code> on the dark base, with every documented colour token set"
+    },
+    {
+      "text": "Arterial is spinner and accent, blood the permission prompt, terminal red errors and bypass/dont ask, copper warnings and auto mode",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "Arterial is the spinner and accent, blood the permission prompt, the terminal red errors and the bypass and don't ask modes, copper warnings and auto mode."
+    },
+    {
+      "text": "Diffs sit on dim lichen and oxblood backgrounds",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "Diffs sit on dim lichen and oxblood backgrounds."
+    },
+    {
+      "text": "/usage meter is oxblood on a seam track; Claude Code draws it so it has no heartbeat",
+      "file": "terminal.html",
+      "line": 2666,
+      "snippet": "The <code>/usage</code> meter is oxblood on a seam track; Claude Code draws it, so it has no heartbeat."
+    },
+    {
+      "text": "Diff added lines are lichen at 18% and changed words lichen at 36%; removed lines are oxblood at 25% and words at 60%",
+      "file": "terminal.html",
+      "line": 2777,
+      "snippet": "[25,'diffAdded · diffAddedWord','lichen at 18% and 36%']"
+    },
+    {
+      "text": "Selection background is clot",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['selectionBg',K.clot,'Mouse selection']"
+    },
+    {
+      "text": "The shimmer sweep runs only in the first ~10 seconds of thinking; Claude Code decides when; after ~17 seconds the verb is drawn in warning copper with no shimmer",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "only in the first 10 seconds or so of thinking; after about 17 seconds it draws the verb in <code>warning</code> copper without a shimmer."
+    },
+    {
+      "text": "Five tips appear under the label \"Ichor tip\"",
+      "file": "terminal.html",
+      "line": 2670,
+      "snippet": "Five tips appear under the label \"Ichor tip\"."
+    },
+    {
+      "text": "install.sh copies themes/ichor.json and statusline.sh into place and merges settings.ichor.json (theme, status line refreshed every second, spinner verbs and tips)",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "merges <code>settings.ichor.json</code> (theme, status line refreshed every second, spinner verbs and tips)"
+    },
+    {
+      "text": "test/run.sh builds the fixtures that every status line strip in the chart comes from",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "<code>test/run.sh</code> builds the fixtures every strip on this page comes from"
+    }
+  ],
+  "unknowns": [
+    "Destination paths for installed files (where install.sh copies theme and statusline.sh: ~/.claude/... is not stated)",
+    "Names of the other four Ichor tips",
+    "Full list of Claude Code theme tokens beyond the 27 shown (the chart says every documented colour token is set, but lists these 27)",
+    "Contents of settings.ichor.json keys (statusLine command, refresh interval key name, spinnerVerbs mode, tips key names)",
+    "Whether the theme file name keys use camelCase for all tokens (rate_limit_fill, rate_limit_empty and bashMessageBackgroundColor are written in their own styles)",
+    "Light theme variant: none is shown",
+    "Exact numeric blend maths for diff backgrounds (percentages given, the base colour and result are given only as final hex)"
+  ],
+  "derived": [
+    {
+      "key": "cc-theme.token.suggestion",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['suggestion',K.blueB,'Autocomplete and picker highlight']"
+    },
+    {
+      "key": "cc-theme.token.error",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+    },
+    {
+      "key": "cc-theme.token.error.role",
+      "value": "Errors, bypass and don't ask",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['error',K.red,'Errors, bypass and don\\'t ask']"
+    },
+    {
+      "key": "cc-theme.token.bashborder",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['bashBorder',K.ochre,'Input border for ! commands']"
+    },
+    {
+      "key": "cc-theme.group.text_and_accents.count",
+      "value": 9,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2818,
+      "snippet": "['Text and accents',[['claude',K.art"
+    },
+    {
+      "key": "cc-theme.group.status_and_modes.count",
+      "value": 9,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2819,
+      "snippet": "['Status and modes',[['success',K.lichen"
+    },
+    {
+      "key": "cc-theme.group.surfaces.count",
+      "value": 9,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2820,
+      "snippet": "['Surfaces',[['userMessageBackground',K.ash"
+    },
+    {
+      "key": "cc-theme.token_name.font",
+      "value": "500 12.5px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2577,
+      "snippet": ".cc-tk b{display:block;font:500 12.5px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-theme.spinner_verb.count",
+      "value": 15,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2823,
+      "snippet": "const VERBS=['Clotting','Coagulating'"
+    },
+    {
+      "key": "cc-theme.spinner_verb.chip.font",
+      "value": "12.5px Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2582,
+      "snippet": ".cc-verbs span{font:12.5px var(--term);color:var(--bone);background:var(--ash);border:1px solid var(--seam);border-radius:6px;padding:4px 10px}"
+    },
+    {
+      "key": "cc-theme.settings.statusline.refresh",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2671,
+      "snippet": "status line refreshed every second"
+    }
+  ]
+}

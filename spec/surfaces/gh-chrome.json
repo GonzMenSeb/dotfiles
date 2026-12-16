@@ -1,0 +1,1363 @@
+{
+  "section": "gh-chrome",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "gh-chrome.decoration.mode",
+      "value": "client",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "<code>window-decoration = client</code>"
+    },
+    {
+      "key": "gh-chrome.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "a 34 px crypt strip"
+    },
+    {
+      "key": "gh-chrome.header.surface",
+      "value": "crypt",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "a 34 px crypt strip"
+    },
+    {
+      "key": "gh-chrome.header.title.font",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "centred Geist title"
+    },
+    {
+      "key": "gh-chrome.header.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "three ring buttons"
+    },
+    {
+      "key": "gh-chrome.header.buttons.style",
+      "value": "ring",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "three ring buttons"
+    },
+    {
+      "key": "gh-chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "The 32 px tab bar sits on the same crypt with no line between"
+    },
+    {
+      "key": "gh-chrome.tabbar.surface",
+      "value": "crypt",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "The 32 px tab bar sits on the same crypt with no line between"
+    },
+    {
+      "key": "gh-chrome.tabbar.active-line.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "the only red is the 2 px line on the active tab"
+    },
+    {
+      "key": "gh-chrome.states.sample.width",
+      "value": 560,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 518,
+      "snippet": "st(560,66,hdr('infra — Ghostty',{tabs:tabs(['infra','ssh w1'],0)})"
+    },
+    {
+      "key": "gh-chrome.states.sample.height",
+      "value": 66,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 518,
+      "snippet": "st(560,66,hdr('infra — Ghostty',{tabs:tabs(['infra','ssh w1'],0)})"
+    },
+    {
+      "key": "gh-chrome.states.zoom.max",
+      "value": 2,
+      "unit": "x",
+      "file": "terminal.html",
+      "line": 547,
+      "snippet": "s=Math.min(2,z.clientWidth/w)",
+      "expression": "Math.min(2,z.clientWidth/w)"
+    },
+    {
+      "key": "gh-chrome.states.header.radius",
+      "value": "10px 10px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 516,
+      "snippet": "border-radius:10px 10px 0 0;box-shadow:none"
+    },
+    {
+      "key": "gh-chrome.states.card.padding",
+      "value": "18px 18px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 303,
+      "snippet": ".gh-st{background:var(--void);border:1px solid #1d191e;border-radius:14px;padding:18px 18px 16px;overflow:hidden}"
+    },
+    {
+      "key": "gh-chrome.states.card.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 303,
+      "snippet": ".gh-st{background:var(--void);border:1px solid #1d191e;border-radius:14px;padding:18px 18px 16px;overflow:hidden}"
+    },
+    {
+      "key": "gh-chrome.states.card.border",
+      "value": "#1d191e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 303,
+      "snippet": ".gh-st{background:var(--void);border:1px solid #1d191e;border-radius:14px"
+    },
+    {
+      "key": "gh-chrome.states.card.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 303,
+      "snippet": "border:1px solid #1d191e;border-radius:14px;padding:18px 18px 16px"
+    },
+    {
+      "key": "gh-chrome.states.card.scale",
+      "value": 2,
+      "unit": "x",
+      "file": "terminal.html",
+      "line": 304,
+      "snippet": ".gh-st .gh-z{transform:scale(2);transform-origin:0 0}"
+    },
+    {
+      "key": "gh-chrome.states.card.label.margin-top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 305,
+      "snippet": ".gh-st .lab{margin-top:10px;display:block}"
+    },
+    {
+      "key": "gh-chrome.states.layout.min-column",
+      "value": 520,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 243,
+      "snippet": ".gh-states{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}"
+    },
+    {
+      "key": "gh-chrome.states.layout.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 302,
+      "snippet": ".gh-states{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}"
+    },
+    {
+      "key": "gh-chrome.states.focused.title",
+      "value": "header and tab bar on one crypt surface, arterial line on the active tab",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 518,
+      "snippet": "Focused window: header and tab bar on one crypt surface, arterial line on the active tab"
+    },
+    {
+      "key": "gh-chrome.states.unfocused.change",
+      "value": "title, rings and the active line go grey",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 519,
+      "snippet": "Window not focused: title, rings and the active line go grey"
+    },
+    {
+      "key": "gh-chrome.states.hover.change",
+      "value": "close ring fills blood; a hovered tab gets an ash fill and its close button",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 520,
+      "snippet": "Hover: close ring fills blood; a hovered tab gets an ash fill and its close button"
+    },
+    {
+      "key": "gh-chrome.states.zoom.change",
+      "value": "tab shows the zoom mark before its title",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 521,
+      "snippet": "A zoomed split: the tab shows the zoom mark before its title"
+    },
+    {
+      "key": "gh-chrome.setting.theme",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 524,
+      "snippet": "['theme','Ichor',"
+    },
+    {
+      "key": "gh-chrome.setting.font-family",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 525,
+      "snippet": "['font-family','MonaspiceNe Nerd Font'"
+    },
+    {
+      "key": "gh-chrome.setting.font-size",
+      "value": 10,
+      "unit": "pt",
+      "file": "terminal.html",
+      "line": 526,
+      "snippet": "['font-size, adjust-cell-height','10, 4'"
+    },
+    {
+      "key": "gh-chrome.setting.adjust-cell-height",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 526,
+      "snippet": "['font-size, adjust-cell-height','10, 4'"
+    },
+    {
+      "key": "gh-chrome.setting.background-opacity",
+      "value": 0.94,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 528,
+      "snippet": "['background-opacity, background-blur','0.94, true'"
+    },
+    {
+      "key": "gh-chrome.setting.window-padding-x",
+      "value": 11,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "['window-padding-x, -y, -balance','11, 9, true'"
+    },
+    {
+      "key": "gh-chrome.setting.window-padding-y",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "['window-padding-x, -y, -balance','11, 9, true'"
+    },
+    {
+      "key": "gh-chrome.setting.cursor-style",
+      "value": "block",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 530,
+      "snippet": "['cursor-style, cursor-style-blink','block, false'"
+    },
+    {
+      "key": "gh-chrome.setting.shell-integration-features",
+      "value": "no-cursor, sudo, title, ssh-terminfo",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 531,
+      "snippet": "['shell-integration-features','no-cursor, sudo, title, ssh-terminfo'"
+    },
+    {
+      "key": "gh-chrome.setting.window-decoration",
+      "value": "client",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 532,
+      "snippet": "['window-decoration, gtk-toolbar-style','client, flat'"
+    },
+    {
+      "key": "gh-chrome.setting.gtk-toolbar-style",
+      "value": "flat",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 532,
+      "snippet": "['window-decoration, gtk-toolbar-style','client, flat'"
+    },
+    {
+      "key": "gh-chrome.setting.window-show-tab-bar",
+      "value": "auto",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 533,
+      "snippet": "['window-show-tab-bar, gtk-wide-tabs','auto, false'"
+    },
+    {
+      "key": "gh-chrome.setting.window-titlebar-background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 534,
+      "snippet": "['window-titlebar-background','#121014'"
+    },
+    {
+      "key": "gh-chrome.setting.gtk-custom-css",
+      "value": "ichor.css",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 535,
+      "snippet": "['gtk-custom-css','ichor.css'"
+    },
+    {
+      "key": "gh-chrome.setting.unfocused-split-opacity",
+      "value": 0.84,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 536,
+      "snippet": "['unfocused-split-opacity, split-divider-color','0.84, #2e292f'"
+    },
+    {
+      "key": "gh-chrome.setting.split-divider-color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 536,
+      "snippet": "['unfocused-split-opacity, split-divider-color','0.84, #2e292f'"
+    },
+    {
+      "key": "gh-chrome.setting.quick-terminal-position",
+      "value": "top",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 537,
+      "snippet": "['quick-terminal-position, -size','top, 42%'"
+    },
+    {
+      "key": "gh-chrome.setting.quick-terminal-size",
+      "value": 42,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 537,
+      "snippet": "['quick-terminal-position, -size','top, 42%'"
+    },
+    {
+      "key": "gh-chrome.setting.theme.contents",
+      "value": "16 colours, arterial block cursor, clot selection",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 524,
+      "snippet": "'16 colours, arterial block cursor, clot selection'"
+    },
+    {
+      "key": "gh-chrome.setting.gtk-custom-css.contents",
+      "value": "34 px header, tab states, ring buttons, overview cards",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 535,
+      "snippet": "'34 px header, tab states, ring buttons, overview cards'"
+    },
+    {
+      "key": "gh-chrome.files.config",
+      "value": "config.ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 338,
+      "snippet": "<code>config.ghostty</code>, <code>themes/Ichor</code>"
+    },
+    {
+      "key": "gh-chrome.files.theme",
+      "value": "themes/Ichor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 338,
+      "snippet": "<code>themes/Ichor</code> (16 colours, cursor, selection)"
+    },
+    {
+      "key": "gh-chrome.files.css",
+      "value": "ichor.css",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 338,
+      "snippet": "<code>ichor.css</code> (header, tabs, buttons, overview, through <code>gtk-custom-css</code>)"
+    },
+    {
+      "key": "gh-chrome.files.dir",
+      "value": "kit/ghostty/",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 338,
+      "snippet": "in <code>kit/ghostty/</code>."
+    },
+    {
+      "key": "gh-chrome.chrome.win.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "gh-chrome.chrome.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-chrome.chrome.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "gh-chrome.chrome.win.unfocused.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 144,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "gh-chrome.chrome.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px"
+    },
+    {
+      "key": "gh-chrome.chrome.header.padding",
+      "value": "0 12px 0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-chrome.chrome.header.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-chrome.chrome.title.padding",
+      "value": "0 150px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "gh-chrome.chrome.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "gh-chrome.chrome.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-chrome.chrome.title.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-chrome.chrome.title.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-chrome.chrome.title.unfocused.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 148,
+      "snippet": ".win.dim .tt{color:var(--mute)}"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.ring.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.ring.border",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.ring.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.glyph.minimize",
+      "value": "M6 12h12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6 12h12\"/>"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.glyph.close",
+      "value": "M6.5 6.5l11 11M17.5 6.5l-11 11",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.unfocused.ring.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 151,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.hover.background.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.hover.glyph.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.close-hover.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "[data-page=term] .tb::before{content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.plus.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "6px 50%/14px no-repeat,linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.divider.x",
+      "value": 27,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.arrow.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.arrow.x",
+      "value": 31,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.arrow.glyph",
+      "value": "M6 9l6 6 6-6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "M6 9l6 6 6-6"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.width",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "[data-page=term] .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.margin-right",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.overview.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.overview.x",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.menu.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.menu.x",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.unfocused.header-buttons.opacity",
+      "value": 0.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 158,
+      "snippet": "[data-page=term] .win.dim .tb::before,[data-page=term] .win.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "key": "gh-chrome.chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px"
+    },
+    {
+      "key": "gh-chrome.chrome.tabbar.padding",
+      "value": "0 8px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-chrome.chrome.tabbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "gh-chrome.chrome.tabbar.bottom-line",
+      "value": "inset 0 -1px 0 #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.min-width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.max-width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "max-width:220px;padding:0 32px 0 14px;display:flex"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "padding:0 32px 0 14px;display:flex;align-items:center;gap:7px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.separator.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.separator.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.hover.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.hover.radius",
+      "value": "6px 6px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.line.left",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.line.right",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.line.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.line.radius",
+      "value": "0 0 2px 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.active.line.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.right",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": ".tabs>div.on::before,.tabs>div.hv::before{content:\"\";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "50% 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.glyph.stroke-width",
+      "value": 2.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.unfocused.active-color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 177,
+      "snippet": ".win.dim .tabs>div.on{color:var(--bone)}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.unfocused.active-line.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 178,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.zoom-mark.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 179,
+      "snippet": ".tabs .zm{display:inline-flex;color:var(--fog)}"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.zoom-mark.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.zoom-mark.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "gh-chrome.chrome.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": ".term{background:rgba(11,10,12,.94);font:13px/1.55 var(--term)"
+    },
+    {
+      "key": "gh-chrome.chrome.term.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-chrome.chrome.term.line-height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-chrome.chrome.term.font-family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace"
+    },
+    {
+      "key": "gh-chrome.chrome.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-chrome.chrome.term.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "color:#d9cfcf;padding:12px 16px;white-space:pre"
+    },
+    {
+      "key": "gh-chrome.chrome.cursor.background.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "gh-chrome.chrome.cursor.text-color.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "gh-chrome.chrome.selection.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "gh-chrome.chrome.selection.text-color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "gh-chrome.chrome.term.bold.font-weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 165,
+      "snippet": ".bb{font-weight:600}"
+    },
+    {
+      "key": "gh-chrome.chrome.font.ui",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "gh-chrome.chrome.font.mono",
+      "value": "Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Ghostty draws its own header (window-decoration = client) so the +, split and overview buttons stay",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "Ghostty draws its own header (<code>window-decoration = client</code>) so the +, split and overview buttons stay"
+    },
+    {
+      "text": "Header styled like the Klassy title bars: 34 px crypt strip, centred Geist title, three ring buttons",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "Ichor styles it like the Klassy title bars"
+    },
+    {
+      "text": "Tab bar sits on the same crypt as the header with no line between; only red is the 2 px line on the active tab",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "The 32 px tab bar sits on the same crypt with no line between, and the only red is the 2 px line on the active tab."
+    },
+    {
+      "text": "Unfocused window: title, rings and the active-tab line go grey",
+      "file": "terminal.html",
+      "line": 519,
+      "snippet": "Window not focused: title, rings and the active line go grey"
+    },
+    {
+      "text": "Hover: close ring fills blood; a hovered tab gets an ash fill and its close button",
+      "file": "terminal.html",
+      "line": 520,
+      "snippet": "Hover: close ring fills blood; a hovered tab gets an ash fill and its close button"
+    },
+    {
+      "text": "A zoomed split shows a zoom mark before the tab title",
+      "file": "terminal.html",
+      "line": 521,
+      "snippet": "A zoomed split: the tab shows the zoom mark before its title"
+    },
+    {
+      "text": "Tab bar shown only from two tabs (window-show-tab-bar = auto); tabs keep natural width (gtk-wide-tabs = false)",
+      "file": "terminal.html",
+      "line": 533,
+      "snippet": "Tab bar from two tabs; tabs keep their natural width"
+    },
+    {
+      "text": "Shell integration: no-cursor keeps the block at the prompt; tab titles from the shell; terminfo copied over ssh",
+      "file": "terminal.html",
+      "line": 531,
+      "snippet": "no-cursor keeps the block at the prompt; tab titles from the shell; terminfo copied over ssh"
+    },
+    {
+      "text": "bold-is-bright: bold text in the bright colour; htop and the prompt rely on it",
+      "file": "terminal.html",
+      "line": 527,
+      "snippet": "Bold text in the bright colour; htop and the prompt rely on it"
+    },
+    {
+      "text": "Ghostty styling is applied through gtk-custom-css pointing at ichor.css",
+      "file": "terminal.html",
+      "line": 338,
+      "snippet": "<code>ichor.css</code> (header, tabs, buttons, overview, through <code>gtk-custom-css</code>)"
+    },
+    {
+      "text": "Window padding is balanced",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "window-padding-x, -y, -balance"
+    },
+    {
+      "text": "Cursor is a steady block everywhere",
+      "file": "terminal.html",
+      "line": 530,
+      "snippet": "Steady block everywhere"
+    }
+  ],
+  "unknowns": [
+    "Titlebar buttons: does ichor.css hide the Adwaita default buttons and how the ring glyphs are drawn in GTK CSS",
+    "Order and exact contents of the main (hamburger) menu",
+    "Focus-ring, pressed and disabled states for header and tab buttons",
+    "Tab close-button visibility rule on non-hovered inactive tabs",
+    "Tab title ellipsis behaviour beyond the 220 px max width",
+    "Hex values of the 16 theme colours are on the Desktop tab, not in this section"
+  ],
+  "derived": [
+    {
+      "key": "gh-chrome.header.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "centred Geist title"
+    },
+    {
+      "key": "gh-chrome.tabbar.line-to-header",
+      "value": "none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "with no line between"
+    },
+    {
+      "key": "gh-chrome.tabbar.active-line.color",
+      "value": "red (art)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 334,
+      "snippet": "the only red is the 2 px line on the active tab"
+    },
+    {
+      "key": "gh-chrome.setting.bold-is-bright",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 527,
+      "snippet": "['bold-is-bright','true'"
+    },
+    {
+      "key": "gh-chrome.setting.background-blur",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 528,
+      "snippet": "['background-opacity, background-blur','0.94, true'"
+    },
+    {
+      "key": "gh-chrome.setting.window-padding-balance",
+      "value": true,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "['window-padding-x, -y, -balance','11, 9, true'"
+    },
+    {
+      "key": "gh-chrome.setting.cursor-style-blink",
+      "value": false,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 530,
+      "snippet": "['cursor-style, cursor-style-blink','block, false'"
+    },
+    {
+      "key": "gh-chrome.setting.gtk-wide-tabs",
+      "value": false,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 533,
+      "snippet": "['window-show-tab-bar, gtk-wide-tabs','auto, false'"
+    },
+    {
+      "key": "gh-chrome.setting.cell.size",
+      "value": "8 x 20 px at 96 dpi",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 526,
+      "snippet": "'8 × 20 px cells at 96 dpi'"
+    },
+    {
+      "key": "gh-chrome.setting.window-padding.effective",
+      "value": "about 14 px at the sides, 12 px top and bottom",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 529,
+      "snippet": "'About 14 px at the sides, 12 px top and bottom'"
+    },
+    {
+      "key": "gh-chrome.setting.table.row-count",
+      "value": 14,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 537,
+      "snippet": "['quick-terminal-position, -size','top, 42%'"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<i>${ico('<path d=\"M6 12h12\"/>')}</i>"
+    },
+    {
+      "key": "gh-chrome.chrome.buttons.glyph.maximize",
+      "value": "rect 11x11 rx2",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.divider.size",
+      "value": "1x12",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-chrome.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.overview.glyph",
+      "value": "2x2 grid of 7px rounded squares",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "rx='1.6'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "gh-chrome.chrome.right-buttons.menu.glyph",
+      "value": "three horizontal lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "M4 7h16M4 12h16M4 17h16"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.separator.size",
+      "value": "1x14",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-chrome.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    }
+  ]
+}

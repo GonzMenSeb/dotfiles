@@ -1,0 +1,622 @@
+{
+  "section": "switcher",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "switcher.heading.text",
+      "value": "Alt+Tab is a thumbnail grid on the active monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 419,
+      "snippet": "Alt+Tab is a thumbnail grid on the active monitor"
+    },
+    {
+      "key": "switcher.shortcut",
+      "value": "Alt+Tab",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 419,
+      "snippet": "Alt+Tab is a thumbnail grid on the active monitor"
+    },
+    {
+      "key": "switcher.layout",
+      "value": "Thumbnail Grid",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "Thumbnail Grid layout"
+    },
+    {
+      "key": "switcher.monitor",
+      "value": "active monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 419,
+      "snippet": "on the active monitor"
+    },
+    {
+      "key": "switcher.stage.width",
+      "value": 1300,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 420,
+      "snippet": "style=\"width:1300px;height:400px\""
+    },
+    {
+      "key": "switcher.stage.height",
+      "value": 400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 420,
+      "snippet": "style=\"width:1300px;height:400px\""
+    },
+    {
+      "key": "switcher.wallpaper.dim",
+      "value": 0.7,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "wallC(1300,400,.7)"
+    },
+    {
+      "key": "switcher.wallpaper.blur",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "wallC(1300,400,.7)"
+    },
+    {
+      "key": "switcher.wallpaper.file",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\""
+    },
+    {
+      "key": "switcher.glass.x",
+      "value": 110,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px\""
+    },
+    {
+      "key": "switcher.glass.y",
+      "value": 70,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px\""
+    },
+    {
+      "key": "switcher.glass.width",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px\""
+    },
+    {
+      "key": "switcher.glass.padding",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px\""
+    },
+    {
+      "key": "switcher.glass.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px;padding:20px;display:flex;gap:16px\""
+    },
+    {
+      "key": "switcher.glass.background",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "switcher.glass.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "switcher.glass.border",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "switcher.glass.border_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop);border:1px solid var(--gline)"
+    },
+    {
+      "key": "switcher.glass.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "switcher.glass.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "switcher.glass.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "switcher.glass.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "switcher.card.width",
+      "value": 200,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "200 px cards"
+    },
+    {
+      "key": "switcher.card.flex",
+      "value": 1,
+      "unit": "flex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"flex:1;padding:8px;border-radius:12px;"
+    },
+    {
+      "key": "switcher.card.padding",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"flex:1;padding:8px;border-radius:12px;"
+    },
+    {
+      "key": "switcher.card.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"flex:1;padding:8px;border-radius:12px;"
+    },
+    {
+      "key": "switcher.card.selected.background",
+      "value": "rgba(163,18,31,.22)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35"
+    },
+    {
+      "key": "switcher.card.selected.background.opacity",
+      "value": 22,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "background:rgba(163,18,31,.22);box-shadow:inset 0 0 0 2px #d42a35"
+    },
+    {
+      "key": "switcher.card.selected.ring",
+      "value": "inset 0 0 0 2px #d42a35",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "box-shadow:inset 0 0 0 2px #d42a35"
+    },
+    {
+      "key": "switcher.card.selected.ring_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "box-shadow:inset 0 0 0 2px #d42a35"
+    },
+    {
+      "key": "switcher.card.selected.ring_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "box-shadow:inset 0 0 0 2px #d42a35"
+    },
+    {
+      "key": "switcher.card.selected.text",
+      "value": "clot fill with a 2 px arterial inner ring",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "selection is a clot fill with a 2 px arterial inner ring"
+    },
+    {
+      "key": "switcher.thumb.height",
+      "value": 130,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"height:130px;border-radius:8px;overflow:hidden;background:var(--void)"
+    },
+    {
+      "key": "switcher.thumb.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"height:130px;border-radius:8px;overflow:hidden;background:var(--void)"
+    },
+    {
+      "key": "switcher.thumb.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "border-radius:8px;overflow:hidden;background:var(--void);box-shadow:0 0 0 1px rgba(0,0,0,.6)"
+    },
+    {
+      "key": "switcher.thumb.outline",
+      "value": "0 0 0 1px rgba(0,0,0,.6)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.6)\"><div style=\"height:14px"
+    },
+    {
+      "key": "switcher.thumb.titlebar.height",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"height:14px;background:var(--crypt)\"></div>"
+    },
+    {
+      "key": "switcher.thumb.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"height:14px;background:var(--crypt)\"></div>"
+    },
+    {
+      "key": "switcher.thumb.preview.width",
+      "value": 180,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${mini(atb[j](),180,116,j===3?760:900)}"
+    },
+    {
+      "key": "switcher.thumb.preview.height",
+      "value": 116,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${mini(atb[j](),180,116,j===3?760:900)}"
+    },
+    {
+      "key": "switcher.thumb.preview.native_width.default",
+      "value": 900,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${mini(atb[j](),180,116,j===3?760:900)}"
+    },
+    {
+      "key": "switcher.thumb.preview.native_width.code",
+      "value": 760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${mini(atb[j](),180,116,j===3?760:900)}"
+    },
+    {
+      "key": "switcher.label.margin_top",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div class=\"row\" style=\"margin-top:10px;gap:8px;font-size:12px;color:"
+    },
+    {
+      "key": "switcher.label.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div class=\"row\" style=\"margin-top:10px;gap:8px;font-size:12px;color:"
+    },
+    {
+      "key": "switcher.label.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div class=\"row\" style=\"margin-top:10px;gap:8px;font-size:12px;color:"
+    },
+    {
+      "key": "switcher.label.color.selected",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "color:${a[2]?'var(--ivory)':'var(--fog)'}"
+    },
+    {
+      "key": "switcher.label.color.rest",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "color:${a[2]?'var(--ivory)':'var(--fog)'}"
+    },
+    {
+      "key": "switcher.label.icon.size",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${tile(a[0],20,0)}"
+    },
+    {
+      "key": "switcher.label.icon.bead",
+      "value": 0,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${tile(a[0],20,0)}"
+    },
+    {
+      "key": "switcher.callout.x",
+      "value": 110,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "<div class=\"callout\" style=\"left:110px;top:320px\">"
+    },
+    {
+      "key": "switcher.callout.y",
+      "value": 320,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "<div class=\"callout\" style=\"left:110px;top:320px\">"
+    },
+    {
+      "key": "switcher.callout.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "switcher.scope",
+      "value": "windows from the current desktop, all monitors",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "windows from the current desktop, all monitors"
+    },
+    {
+      "key": "switcher.tile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%"
+    },
+    {
+      "key": "switcher.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "switcher.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "switcher.tile.icon_ratio",
+      "value": 0.5,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "ic(n,Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "switcher.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "switcher.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "switcher.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "switcher.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "switcher.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "switcher.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "switcher.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "switcher.token.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--clot:#3d0c12"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Alt+Tab shows a thumbnail grid on the active monitor",
+      "file": "desktop.html",
+      "line": 419,
+      "snippet": "Alt+Tab is a thumbnail grid on the active monitor"
+    },
+    {
+      "text": "Layout is KDE's Thumbnail Grid with 200 px cards",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "Thumbnail Grid layout · 200 px cards"
+    },
+    {
+      "text": "Selected card is a clot fill with a 2 px arterial inner ring",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "selection is a clot fill with a 2 px arterial inner ring"
+    },
+    {
+      "text": "Lists windows from the current desktop on all monitors",
+      "file": "desktop.html",
+      "line": 767,
+      "snippet": "windows from the current desktop, all monitors"
+    },
+    {
+      "text": "The grid sits on a glass popup over a 70% wallpaper, centred horizontally about 70 px from the top",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "class=\"glass\" style=\"position:absolute;left:110px;top:70px;width:1080px"
+    },
+    {
+      "text": "Each card shows a scaled window preview with a 14 px title-bar strip above it, then app icon tile and window title",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<div style=\"height:14px;background:var(--crypt)\"></div>"
+    },
+    {
+      "text": "Selected card's title turns ivory; others stay fog; long titles truncate with an ellipsis",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+    },
+    {
+      "text": "In the mock the first card is the selected one",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "${atw.map((a,j)=>`<div style=\"flex:1;padding:8px;border-radius:12px;${a[2]?"
+    }
+  ],
+  "unknowns": [
+    "Selection fill: the chart text calls it a 'clot fill' (#3d0c12) but the mock draws rgba(163,18,31,.22), i.e. blood at 22%; which is authoritative is not stated",
+    "Card width: callout says 200 px, mock computes about 195 px at 5 cards in a 1080 px glass with 20 px padding and 16 px gaps",
+    "Behaviour for more windows than fit one row (wrap rows, panel max width, scrolling) is not shown",
+    "KWin Alt+Tab config keys (switcher layout id, grid columns, include all-desktops, show selected window) are not given",
+    "Keyboard behaviour (Shift+Alt+Tab reverse, release to activate, Esc cancels) is not written in the chart",
+    "Popup open/close animation and delay before showing are not specified",
+    "Hover state for non-selected cards is not shown",
+    "Whether the switcher also dims the desktop behind the popup is not shown (the mock only dims the wallpaper to 70%)",
+    "Icon tile and preview behaviour for windows without a thumbnail (minimised) is not shown"
+  ],
+  "derived": [
+    {
+      "key": "switcher.cards.count",
+      "value": 5,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 764,
+      "snippet": "['hash','#infra — Slack']];"
+    },
+    {
+      "key": "switcher.card.selected.index",
+      "value": 0,
+      "unit": "index",
+      "file": "desktop.html",
+      "line": 764,
+      "snippet": "['term','dotfiles — Ghostty',1]"
+    },
+    {
+      "key": "switcher.label.overflow",
+      "value": "ellipsis, nowrap, hidden",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 766,
+      "snippet": "<span style=\"overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">"
+    },
+    {
+      "key": "switcher.callout.font",
+      "value": "12px/1.35 var(--ui)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog)"
+    }
+  ]
+}

@@ -1,0 +1,1522 @@
+{
+  "section": "windows",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "windows.stage.width",
+      "value": 1300,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 409,
+      "snippet": "style=\"width:1300px;height:430px\""
+    },
+    {
+      "key": "windows.stage.height",
+      "value": 430,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 409,
+      "snippet": "style=\"width:1300px;height:430px\""
+    },
+    {
+      "key": "windows.wallpaper.dim",
+      "value": 0.75,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 727,
+      "snippet": "wallC(1300,430,.75)"
+    },
+    {
+      "key": "windows.wallpaper.file",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\""
+    },
+    {
+      "key": "windows.wallpaper.panorama_width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\""
+    },
+    {
+      "key": "windows.wallpaper.panorama_height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "windows.wallpaper.grain_opacity",
+      "value": 0.07,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "inset:0;pointer-events:none;opacity:.07"
+    },
+    {
+      "key": "windows.wallpaper.base_fill",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "fill=\"#060506\""
+    },
+    {
+      "key": "windows.frame.corner_radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 408,
+      "snippet": "KDE Rounded Corners clips app content to the same 10 px corners"
+    },
+    {
+      "key": "windows.frame.corner_radius.css",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "windows.frame.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": ".win{position:absolute;background:var(--void)"
+    },
+    {
+      "key": "windows.frame.outline",
+      "value": "1px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "windows.frame.inner_light_edge",
+      "value": "rgba(242,235,233,.05)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "0 0 0 1px rgba(242,235,233,.05) inset"
+    },
+    {
+      "key": "windows.frame.shadow.active",
+      "value": "0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "windows.frame.shadow.active.blur",
+      "value": 70,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 738,
+      "snippet": "Active 70 px soft"
+    },
+    {
+      "key": "windows.frame.shadow.inactive",
+      "value": "0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 142,
+      "snippet": "0 14px 36px -14px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "windows.frame.shadow.inactive.blur",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 738,
+      "snippet": "inactive 36 px"
+    },
+    {
+      "key": "windows.frame.shadow.inactive.outline",
+      "value": "0 0 0 1px rgba(0,0,0,.6)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 142,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6)"
+    },
+    {
+      "key": "windows.frame.outline.text",
+      "value": "1 px black outline",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 737,
+      "snippet": "1 px black outline"
+    },
+    {
+      "key": "windows.frame.inner_edge.text",
+      "value": 5,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 737,
+      "snippet": "5% inner light edge"
+    },
+    {
+      "key": "windows.frame.corners.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 737,
+      "snippet": "10 px all four corners"
+    },
+    {
+      "key": "windows.frame.overflow",
+      "value": "hidden",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "windows.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 734,
+      "snippet": "34 px · crypt #121014 · no separator"
+    },
+    {
+      "key": "windows.titlebar.height.css",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": ".tb{height:34px"
+    },
+    {
+      "key": "windows.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 734,
+      "snippet": "34 px · crypt #121014"
+    },
+    {
+      "key": "windows.titlebar.padding",
+      "value": "0 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": "padding:0 12px;background:var(--crypt)"
+    },
+    {
+      "key": "windows.title.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 735,
+      "snippet": "Geist Medium 12.5"
+    },
+    {
+      "key": "windows.title.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "windows.title.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "windows.title.align",
+      "value": "centred",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 735,
+      "snippet": "Geist Medium 12.5, centred"
+    },
+    {
+      "key": "windows.title.color.active",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": "font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "windows.title.color.active.token",
+      "value": "bone",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 735,
+      "snippet": "bone when active"
+    },
+    {
+      "key": "windows.title.color.inactive",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 145,
+      "snippet": ".win.dim .tt{color:var(--mute)}"
+    },
+    {
+      "key": "windows.title.color.inactive.token",
+      "value": "mute",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 735,
+      "snippet": "mute when inactive"
+    },
+    {
+      "key": "windows.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 407,
+      "snippet": "three ring buttons"
+    },
+    {
+      "key": "windows.buttons.diameter",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "14 px rings"
+    },
+    {
+      "key": "windows.buttons.diameter.css",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%"
+    },
+    {
+      "key": "windows.buttons.ring_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "14 px rings, 1.5 px"
+    },
+    {
+      "key": "windows.buttons.ring_width.css",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": "border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "windows.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "9 px apart"
+    },
+    {
+      "key": "windows.buttons.gap.css",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 146,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "windows.buttons.rest.ring_color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": "border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "windows.buttons.rest.glyph",
+      "value": "transparent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": "justify-content:center;color:transparent"
+    },
+    {
+      "key": "windows.buttons.inactive.ring_color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 148,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "key": "windows.buttons.hover.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 149,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "windows.buttons.hover.glyph_color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 149,
+      "snippet": "border-color:var(--smoke);color:var(--ivory)"
+    },
+    {
+      "key": "windows.buttons.hover.close.background",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 150,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "windows.buttons.pressed.background",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 151,
+      "snippet": ".wb i.pr{background:var(--ox);border-color:var(--ox);color:var(--ivory)}"
+    },
+    {
+      "key": "windows.buttons.pressed.glyph_color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 151,
+      "snippet": "border-color:var(--ox);color:var(--ivory)"
+    },
+    {
+      "key": "windows.buttons.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "ic(b,9,'currentColor',2)"
+    },
+    {
+      "key": "windows.buttons.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "ic(b,9,'currentColor',2)"
+    },
+    {
+      "key": "windows.buttons.glyph.size.titlebar",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 553,
+      "snippet": "ic('min',9,'currentColor',2)"
+    },
+    {
+      "key": "windows.buttons.close.hover",
+      "value": "fills blood",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "close fills blood"
+    },
+    {
+      "key": "windows.buttons.glyph_on_hover",
+      "value": "glyph on hover",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "glyph on hover"
+    },
+    {
+      "key": "windows.buttons.glyph.viewbox",
+      "value": "0 0 24 24",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\""
+    },
+    {
+      "key": "windows.buttons.glyph.linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\""
+    },
+    {
+      "key": "windows.states.panel.left",
+      "value": 480,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 730,
+      "snippet": "position:absolute;left:480px;top:40px;width:780px"
+    },
+    {
+      "key": "windows.states.panel.top",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 730,
+      "snippet": "position:absolute;left:480px;top:40px;width:780px"
+    },
+    {
+      "key": "windows.states.panel.width",
+      "value": 780,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 730,
+      "snippet": "position:absolute;left:480px;top:40px;width:780px"
+    },
+    {
+      "key": "windows.states.heading.margin_bottom",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 731,
+      "snippet": "font:500 14px var(--ui);color:var(--ivory);margin-bottom:12px"
+    },
+    {
+      "key": "windows.states.scale",
+      "value": 3,
+      "unit": "x",
+      "file": "desktop.html",
+      "line": 731,
+      "snippet": "Button states (title bar at 3× size)"
+    },
+    {
+      "key": "windows.states.scale.css",
+      "value": 2.2,
+      "unit": "x",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "transform:scale(2.2);transform-origin:left center"
+    },
+    {
+      "key": "windows.states.grid.columns",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "grid-template-columns:repeat(4,1fr);gap:12px"
+    },
+    {
+      "key": "windows.states.grid.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "grid-template-columns:repeat(4,1fr);gap:12px"
+    },
+    {
+      "key": "windows.states.card.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "class=\"glass\" style=\"padding:14px;border-radius:12px\""
+    },
+    {
+      "key": "windows.states.card.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "class=\"glass\" style=\"padding:14px;border-radius:12px\""
+    },
+    {
+      "key": "windows.states.row.height",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "height:34px;display:flex;align-items:center;gap:9px;padding-left:4px"
+    },
+    {
+      "key": "windows.states.row.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "height:34px;display:flex;align-items:center;gap:9px;padding-left:4px"
+    },
+    {
+      "key": "windows.states.row.padding_left",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "height:34px;display:flex;align-items:center;gap:9px;padding-left:4px"
+    },
+    {
+      "key": "windows.states.label.margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "<div class=\"lab\" style=\"margin-top:14px\">"
+    },
+    {
+      "key": "windows.states.label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "windows.states.label.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "windows.states.pressed.class",
+      "value": "pr",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "['Pressed close','x','pr']"
+    },
+    {
+      "key": "windows.states.table.margin_top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 733,
+      "snippet": "<div class=\"scroll\" style=\"margin-top:20px\"><table style=\"font-size:12.5px\">"
+    },
+    {
+      "key": "windows.states.table.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 733,
+      "snippet": "<div class=\"scroll\" style=\"margin-top:20px\"><table style=\"font-size:12.5px\">"
+    },
+    {
+      "key": "windows.states.table.label_color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 734,
+      "snippet": "<td style=\"color:var(--fog)\">Title bar</td>"
+    },
+    {
+      "key": "windows.table.cell.padding",
+      "value": "10px 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c"
+    },
+    {
+      "key": "windows.table.cell.border",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c"
+    },
+    {
+      "key": "windows.kate_active.x",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 728,
+      "snippet": "{x:40,y:40,w:380,h:150}"
+    },
+    {
+      "key": "windows.kate_active.y",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 728,
+      "snippet": "{x:40,y:40,w:380,h:150}"
+    },
+    {
+      "key": "windows.kate_active.width",
+      "value": 380,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 728,
+      "snippet": "{x:40,y:40,w:380,h:150}"
+    },
+    {
+      "key": "windows.kate_active.height",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 728,
+      "snippet": "{x:40,y:40,w:380,h:150}"
+    },
+    {
+      "key": "windows.kate_active.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 728,
+      "snippet": "<div class=\"term\" style=\"font-size:12px\">${KT}</div>"
+    },
+    {
+      "key": "windows.kate_inactive.x",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 729,
+      "snippet": "{x:40,y:240,w:380,h:150,dim:1}"
+    },
+    {
+      "key": "windows.kate_inactive.y",
+      "value": 240,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 729,
+      "snippet": "{x:40,y:240,w:380,h:150,dim:1}"
+    },
+    {
+      "key": "windows.kate_inactive.width",
+      "value": 380,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 729,
+      "snippet": "{x:40,y:240,w:380,h:150,dim:1}"
+    },
+    {
+      "key": "windows.kate_inactive.height",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 729,
+      "snippet": "{x:40,y:240,w:380,h:150,dim:1}"
+    },
+    {
+      "key": "windows.kate_inactive.content_opacity",
+      "value": 0.7,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 729,
+      "snippet": "font-size:12px;opacity:.7"
+    },
+    {
+      "key": "windows.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": ".term{background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "windows.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "windows.term.padding",
+      "value": "12px 16px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "windows.term.font_family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\""
+    },
+    {
+      "key": "windows.ui.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "windows.ghostty.title_suffix",
+      "value": "— Ghostty",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 553,
+      "snippet": "/— Ghostty$/.test(t)"
+    },
+    {
+      "key": "windows.ghostty.titlebar.padding",
+      "value": "0 12px 0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 153,
+      "snippet": ".win.gh .tb{padding:0 12px 0 10px}"
+    },
+    {
+      "key": "windows.ghostty.newtab.width",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "windows.ghostty.newtab.height",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "windows.ghostty.newtab.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "windows.ghostty.newtab.plus.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E\") 6px 50%/14px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.plus.offset_x",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "M12 5v14M5 12h14'/%3E%3C/svg%3E\") 6px 50%/14px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.plus.stroke_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "windows.ghostty.newtab.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.divider.offset_x",
+      "value": 27,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.divider.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.divider.height",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.size",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235c5459'"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.stroke_width",
+      "value": 2.4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "stroke='%235c5459' stroke-width='2.4' stroke-linecap='round'"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.path",
+      "value": "M6 9l6 6 6-6",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "%3Cpath d='M6 9l6 6 6-6'/%3E"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.offset_x",
+      "value": 31,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "%3C/svg%3E\") 31px 50%/10px"
+    },
+    {
+      "key": "windows.ghostty.right.width",
+      "value": 52,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": ".win.gh .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "windows.ghostty.right.height",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": ".win.gh .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "windows.ghostty.right.margin_right",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": ".win.gh .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "%3C/svg%3E\") 6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.offset_x",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "%3C/svg%3E\") 6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.stroke_width",
+      "value": 1.8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.cell_radius",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "rect x='3.5' y='3.5' width='7' height='7' rx='1.6'"
+    },
+    {
+      "key": "windows.ghostty.right.menu_icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E\") 32px 50%/14px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.right.menu_icon.offset_x",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E\") 32px 50%/14px no-repeat"
+    },
+    {
+      "key": "windows.ghostty.right.menu_icon.stroke_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "windows.ghostty.inactive.chrome_opacity",
+      "value": 0.45,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 156,
+      "snippet": ".win.gh.dim .tb::before,.win.gh.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "key": "windows.ghostty.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 167,
+      "snippet": ".tabs{display:flex;height:32px"
+    },
+    {
+      "key": "windows.ghostty.tabbar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 167,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "windows.ghostty.tabbar.bottom_line",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 167,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "windows.ghostty.tabbar.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 167,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "windows.ghostty.tab.min_width",
+      "value": 120,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "windows.ghostty.tab.max_width",
+      "value": 220,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "windows.ghostty.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "windows.ghostty.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "white-space:nowrap;border-radius:7px 7px 0 0"
+    },
+    {
+      "key": "windows.ghostty.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "display:flex;align-items:center;gap:7px;font:400 12px var(--ui)"
+    },
+    {
+      "key": "windows.ghostty.tab.hover.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 171,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "windows.ghostty.tab.active.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 172,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "windows.ghostty.tab.active.indicator.height",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 173,
+      "snippet": "right:10px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "windows.ghostty.tab.active.indicator.inset_x",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 173,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "windows.ghostty.tab.active.indicator.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 173,
+      "snippet": "border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "windows.ghostty.tab.separator.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 170,
+      "snippet": "top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "windows.ghostty.tab.separator.height",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 170,
+      "snippet": "top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "windows.ghostty.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 174,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%"
+    },
+    {
+      "key": "windows.ghostty.tab.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 174,
+      "snippet": "width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2.6'"
+    },
+    {
+      "key": "windows.ghostty.tab.inactive_window.active_tab_color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 175,
+      "snippet": ".win.dim .tabs>div.on{color:var(--bone)}"
+    },
+    {
+      "key": "windows.ghostty.tab.inactive_window.indicator_color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 176,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "key": "windows.glass.background",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "windows.glass.border",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "windows.glass.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "windows.glass.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "windows.glass.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "windows.glass.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "windows.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "windows.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "windows.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "windows.token.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--smoke:#252126"
+    },
+    {
+      "key": "windows.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "windows.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "windows.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "windows.token.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--bone:#d9cfcf"
+    },
+    {
+      "key": "windows.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "windows.token.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--ox:#6e0f17"
+    },
+    {
+      "key": "windows.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "windows.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "windows.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "windows.stage.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "windows.stage.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 114,
+      "snippet": ".stage *{letter-spacing:0}"
+    },
+    {
+      "key": "windows.heading.text",
+      "value": "Windows: one surface from title to toolbar, three ring buttons",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 407,
+      "snippet": "Windows: one surface from title to toolbar, three ring buttons"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Klassy draws the window frame; KDE Rounded Corners clips app content to the same 10 px corners",
+      "file": "desktop.html",
+      "line": 408,
+      "snippet": "Klassy draws the frame; KDE Rounded Corners clips app content to the same 10 px corners"
+    },
+    {
+      "text": "Ghostty draws its own header bar to match the Klassy decoration (see the Terminal tab)",
+      "file": "desktop.html",
+      "line": 408,
+      "snippet": "Ghostty draws its own header to match (Terminal tab)"
+    },
+    {
+      "text": "Windows are one surface from title bar to app toolbar: no separator line between them",
+      "file": "desktop.html",
+      "line": 734,
+      "snippet": "no separator from app toolbar"
+    },
+    {
+      "text": "Window has three ring buttons: minimise, maximise, close, in that order left to right",
+      "file": "desktop.html",
+      "line": 407,
+      "snippet": "three ring buttons"
+    },
+    {
+      "text": "Glyph inside a button is invisible at rest and shows on hover",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "glyph on hover"
+    },
+    {
+      "text": "Hovering close fills the ring with blood; hovering minimise or maximise fills with smoke",
+      "file": "desktop.html",
+      "line": 736,
+      "snippet": "close fills blood"
+    },
+    {
+      "text": "Pressed state fills the button with ox (#6e0f17) with an ivory glyph",
+      "file": "desktop.html",
+      "line": 151,
+      "snippet": ".wb i.pr{background:var(--ox);border-color:var(--ox);color:var(--ivory)}"
+    },
+    {
+      "text": "Title is centred in the bar; bone when the window is active, mute when inactive",
+      "file": "desktop.html",
+      "line": 735,
+      "snippet": "bone when active, mute when inactive"
+    },
+    {
+      "text": "Inactive windows use a smaller 36 px shadow and seam-coloured button rings",
+      "file": "desktop.html",
+      "line": 148,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "text": "Active window shadow is 70 px soft; no coloured glow on any window",
+      "file": "desktop.html",
+      "line": 738,
+      "snippet": "Active 70 px soft · inactive 36 px · no coloured glow"
+    },
+    {
+      "text": "Windows whose title ends in '— Ghostty' get the Ghostty header: new-tab split button at left, tab overview and menu at right",
+      "file": "desktop.html",
+      "line": 553,
+      "snippet": "/— Ghostty$/.test(t)"
+    },
+    {
+      "text": "Ghostty header chrome dims to 45% opacity when the window is inactive",
+      "file": "desktop.html",
+      "line": 156,
+      "snippet": ".win.gh.dim .tb::before,.win.gh.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "text": "Ghostty tab bar: active tab has an arterial 2 px top indicator; hovered tab shows a close button",
+      "file": "desktop.html",
+      "line": 173,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "text": "Inactive window's active tab indicator turns mute and label turns bone",
+      "file": "desktop.html",
+      "line": 176,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "text": "Window content area fills the rest of the frame below the 34 px title bar",
+      "file": "desktop.html",
+      "line": 157,
+      "snippet": ".wc{flex:1;position:relative;overflow:hidden;min-height:0}"
+    }
+  ],
+  "unknowns": [
+    "Klassy decoration config keys and values (button size, corner radius, outline, shadow settings) are not written in the chart; only visual specs",
+    "KDE Rounded Corners (kwin effect) configuration keys are not given beyond '10 px corners'",
+    "Title font weight is named 'Medium' but Klassy/Plasma font setting name and file are not given",
+    "Exact glyph path for min/max/close lives in the icon set (I.min, I.max, I.close), not in this section",
+    "Button hover/press transition durations are not specified",
+    "Maximised and tiled window behaviour (corner radius, shadow removal) is not shown",
+    "Button hit-target size beyond the 14 px ring is not specified",
+    "Ghostty header button hover or pressed states are not shown",
+    "Distance between the title bar's right edge and the last ring (right padding is 12 px by .tb) vs Klassy margins not stated for real implementation",
+    "Which windows count as inactive (dim) beyond not having focus is not stated",
+    "Chart title says buttons are shown at 3x size but the mockup transform is scale(2.2)",
+    "The 5% inner light edge is drawn as rgba(242,235,233,.05) inset 1px; whether Klassy can render it natively is not stated"
+  ],
+  "derived": [
+    {
+      "key": "windows.frame.shadow.coloured_glow",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 738,
+      "snippet": "no coloured glow"
+    },
+    {
+      "key": "windows.titlebar.background.var",
+      "value": "var(--crypt)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": "padding:0 12px;background:var(--crypt)"
+    },
+    {
+      "key": "windows.titlebar.separator",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 734,
+      "snippet": "no separator from app toolbar"
+    },
+    {
+      "key": "windows.buttons.glyph.order",
+      "value": "min,max,close",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "['min','max','close']"
+    },
+    {
+      "key": "windows.states.heading.font",
+      "value": "500 14px var(--ui)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 731,
+      "snippet": "font:500 14px var(--ui);color:var(--ivory);margin-bottom:12px"
+    },
+    {
+      "key": "windows.states.names",
+      "value": "Rest, Hover close, Hover maximise, Pressed close",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "[['Rest','',''],['Hover close','x','hv'],['Hover maximise','M','hv'],['Pressed close','x','pr']]"
+    },
+    {
+      "key": "windows.states.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 732,
+      "snippet": "[['Rest','',''],['Hover close','x','hv'],['Hover maximise','M','hv'],['Pressed close','x','pr']]"
+    },
+    {
+      "key": "windows.term.font",
+      "value": "13px/1.55 var(--term)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 159,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "windows.content.area",
+      "value": "flex:1;min-height:0",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 157,
+      "snippet": ".wc{flex:1;position:relative;overflow:hidden;min-height:0}"
+    },
+    {
+      "key": "windows.ghostty.newtab.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "windows.ghostty.newtab.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 154,
+      "snippet": "width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "windows.ghostty.right.overview_icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "windows.ghostty.right.menu_icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 155,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "windows.ghostty.tab.font",
+      "value": "400 12px var(--ui)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 168,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    }
+  ]
+}

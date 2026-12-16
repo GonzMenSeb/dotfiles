@@ -1,0 +1,878 @@
+{
+  "section": "notify",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "notify.toast.background",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "notify.toast.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "border:1px solid var(--gline)"
+    },
+    {
+      "key": "notify.toast.border_color_gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "notify.toast.highlight_inset",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04)"
+    },
+    {
+      "key": "notify.toast.shadow",
+      "value": "0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "notify.toast.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "notify.toast.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "blur(18px) saturate(125%)"
+    },
+    {
+      "key": "notify.toast.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "notify.toast.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "notify.toast.radius_rule",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD."
+    },
+    {
+      "key": "notify.toast.width",
+      "value": 380,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.width_rule",
+      "value": 380,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "top-right of the primary monitor, 380 wide, gone after 6 s."
+    },
+    {
+      "key": "notify.toast.right_margin",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.first_top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.second_top",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:150px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.third_top",
+      "value": 290,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:290px;width:380px;padding:12px 14px;display:flex;gap:12px;align-items:center\">"
+    },
+    {
+      "key": "notify.toast.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:20px;width:380px;padding:14px;display:flex;gap:12px\">"
+    },
+    {
+      "key": "notify.toast.timeout",
+      "value": 6,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "top-right of the primary monitor, 380 wide, gone after 6 s."
+    },
+    {
+      "key": "notify.toast.icon_tile_size",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "${tile('hash',36,0)}"
+    },
+    {
+      "key": "notify.toast.title_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">Julián in #infra</span>"
+    },
+    {
+      "key": "notify.toast.time_label",
+      "value": "now",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span class=\"lab\">now</span>"
+    },
+    {
+      "key": "notify.toast.body_font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div style=\"font-size:12.5px;margin-top:3px\">Deploy window moved"
+    },
+    {
+      "key": "notify.toast.body_margin_top",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div style=\"font-size:12.5px;margin-top:3px\">Deploy window moved"
+    },
+    {
+      "key": "notify.toast.actions.margin_top",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"row\" style=\"margin-top:10px;gap:6px\"><span class=\"btn\" style=\"height:26px;font-size:12px\">Reply</span>"
+    },
+    {
+      "key": "notify.toast.actions.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<div class=\"row\" style=\"margin-top:10px;gap:6px\"><span class=\"btn\" style=\"height:26px;font-size:12px\">Reply</span>"
+    },
+    {
+      "key": "notify.toast.actions.button_height",
+      "value": 26,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span class=\"btn\" style=\"height:26px;font-size:12px\">Reply</span>"
+    },
+    {
+      "key": "notify.toast.actions.button_font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span class=\"btn\" style=\"height:26px;font-size:12px\">Reply</span>"
+    },
+    {
+      "key": "notify.toast.critical.label",
+      "value": "critical",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<span class=\"lab\">critical</span>"
+    },
+    {
+      "key": "notify.toast.critical.timeout",
+      "value": "until dismissed",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Critical ones stay until dismissed and look the same."
+    },
+    {
+      "key": "notify.toast.now_playing.padding",
+      "value": "12px 14px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;right:24px;top:290px;width:380px;padding:12px 14px;display:flex;gap:12px;align-items:center\">"
+    },
+    {
+      "key": "notify.toast.now_playing.align",
+      "value": "center",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "padding:12px 14px;display:flex;gap:12px;align-items:center\">"
+    },
+    {
+      "key": "notify.toast.now_playing.progress_height",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div class=\"meter\" style=\"margin-top:8px;height:3px\"><b style=\"width:38%;background:var(--art)\"></b></div>"
+    },
+    {
+      "key": "notify.toast.now_playing.progress_height_rule",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Now-playing adds a 3 px arterial progress line."
+    },
+    {
+      "key": "notify.toast.now_playing.progress_color_art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<b style=\"width:38%;background:var(--art)\"></b>"
+    },
+    {
+      "key": "notify.toast.now_playing.progress_margin_top",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div class=\"meter\" style=\"margin-top:8px;height:3px\">"
+    },
+    {
+      "key": "notify.toast.now_playing.controls_icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "${ic('pause',16)}${ic('skip',16)}</span>"
+    },
+    {
+      "key": "notify.toast.now_playing.controls_gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<span style=\"color:var(--bone);display:flex;gap:8px\">"
+    },
+    {
+      "key": "notify.toast.now_playing.controls_color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<span style=\"color:var(--bone);display:flex;gap:8px\">"
+    },
+    {
+      "key": "notify.btn.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px"
+    },
+    {
+      "key": "notify.btn.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "justify-content:center;gap:6px;height:30px"
+    },
+    {
+      "key": "notify.btn.padding",
+      "value": "0 14px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "height:30px;padding:0 14px"
+    },
+    {
+      "key": "notify.btn.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "notify.btn.background_ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border-radius:6px;background:var(--ash)"
+    },
+    {
+      "key": "notify.btn.border",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "notify.btn.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "notify.btn_primary.background_blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 180,
+      "snippet": ".btn.p{background:var(--blood);border-color:var(--blood);color:var(--ivory)}"
+    },
+    {
+      "key": "notify.btn_primary.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 180,
+      "snippet": "border-color:var(--blood);color:var(--ivory)}"
+    },
+    {
+      "key": "notify.btn_ghost.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "notify.btn_ghost.color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": "border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "notify.label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "notify.label.color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "notify.row.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 203,
+      "snippet": ".row{display:flex;align-items:center;gap:10px}"
+    },
+    {
+      "key": "notify.tile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%"
+    },
+    {
+      "key": "notify.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "notify.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "notify.tile.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}"
+    },
+    {
+      "key": "notify.tile.stroke_width",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "notify.tile.icon_size_ratio",
+      "value": 0.5,
+      "unit": "ratio of tile size, rounded",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "notify.meter.height",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "notify.meter.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "notify.meter.track_smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": "border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "notify.meter.fill_default_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 202,
+      "snippet": ".meter b{display:block;height:100%;border-radius:3px;background:var(--bone)}"
+    },
+    {
+      "key": "notify.osd.height",
+      "value": 48,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "width:${o[1]?220:200}px;height:48px;border-radius:24px;display:flex;align-items:center;gap:12px;padding:0 18px\">"
+    },
+    {
+      "key": "notify.osd.radius",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "height:48px;border-radius:24px;display:flex;align-items:center;gap:12px;padding:0 18px\">"
+    },
+    {
+      "key": "notify.osd.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "border-radius:24px;display:flex;align-items:center;gap:12px;padding:0 18px\">"
+    },
+    {
+      "key": "notify.osd.padding",
+      "value": "0 18px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "align-items:center;gap:12px;padding:0 18px\">"
+    },
+    {
+      "key": "notify.osd.width_with_level",
+      "value": 220,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "width:${o[1]?220:200}px",
+      "expression": "${o[1]?220:200}"
+    },
+    {
+      "key": "notify.osd.width_without_level",
+      "value": 200,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "width:${o[1]?220:200}px",
+      "expression": "${o[1]?220:200}"
+    },
+    {
+      "key": "notify.osd.top",
+      "value": 370,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "left:${60+i*250}px;top:${370}px",
+      "expression": "${370}"
+    },
+    {
+      "key": "notify.osd.icon_size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "${ic(o[0],18,'var(--bone)')}"
+    },
+    {
+      "key": "notify.osd.icon_color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "${ic(o[0],18,'var(--bone)')}"
+    },
+    {
+      "key": "notify.osd.level_bar.height",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<div class=\"meter\" style=\"flex:1;height:4px\"><b style=\"width:${o[1]}%;background:var(--ivory)\"></b></div>"
+    },
+    {
+      "key": "notify.osd.level_bar.fill_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<div class=\"meter\" style=\"flex:1;height:4px\"><b style=\"width:${o[1]}%;background:var(--ivory)\"></b></div>"
+    },
+    {
+      "key": "notify.osd.level_bar.track_smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "notify.osd.level_bar.grow",
+      "value": "flex:1",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<div class=\"meter\" style=\"flex:1;height:4px\">"
+    },
+    {
+      "key": "notify.osd.value.width",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:22px;text-align:right\">${o[2]}</span>"
+    },
+    {
+      "key": "notify.osd.value.align",
+      "value": "right",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:22px;text-align:right\">${o[2]}</span>"
+    },
+    {
+      "key": "notify.osd.radius_rule",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD."
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Toasts appear at the top-right of the primary monitor, 380 px wide, and disappear after 6 s",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Toasts</b> · top-right of the primary monitor, 380 wide, gone after 6 s."
+    },
+    {
+      "text": "Critical notifications stay on screen until dismissed and look identical to normal toasts",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Critical ones stay until dismissed and look the same."
+    },
+    {
+      "text": "Now-playing notification adds a 3 px arterial progress line, with pause and skip controls",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Now-playing adds a 3 px arterial progress line."
+    },
+    {
+      "text": "OSD covers volume, brightness and keyboard layout; Plasma places it",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "<b>OSD</b> · volume, brightness, keyboard layout; Plasma places it"
+    },
+    {
+      "text": "Toasts stack downward from the top-right with 24 px right inset; chat toast has Reply and Mark read actions; critical toast has a primary action and Dismiss",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<span class=\"btn p\" style=\"height:26px;font-size:12px\">Open Filelight</span>"
+    },
+    {
+      "text": "Primary action on a critical toast uses the blood-filled primary button; secondary action is ghost",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<span class=\"btn g\" style=\"height:26px;font-size:12px\">Dismiss</span>"
+    },
+    {
+      "text": "The label slot in a toast header shows relative time (now) or the urgency word (critical)",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<span class=\"lab\">critical</span>"
+    },
+    {
+      "text": "OSD and popups are frosted glass; content stays solid",
+      "file": "desktop.html",
+      "line": 265,
+      "snippet": "Bar, popups, menus, launcher and OSD frost."
+    },
+    {
+      "text": "OSD level bars are bone/ivory, not red, consistent with levels staying bone",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<div class=\"meter\" style=\"flex:1;height:4px\"><b style=\"width:${o[1]}%;background:var(--ivory)\"></b></div>"
+    },
+    {
+      "text": "OSD without a level (keyboard layout) is narrower (200 px) and shows the layout name instead of a bar",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "width:${o[1]?220:200}px"
+    }
+  ],
+  "unknowns": [
+    "OSD duration/timeout and fade animation are not specified",
+    "OSD position on screen is not pinned (chart says Plasma places it); mockup positions are only for illustration",
+    "Chart text and radius ladder say 14 px for OSD but the OSD mockup draws a 24 px pill radius (48 px height); which wins is not stated",
+    "Toast entry/exit animation and stacking limit (max visible toasts) are not specified",
+    "Toast spacing between stacked toasts: mockup tops are 20, 150, 290 with differing heights; no explicit gap is pinned",
+    "Notification sound, urgency colours and per-urgency timeouts other than critical are not specified",
+    "Progress bar behaviour for downloads/other progress notifications is not drawn",
+    "OSD levels above 100% (volume boost) are not drawn",
+    "Action button hover/pressed styling inside toasts is not specified beyond the shared button styles",
+    "Whether toasts show on all monitors or only the primary is stated only as primary"
+  ],
+  "derived": [
+    {
+      "key": "notify.toast.background_token",
+      "value": "var(--gpop)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop)"
+    },
+    {
+      "key": "notify.toast.icon_tile_bead",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "${tile('hash',36,0)}"
+    },
+    {
+      "key": "notify.toast.title_font",
+      "value": "600 13px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">Julián in #infra</span>"
+    },
+    {
+      "key": "notify.toast.time_class",
+      "value": "lab (11.5px fog)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span class=\"lab\">now</span>"
+    },
+    {
+      "key": "notify.toast.actions.chat",
+      "value": "Reply (default button), Mark read (ghost)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 719,
+      "snippet": "<span class=\"btn g\" style=\"height:26px;font-size:12px\">Mark read</span>"
+    },
+    {
+      "key": "notify.toast.actions.critical",
+      "value": "Open Filelight (primary), Dismiss (ghost)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<span class=\"btn p\" style=\"height:26px;font-size:12px\">Open Filelight</span>"
+    },
+    {
+      "key": "notify.toast.critical.icon",
+      "value": "disk tile 36 px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 720,
+      "snippet": "<div style=\"position:relative\">${tile('disk',36,0)}</div>"
+    },
+    {
+      "key": "notify.toast.critical.look",
+      "value": "same as normal toast",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 723,
+      "snippet": "Critical ones stay until dismissed and look the same."
+    },
+    {
+      "key": "notify.toast.now_playing.title_font",
+      "value": "600 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div style=\"font:600 12.5px var(--ui);color:var(--ivory)\">Nuvole Bianche</div>"
+    },
+    {
+      "key": "notify.toast.now_playing.subtitle_class",
+      "value": "lab (11.5px fog)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "<div class=\"lab\">Ludovico Einaudi</div>"
+    },
+    {
+      "key": "notify.toast.now_playing.controls",
+      "value": "pause, skip",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 721,
+      "snippet": "${ic('pause',16)}${ic('skip',16)}</span>"
+    },
+    {
+      "key": "notify.btn.font",
+      "value": "500 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "notify.osd.shape",
+      "value": "pill (radius = half height)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "height:48px;border-radius:24px;display:flex;"
+    },
+    {
+      "key": "notify.osd.value.font",
+      "value": "500 12px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12px var(--ui);width:22px;text-align:right\">${o[2]}</span>"
+    },
+    {
+      "key": "notify.osd.value.format",
+      "value": "number without % sign (64, 70)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "['vol',64,'64'],['sun',70,'70']"
+    },
+    {
+      "key": "notify.osd.layout_text.font",
+      "value": "500 12.5px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<span style=\"font:500 12.5px var(--ui)\">${o[2]}</span>`}</div>"
+    },
+    {
+      "key": "notify.osd.variants",
+      "value": "volume, brightness, keyboard layout",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "[['vol',64,'64'],['sun',70,'70'],['kbd',0,'English (US)']]"
+    },
+    {
+      "key": "notify.osd.icons",
+      "value": "vol, sun, kbd",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "[['vol',64,'64'],['sun',70,'70'],['kbd',0,'English (US)']]"
+    },
+    {
+      "key": "notify.osd.keyboard_layout.label_format",
+      "value": "layout name, e.g. English (US)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "['kbd',0,'English (US)']"
+    },
+    {
+      "key": "notify.osd.same_glass_as_popup",
+      "value": "true",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 722,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:${60+i*250}px"
+    }
+  ]
+}

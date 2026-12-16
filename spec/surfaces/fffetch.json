@@ -1,0 +1,3331 @@
+{
+  "section": "fffetch",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "fffetch.mark.png.width",
+      "value": 480,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "The mark is a 480 × 600 PNG"
+    },
+    {
+      "key": "fffetch.mark.png.height",
+      "value": 600,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "The mark is a 480 × 600 PNG"
+    },
+    {
+      "key": "fffetch.mark.protocol",
+      "value": "kitty graphics protocol",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "sent over the kitty graphics protocol"
+    },
+    {
+      "key": "fffetch.mark.box.cols",
+      "value": 30,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "into a 30 × 15 cell box"
+    },
+    {
+      "key": "fffetch.mark.box.rows",
+      "value": 15,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "into a 30 × 15 cell box"
+    },
+    {
+      "key": "fffetch.mark.line.width",
+      "value": "one or two",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "stay one or two pixels wide"
+    },
+    {
+      "key": "fffetch.panel.groups.count",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "one framed panel with four groups: system, hardware, desktop, work"
+    },
+    {
+      "key": "fffetch.panel.color.icon",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.panel.color.key",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.panel.color.value",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.panel.color.unit",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.panel.color.separator",
+      "value": "mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.panel.color.frame",
+      "value": "seam",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Icons and keys fog, values bone, units fog, separators mute, frame seam"
+    },
+    {
+      "key": "fffetch.alert.threshold.memory_or_disk",
+      "value": 85,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "memory or a disk past 85%"
+    },
+    {
+      "key": "fffetch.alert.trigger.tailscale",
+      "value": "down",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "or Tailscale down"
+    },
+    {
+      "key": "fffetch.newtab.readout.rows",
+      "value": 25,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "The readout is 25 rows by 96 columns"
+    },
+    {
+      "key": "fffetch.newtab.readout.cols",
+      "value": 96,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "The readout is 25 rows by 96 columns"
+    },
+    {
+      "key": "fffetch.newtab.stage.width",
+      "value": 1360,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 630,
+      "snippet": "data-w=\"1360\" data-h=\"860\""
+    },
+    {
+      "key": "fffetch.newtab.stage.height",
+      "value": 860,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 630,
+      "snippet": "data-w=\"1360\" data-h=\"860\""
+    },
+    {
+      "key": "fffetch.split.stage.height",
+      "value": 470,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 633,
+      "snippet": "data-w=\"1360\" data-h=\"470\""
+    },
+    {
+      "key": "fffetch.text.stage.height",
+      "value": 640,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 635,
+      "snippet": "data-w=\"1360\" data-h=\"640\""
+    },
+    {
+      "key": "fffetch.alert.stage.height",
+      "value": 400,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 639,
+      "snippet": "data-w=\"1360\" data-h=\"400\""
+    },
+    {
+      "key": "fffetch.compact.threshold.cols",
+      "value": 100,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "Under 100 columns (a split pane)"
+    },
+    {
+      "key": "fffetch.compact.cols",
+      "value": 49,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "no frame, 49 × 9 cells"
+    },
+    {
+      "key": "fffetch.compact.rows",
+      "value": 9,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "no frame, 49 × 9 cells"
+    },
+    {
+      "key": "fffetch.compact.mark",
+      "value": "small image mark",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "the compact layout, small image mark, no frame"
+    },
+    {
+      "key": "fffetch.omitted.rows",
+      "value": "locale, swap, battery, theme names, wallpaper, public IP, weather",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "Left out on purpose: locale, swap, battery, theme names, wallpaper, public IP, weather"
+    },
+    {
+      "key": "fffetch.alert.example.data_pct",
+      "value": 91,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 640,
+      "snippet": "<code>/data</code> at 91% and Tailscale stopped"
+    },
+    {
+      "key": "fffetch.files.config",
+      "value": "config.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "<b>Files:</b> <code>config.jsonc</code>"
+    },
+    {
+      "key": "fffetch.files.compact",
+      "value": "compact.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "<code>compact.jsonc</code>, <code>text.jsonc</code>"
+    },
+    {
+      "key": "fffetch.files.text",
+      "value": "text.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "<code>compact.jsonc</code>, <code>text.jsonc</code>"
+    },
+    {
+      "key": "fffetch.files.dir",
+      "value": "kit/fastfetch/",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "braille files in <code>kit/fastfetch/</code>"
+    },
+    {
+      "key": "fffetch.files.layout_picker",
+      "value": "ichor.zsh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "<code>ichor.zsh</code> picks the layout"
+    },
+    {
+      "key": "fffetch.files.mark_pngs",
+      "value": "mark PNGs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "the mark PNGs and braille files"
+    },
+    {
+      "key": "fffetch.files.braille",
+      "value": "braille files",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "the mark PNGs and braille files"
+    },
+    {
+      "key": "fffetch.layout.full.image.file",
+      "value": "config.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'config.jsonc<br>96 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.full.image.cols",
+      "value": 96,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'config.jsonc<br>96 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.full.image.rows",
+      "value": 25,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'config.jsonc<br>96 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.compact.image.file",
+      "value": "compact.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'compact.jsonc<br>49 columns, 9 rows'"
+    },
+    {
+      "key": "fffetch.layout.compact.image.cols",
+      "value": 49,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'compact.jsonc<br>49 columns, 9 rows'"
+    },
+    {
+      "key": "fffetch.layout.compact.image.rows",
+      "value": 9,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'compact.jsonc<br>49 columns, 9 rows'"
+    },
+    {
+      "key": "fffetch.layout.full.braille.file",
+      "value": "text.jsonc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 890,
+      "snippet": "'text.jsonc<br>92 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.full.braille.cols",
+      "value": 92,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 890,
+      "snippet": "'text.jsonc<br>92 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.full.braille.rows",
+      "value": 25,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 890,
+      "snippet": "'text.jsonc<br>92 columns, 25 rows'"
+    },
+    {
+      "key": "fffetch.layout.threshold.wide",
+      "value": "100 columns or more",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 886,
+      "snippet": ">100 columns or more</div>"
+    },
+    {
+      "key": "fffetch.layout.pane.cols",
+      "value": 92,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 880,
+      "snippet": "A tmux or Herdr pane, 92 columns"
+    },
+    {
+      "key": "fffetch.layout.runs",
+      "value": "once per new interactive shell",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 891,
+      "snippet": "It runs once per new interactive shell."
+    },
+    {
+      "key": "fffetch.cell.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 648,
+      "snippet": "const CW=8,RH=20,FR=C.seam;"
+    },
+    {
+      "key": "fffetch.cell.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 648,
+      "snippet": "const CW=8,RH=20,FR=C.seam;"
+    },
+    {
+      "key": "fffetch.frame.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 648,
+      "snippet": "const CW=8,RH=20,FR=C.seam;",
+      "expression": "FR=C.seam"
+    },
+    {
+      "key": "fffetch.const.c.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "void:'#0b0a0c'"
+    },
+    {
+      "key": "fffetch.const.c.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "crypt:'#121014'"
+    },
+    {
+      "key": "fffetch.const.c.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ash:'#1a171b'"
+    },
+    {
+      "key": "fffetch.const.c.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "smoke:'#252126'"
+    },
+    {
+      "key": "fffetch.const.c.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "seam:'#2e292f'"
+    },
+    {
+      "key": "fffetch.const.c.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "mute:'#5c5459'"
+    },
+    {
+      "key": "fffetch.const.c.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "fog:'#8f8589'"
+    },
+    {
+      "key": "fffetch.const.c.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "bone:'#d9cfcf'"
+    },
+    {
+      "key": "fffetch.const.c.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ivory:'#f2ebe9'"
+    },
+    {
+      "key": "fffetch.const.c.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "clot:'#3d0c12'"
+    },
+    {
+      "key": "fffetch.const.c.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ox:'#6e0f17'"
+    },
+    {
+      "key": "fffetch.const.c.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "blood:'#a3121f'"
+    },
+    {
+      "key": "fffetch.const.c.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "art:'#d42a35'"
+    },
+    {
+      "key": "fffetch.const.ansi.0",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#121014'"
+    },
+    {
+      "key": "fffetch.const.ansi.1",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#d23f48'"
+    },
+    {
+      "key": "fffetch.const.ansi.2",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#7f9a6a'"
+    },
+    {
+      "key": "fffetch.const.ansi.3",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#c9a46b'"
+    },
+    {
+      "key": "fffetch.const.ansi.4",
+      "value": "#6f7fa8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6f7fa8'"
+    },
+    {
+      "key": "fffetch.const.ansi.5",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#b46b9e'"
+    },
+    {
+      "key": "fffetch.const.ansi.6",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6f9a99'"
+    },
+    {
+      "key": "fffetch.const.ansi.7",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#c9bfbf'"
+    },
+    {
+      "key": "fffetch.const.ansi.8",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6e6469'"
+    },
+    {
+      "key": "fffetch.const.ansi.9",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#ff5c63'"
+    },
+    {
+      "key": "fffetch.const.ansi.10",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#9fb889'"
+    },
+    {
+      "key": "fffetch.const.ansi.11",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#e0c08d'"
+    },
+    {
+      "key": "fffetch.const.ansi.12",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#929fc6'"
+    },
+    {
+      "key": "fffetch.const.ansi.13",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#d08cbc'"
+    },
+    {
+      "key": "fffetch.const.ansi.14",
+      "value": "#8fbab8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#8fbab8'"
+    },
+    {
+      "key": "fffetch.const.ansi.15",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#f2ebe9'"
+    },
+    {
+      "key": "fffetch.font.infont_chars",
+      "value": "·×•@",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 650,
+      "snippet": "const INFONT='·×•@';"
+    },
+    {
+      "key": "fffetch.panel.width",
+      "value": 60,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 757,
+      "snippet": "const PW=60,KW=9;"
+    },
+    {
+      "key": "fffetch.panel.key.width",
+      "value": 9,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 757,
+      "snippet": "const PW=60,KW=9;"
+    },
+    {
+      "key": "fffetch.panel.row.icon.indent",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "const inner=[SP(2),IC(icon,C.fog),SP(2),T(key.padEnd(KW),C.fog),SP(1),...val]"
+    },
+    {
+      "key": "fffetch.panel.row.icon.gap",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "const inner=[SP(2),IC(icon,C.fog),SP(2),T(key.padEnd(KW),C.fog),SP(1),...val]"
+    },
+    {
+      "key": "fffetch.panel.row.key.gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "const inner=[SP(2),IC(icon,C.fog),SP(2),T(key.padEnd(KW),C.fog),SP(1),...val]"
+    },
+    {
+      "key": "fffetch.panel.row.icon.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "IC(icon,C.fog)",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.panel.row.key.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "T(key.padEnd(KW),C.fog)",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.panel.row.value.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "const V=t=>T(t,C.bone)",
+      "expression": "C.bone"
+    },
+    {
+      "key": "fffetch.panel.row.unit.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "Q=t=>T(t,C.fog)",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.panel.row.separator.text",
+      "value": " · ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "SEP=()=>T(' · ',C.mute)"
+    },
+    {
+      "key": "fffetch.panel.row.separator.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "SEP=()=>T(' · ',C.mute)",
+      "expression": "C.mute"
+    },
+    {
+      "key": "fffetch.panel.row.slash.text",
+      "value": " / ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "SL=()=>T(' / ',C.mute)"
+    },
+    {
+      "key": "fffetch.panel.row.slash.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 758,
+      "snippet": "SL=()=>T(' / ',C.mute)",
+      "expression": "C.mute"
+    },
+    {
+      "key": "fffetch.panel.frame.border.left",
+      "value": "│",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 760,
+      "snippet": "[BX('│'),...inner,SP(PW-2-cells(inner)),BX('│')]"
+    },
+    {
+      "key": "fffetch.panel.frame.corner.radius",
+      "value": 4.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 691,
+      "snippet": "M8 10H8A4.5 4.5 0 0 0 4 14.5V20"
+    },
+    {
+      "key": "fffetch.panel.frame.line.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 691,
+      "snippet": "stroke=\"${c}\" stroke-width=\"1\""
+    },
+    {
+      "key": "fffetch.panel.frame.vline.x",
+      "value": 3.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 690,
+      "snippet": "const vl=c=>`linear-gradient(${c},${c}) 3.5px 0/1px 100% no-repeat`"
+    },
+    {
+      "key": "fffetch.panel.frame.vline.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 690,
+      "snippet": "const vl=c=>`linear-gradient(${c},${c}) 3.5px 0/1px 100% no-repeat`"
+    },
+    {
+      "key": "fffetch.panel.frame.hline.y",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 689,
+      "snippet": "const hl=(c,w=1)=>`linear-gradient(${c},${c}) 0 ${10-Math.floor(w/2)}px/100% ${w}px no-repeat`",
+      "expression": "10-Math.floor(w/2)"
+    },
+    {
+      "key": "fffetch.panel.frame.hline.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 689,
+      "snippet": "const hl=(c,w=1)=>`linear-gradient(${c},${c}) 0 ${10-Math.floor(w/2)}px/100% ${w}px no-repeat`"
+    },
+    {
+      "key": "fffetch.panel.frame.tee.stub.y",
+      "value": 9.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 694,
+      "snippet": "linear-gradient(${c},${c}) 4px 9.5px/4px 1px no-repeat"
+    },
+    {
+      "key": "fffetch.panel.rule.label.leading_rule",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 761,
+      "snippet": "[BX(l),HL(1),SP(1),T(label,C.mute),SP(1),HL(PW-5-label.length),BX(r)]"
+    },
+    {
+      "key": "fffetch.panel.rule.label.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 761,
+      "snippet": "[BX(l),HL(1),SP(1),T(label,C.mute),SP(1),HL(PW-5-label.length),BX(r)]",
+      "expression": "C.mute"
+    },
+    {
+      "key": "fffetch.panel.title.indent",
+      "value": 3,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 773,
+      "snippet": "const out=[title(3)];"
+    },
+    {
+      "key": "fffetch.panel.title.user_host_separator",
+      "value": "@",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 772,
+      "snippet": "T('@',C.fog)"
+    },
+    {
+      "key": "fffetch.panel.title.user.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 772,
+      "snippet": "T('mendo',C.bone,'ff-b')",
+      "expression": "C.bone"
+    },
+    {
+      "key": "fffetch.panel.title.user.weight",
+      "value": 700,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 578,
+      "snippet": ".ff-b{font-weight:700}"
+    },
+    {
+      "key": "fffetch.panel.title.at.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 772,
+      "snippet": "T('@',C.fog)",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.panel.title.host.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 772,
+      "snippet": "T('strata',C.bone,'ff-b')",
+      "expression": "C.bone"
+    },
+    {
+      "key": "fffetch.panel.palette.indent",
+      "value": 3,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 775,
+      "snippet": "out.push(palette(3));"
+    },
+    {
+      "key": "fffetch.panel.palette.swatches",
+      "value": 8,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 771,
+      "snippet": "A.slice(0,8).flatMap((c,i)=>[SW(c,A[i+8]),SP(1)])"
+    },
+    {
+      "key": "fffetch.panel.palette.swatch.width",
+      "value": 3,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 770,
+      "snippet": "width:${3*CW}px;background:linear-gradient(${top} 50%,${bot} 50%)",
+      "expression": "3*CW"
+    },
+    {
+      "key": "fffetch.panel.palette.swatch.width_px",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 770,
+      "snippet": "width:${3*CW}px;background:linear-gradient(${top} 50%,${bot} 50%)",
+      "expression": "3*CW"
+    },
+    {
+      "key": "fffetch.panel.palette.swatch.gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 771,
+      "snippet": "A.slice(0,8).flatMap((c,i)=>[SW(c,A[i+8]),SP(1)])"
+    },
+    {
+      "key": "fffetch.panel.palette.swatch.split_pct",
+      "value": 50,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 770,
+      "snippet": "linear-gradient(${top} 50%,${bot} 50%)"
+    },
+    {
+      "key": "fffetch.bar.width.full",
+      "value": 12,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 762,
+      "snippet": "BAR(p,12,hot)"
+    },
+    {
+      "key": "fffetch.bar.width.compact",
+      "value": 10,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 856,
+      "snippet": "BAR(36,10)"
+    },
+    {
+      "key": "fffetch.bar.fill.height",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "8.5px/${f*CW}px 3px no-repeat"
+    },
+    {
+      "key": "fffetch.bar.fill.y",
+      "value": 8.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "8.5px/${f*CW}px 3px no-repeat"
+    },
+    {
+      "key": "fffetch.bar.fill.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "const fc=hot?C.art:C.fog;",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.bar.fill.color.hot",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "const fc=hot?C.art:C.fog;",
+      "expression": "C.art"
+    },
+    {
+      "key": "fffetch.bar.track.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "${hl(C.seam)}",
+      "expression": "C.seam"
+    },
+    {
+      "key": "fffetch.bar.fill.cells",
+      "value": "round(p/100*w)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "const f=Math.round(p/100*w)"
+    },
+    {
+      "key": "fffetch.bar.gap.after",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 762,
+      "snippet": "[BAR(p,12,hot),SP(2),PCT(p,hot),SP(2),V(used),SL(),Q(total)]"
+    },
+    {
+      "key": "fffetch.bar.percent.width",
+      "value": 3,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 759,
+      "snippet": "String(p).padStart(3)+'%'"
+    },
+    {
+      "key": "fffetch.bar.percent.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 759,
+      "snippet": "hot?C.art:C.fog)",
+      "expression": "hot?C.art:C.fog"
+    },
+    {
+      "key": "fffetch.bar.percent.color.hot",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 759,
+      "snippet": "hot?C.art:C.fog)",
+      "expression": "hot?C.art:C.fog"
+    },
+    {
+      "key": "fffetch.disk.hot.threshold",
+      "value": 85,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "s.data>=85"
+    },
+    {
+      "key": "fffetch.tailnet.down.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "[T('down',C.art)]",
+      "expression": "C.art"
+    },
+    {
+      "key": "fffetch.tailnet.down.text",
+      "value": "down",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "[T('down',C.art)]"
+    },
+    {
+      "key": "fffetch.tailnet.up.suffix",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "SEP(),Q('up')"
+    },
+    {
+      "key": "fffetch.group.hardware.disk.data.hot_when",
+      "value": 85,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "s.data>=85"
+    },
+    {
+      "key": "fffetch.group.desktop.terminal.ghostty.font",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 768,
+      "snippet": "V('MonaspiceNe Nerd Font')"
+    },
+    {
+      "key": "fffetch.group.desktop.terminal.ghostty.size",
+      "value": 10,
+      "unit": "pt",
+      "file": "terminal.html",
+      "line": 768,
+      "snippet": "V('10'),Q(' pt')"
+    },
+    {
+      "key": "fffetch.group.desktop.terminal.other.label",
+      "value": "terminal",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 768,
+      "snippet": "['term','terminal',[V('Ghostty 1.4.0')]]"
+    },
+    {
+      "key": "fffetch.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "const IC=(k,c,s=14)=>"
+    },
+    {
+      "key": "fffetch.icon.viewbox",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\""
+    },
+    {
+      "key": "fffetch.icon.stroke.width",
+      "value": 1.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\""
+    },
+    {
+      "key": "fffetch.icon.stroke.caps",
+      "value": "round",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"top:${(20-s)/2}px\""
+    },
+    {
+      "key": "fffetch.icon.vertical_offset",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "style=\"top:${(20-s)/2}px\"",
+      "expression": "(20-s)/2"
+    },
+    {
+      "key": "fffetch.icon.cell.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 573,
+      "snippet": ".ff-ic{display:inline-block;width:8px;height:20px"
+    },
+    {
+      "key": "fffetch.icon.cell.svg.left",
+      "value": -1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 574,
+      "snippet": ".ff-ic svg{position:absolute;left:-1px;top:3px;overflow:visible}"
+    },
+    {
+      "key": "fffetch.icon.cell.svg.top",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 574,
+      "snippet": ".ff-ic svg{position:absolute;left:-1px;top:3px;overflow:visible}"
+    },
+    {
+      "key": "fffetch.term.font.family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\""
+    },
+    {
+      "key": "fffetch.term.font.size",
+      "value": 12.9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "font:12.9px/20px var(--term)"
+    },
+    {
+      "key": "fffetch.term.line_height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "font:12.9px/20px var(--term)"
+    },
+    {
+      "key": "fffetch.term.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "padding:14px;font:12.9px/20px var(--term)"
+    },
+    {
+      "key": "fffetch.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "fffetch.term.opacity",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)",
+      "expression": "rgba(11,10,12,.94)"
+    },
+    {
+      "key": "fffetch.term.blur",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "backdrop-filter:blur(20px) saturate(115%)"
+    },
+    {
+      "key": "fffetch.term.saturate",
+      "value": 115,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "backdrop-filter:blur(20px) saturate(115%)"
+    },
+    {
+      "key": "fffetch.term.text.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "color:#d9cfcf;white-space:pre;overflow:hidden"
+    },
+    {
+      "key": "fffetch.term.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "letter-spacing:0;color:#d9cfcf"
+    },
+    {
+      "key": "fffetch.term.split.divider",
+      "value": "1px solid #2e292f",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 569,
+      "snippet": ".ff-term+.ff-term{border-left:1px solid #2e292f}"
+    },
+    {
+      "key": "fffetch.term.flat.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 570,
+      "snippet": ".ff-flat{background:transparent;backdrop-filter:none"
+    },
+    {
+      "key": "fffetch.row.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 571,
+      "snippet": ".ff-row{height:20px;white-space:pre;position:relative}"
+    },
+    {
+      "key": "fffetch.glyph.cell.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 572,
+      "snippet": ".ff-g{display:inline-block;width:8px;text-align:center"
+    },
+    {
+      "key": "fffetch.cursor.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 699,
+      "snippet": "const CUR={h:cell(C.art),n:1};",
+      "expression": "C.art"
+    },
+    {
+      "key": "fffetch.prompt.dir.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 717,
+      "snippet": "const L=[T(o.dir,C.bone),SP(1)]",
+      "expression": "C.bone"
+    },
+    {
+      "key": "fffetch.prompt.char",
+      "value": "❯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 724,
+      "snippet": "mark('char',[T('❯',C.fog)])"
+    },
+    {
+      "key": "fffetch.prompt.char.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 724,
+      "snippet": "mark('char',[T('❯',C.fog)])",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.prompt.char.gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 724,
+      "snippet": "mark('char',[T('❯',C.fog)]);L.push(SP(1));"
+    },
+    {
+      "key": "fffetch.prompt.dir.gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 717,
+      "snippet": "const L=[T(o.dir,C.bone),SP(1)]"
+    },
+    {
+      "key": "fffetch.prompt.newtab.dir",
+      "value": "~",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 845,
+      "snippet": "P({dir:'~',cmd:[CUR]},150)"
+    },
+    {
+      "key": "fffetch.prompt.newtab.cols",
+      "value": 150,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 845,
+      "snippet": "P({dir:'~',cmd:[CUR]},150)"
+    },
+    {
+      "key": "fffetch.prompt.split.cols",
+      "value": 58,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 861,
+      "snippet": "P({dir:'~',cmd:[CUR]},58)"
+    },
+    {
+      "key": "fffetch.prompt.text.cols",
+      "value": 90,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 878,
+      "snippet": "P({dir:'~',cmd:[CUR]},90)"
+    },
+    {
+      "key": "fffetch.mark.core.fill",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 707,
+      "snippet": "<circle cx=\"${m.core.cx}\" cy=\"${m.core.cy}\" r=\"${m.core.r}\" fill=\"#d42a35\"/>"
+    },
+    {
+      "key": "fffetch.mark.stroke.linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 707,
+      "snippet": "stroke-linejoin=\"round\" vector-effect"
+    },
+    {
+      "key": "fffetch.mark.full.viewbox.width",
+      "value": 240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"full\":{\"w\":240,\"h\":300"
+    },
+    {
+      "key": "fffetch.mark.full.viewbox.height",
+      "value": 300,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"full\":{\"w\":240,\"h\":300"
+    },
+    {
+      "key": "fffetch.mark.full.render.width",
+      "value": 240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "markSvg(MK.full,240,300)"
+    },
+    {
+      "key": "fffetch.mark.full.render.height",
+      "value": 300,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "markSvg(MK.full,240,300)"
+    },
+    {
+      "key": "fffetch.mark.full.core.cx",
+      "value": 120.0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":120.0,\"cy\":203.01,\"r\":18.55}"
+    },
+    {
+      "key": "fffetch.mark.full.core.cy",
+      "value": 203.01,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":120.0,\"cy\":203.01,\"r\":18.55}"
+    },
+    {
+      "key": "fffetch.mark.full.core.r",
+      "value": 18.55,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":120.0,\"cy\":203.01,\"r\":18.55}"
+    },
+    {
+      "key": "fffetch.mark.full.path0.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path0.width",
+      "value": 2.0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path0.opacity",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path1.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.5,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path1.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.5,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path1.opacity",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.5,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.full.path2.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.35,\"opacity\":0.9"
+    },
+    {
+      "key": "fffetch.mark.full.path2.width",
+      "value": 1.35,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.35,\"opacity\":0.9"
+    },
+    {
+      "key": "fffetch.mark.full.path2.opacity",
+      "value": 0.9,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.35,\"opacity\":0.9"
+    },
+    {
+      "key": "fffetch.mark.full.path3.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.25,\"opacity\":0.78"
+    },
+    {
+      "key": "fffetch.mark.full.path3.width",
+      "value": 1.25,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.25,\"opacity\":0.78"
+    },
+    {
+      "key": "fffetch.mark.full.path3.opacity",
+      "value": 0.78,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.25,\"opacity\":0.78"
+    },
+    {
+      "key": "fffetch.mark.full.path4.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.15,\"opacity\":0.64"
+    },
+    {
+      "key": "fffetch.mark.full.path4.width",
+      "value": 1.15,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.15,\"opacity\":0.64"
+    },
+    {
+      "key": "fffetch.mark.full.path4.opacity",
+      "value": 0.64,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.15,\"opacity\":0.64"
+    },
+    {
+      "key": "fffetch.mark.full.path5.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.05,\"opacity\":0.5"
+    },
+    {
+      "key": "fffetch.mark.full.path5.width",
+      "value": 1.05,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.05,\"opacity\":0.5"
+    },
+    {
+      "key": "fffetch.mark.full.path5.opacity",
+      "value": 0.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.05,\"opacity\":0.5"
+    },
+    {
+      "key": "fffetch.mark.small.viewbox.width",
+      "value": 112,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"small\":{\"w\":112,\"h\":140"
+    },
+    {
+      "key": "fffetch.mark.small.viewbox.height",
+      "value": 140,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"small\":{\"w\":112,\"h\":140"
+    },
+    {
+      "key": "fffetch.mark.small.render.width",
+      "value": 112,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "markSvg(MK.small,112,140)"
+    },
+    {
+      "key": "fffetch.mark.small.render.height",
+      "value": 140,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "markSvg(MK.small,112,140)"
+    },
+    {
+      "key": "fffetch.mark.small.paths",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"small\":{\"w\":112,\"h\":140,\"paths\""
+    },
+    {
+      "key": "fffetch.mark.small.core.cx",
+      "value": 56.0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":56.0,\"cy\":94.74,\"r\":10.44}"
+    },
+    {
+      "key": "fffetch.mark.small.core.cy",
+      "value": 94.74,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":56.0,\"cy\":94.74,\"r\":10.44}"
+    },
+    {
+      "key": "fffetch.mark.small.core.r",
+      "value": 10.44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"core\":{\"cx\":56.0,\"cy\":94.74,\"r\":10.44}"
+    },
+    {
+      "key": "fffetch.mark.small.path0.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.small.path0.width",
+      "value": 2.0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.small.path0.opacity",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#8f8589\",\"width\":2.0,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.small.path1.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.8,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.small.path1.width",
+      "value": 1.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.8,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.small.path1.opacity",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"stroke\":\"#5c5459\",\"width\":1.8,\"opacity\":1.0"
+    },
+    {
+      "key": "fffetch.mark.newtab.position.x_px",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "fetchWin(rows,markSvg(MK.full,240,300),2*CW,5*RH)",
+      "expression": "2*CW"
+    },
+    {
+      "key": "fffetch.mark.newtab.position.y_px",
+      "value": 100,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "fetchWin(rows,markSvg(MK.full,240,300),2*CW,5*RH)",
+      "expression": "5*RH"
+    },
+    {
+      "key": "fffetch.mark.split.position.x_px",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
+      "expression": "CW"
+    },
+    {
+      "key": "fffetch.mark.split.position.y_px",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
+      "expression": "RH"
+    },
+    {
+      "key": "fffetch.mark.logo.inset",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 843,
+      "snippet": "left:${14+logoX}px;top:${14+logoY}px"
+    },
+    {
+      "key": "fffetch.mark.text.position.x_px",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
+      "expression": "2*CW"
+    },
+    {
+      "key": "fffetch.mark.text.position.y_px",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
+      "expression": "6*RH"
+    },
+    {
+      "key": "fffetch.braille.cols",
+      "value": 26,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"braille\":{\"cols\":26,\"rows\":13"
+    },
+    {
+      "key": "fffetch.braille.rows",
+      "value": 13,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"braille\":{\"cols\":26,\"rows\":13"
+    },
+    {
+      "key": "fffetch.braille.dot.radius",
+      "value": 1.15,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 711,
+      "snippet": "r=\"1.15\" fill=\"${BCOL[c]}\""
+    },
+    {
+      "key": "fffetch.braille.dot.x_origin",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 711,
+      "snippet": "cx=\"${Cc*8+2+k*4}\"",
+      "expression": "Cc*8+2+k*4"
+    },
+    {
+      "key": "fffetch.braille.dot.x_step",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 711,
+      "snippet": "cx=\"${Cc*8+2+k*4}\"",
+      "expression": "Cc*8+2+k*4"
+    },
+    {
+      "key": "fffetch.braille.dot.y_origin",
+      "value": 2.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 711,
+      "snippet": "cy=\"${R*20+2.5+a*5}\"",
+      "expression": "R*20+2.5+a*5"
+    },
+    {
+      "key": "fffetch.braille.dot.y_step",
+      "value": 5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 711,
+      "snippet": "cy=\"${R*20+2.5+a*5}\"",
+      "expression": "R*20+2.5+a*5"
+    },
+    {
+      "key": "fffetch.braille.color.1",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 709,
+      "snippet": "const BCOL=[null,C.mute,C.fog,C.art];",
+      "expression": "C.mute"
+    },
+    {
+      "key": "fffetch.braille.color.2",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 709,
+      "snippet": "const BCOL=[null,C.mute,C.fog,C.art];",
+      "expression": "C.fog"
+    },
+    {
+      "key": "fffetch.braille.color.3",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 709,
+      "snippet": "const BCOL=[null,C.mute,C.fog,C.art];",
+      "expression": "C.art"
+    },
+    {
+      "key": "fffetch.wall.contour.step",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 738,
+      "snippet": "const st=10,nx=Math.ceil(W/st)+1"
+    },
+    {
+      "key": "fffetch.wall.contour.levels",
+      "value": 26,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 740,
+      "snippet": "const lv=26;let grey"
+    },
+    {
+      "key": "fffetch.wall.contour.blobs",
+      "value": 14,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 736,
+      "snippet": "for(let i=0;i<14;i++)B.push"
+    },
+    {
+      "key": "fffetch.wall.contour.red.every",
+      "value": "l%9===4",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 747,
+      "snippet": "if(l%9===4)red+=d;else grey+=d;"
+    },
+    {
+      "key": "fffetch.wall.contour.grey.stroke",
+      "value": "#4a4248",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\""
+    },
+    {
+      "key": "fffetch.wall.contour.grey.opacity",
+      "value": 0.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\""
+    },
+    {
+      "key": "fffetch.wall.contour.grey.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\""
+    },
+    {
+      "key": "fffetch.wall.contour.red.stroke",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\""
+    },
+    {
+      "key": "fffetch.wall.contour.red.opacity",
+      "value": 0.75,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\""
+    },
+    {
+      "key": "fffetch.wall.contour.red.width",
+      "value": 1.1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\""
+    },
+    {
+      "key": "fffetch.wall.vignette.center.x",
+      "value": 50,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<radialGradient id=\"ffv${seed}\" cx=\"50%\" cy=\"45%\" r=\"75%\">"
+    },
+    {
+      "key": "fffetch.wall.vignette.center.y",
+      "value": 45,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<radialGradient id=\"ffv${seed}\" cx=\"50%\" cy=\"45%\" r=\"75%\">"
+    },
+    {
+      "key": "fffetch.wall.vignette.radius",
+      "value": 75,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<radialGradient id=\"ffv${seed}\" cx=\"50%\" cy=\"45%\" r=\"75%\">"
+    },
+    {
+      "key": "fffetch.wall.vignette.inner",
+      "value": "#0d0b0d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<stop offset=\"0\" stop-color=\"#0d0b0d\"/>"
+    },
+    {
+      "key": "fffetch.wall.vignette.outer",
+      "value": "#050405",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<stop offset=\"1\" stop-color=\"#050405\"/>"
+    },
+    {
+      "key": "fffetch.wall.newtab.seed",
+      "value": 11,
+      "unit": "seed",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "wallSvg(1360,860,11)"
+    },
+    {
+      "key": "fffetch.wall.split.seed",
+      "value": 3,
+      "unit": "seed",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "wallSvg(1360,470,3)"
+    },
+    {
+      "key": "fffetch.wall.plain.background",
+      "value": "radial-gradient(90% 120% at 50% 0%,#0f0d10,#070607)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 749,
+      "snippet": "background:radial-gradient(90% 120% at 50% 0%,#0f0d10,#070607)"
+    },
+    {
+      "key": "fffetch.fit.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": ".ff-fit{position:relative;overflow:hidden;border-radius:14px"
+    },
+    {
+      "key": "fffetch.fit.background",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": ".ff-fit{position:relative;overflow:hidden;border-radius:14px;background:var(--abyss)",
+      "expression": "var(--abyss)"
+    },
+    {
+      "key": "fffetch.fit.border",
+      "value": "1px solid #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": "margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "fffetch.stage.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 557,
+      "snippet": ".ff-stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px"
+    },
+    {
+      "key": "fffetch.stage.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 557,
+      "snippet": "color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "fffetch.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 560,
+      "snippet": ".ff-win{position:absolute;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "fffetch.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.75),inset 0 0 0 1px rgba(242,235,233,.05),0 34px 90px -18px rgba(0,0,0,.92)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 560,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.75),inset 0 0 0 1px rgba(242,235,233,.05),0 34px 90px -18px rgba(0,0,0,.92)"
+    },
+    {
+      "key": "fffetch.win.newtab.geometry",
+      "value": "40,36,1280,788",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "WIN(40,36,1280,788,tabs,fetchWin(rows"
+    },
+    {
+      "key": "fffetch.win.split.geometry",
+      "value": "40,30,1280,410",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "WIN(40,30,1280,410,tabs,"
+    },
+    {
+      "key": "fffetch.win.top_offset",
+      "value": -17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "top:${y-17}px;width:${w}px;height:${h+34}px",
+      "expression": "y-17"
+    },
+    {
+      "key": "fffetch.win.height_extra",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "top:${y-17}px;width:${w}px;height:${h+34}px",
+      "expression": "h+34"
+    },
+    {
+      "key": "fffetch.win.title.suffix",
+      "value": " — Ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "const tt=(m?m[1]:'')+' — Ghostty'"
+    },
+    {
+      "key": "fffetch.win.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px;flex:none;display:flex"
+    },
+    {
+      "key": "fffetch.win.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt);position:relative}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "fffetch.win.titlebar.title.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "fffetch.win.titlebar.button.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "fffetch.win.titlebar.button.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "fffetch.win.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none"
+    },
+    {
+      "key": "fffetch.win.tabbar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "fffetch.win.tab.on.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "fffetch.win.tab.on.accent",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "fffetch.win.tab.on.accent.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)}"
+    },
+    {
+      "key": "fffetch.win.tab.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "fffetch.win.tab.on.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory)",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "fffetch.win.tab.min_width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px"
+    },
+    {
+      "key": "fffetch.win.tab.max_width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px"
+    },
+    {
+      "key": "fffetch.win.body.display",
+      "value": "flex",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 567,
+      "snippet": ".ff-body{flex:1;display:flex;min-height:0}"
+    },
+    {
+      "key": "fffetch.split.left.width_cols",
+      "value": 92,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 874,
+      "snippet": "const lw=92*CW+28;",
+      "expression": "92*CW+28"
+    },
+    {
+      "key": "fffetch.split.left.width_px",
+      "value": 764,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 874,
+      "snippet": "const lw=92*CW+28;",
+      "expression": "92*CW+28"
+    },
+    {
+      "key": "fffetch.split.left.opacity",
+      "value": 0.82,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "width:${lw}px;opacity:.82"
+    },
+    {
+      "key": "fffetch.split.left.prompt.cols",
+      "value": 92,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 862,
+      "snippet": "cmd('git log --oneline --decorate -9')},92)"
+    },
+    {
+      "key": "fffetch.split.right.indent",
+      "value": 18,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 861,
+      "snippet": "const right=info.map(r=>ROW([SP(18),...r]));"
+    },
+    {
+      "key": "fffetch.split.right.palette.indent",
+      "value": 0,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 860,
+      "snippet": "palette(0)];"
+    },
+    {
+      "key": "fffetch.split.right.icon.gap",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 853,
+      "snippet": "[IC('fedora',C.fog),SP(2),V('Fedora Linux 45')]"
+    },
+    {
+      "key": "fffetch.text.panel.indent",
+      "value": 32,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 878,
+      "snippet": "const rows=pr.map(r=>ROW([SP(32),...r]));rows.push(P({dir:'~',cmd:[CUR]},90));"
+    },
+    {
+      "key": "fffetch.newtab.panel.indent",
+      "value": 36,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 844,
+      "snippet": "const rows=pr.map(r=>ROW([SP(36),...r]));"
+    },
+    {
+      "key": "fffetch.text.pane.width",
+      "value": 764,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 879,
+      "snippet": "const pw=92*CW+28,ph=(rows.length)*RH+28;",
+      "expression": "92*CW+28"
+    },
+    {
+      "key": "fffetch.text.pane.height",
+      "value": 548,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 879,
+      "snippet": "const pw=92*CW+28,ph=(rows.length)*RH+28;",
+      "expression": "(rows.length)*RH+28"
+    },
+    {
+      "key": "fffetch.text.pane.x",
+      "value": 40,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "left:40px;top:50px;width:${pw}px;height:${ph}px;border-radius:8px"
+    },
+    {
+      "key": "fffetch.text.pane.y",
+      "value": 50,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "left:40px;top:50px;width:${pw}px;height:${ph}px;border-radius:8px"
+    },
+    {
+      "key": "fffetch.text.pane.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "left:40px;top:50px;width:${pw}px;height:${ph}px;border-radius:8px"
+    },
+    {
+      "key": "fffetch.text.pane.outline",
+      "value": "0 0 0 1px #2e292f",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "overflow:hidden;box-shadow:0 0 0 1px #2e292f\">"
+    },
+    {
+      "key": "fffetch.text.pane.label",
+      "value": "A tmux or Herdr pane, 92 columns",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 880,
+      "snippet": "A tmux or Herdr pane, 92 columns</div>"
+    },
+    {
+      "key": "fffetch.text.label.x",
+      "value": 40,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 880,
+      "snippet": "class=\"ff-lbl\" style=\"left:40px;top:26px\">A tmux"
+    },
+    {
+      "key": "fffetch.text.label.y",
+      "value": 26,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 880,
+      "snippet": "class=\"ff-lbl\" style=\"left:40px;top:26px\">A tmux"
+    },
+    {
+      "key": "fffetch.label.letter_spacing",
+      "value": 0.14,
+      "unit": "em",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": "letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "fffetch.label.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": "letter-spacing:.14em;text-transform:uppercase;color:var(--mute)",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "fffetch.label.transform",
+      "value": "uppercase",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": "letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "fffetch.grid.x",
+      "value": 852,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 883,
+      "snippet": "gx=40+pw+48,gy=50,cw2=(1320-gx)/2-6",
+      "expression": "40+pw+48"
+    },
+    {
+      "key": "fffetch.grid.y",
+      "value": 50,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 883,
+      "snippet": "gx=40+pw+48,gy=50,cw2=(1320-gx)/2-6"
+    },
+    {
+      "key": "fffetch.grid.col_gap",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 886,
+      "snippet": "left:${gx+cw2+12}px;top:${gy+4}px\">narrower"
+    },
+    {
+      "key": "fffetch.grid.col_width",
+      "value": 228,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 883,
+      "snippet": "cw2=(1320-gx)/2-6",
+      "expression": "(1320-gx)/2-6"
+    },
+    {
+      "key": "fffetch.grid.title.label",
+      "value": "Which layout prints",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 884,
+      "snippet": "Which layout prints</div>"
+    },
+    {
+      "key": "fffetch.grid.row1.label",
+      "value": "Ghostty tab, images pass",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 887,
+      "snippet": "Ghostty tab, images pass</div>"
+    },
+    {
+      "key": "fffetch.grid.row1.label.y",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 887,
+      "snippet": "left:${gx}px;top:${gy+34}px;color:var(--bone)\">Ghostty tab",
+      "expression": "gy+34"
+    },
+    {
+      "key": "fffetch.grid.row1.cell.y",
+      "value": 56,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "cellB(gx,gy+56,cw2,'Image mark, full panel'",
+      "expression": "gy+56"
+    },
+    {
+      "key": "fffetch.grid.row2.label",
+      "value": "ssh, tmux or Herdr: text only",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 889,
+      "snippet": "ssh, tmux or Herdr: text only</div>"
+    },
+    {
+      "key": "fffetch.grid.row2.label.y",
+      "value": 166,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 889,
+      "snippet": "left:${gx}px;top:${gy+166}px;color:var(--bone)\">ssh, tmux",
+      "expression": "gy+166"
+    },
+    {
+      "key": "fffetch.grid.row2.cell.y",
+      "value": 188,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 890,
+      "snippet": "cellB(gx,gy+188,cw2,'Braille mark, full panel'",
+      "expression": "gy+188"
+    },
+    {
+      "key": "fffetch.grid.note.y",
+      "value": 298,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 891,
+      "snippet": "left:${gx}px;top:${gy+298}px;white-space:normal",
+      "expression": "gy+298"
+    },
+    {
+      "key": "fffetch.grid.note.line_height",
+      "value": 1.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 891,
+      "snippet": "white-space:normal;width:${1320-gx}px;line-height:1.5\">It runs once"
+    },
+    {
+      "key": "fffetch.grid.col.header.y",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 886,
+      "snippet": "left:${gx}px;top:${gy+4}px;width:${cw2}px\">100 columns or more",
+      "expression": "gy+4"
+    },
+    {
+      "key": "fffetch.grid.cell.height",
+      "value": 84,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "height:84px;border-radius:10px;background:${on?'#121014':'#0b0a0c'}"
+    },
+    {
+      "key": "fffetch.grid.cell.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "height:84px;border-radius:10px;background:${on?'#121014':'#0b0a0c'}"
+    },
+    {
+      "key": "fffetch.grid.cell.on.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "height:84px;border-radius:10px;background:${on?'#121014':'#0b0a0c'}"
+    },
+    {
+      "key": "fffetch.grid.cell.off.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "height:84px;border-radius:10px;background:${on?'#121014':'#0b0a0c'}"
+    },
+    {
+      "key": "fffetch.grid.cell.on.outline",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "box-shadow:inset 0 0 0 1px ${on?'#2e292f':'#1d191e'}"
+    },
+    {
+      "key": "fffetch.grid.cell.off.outline",
+      "value": "#1d191e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "box-shadow:inset 0 0 0 1px ${on?'#2e292f':'#1d191e'}"
+    },
+    {
+      "key": "fffetch.grid.cell.padding",
+      "value": "14px 14px 0",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "padding:14px 14px 0\">"
+    },
+    {
+      "key": "fffetch.grid.cell.title.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:500 13px var(--ui);color:var(--ivory)\">${t}</div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "fffetch.grid.cell.sub.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:12px/1.45 var(--ui);color:var(--fog);margin-top:6px\">",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "fffetch.grid.cell.sub.margin_top",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:12px/1.45 var(--ui);color:var(--fog);margin-top:6px\">"
+    },
+    {
+      "key": "fffetch.mono.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 585,
+      "snippet": ".ff-mono{font:12px var(--mono);color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "fffetch.callout.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "fffetch.callout.title.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 581,
+      "snippet": ".ff-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "fffetch.callout.title.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 581,
+      "snippet": ".ff-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "fffetch.callout.line.color",
+      "value": "rgba(143,133,137,.42)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 583,
+      "snippet": ".ff-ln{position:absolute;background:rgba(143,133,137,.42)}"
+    },
+    {
+      "key": "fffetch.callout.dot.size",
+      "value": 5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 584,
+      "snippet": ".ff-dotm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--fog)"
+    },
+    {
+      "key": "fffetch.callout.dot.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 584,
+      "snippet": ".ff-dotm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--fog)",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "fffetch.alert.panel.width",
+      "value": 520,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 897,
+      "snippet": "const w=PW*CW+40,hgt=rows.length*RH+40;",
+      "expression": "PW*CW+40"
+    },
+    {
+      "key": "fffetch.alert.panel.height",
+      "value": 260,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 897,
+      "snippet": "const w=PW*CW+40,hgt=rows.length*RH+40;",
+      "expression": "rows.length*RH+40"
+    },
+    {
+      "key": "fffetch.alert.panel.rows",
+      "value": 11,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 896,
+      "snippet": "return [prule('╭','╮','hardware'),a[7],a[8],a[9],a[10],a[11],a[18],a[19],a[20],a[21],a[22]];"
+    },
+    {
+      "key": "fffetch.alert.panel.y",
+      "value": 56,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "top:56px;width:${w}px;height:${hgt}px;border-radius:10px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "fffetch.alert.panel.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "top:56px;width:${w}px;height:${hgt}px;border-radius:10px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "fffetch.alert.panel.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "border-radius:10px;background:rgba(11,10,12,.94);box-shadow:0 0 0 1px #1d191e"
+    },
+    {
+      "key": "fffetch.alert.panel.outline",
+      "value": "0 0 0 1px #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "border-radius:10px;background:rgba(11,10,12,.94);box-shadow:0 0 0 1px #1d191e"
+    },
+    {
+      "key": "fffetch.alert.panel.padding",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "<div class=\"ff-term ff-flat\" style=\"position:absolute;left:20px;top:20px\">"
+    },
+    {
+      "key": "fffetch.alert.panel.gap",
+      "value": 80,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 899,
+      "snippet": "const L0=(1360-2*(PW*CW+40)-80)/2;"
+    },
+    {
+      "key": "fffetch.alert.label.y",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 898,
+      "snippet": "<div class=\"ff-lbl\" style=\"left:${x}px;top:30px\">${lab}</div>"
+    },
+    {
+      "key": "fffetch.alert.label.calm",
+      "value": "A normal day",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 899,
+      "snippet": "draw(STATE.calm,L0,'A normal day')"
+    },
+    {
+      "key": "fffetch.alert.label.alert",
+      "value": "Needs you",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 900,
+      "snippet": "draw(STATE.alert,bx,'Needs you')"
+    },
+    {
+      "key": "fffetch.alert.section.name",
+      "value": "hardware",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 896,
+      "snippet": "prule('╭','╮','hardware')"
+    },
+    {
+      "key": "fffetch.alert.data.pct",
+      "value": 91,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 763,
+      "snippet": "alert:{data:91,dataU:'1.6 TiB',ts:'down'}"
+    },
+    {
+      "key": "fffetch.alert.callout.data.x_cells",
+      "value": 29,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 904,
+      "snippet": "left:${bx+20+29*CW}px;top:${rowY(5)+8}px",
+      "expression": "29*CW"
+    },
+    {
+      "key": "fffetch.alert.callout.tailnet.x_cells",
+      "value": 18,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 905,
+      "snippet": "left:${bx+20+18*CW}px;top:${rowY(9)+8}px",
+      "expression": "18*CW"
+    },
+    {
+      "key": "fffetch.alert.callout.dot.offset",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 904,
+      "snippet": "top:${ty+8}px\"><b>/data at 91%",
+      "expression": "ty+8"
+    },
+    {
+      "key": "fffetch.cell.box_line.corner_chars",
+      "value": "╭╮╰╯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 693,
+      "snippet": "if('╭╮╰╯'.includes(ch))return {h:corner(ch,c),n:1};"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Graphics-protocol image mark fills a 30 x 15 cell box beside the panel",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "sent over the kitty graphics protocol into a 30 × 15 cell box"
+    },
+    {
+      "text": "Nothing in the panel is red unless memory or a disk is past 85% or Tailscale is down",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "Nothing is red until something needs you: memory or a disk past 85%, or Tailscale down"
+    },
+    {
+      "text": "Alert: only the value that changed turns arterial; frame and other rows stay unchanged",
+      "file": "terminal.html",
+      "line": 640,
+      "snippet": "Only the value that changed turns arterial; the frame and the other rows stay as they were"
+    },
+    {
+      "text": "Below 100 columns (split pane) the compact layout prints: small image mark, no frame, 49 x 9 cells",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "Under 100 columns (a split pane): the compact layout, small image mark, no frame, 49 × 9 cells"
+    },
+    {
+      "text": "Where images do not pass (tmux, Herdr, ssh) the same panel prints with a braille mark",
+      "file": "terminal.html",
+      "line": 636,
+      "snippet": "In tmux, Herdr panes and over ssh images do not pass, so the same panel prints with a braille mark"
+    },
+    {
+      "text": "The shell init file picks the layout",
+      "file": "terminal.html",
+      "line": 641,
+      "snippet": "<code>ichor.zsh</code> picks the layout"
+    },
+    {
+      "text": "Runs once per new interactive shell; nested shells and scripts never print it",
+      "file": "terminal.html",
+      "line": 891,
+      "snippet": "It runs once per new interactive shell. Nested shells and scripts never print it."
+    },
+    {
+      "text": "Layout decision: 100 columns or more in a Ghostty tab uses full image panel; narrower uses compact image",
+      "file": "terminal.html",
+      "line": 886,
+      "snippet": "100 columns or more</div>"
+    },
+    {
+      "text": "ssh, tmux or Herdr always text only: full braille panel (text.jsonc) or compact with small braille",
+      "file": "terminal.html",
+      "line": 889,
+      "snippet": "ssh, tmux or Herdr: text only</div>"
+    },
+    {
+      "text": "A disk or memory bar and its percentage turn arterial when the value is 85 or more (the chart wires only /data)",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "usage(s.data,s.dataU,'1.8 TiB',s.data>=85)"
+    },
+    {
+      "text": "Tailscale down: the tailnet row shows only the word down in arterial, replacing IP and up",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "s.ts==='up'?[V('100.84.12.7'),SEP(),Q('up')]:[T('down',C.art)]"
+    },
+    {
+      "text": "Bar fill width is the rounded percentage of the bar width, drawn as a 3px bar on a 1px seam track",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "const f=Math.round(p/100*w);const fc=hot?C.art:C.fog;"
+    },
+    {
+      "text": "The mark's core and the prompt cursor are the only red on a calm screen",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "the only red is the mark's core and the cursor"
+    },
+    {
+      "text": "A panel-relative layout: frame rows are title, then four ruled groups, closing rule, blank row, palette row",
+      "file": "terminal.html",
+      "line": 775,
+      "snippet": "out.push(prule('╰','╯'));out.push([]);out.push(palette(3));"
+    },
+    {
+      "text": "Group rules are drawn as joint rows (tee left/right) after the first, with the group name in mute",
+      "file": "terminal.html",
+      "line": 774,
+      "snippet": "prule(i?'├':'╭',i?'┤':'╮',k)"
+    },
+    {
+      "text": "Glyphs outside the terminal font (except those in INFONT) are drawn as fixed-width cells",
+      "file": "terminal.html",
+      "line": 651,
+      "snippet": "const gl=t=>[...t].map(ch=>ch.charCodeAt(0)>126&&!INFONT.includes(ch)"
+    },
+    {
+      "text": "Calm vs alert comparison shows only the hardware group rows",
+      "file": "terminal.html",
+      "line": 896,
+      "snippet": "const pick=s=>{const a=panelRows(s);return [prule('╭','╮','hardware')"
+    },
+    {
+      "text": "Left out of the readout on purpose: locale, swap, battery, theme names, wallpaper, public IP, weather",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "Left out on purpose: locale, swap, battery, theme names, wallpaper, public IP, weather"
+    }
+  ],
+  "unknowns": [
+    "Contents of config.jsonc, compact.jsonc and text.jsonc (module list, format strings, key names) are not given beyond the visible rows",
+    "How the 100-column threshold and the tmux, Herdr and ssh detection are evaluated in ichor.zsh",
+    "Nerd Font glyph code points for the row icons (the chart draws vector stand-ins)",
+    "Where the image mark is placed relative to the panel in real cells (the mockup positions are hand-set offsets)",
+    "Source and command for each value: packages, tailnet IP, GPU, disk list, display names and refresh rate",
+    "Which disks get a row and how /data is selected; only /data is shown wired to the 85% rule",
+    "Palette strip glyph and colour-block character used in the real panel",
+    "Whether the mark PNG and the braille files exist at 480x600 and the small variants, and their file names",
+    "Compact layout row list and column widths beyond the 49 x 9 caption",
+    "The bar glyph used in the real config (the chart draws 3px bars with CSS gradients)",
+    "Frame characters and line weight in the real terminal (the chart draws them with gradients and SVG)",
+    "Text-mode (braille) bar and frame glyphs beyond what the image layout shows"
+  ],
+  "derived": [
+    {
+      "key": "fffetch.panel.groups.order",
+      "value": "system,hardware,desktop,work",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 628,
+      "snippet": "four groups: system, hardware, desktop, work"
+    },
+    {
+      "key": "fffetch.newtab.red.elements",
+      "value": "mark core and cursor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 631,
+      "snippet": "the only red is the mark's core and the cursor"
+    },
+    {
+      "key": "fffetch.compact.frame",
+      "value": "none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 634,
+      "snippet": "small image mark, no frame, 49 × 9 cells"
+    },
+    {
+      "key": "fffetch.text.mark",
+      "value": "braille (mute, fog, an arterial core)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 636,
+      "snippet": "prints with a braille mark (mute, fog, an arterial core)"
+    },
+    {
+      "key": "fffetch.layout.compact.braille.file",
+      "value": "compact.jsonc with the small braille file",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 890,
+      "snippet": "'compact.jsonc with the<br>small braille file'"
+    },
+    {
+      "key": "fffetch.panel.frame.corner.top",
+      "value": "╭╮",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 774,
+      "snippet": "prule(i?'├':'╭',i?'┤':'╮',k)"
+    },
+    {
+      "key": "fffetch.panel.frame.joint",
+      "value": "├┤",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 774,
+      "snippet": "prule(i?'├':'╭',i?'┤':'╮',k)"
+    },
+    {
+      "key": "fffetch.panel.frame.corner.bottom",
+      "value": "╰╯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 775,
+      "snippet": "prule('╰','╯')"
+    },
+    {
+      "key": "fffetch.panel.blank_rows_before_palette",
+      "value": 1,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 775,
+      "snippet": "out.push(prule('╰','╯'));out.push([]);out.push(palette(3));"
+    },
+    {
+      "key": "fffetch.panel.palette.swatch.split",
+      "value": "top half ansi i, bottom half ansi i+8",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 771,
+      "snippet": "A.slice(0,8).flatMap((c,i)=>[SW(c,A[i+8]),SP(1)])"
+    },
+    {
+      "key": "fffetch.bar.track.height",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 698,
+      "snippet": "${hl(C.seam)}"
+    },
+    {
+      "key": "fffetch.group.hardware.rows",
+      "value": 5,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "hardware:[['cpu','cpu'"
+    },
+    {
+      "key": "fffetch.group.hardware.keys",
+      "value": "cpu,gpu,memory,/,/data",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "hardware:[['cpu','cpu'"
+    },
+    {
+      "key": "fffetch.group.system.keys",
+      "value": "os,kernel,uptime,packages",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 765,
+      "snippet": "system:[['fedora','os'"
+    },
+    {
+      "key": "fffetch.group.desktop.keys",
+      "value": "plasma, per-output name, ghostty or terminal",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 767,
+      "snippet": "desktop:[['kde','plasma'"
+    },
+    {
+      "key": "fffetch.group.work.keys",
+      "value": "shell,podman,tailnet",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "work:[['console','shell'"
+    },
+    {
+      "key": "fffetch.group.system.os.unit_separators",
+      "value": " · ",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 765,
+      "snippet": "V('Fedora Linux 45'),SEP(),Q('x86_64')"
+    },
+    {
+      "key": "fffetch.group.system.packages.units",
+      "value": "rpm / flatpak",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 765,
+      "snippet": "[V('2318'),Q(' rpm'),SEP(),V('41'),Q(' flatpak')]"
+    },
+    {
+      "key": "fffetch.group.hardware.cpu.fields",
+      "value": "model · threads · frequency",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "V('16'),Q(' threads'),SEP(),V('5.57 GHz')"
+    },
+    {
+      "key": "fffetch.group.hardware.gpu.fields",
+      "value": "model · vram",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "[V('AMD Radeon RX 7700 XT'),SEP(),V('12.0 GiB')]"
+    },
+    {
+      "key": "fffetch.group.hardware.memory.bar",
+      "value": "bar, percent, used / total",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "usage(36,'11.2 GiB','31.3 GiB')"
+    },
+    {
+      "key": "fffetch.group.hardware.disk.root.bar",
+      "value": "bar, percent, used / total",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "['disk','/',usage(56,'519.4 GiB','931.5 GiB')]"
+    },
+    {
+      "key": "fffetch.group.desktop.display.fields",
+      "value": "resolution · refresh Hz · primary",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 767,
+      "snippet": "V('2560×1440'),SEP(),V('165'),Q(' Hz'),SEP(),Q('primary')"
+    },
+    {
+      "key": "fffetch.group.desktop.terminal.ghostty.fields",
+      "value": "font · size pt",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 768,
+      "snippet": "['term','ghostty',[V('MonaspiceNe Nerd Font'),SEP(),V('10'),Q(' pt')]]"
+    },
+    {
+      "key": "fffetch.group.work.podman.fields",
+      "value": "running, images",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "[V('4'),Q(' running'),SEP(),V('11'),Q(' images')]"
+    },
+    {
+      "key": "fffetch.group.work.tailnet.fields",
+      "value": "ip · up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "V('100.84.12.7'),SEP(),Q('up')"
+    },
+    {
+      "key": "fffetch.group.work.shell.fields",
+      "value": "shell version",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "['console','shell',[V('zsh 5.9')]]"
+    },
+    {
+      "key": "fffetch.group.system.icons",
+      "value": "fedora,tux,clock,box",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 765,
+      "snippet": "system:[['fedora','os'"
+    },
+    {
+      "key": "fffetch.group.hardware.icons",
+      "value": "cpu,gpu,ram,disk,disk",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 766,
+      "snippet": "hardware:[['cpu','cpu'"
+    },
+    {
+      "key": "fffetch.group.desktop.icons",
+      "value": "kde,display,display,display,term",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 767,
+      "snippet": "desktop:[['kde','plasma'"
+    },
+    {
+      "key": "fffetch.group.work.icons",
+      "value": "console,cube,vpn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 769,
+      "snippet": "work:[['console','shell'"
+    },
+    {
+      "key": "fffetch.cursor.shape",
+      "value": "block (one cell)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 699,
+      "snippet": "const CUR={h:cell(C.art),n:1};"
+    },
+    {
+      "key": "fffetch.mark.full.paths",
+      "value": 6,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 645,
+      "snippet": "\"full\":{\"w\":240,\"h\":300,\"paths\""
+    },
+    {
+      "key": "fffetch.wall.newtab.size",
+      "value": "1360x860",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "wallSvg(1360,860,11)"
+    },
+    {
+      "key": "fffetch.wall.split.size",
+      "value": "1360x470",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "wallSvg(1360,470,3)"
+    },
+    {
+      "key": "fffetch.win.titlebar.buttons",
+      "value": "minimize, maximize, close",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "<span class=\"wb\"><i></i><i></i><i class=\"x\"></i></span>"
+    },
+    {
+      "key": "fffetch.win.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "fffetch.split.right.rows",
+      "value": 9,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 860,
+      "snippet": "palette(0)];"
+    },
+    {
+      "key": "fffetch.split.right.bar.rows",
+      "value": "memory, /, /data (percent + key)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 856,
+      "snippet": "[IC('ram',C.fog),SP(2),BAR(36,10),SP(2),PCT(36),SP(2),Q('memory')]"
+    },
+    {
+      "key": "fffetch.split.right.rows.shown",
+      "value": "user@host, os, uptime, packages, memory, /, /data, blank, palette",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 851,
+      "snippet": "const info=["
+    },
+    {
+      "key": "fffetch.split.right.label.after_bar",
+      "value": "key name fog after percent",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 858,
+      "snippet": "BAR(72,10),SP(2),PCT(72),SP(2),Q('/data')"
+    },
+    {
+      "key": "fffetch.split.right.title",
+      "value": "user@host",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 852,
+      "snippet": "[T('mendo',C.bone,'ff-b'),T('@',C.fog),T('strata',C.bone,'ff-b')],"
+    },
+    {
+      "key": "fffetch.label.font",
+      "value": "500 11px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": ".ff-lbl{position:absolute;font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "fffetch.grid.cell.title.font",
+      "value": "500 13px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:500 13px var(--ui);color:var(--ivory)\">${t}</div>"
+    },
+    {
+      "key": "fffetch.grid.cell.sub.font",
+      "value": "12px/1.45 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 885,
+      "snippet": "<div style=\"font:12px/1.45 var(--ui);color:var(--fog);margin-top:6px\">"
+    },
+    {
+      "key": "fffetch.grid.cell.titles",
+      "value": "Image mark, full panel | Small image, compact | Braille mark, full panel | Small braille, compact",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 888,
+      "snippet": "'Image mark, full panel'"
+    },
+    {
+      "key": "fffetch.mono.font",
+      "value": "12px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 585,
+      "snippet": ".ff-mono{font:12px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "fffetch.callout.font",
+      "value": "12px/1.4 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "fffetch.alert.callout.data",
+      "value": "/data at 91% | bar and number turn arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 904,
+      "snippet": "<b>/data at 91%</b>bar and number turn arterial"
+    },
+    {
+      "key": "fffetch.alert.callout.tailnet",
+      "value": "tailnet down | the command prints it in arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 905,
+      "snippet": "<b>tailnet down</b>the command prints it in arterial"
+    },
+    {
+      "key": "fffetch.glyph.nerd_font_note",
+      "value": "icons drawn as vector stand-ins for Nerd Font glyphs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 653,
+      "snippet": "/* ---------- icons (vector stand-ins for Nerd Font glyphs) ---------- */"
+    }
+  ]
+}

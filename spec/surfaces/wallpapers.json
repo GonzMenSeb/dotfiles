@@ -1,0 +1,2432 @@
+{
+  "section": "wallpapers",
+  "file": "wallpapers.html",
+  "entries": [
+    {
+      "key": "wallpapers.originals.count",
+      "value": 6,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "six Ichor originals, the rose in two versions and eleven pieces of mathematics"
+    },
+    {
+      "key": "wallpapers.rose.versions",
+      "value": 2,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "the rose in two versions and eleven pieces of mathematics"
+    },
+    {
+      "key": "wallpapers.mathematics.count",
+      "value": 11,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "the rose in two versions and eleven pieces of mathematics"
+    },
+    {
+      "key": "wallpapers.design.window.legibility",
+      "value": "dark enough for a floating window to read cleanly on top",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "Each is dark enough for a floating window to read cleanly on top."
+    },
+    {
+      "key": "wallpapers.eyebrow.text",
+      "value": "Ichor · Fedora KDE",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 56,
+      "snippet": "<div class=\"eyebrow\">Ichor · Fedora KDE</div>"
+    },
+    {
+      "key": "wallpapers.title.text",
+      "value": "Wallpapers",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 57,
+      "snippet": "<h1>Wallpapers</h1>"
+    },
+    {
+      "key": "wallpapers.token.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--abyss:#060506"
+    },
+    {
+      "key": "wallpapers.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "wallpapers.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "wallpapers.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "wallpapers.token.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--smoke:#252126"
+    },
+    {
+      "key": "wallpapers.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "wallpapers.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "wallpapers.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "wallpapers.token.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--bone:#d9cfcf"
+    },
+    {
+      "key": "wallpapers.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "wallpapers.token.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--clot:#3d0c12"
+    },
+    {
+      "key": "wallpapers.token.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--ox:#6e0f17"
+    },
+    {
+      "key": "wallpapers.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "wallpapers.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "wallpapers.font.ui",
+      "value": "'Geist',system-ui,sans-serif",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--ui:'Geist',system-ui,sans-serif;"
+    },
+    {
+      "key": "wallpapers.font.mono",
+      "value": "'Geist Mono',ui-monospace,monospace",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 7,
+      "snippet": "--mono:'Geist Mono',ui-monospace,monospace}"
+    },
+    {
+      "key": "wallpapers.page.background.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 8,
+      "snippet": "html,body{margin:0;background:var(--abyss);color:var(--bone);font:400 15px/1.55 var(--ui)}",
+      "expression": "var(--abyss)"
+    },
+    {
+      "key": "wallpapers.page.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 8,
+      "snippet": "html,body{margin:0;background:var(--abyss);color:var(--bone);font:400 15px/1.55 var(--ui)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.page.font.size",
+      "value": 15,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 8,
+      "snippet": "color:var(--bone);font:400 15px/1.55 var(--ui)}"
+    },
+    {
+      "key": "wallpapers.page.font.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 8,
+      "snippet": "color:var(--bone);font:400 15px/1.55 var(--ui)}"
+    },
+    {
+      "key": "wallpapers.page.line.height",
+      "value": 1.55,
+      "unit": "unitless",
+      "file": "wallpapers.html",
+      "line": 8,
+      "snippet": "color:var(--bone);font:400 15px/1.55 var(--ui)}"
+    },
+    {
+      "key": "wallpapers.page.link.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 9,
+      "snippet": "a{color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.scrollbar.thumb",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar-thumb{background:#2e292f;border-radius:5px;border:2px solid #060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.width",
+      "value": 10,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar{width:10px;height:10px;background:#060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.height",
+      "value": 10,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar{width:10px;height:10px;background:#060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.track",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar{width:10px;height:10px;background:#060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.thumb.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar-thumb{background:#2e292f;border-radius:5px;border:2px solid #060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.thumb.border",
+      "value": "2px solid #060506",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "border-radius:5px;border:2px solid #060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.thumb.hover",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "::-webkit-scrollbar-thumb:hover{background:#5c5459}"
+    },
+    {
+      "key": "wallpapers.scrollbar.color.thumb",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "html{scrollbar-color:#2e292f #060506}"
+    },
+    {
+      "key": "wallpapers.scrollbar.color.track",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "html{scrollbar-color:#2e292f #060506}"
+    },
+    {
+      "key": "wallpapers.font.file.geist.light",
+      "value": "fonts/Geist-Light.woff2",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "src:url(fonts/Geist-Light.woff2)"
+    },
+    {
+      "key": "wallpapers.font.file.geist.regular",
+      "value": "fonts/Geist-Regular.woff2",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "src:url(fonts/Geist-Regular.woff2)"
+    },
+    {
+      "key": "wallpapers.font.file.geist.medium",
+      "value": "fonts/Geist-Medium.woff2",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "src:url(fonts/Geist-Medium.woff2)"
+    },
+    {
+      "key": "wallpapers.font.file.geist.semibold",
+      "value": "fonts/Geist-SemiBold.woff2",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "src:url(fonts/Geist-SemiBold.woff2)"
+    },
+    {
+      "key": "wallpapers.wrap.max.width",
+      "value": 1180,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 10,
+      "snippet": ".wrap{max-width:1180px;margin:0 auto;padding:56px 28px 80px}"
+    },
+    {
+      "key": "wallpapers.wrap.padding",
+      "value": "56px 28px 80px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 10,
+      "snippet": ".wrap{max-width:1180px;margin:0 auto;padding:56px 28px 80px}"
+    },
+    {
+      "key": "wallpapers.eyebrow.letter.spacing",
+      "value": 0.3,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 11,
+      "snippet": ".eyebrow{font:500 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}"
+    },
+    {
+      "key": "wallpapers.eyebrow.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 11,
+      "snippet": "letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.h1.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "wallpapers.h1.margin",
+      "value": "10px 0 14px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.h1.font.size.narrow",
+      "value": 38,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 36,
+      "snippet": "@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}"
+    },
+    {
+      "key": "wallpapers.lede.max.width",
+      "value": 720,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 13,
+      "snippet": ".lede{max-width:720px;color:var(--fog);margin:0}"
+    },
+    {
+      "key": "wallpapers.lede.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 13,
+      "snippet": ".lede{max-width:720px;color:var(--fog);margin:0}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.rule.height",
+      "value": 1,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 14,
+      "snippet": ".rule{height:1px;margin:28px 0;background:var(--seam)}"
+    },
+    {
+      "key": "wallpapers.rule.margin",
+      "value": "28px 0",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 14,
+      "snippet": ".rule{height:1px;margin:28px 0;background:var(--seam)}"
+    },
+    {
+      "key": "wallpapers.rule.colour.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 14,
+      "snippet": ".rule{height:1px;margin:28px 0;background:var(--seam)}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "wallpapers.hero.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 15,
+      "snippet": ".hero{position:relative;border-radius:14px;overflow:hidden;background:var(--void);aspect-ratio:16/9;"
+    },
+    {
+      "key": "wallpapers.hero.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 15,
+      "snippet": "border-radius:14px;overflow:hidden;background:var(--void);aspect-ratio:16/9;",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "wallpapers.hero.aspect.ratio",
+      "value": "16/9",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 15,
+      "snippet": "background:var(--void);aspect-ratio:16/9;box-shadow"
+    },
+    {
+      "key": "wallpapers.hero.image.fit",
+      "value": "cover",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 16,
+      "snippet": ".hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}"
+    },
+    {
+      "key": "wallpapers.hero.image.fade.duration",
+      "value": 0.35,
+      "unit": "s",
+      "file": "wallpapers.html",
+      "line": 16,
+      "snippet": "object-fit:cover;transition:opacity .35s}"
+    },
+    {
+      "key": "wallpapers.hero.image.default",
+      "value": "strata",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 110,
+      "snippet": "let cur='strata';"
+    },
+    {
+      "key": "wallpapers.hero.image.default.path",
+      "value": "walls/prev/strata.jpg",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 62,
+      "snippet": "<img id=\"heroImg\" src=\"walls/prev/strata.jpg\" alt=\"\">"
+    },
+    {
+      "key": "wallpapers.hero.overlay.fade.duration",
+      "value": 0.3,
+      "unit": "s",
+      "file": "wallpapers.html",
+      "line": 17,
+      "snippet": ".ov{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}"
+    },
+    {
+      "key": "wallpapers.hero.overlay.off.opacity",
+      "value": 0,
+      "unit": "unitless",
+      "file": "wallpapers.html",
+      "line": 18,
+      "snippet": ".ov.off{opacity:0}"
+    },
+    {
+      "key": "wallpapers.overlay.window.left",
+      "value": 9,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": ".win{position:absolute;left:9%;top:18%;width:40%;height:56%;"
+    },
+    {
+      "key": "wallpapers.overlay.window.top",
+      "value": 18,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": ".win{position:absolute;left:9%;top:18%;width:40%;height:56%;"
+    },
+    {
+      "key": "wallpapers.overlay.window.width",
+      "value": 40,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": ".win{position:absolute;left:9%;top:18%;width:40%;height:56%;"
+    },
+    {
+      "key": "wallpapers.overlay.window.height",
+      "value": 56,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": ".win{position:absolute;left:9%;top:18%;width:40%;height:56%;"
+    },
+    {
+      "key": "wallpapers.overlay.window.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "width:40%;height:56%;border-radius:12px;background:rgba(18,16,20,.86);"
+    },
+    {
+      "key": "wallpapers.overlay.window.background",
+      "value": "rgba(18,16,20,.86)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);"
+    },
+    {
+      "key": "wallpapers.overlay.window.tint",
+      "value": 86,
+      "unit": "%",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "border-radius:12px;background:rgba(18,16,20,.86);backdrop-filter:blur(14px);"
+    },
+    {
+      "key": "wallpapers.overlay.window.blur",
+      "value": 14,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(46,41,47,.9),0 24px 60px rgba(0,0,0,.65);"
+    },
+    {
+      "key": "wallpapers.overlay.window.shadow",
+      "value": "0 0 0 1px rgba(46,41,47,.9),0 24px 60px rgba(0,0,0,.65)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 19,
+      "snippet": "box-shadow:0 0 0 1px rgba(46,41,47,.9),0 24px 60px rgba(0,0,0,.65);overflow:hidden}"
+    },
+    {
+      "key": "wallpapers.overlay.window.titlebar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 20,
+      "snippet": ".win .tb{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--crypt)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.titlebar.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 20,
+      "snippet": ".win .tb{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--crypt)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.titlebar.padding",
+      "value": "0 12px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 20,
+      "snippet": "align-items:center;gap:7px;padding:0 12px;background:var(--crypt)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.titlebar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 20,
+      "snippet": "align-items:center;gap:7px;padding:0 12px;background:var(--crypt)}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "wallpapers.overlay.window.button.size",
+      "value": 10,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 21,
+      "snippet": ".win .tb i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--fog)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 22,
+      "snippet": "margin-right:auto;font:500 11px var(--ui);color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.overlay.window.title.text",
+      "value": "~ · Ghostty",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 64,
+      "snippet": "<div class=\"tb\"><span>~ · Ghostty</span>"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.padding",
+      "value": "12px 14px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": ".win pre{margin:0;padding:12px 14px;font:400 clamp(8px,1vw,12px)/1.55 var(--mono);color:var(--bone)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.font.min",
+      "value": 8,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": "font:400 clamp(8px,1vw,12px)/1.55 var(--mono)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.font.max",
+      "value": 12,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": "font:400 clamp(8px,1vw,12px)/1.55 var(--mono)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.font.vw",
+      "value": 1,
+      "unit": "vw",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": "font:400 clamp(8px,1vw,12px)/1.55 var(--mono)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.line.height",
+      "value": 1.55,
+      "unit": "unitless",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": "font:400 clamp(8px,1vw,12px)/1.55 var(--mono)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": "clamp(8px,1vw,12px)/1.55 var(--mono);color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.prompt.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 24,
+      "snippet": ".win pre .p{color:var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.muted.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 24,
+      "snippet": ".win pre .m{color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.prompt.glyph",
+      "value": "❯",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 65,
+      "snippet": "<span class=\"p\">❯</span> fastfetch --logo none"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.command",
+      "value": "fastfetch --logo none",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 65,
+      "snippet": "fastfetch --logo none"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.cursor.background.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 71,
+      "snippet": "<span style=\"background:var(--bone);color:var(--abyss)\"> </span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.cursor.colour.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 71,
+      "snippet": "<span style=\"background:var(--bone);color:var(--abyss)\"> </span>",
+      "expression": "var(--abyss)"
+    },
+    {
+      "key": "wallpapers.overlay.fastfetch.os",
+      "value": "Fedora Linux 45 (KDE Plasma)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 66,
+      "snippet": "Fedora Linux 45 (KDE Plasma)"
+    },
+    {
+      "key": "wallpapers.overlay.fastfetch.wm",
+      "value": "KWin (Wayland)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 67,
+      "snippet": "KWin (Wayland)"
+    },
+    {
+      "key": "wallpapers.overlay.fastfetch.theme",
+      "value": "Ichor · Darkly · Klassy",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 68,
+      "snippet": "Ichor · Darkly · Klassy"
+    },
+    {
+      "key": "wallpapers.overlay.fastfetch.font",
+      "value": "Geist / Monaspace Neon",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 69,
+      "snippet": "Geist / Monaspace Neon"
+    },
+    {
+      "key": "wallpapers.overlay.fastfetch.shell",
+      "value": "zsh",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 70,
+      "snippet": "<span class=\"m\">shell</span>   zsh"
+    },
+    {
+      "key": "wallpapers.caption.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 25,
+      "snippet": ".cap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:18px 2px 0}"
+    },
+    {
+      "key": "wallpapers.caption.margin",
+      "value": "18px 2px 0",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 25,
+      "snippet": ".cap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:18px 2px 0}"
+    },
+    {
+      "key": "wallpapers.caption.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 26,
+      "snippet": ".cap h2{font:300 26px var(--ui);color:var(--ivory);margin:0}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "wallpapers.caption.description.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 27,
+      "snippet": ".cap p{margin:0;color:var(--fog);flex:1;min-width:260px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.caption.description.min.width",
+      "value": 260,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 27,
+      "snippet": ".cap p{margin:0;color:var(--fog);flex:1;min-width:260px}"
+    },
+    {
+      "key": "wallpapers.tools.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 28,
+      "snippet": ".tools{display:flex;gap:10px;margin-left:auto}"
+    },
+    {
+      "key": "wallpapers.button.letter.spacing",
+      "value": 0.04,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": ".btn{font:500 12px var(--ui);letter-spacing:.04em;color:var(--bone);background:var(--crypt);"
+    },
+    {
+      "key": "wallpapers.button.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "letter-spacing:.04em;color:var(--bone);background:var(--crypt);border:1px solid var(--seam)",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "wallpapers.button.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "color:var(--bone);background:var(--crypt);border:1px solid var(--seam);border-radius:8px;",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "wallpapers.button.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "border:1px solid var(--seam);border-radius:8px;padding:8px 14px;cursor:pointer;"
+    },
+    {
+      "key": "wallpapers.button.padding",
+      "value": "8px 14px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none}"
+    },
+    {
+      "key": "wallpapers.button.cursor",
+      "value": "pointer",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "padding:8px 14px;cursor:pointer;text-decoration:none}"
+    },
+    {
+      "key": "wallpapers.button.hover.border.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 30,
+      "snippet": ".btn:hover{border-color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "wallpapers.button.on.border.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 31,
+      "snippet": ".btn.on{border-color:var(--art);color:var(--ivory)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "wallpapers.button.on.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 31,
+      "snippet": ".btn.on{border-color:var(--art);color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "wallpapers.button.window.label",
+      "value": "Window on top",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "<button class=\"btn on\" id=\"tWin\">Window on top</button>"
+    },
+    {
+      "key": "wallpapers.button.window.default",
+      "value": "on",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "<button class=\"btn on\" id=\"tWin\">"
+    },
+    {
+      "key": "wallpapers.button.save.label",
+      "value": "Save 4K file",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "id=\"dl\" hidden>Save 4K file</button>"
+    },
+    {
+      "key": "wallpapers.button.open.label",
+      "value": "Open 4K",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "target=\"_blank\" rel=\"noopener\">Open 4K</a>"
+    },
+    {
+      "key": "wallpapers.button.save.preparing.label",
+      "value": "Preparing…",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 123,
+      "snippet": "dlb.textContent='Preparing…'"
+    },
+    {
+      "key": "wallpapers.button.save.saved.label",
+      "value": "Saved",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 124,
+      "snippet": "dlb.textContent='Saved'"
+    },
+    {
+      "key": "wallpapers.button.save.restore.delay",
+      "value": 2600,
+      "unit": "ms",
+      "file": "wallpapers.html",
+      "line": 126,
+      "snippet": "setTimeout(()=>dlb.textContent=t,2600)"
+    },
+    {
+      "key": "wallpapers.button.save.declined.label",
+      "value": "Not saved",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 125,
+      "snippet": "c=='declined'?'Not saved'"
+    },
+    {
+      "key": "wallpapers.button.save.rate_limited.label",
+      "value": "Try again in a moment",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 125,
+      "snippet": "c=='rate_limited'?'Try again in a moment'"
+    },
+    {
+      "key": "wallpapers.button.save.unavailable.label",
+      "value": "Use Open 4K instead",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 125,
+      "snippet": "'Use Open 4K instead'"
+    },
+    {
+      "key": "wallpapers.button.save.error.label",
+      "value": "Could not save",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 125,
+      "snippet": ":'Could not save'"
+    },
+    {
+      "key": "wallpapers.grid.columns",
+      "value": 3,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 32,
+      "snippet": ".grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}"
+    },
+    {
+      "key": "wallpapers.grid.gap",
+      "value": 22,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 32,
+      "snippet": ".grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}"
+    },
+    {
+      "key": "wallpapers.grid.margin.top",
+      "value": 38,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 32,
+      "snippet": ".grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}"
+    },
+    {
+      "key": "wallpapers.grid.breakpoint.tablet",
+      "value": 860,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 36,
+      "snippet": "@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}"
+    },
+    {
+      "key": "wallpapers.grid.columns.phone",
+      "value": 1,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 37,
+      "snippet": "@media(max-width:560px){.grid{grid-template-columns:1fr}}"
+    },
+    {
+      "key": "wallpapers.grid.breakpoint.phone",
+      "value": 560,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 37,
+      "snippet": "@media(max-width:560px){.grid{grid-template-columns:1fr}}"
+    },
+    {
+      "key": "wallpapers.group.heading.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 34,
+      "snippet": ".ghead{grid-column:1/-1;margin:26px 0 -6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);font-weight:500}"
+    },
+    {
+      "key": "wallpapers.group.heading.letter.spacing",
+      "value": 0.14,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 34,
+      "snippet": "font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);font-weight:500}"
+    },
+    {
+      "key": "wallpapers.group.heading.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "wallpapers.html",
+      "line": 34,
+      "snippet": "text-transform:uppercase;color:var(--fog);font-weight:500}"
+    },
+    {
+      "key": "wallpapers.group.heading.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 34,
+      "snippet": "text-transform:uppercase;color:var(--fog);font-weight:500}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.group.heading.margin",
+      "value": "26px 0 -6px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 34,
+      "snippet": ".ghead{grid-column:1/-1;margin:26px 0 -6px;"
+    },
+    {
+      "key": "wallpapers.group.heading.first.margin.top",
+      "value": 0,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 35,
+      "snippet": ".ghead:first-child{margin-top:0}"
+    },
+    {
+      "key": "wallpapers.card.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": ".card{background:var(--void);border:1px solid var(--ash);border-radius:12px;overflow:hidden;cursor:pointer;",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "wallpapers.card.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": "border:1px solid var(--ash);border-radius:12px;overflow:hidden;cursor:pointer;"
+    },
+    {
+      "key": "wallpapers.card.cursor",
+      "value": "pointer",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": "border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}"
+    },
+    {
+      "key": "wallpapers.card.transition.duration",
+      "value": 0.2,
+      "unit": "s",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": "cursor:pointer;transition:border-color .2s,transform .2s}"
+    },
+    {
+      "key": "wallpapers.card.hover.border.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 39,
+      "snippet": ".card:hover{border-color:var(--seam);transform:translateY(-2px)}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "wallpapers.card.hover.translate.y",
+      "value": -2,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 39,
+      "snippet": ".card:hover{border-color:var(--seam);transform:translateY(-2px)}"
+    },
+    {
+      "key": "wallpapers.card.selected.border.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 40,
+      "snippet": ".card.sel{border-color:var(--art);box-shadow:0 0 0 1px var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "wallpapers.card.image.aspect.ratio",
+      "value": "16/9",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 41,
+      "snippet": ".card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}"
+    },
+    {
+      "key": "wallpapers.card.image.fit",
+      "value": "cover",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 41,
+      "snippet": ".card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}"
+    },
+    {
+      "key": "wallpapers.card.body.padding",
+      "value": "14px 16px 16px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 42,
+      "snippet": ".card .t{padding:14px 16px 16px}"
+    },
+    {
+      "key": "wallpapers.card.name.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 43,
+      "snippet": ".card .n{display:flex;align-items:center;gap:10px;font:500 15px var(--ui);color:var(--ivory)}"
+    },
+    {
+      "key": "wallpapers.card.name.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 43,
+      "snippet": "gap:10px;font:500 15px var(--ui);color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "wallpapers.card.resolution.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 44,
+      "snippet": ".card .n em{font:400 11px var(--mono);font-style:normal;color:var(--mute);margin-left:auto}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "wallpapers.card.resolution.text",
+      "value": "3840×2160",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 117,
+      "snippet": "<em>3840×2160</em></div>"
+    },
+    {
+      "key": "wallpapers.card.description.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 45,
+      "snippet": ".card .d{color:var(--fog);font-size:13.5px;margin-top:4px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.card.description.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 45,
+      "snippet": ".card .d{color:var(--fog);font-size:13.5px;margin-top:4px}"
+    },
+    {
+      "key": "wallpapers.card.description.margin.top",
+      "value": 4,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 45,
+      "snippet": ".card .d{color:var(--fog);font-size:13.5px;margin-top:4px}"
+    },
+    {
+      "key": "wallpapers.card.image.lazy",
+      "value": "lazy",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 117,
+      "snippet": "alt=\"${n}\" loading=\"lazy\">"
+    },
+    {
+      "key": "wallpapers.tag.letter.spacing",
+      "value": 0.08,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "font:500 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--fog);"
+    },
+    {
+      "key": "wallpapers.tag.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "letter-spacing:.08em;text-transform:uppercase;color:var(--fog);border:1px solid var(--seam)",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.tag.radius",
+      "value": 20,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "border:1px solid var(--seam);border-radius:20px;padding:2px 8px}"
+    },
+    {
+      "key": "wallpapers.tag.padding",
+      "value": "2px 8px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "border-radius:20px;padding:2px 8px}"
+    },
+    {
+      "key": "wallpapers.plasma.heading.letter.spacing",
+      "value": 0.26,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 47,
+      "snippet": "h3{font:500 12px var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--fog);margin:0 0 14px}"
+    },
+    {
+      "key": "wallpapers.plasma.heading.text",
+      "value": "Using them in Plasma",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 80,
+      "snippet": "<h3>Using them in Plasma</h3>"
+    },
+    {
+      "key": "wallpapers.table.font.size",
+      "value": 14,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 48,
+      "snippet": "table{width:100%;border-collapse:collapse;font-size:14px}"
+    },
+    {
+      "key": "wallpapers.table.cell.padding",
+      "value": "10px 12px",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 49,
+      "snippet": "td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ash);vertical-align:top}"
+    },
+    {
+      "key": "wallpapers.table.header.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 50,
+      "snippet": "th{font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "wallpapers.table.first.column.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 51,
+      "snippet": "td:first-child{color:var(--ivory);white-space:nowrap}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "wallpapers.table.cell.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 52,
+      "snippet": "td{color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "wallpapers.code.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "color:var(--bone);background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "wallpapers.code.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
+    },
+    {
+      "key": "wallpapers.footer.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "wallpapers.html",
+      "line": 54,
+      "snippet": ".foot{margin-top:50px;color:var(--mute);font-size:13px}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "wallpapers.footer.margin.top",
+      "value": 50,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 54,
+      "snippet": ".foot{margin-top:50px;color:var(--mute);font-size:13px}"
+    },
+    {
+      "key": "wallpapers.footer.size",
+      "value": 13,
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 54,
+      "snippet": ".foot{margin-top:50px;color:var(--mute);font-size:13px}"
+    },
+    {
+      "key": "wallpapers.plasma.desktop.path",
+      "value": "System Settings › Wallpaper › Add",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 82,
+      "snippet": "System Settings › Wallpaper › Add, then pick the 4K file"
+    },
+    {
+      "key": "wallpapers.plasma.lockscreen.path",
+      "value": "System Settings › Screen Locking › Appearance › Configure",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 83,
+      "snippet": "System Settings › Screen Locking › Appearance › Configure."
+    },
+    {
+      "key": "wallpapers.plasma.login.sddm.key",
+      "value": "background=",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "<code>background=</code> path in its theme.conf"
+    },
+    {
+      "key": "wallpapers.plasma.login.sddm.file",
+      "value": "theme.conf",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "path in its theme.conf"
+    },
+    {
+      "key": "wallpapers.plasma.login.sddm.theme",
+      "value": "Ichor SDDM theme",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "The Ichor SDDM theme takes a"
+    },
+    {
+      "key": "wallpapers.plasma.fill.mode",
+      "value": "Scaled and cropped",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 85,
+      "snippet": "<td>Fill mode</td><td>Scaled and cropped."
+    },
+    {
+      "key": "wallpapers.plasma.desktop.spanned.wallpaper",
+      "value": "Strata",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 82,
+      "snippet": "Strata is the one the Desktop tab cuts across three monitors."
+    },
+    {
+      "key": "wallpapers.plasma.desktop.spanned.monitors",
+      "value": 3,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 82,
+      "snippet": "Strata is the one the Desktop tab cuts across three monitors."
+    },
+    {
+      "key": "wallpapers.wallpaper.vein.name",
+      "value": "Vein",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 91,
+      "snippet": "['vein','Vein'"
+    },
+    {
+      "key": "wallpapers.wallpaper.vein.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 91,
+      "snippet": "'every monitor','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.vein.role",
+      "value": "every monitor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 91,
+      "snippet": "'every monitor','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.vein.description",
+      "value": "One arterial line crosses the dark with a single bright bead. The calmest of the set.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 91,
+      "snippet": "One arterial line crosses the dark with a single bright bead. The calmest of the set."
+    },
+    {
+      "key": "wallpapers.wallpaper.eclipse.name",
+      "value": "Eclipse",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 92,
+      "snippet": "['eclipse','Eclipse'"
+    },
+    {
+      "key": "wallpapers.wallpaper.eclipse.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 92,
+      "snippet": "'lock screen','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.eclipse.role",
+      "value": "lock screen",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 92,
+      "snippet": "'lock screen','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.eclipse.description",
+      "value": "A black disc with an arterial rim, right of centre. One strong focal point.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 92,
+      "snippet": "A black disc with an arterial rim, right of centre. One strong focal point."
+    },
+    {
+      "key": "wallpapers.wallpaper.bloom.name",
+      "value": "Bloom",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 93,
+      "snippet": "['bloom','Bloom'"
+    },
+    {
+      "key": "wallpapers.wallpaper.bloom.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 93,
+      "snippet": "'one screen','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.bloom.role",
+      "value": "one screen",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 93,
+      "snippet": "'one screen','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.bloom.description",
+      "value": "Oxblood smoke rising from the bottom left, away from where windows float.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 93,
+      "snippet": "Oxblood smoke rising from the bottom left, away from where windows float."
+    },
+    {
+      "key": "wallpapers.wallpaper.strata.name",
+      "value": "Strata",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 94,
+      "snippet": "['strata','Strata'"
+    },
+    {
+      "key": "wallpapers.wallpaper.strata.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 94,
+      "snippet": "'your pick','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.strata.role",
+      "value": "your pick",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 94,
+      "snippet": "'your pick','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.strata.description",
+      "value": "Topographic contours in seam grey and oxblood with one arterial line. Used across the Desktop tab.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 94,
+      "snippet": "Topographic contours in seam grey and oxblood with one arterial line. Used across the Desktop tab."
+    },
+    {
+      "key": "wallpapers.wallpaper.monolith.name",
+      "value": "Monolith",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 95,
+      "snippet": "['monolith','Monolith'"
+    },
+    {
+      "key": "wallpapers.wallpaper.monolith.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 95,
+      "snippet": "'login','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.monolith.role",
+      "value": "login",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 95,
+      "snippet": "'login','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.monolith.description",
+      "value": "A vertical slit of arterial light and its reflection on the floor. Centred, like a doorway.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 95,
+      "snippet": "A vertical slit of arterial light and its reflection on the floor. Centred, like a doorway."
+    },
+    {
+      "key": "wallpapers.wallpaper.cells.name",
+      "value": "Cells",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "['cells','Cells'"
+    },
+    {
+      "key": "wallpapers.wallpaper.cells.group",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "'ultrawide','Ichor']"
+    },
+    {
+      "key": "wallpapers.wallpaper.cells.role",
+      "value": "ultrawide",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "'ultrawide','Ichor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.cells.description",
+      "value": "Grey cells with a few arterial gliders, quiet on the left half for windows.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "Grey cells with a few arterial gliders, quiet on the left half for windows."
+    },
+    {
+      "key": "wallpapers.wallpaper.rose.name",
+      "value": "Rose",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 97,
+      "snippet": "['rose','Rose'"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose.group",
+      "value": "Rose",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 97,
+      "snippet": "'right monitor','Rose']"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose.role",
+      "value": "right monitor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 97,
+      "snippet": "'right monitor','Rose'"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose.description",
+      "value": "Your graded rose, upscaled four times, right of centre: the heart kept red, dew and outer petals in bone and grey.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 97,
+      "snippet": "Your graded rose, upscaled four times, right of centre: the heart kept red, dew and outer petals in bone and grey."
+    },
+    {
+      "key": "wallpapers.wallpaper.rose-left.name",
+      "value": "Rose, left",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 98,
+      "snippet": "['rose-left','Rose, left'"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose-left.group",
+      "value": "Rose",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 98,
+      "snippet": "'left monitor','Rose']"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose-left.role",
+      "value": "left monitor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 98,
+      "snippet": "'left monitor','Rose'"
+    },
+    {
+      "key": "wallpapers.wallpaper.rose-left.description",
+      "value": "The same rose mirrored, so a pair of monitors faces the middle.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 98,
+      "snippet": "The same rose mirrored, so a pair of monitors faces the middle."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-mandelbrot.name",
+      "value": "Mandelbrot",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 99,
+      "snippet": "['math-mandelbrot','Mandelbrot'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-mandelbrot.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 99,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-mandelbrot.description",
+      "value": "A deep zoom into Seahorse Valley: grey lace around a miniature of the whole set, lit arterial.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 99,
+      "snippet": "A deep zoom into Seahorse Valley: grey lace around a miniature of the whole set, lit arterial."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-julia.name",
+      "value": "Julia set",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 100,
+      "snippet": "['math-julia','Julia set'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-julia.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 100,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-julia.description",
+      "value": "The Julia set for c = −0.8 + 0.156i. Spiral filaments, every edge a copy of the whole.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 100,
+      "snippet": "The Julia set for c = −0.8 + 0.156i. Spiral filaments, every edge a copy of the whole."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-attractor.name",
+      "value": "Clifford attractor",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 101,
+      "snippet": "['math-attractor','Clifford attractor'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-attractor.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 101,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-attractor.description",
+      "value": "Hundreds of millions of steps of one 2D map, folding into grey veils with an arterial core.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 101,
+      "snippet": "Hundreds of millions of steps of one 2D map, folding into grey veils with an arterial core."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-apollonian.name",
+      "value": "Apollonian gasket",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 102,
+      "snippet": "['math-apollonian','Apollonian gasket'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-apollonian.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 102,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-apollonian.description",
+      "value": "Circles packed into the gaps between circles, the largest lit arterial.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 102,
+      "snippet": "Circles packed into the gaps between circles, the largest lit arterial."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-phyllotaxis.name",
+      "value": "Golden angle",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 103,
+      "snippet": "['math-phyllotaxis','Golden angle'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-phyllotaxis.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 103,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-phyllotaxis.description",
+      "value": "3,200 seeds placed 137.5° apart on a dome, the way a sunflower grows its spirals.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 103,
+      "snippet": "3,200 seeds placed 137.5° apart on a dome, the way a sunflower grows its spirals."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-hopf.name",
+      "value": "Hopf fibration",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 104,
+      "snippet": "['math-hopf','Hopf fibration'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-hopf.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 104,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-hopf.description",
+      "value": "The 3-sphere split into linked circles, projected into nested tori.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 104,
+      "snippet": "The 3-sphere split into linked circles, projected into nested tori."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-calabi-yau.name",
+      "value": "Calabi–Yau",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 105,
+      "snippet": "['math-calabi-yau','Calabi–Yau'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-calabi-yau.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 105,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-calabi-yau.description",
+      "value": "A 2D slice of the quintic Calabi–Yau manifold, its patches in grey, arterial only at the central folds.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 105,
+      "snippet": "A 2D slice of the quintic Calabi–Yau manifold, its patches in grey, arterial only at the central folds."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-klein.name",
+      "value": "Klein bottle",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 106,
+      "snippet": "['math-klein','Klein bottle'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-klein.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 106,
+      "snippet": "'','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-klein.description",
+      "value": "A one-sided surface drawn as glass wire passing through itself.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 106,
+      "snippet": "A one-sided surface drawn as glass wire passing through itself."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-euler.name",
+      "value": "Euler’s identity",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 107,
+      "snippet": "['math-euler','Euler’s identity'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-euler.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 107,
+      "snippet": "'lock or spare','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-euler.role",
+      "value": "lock or spare",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 107,
+      "snippet": "'lock or spare','Mathematics'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-euler.description",
+      "value": "e^iπ + 1 = 0 beside the half turn around the unit circle that makes it true.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 107,
+      "snippet": "e^iπ + 1 = 0 beside the half turn around the unit circle that makes it true."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-category.name",
+      "value": "Adjunction",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 108,
+      "snippet": "['math-category','Adjunction'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-category.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 108,
+      "snippet": "'lock or spare','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-category.role",
+      "value": "lock or spare",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 108,
+      "snippet": "'lock or spare','Mathematics'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-category.description",
+      "value": "F ⊣ G beside a pullback square and the one arrow u that makes it commute.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 108,
+      "snippet": "F ⊣ G beside a pullback square and the one arrow u that makes it commute."
+    },
+    {
+      "key": "wallpapers.wallpaper.math-surreal.name",
+      "value": "Surreal numbers",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 109,
+      "snippet": "['math-surreal','Surreal numbers'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-surreal.group",
+      "value": "Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 109,
+      "snippet": "'lock or spare','Mathematics']"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-surreal.role",
+      "value": "lock or spare",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 109,
+      "snippet": "'lock or spare','Mathematics'"
+    },
+    {
+      "key": "wallpapers.wallpaper.math-surreal.description",
+      "value": "Conway’s tree: every number born on its day as {L | R}, out to ω and ε.",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 109,
+      "snippet": "Conway’s tree: every number born on its day as {L | R}, out to ω and ε."
+    },
+    {
+      "key": "wallpapers.full.path.example",
+      "value": "walls/full/ichor-strata-3840x2160.jpg",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "href=\"walls/full/ichor-strata-3840x2160.jpg\""
+    },
+    {
+      "key": "wallpapers.full.dir",
+      "value": "walls/full",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 124,
+      "snippet": "fetch('walls/full/'+f)"
+    },
+    {
+      "key": "wallpapers.preview.dir",
+      "value": "walls/prev",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 117,
+      "snippet": "src=\"walls/prev/${k}.jpg\""
+    },
+    {
+      "key": "wallpapers.default.selected",
+      "value": "strata",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 120,
+      "snippet": "show('strata');"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Clicking a card shows that wallpaper in the hero (fade swap), updates the title, description and Open 4K link, marks the card selected, and scrolls the hero into view",
+      "file": "wallpapers.html",
+      "line": 118,
+      "snippet": "c.onclick=()=>{show(k);document.getElementById('hero').scrollIntoView({behavior:'smooth',block:'center'})}"
+    },
+    {
+      "text": "Selected card is marked via the sel class",
+      "file": "wallpapers.html",
+      "line": 113,
+      "snippet": "document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k==k))"
+    },
+    {
+      "text": "The window-on-top button toggles the Ghostty mock window overlay on the hero",
+      "file": "wallpapers.html",
+      "line": 119,
+      "snippet": "document.getElementById('tWin').onclick=e=>{const o=document.getElementById('ov');o.classList.toggle('off');e.target.classList.toggle('on')}"
+    },
+    {
+      "text": "Cards are grouped under headings of group name and count: Ichor, Rose, Mathematics",
+      "file": "wallpapers.html",
+      "line": 115,
+      "snippet": "h.textContent=gr+' · '+W.filter(x=>x[4]==gr).length"
+    },
+    {
+      "text": "Hero image fades out, swaps source after 150 ms and fades in on load",
+      "file": "wallpapers.html",
+      "line": 111,
+      "snippet": "im.style.opacity=0;setTimeout(()=>{im.src='walls/prev/'+k+'.jpg';im.onload=()=>im.style.opacity=1},150)"
+    },
+    {
+      "text": "Open 4K opens the full-resolution file in a new tab",
+      "file": "wallpapers.html",
+      "line": 75,
+      "snippet": "target=\"_blank\" rel=\"noopener\">Open 4K</a>"
+    },
+    {
+      "text": "Save 4K file button is hidden unless the downloads capability is granted; if saving is unavailable it hides again",
+      "file": "wallpapers.html",
+      "line": 122,
+      "snippet": "if(DL)dlb.hidden=false"
+    },
+    {
+      "text": "Save button label cycles Preparing, then Saved or an error text, and restores after 2600 ms",
+      "file": "wallpapers.html",
+      "line": 126,
+      "snippet": "setTimeout(()=>dlb.textContent=t,2600)"
+    },
+    {
+      "text": "Desktop, lock screen and login use the 4K file; Fill mode is scaled and cropped",
+      "file": "wallpapers.html",
+      "line": 85,
+      "snippet": "Scaled and cropped. On 21:9 the top and bottom crop, which suits nearly all of them."
+    },
+    {
+      "text": "Per-monitor wallpapers are allowed: one per monitor if you like",
+      "file": "wallpapers.html",
+      "line": 82,
+      "snippet": "one per monitor if you like"
+    },
+    {
+      "text": "Login wallpaper is set through a background= path in the Ichor SDDM theme.conf",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "The Ichor SDDM theme takes a <code>background=</code> path in its theme.conf."
+    },
+    {
+      "text": "Strata is the one the Desktop tab cuts across three monitors",
+      "file": "wallpapers.html",
+      "line": 82,
+      "snippet": "Strata is the one the Desktop tab cuts across three monitors."
+    },
+    {
+      "text": "Layout switches to 2 columns under 860 px and 1 column under 560 px",
+      "file": "wallpapers.html",
+      "line": 36,
+      "snippet": "@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}"
+    },
+    {
+      "text": "Card lifts 2 px and its border brightens to seam on hover",
+      "file": "wallpapers.html",
+      "line": 39,
+      "snippet": "transform:translateY(-2px)}"
+    },
+    {
+      "text": "Each wallpaper is dark enough for a floating window to read cleanly on top",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "Each is dark enough for a floating window to read cleanly on top."
+    },
+    {
+      "text": "Red marks only the one place the eye should land",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "red marks only the one place the eye should land"
+    },
+    {
+      "text": "Rose is the user's graded rose, upscaled four times, right of centre, with the heart kept red and dew and outer petals in bone and grey",
+      "file": "wallpapers.html",
+      "line": 97,
+      "snippet": "Your graded rose, upscaled four times, right of centre: the heart kept red, dew and outer petals in bone and grey."
+    },
+    {
+      "text": "Rose, left is the same rose mirrored so a pair of monitors faces the middle",
+      "file": "wallpapers.html",
+      "line": 98,
+      "snippet": "The same rose mirrored, so a pair of monitors faces the middle."
+    },
+    {
+      "text": "Cells is quiet on the left half so windows can sit there",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "quiet on the left half for windows."
+    },
+    {
+      "text": "Bloom rises from bottom left, away from where windows float",
+      "file": "wallpapers.html",
+      "line": 93,
+      "snippet": "Oxblood smoke rising from the bottom left, away from where windows float."
+    }
+  ],
+  "unknowns": [
+    "Plasma wallpaper config file keys (plugin, Image path) the install must write; chart only gives GUI paths",
+    "Install location of the 4K files on the system (chart only shows walls/full/ and walls/prev/ in the chart tree)",
+    "Which wallpaper goes to which monitor by default; roles are suggestions in the third column ('your pick' for Strata)",
+    "SDDM theme.conf background= value (which file) for the login screen; chart says only 'login' for Monolith",
+    "Lock screen image choice beyond the suggested roles (Eclipse, 'lock or spare' items)",
+    "File format and quality of the 4K JPEGs (extension .jpg only; no quality setting)",
+    "Preview JPEG pixel size under walls/prev (not stated)",
+    "How the wallpapers are generated or deterministic seeds (descriptions only)",
+    "Pixel positions of the red focal point per wallpaper"
+  ],
+  "derived": [
+    {
+      "key": "wallpapers.count",
+      "value": 19,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "Nineteen at 3840×2160: six Ichor originals"
+    },
+    {
+      "key": "wallpapers.resolution",
+      "value": "3840x2160",
+      "unit": "px",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "Nineteen at 3840×2160: six Ichor originals"
+    },
+    {
+      "key": "wallpapers.design.rule",
+      "value": "greys carry the shapes, the void holds the background, red marks only the one place the eye should land",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 58,
+      "snippet": "Greys carry the shapes, the void holds the background, and red marks only the one place the eye should land."
+    },
+    {
+      "key": "wallpapers.font.face.geist.weights",
+      "value": "300, 400, 500, 600",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 2,
+      "snippet": "font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:\"Geist\";src:url(fonts/Geist-Regular.woff2)"
+    },
+    {
+      "key": "wallpapers.eyebrow.font",
+      "value": "500 11px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 11,
+      "snippet": ".eyebrow{font:500 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--fog)}"
+    },
+    {
+      "key": "wallpapers.h1.font",
+      "value": "200 52px/1.05 var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.h1.letter.spacing",
+      "value": -0.02,
+      "unit": "em",
+      "file": "wallpapers.html",
+      "line": 12,
+      "snippet": "h1{font:200 52px/1.05 var(--ui);letter-spacing:-.02em;color:var(--ivory);margin:10px 0 14px}"
+    },
+    {
+      "key": "wallpapers.hero.shadow",
+      "value": "0 0 0 1px var(--seam),0 30px 80px rgba(0,0,0,.6)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 15,
+      "snippet": "box-shadow:0 0 0 1px var(--seam),0 30px 80px rgba(0,0,0,.6)}"
+    },
+    {
+      "key": "wallpapers.hero.image.swap.delay",
+      "value": 150,
+      "unit": "ms",
+      "file": "wallpapers.html",
+      "line": 111,
+      "snippet": "im.style.opacity=0;setTimeout(()=>{im.src='walls/prev/'+k+'.jpg'"
+    },
+    {
+      "key": "wallpapers.overlay.window.button.border",
+      "value": "1.5px solid var(--fog)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 21,
+      "snippet": ".win .tb i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--fog)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.button.count",
+      "value": 3,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 64,
+      "snippet": "<i></i><i></i><i></i></div>"
+    },
+    {
+      "key": "wallpapers.overlay.window.title.font",
+      "value": "500 11px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 22,
+      "snippet": ".win .tb span{margin-left:auto;margin-right:auto;font:500 11px var(--ui);color:var(--bone)}"
+    },
+    {
+      "key": "wallpapers.overlay.window.code.font",
+      "value": "400 clamp(8px,1vw,12px)/1.55 var(--mono)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 23,
+      "snippet": ".win pre{margin:0;padding:12px 14px;font:400 clamp(8px,1vw,12px)/1.55 var(--mono);color:var(--bone)}"
+    },
+    {
+      "key": "wallpapers.caption.title.font",
+      "value": "300 26px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 26,
+      "snippet": ".cap h2{font:300 26px var(--ui);color:var(--ivory);margin:0}"
+    },
+    {
+      "key": "wallpapers.button.font",
+      "value": "500 12px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": ".btn{font:500 12px var(--ui);letter-spacing:.04em;color:var(--bone);background:var(--crypt);"
+    },
+    {
+      "key": "wallpapers.button.border",
+      "value": "1px solid var(--seam)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 29,
+      "snippet": "background:var(--crypt);border:1px solid var(--seam);border-radius:8px;padding:8px 14px;"
+    },
+    {
+      "key": "wallpapers.grid.columns.tablet",
+      "value": 2,
+      "unit": "count",
+      "file": "wallpapers.html",
+      "line": 36,
+      "snippet": "@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}"
+    },
+    {
+      "key": "wallpapers.group.heading.format",
+      "value": "<group> · <count>",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 115,
+      "snippet": "h.textContent=gr+' · '+W.filter(x=>x[4]==gr).length"
+    },
+    {
+      "key": "wallpapers.group.names",
+      "value": "Ichor, Rose, Mathematics",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 91,
+      "snippet": "['vein','Vein','One arterial line crosses the dark with a single bright bead. The calmest of the set.','every monitor','Ichor'],"
+    },
+    {
+      "key": "wallpapers.card.border",
+      "value": "1px solid var(--ash)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 38,
+      "snippet": ".card{background:var(--void);border:1px solid var(--ash);border-radius:12px;"
+    },
+    {
+      "key": "wallpapers.card.selected.ring",
+      "value": "0 0 0 1px var(--art)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 40,
+      "snippet": ".card.sel{border-color:var(--art);box-shadow:0 0 0 1px var(--art)}"
+    },
+    {
+      "key": "wallpapers.card.name.font",
+      "value": "500 15px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 43,
+      "snippet": ".card .n{display:flex;align-items:center;gap:10px;font:500 15px var(--ui);color:var(--ivory)}"
+    },
+    {
+      "key": "wallpapers.card.resolution.font",
+      "value": "400 11px var(--mono)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 44,
+      "snippet": ".card .n em{font:400 11px var(--mono);font-style:normal;color:var(--mute);margin-left:auto}"
+    },
+    {
+      "key": "wallpapers.tag.font",
+      "value": "500 10.5px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": ".tag{display:inline-block;font:500 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--fog);"
+    },
+    {
+      "key": "wallpapers.tag.border",
+      "value": "1px solid var(--seam)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 46,
+      "snippet": "color:var(--fog);border:1px solid var(--seam);border-radius:20px;padding:2px 8px}"
+    },
+    {
+      "key": "wallpapers.plasma.heading.font",
+      "value": "500 12px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 47,
+      "snippet": "h3{font:500 12px var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--fog);margin:0 0 14px}"
+    },
+    {
+      "key": "wallpapers.table.cell.border",
+      "value": "1px solid var(--ash)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 49,
+      "snippet": "td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ash);vertical-align:top}"
+    },
+    {
+      "key": "wallpapers.table.header.font",
+      "value": "500 11px var(--ui)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 50,
+      "snippet": "th{font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}"
+    },
+    {
+      "key": "wallpapers.code.font",
+      "value": "400 13px var(--mono)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "code{font:400 13px var(--mono);color:var(--bone);background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
+    },
+    {
+      "key": "wallpapers.code.border",
+      "value": "1px solid var(--ash)",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 53,
+      "snippet": "background:var(--crypt);border:1px solid var(--ash);border-radius:5px;padding:1px 6px}"
+    },
+    {
+      "key": "wallpapers.plasma.fill.mode.ultrawide",
+      "value": "21:9 crops top and bottom",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 85,
+      "snippet": "On 21:9 the top and bottom crop, which suits nearly all of them."
+    },
+    {
+      "key": "wallpapers.preview.path.pattern",
+      "value": "walls/prev/<key>.jpg",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 111,
+      "snippet": "im.src='walls/prev/'+k+'.jpg'"
+    },
+    {
+      "key": "wallpapers.full.path.pattern",
+      "value": "walls/full/ichor-<key>-3840x2160.jpg",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 112,
+      "snippet": "'walls/full/ichor-'+k+'-3840x2160.jpg'"
+    },
+    {
+      "key": "wallpapers.download.filename.pattern",
+      "value": "ichor-<key>-3840x2160.jpg",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 123,
+      "snippet": "f='ichor-'+k+'-3840x2160.jpg'"
+    },
+    {
+      "key": "wallpapers.count.ichor.originals",
+      "value": "vein, eclipse, bloom, strata, monolith, cells",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 96,
+      "snippet": "['cells','Cells','Grey cells with a few arterial gliders, quiet on the left half for windows.','ultrawide','Ichor'],"
+    }
+  ]
+}

@@ -1,0 +1,1304 @@
+{
+  "section": "ghostty",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "ghostty.terminal.name",
+      "value": "Ghostty 1.4 (GTK build)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "Ghostty 1.4 (GTK build) on Fedora 45"
+    },
+    {
+      "key": "ghostty.platform",
+      "value": "Fedora 45",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "Ghostty 1.4 (GTK build) on Fedora 45"
+    },
+    {
+      "key": "ghostty.background.opacity",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "KWin blur behind a void background at 94%"
+    },
+    {
+      "key": "ghostty.background.blur",
+      "value": "KWin blur",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "KWin blur behind a void background at 94%"
+    },
+    {
+      "key": "ghostty.graphics.protocol",
+      "value": "kitty graphics protocol",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "images over the kitty graphics protocol"
+    },
+    {
+      "key": "ghostty.hero.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 314,
+      "snippet": "data-w=\"1240\" data-h=\"790\"><div class=\"stage\" style=\"width:1240px;height:790px\" id=\"gh-hero\""
+    },
+    {
+      "key": "ghostty.hero.stage.height",
+      "value": 790,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 314,
+      "snippet": "style=\"width:1240px;height:790px\" id=\"gh-hero\""
+    },
+    {
+      "key": "ghostty.hero.window.width",
+      "value": 1180,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 363,
+      "snippet": "const W=1180,N=cols(W);",
+      "expression": "W=1180"
+    },
+    {
+      "key": "ghostty.hero.window.x",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 399,
+      "snippet": "{x:30,y:26,w:W,h:738}"
+    },
+    {
+      "key": "ghostty.hero.window.y",
+      "value": 26,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 399,
+      "snippet": "{x:30,y:26,w:W,h:738}"
+    },
+    {
+      "key": "ghostty.hero.window.height",
+      "value": 738,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 399,
+      "snippet": "{x:30,y:26,w:W,h:738}"
+    },
+    {
+      "key": "ghostty.hero.window.tabs.count",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 315,
+      "snippet": "A 1180 × 738 window with four tabs"
+    },
+    {
+      "key": "ghostty.hero.terminal.padding",
+      "value": "12px 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 399,
+      "snippet": "term(L,'padding:12px 14px')"
+    },
+    {
+      "key": "ghostty.hero.cols.reserve",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 352,
+      "snippet": "const cols=w=>Math.floor((w-30)/cw);",
+      "expression": "Math.floor((w-30)/cw)"
+    },
+    {
+      "key": "ghostty.hero.cell-font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 351,
+      "snippet": "font:13px var(--term)"
+    },
+    {
+      "key": "ghostty.prompt.dir.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-bone{color:#d9cfcf}"
+    },
+    {
+      "key": "ghostty.prompt.branch.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-fog{color:#8f8589}"
+    },
+    {
+      "key": "ghostty.prompt.ahead.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-mute{color:#5c5459}"
+    },
+    {
+      "key": "ghostty.prompt.dirty.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-art{color:#d42a35}"
+    },
+    {
+      "key": "ghostty.prompt.dirty.glyph",
+      "value": "•",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 348,
+      "snippet": "o.dirty?C('gh-art','•')"
+    },
+    {
+      "key": "ghostty.prompt.error.glyph",
+      "value": "✕",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 348,
+      "snippet": "C('gh-art','✕ '+o.err)"
+    },
+    {
+      "key": "ghostty.prompt.arrow.glyph",
+      "value": "❯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 348,
+      "snippet": "C('gh-fog','❯')"
+    },
+    {
+      "key": "ghostty.prompt.arrow.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-fog{color:#8f8589}"
+    },
+    {
+      "key": "ghostty.prompt.chip.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 274,
+      "snippet": ".gh-chip{background:#1a171b;color:#8f8589;border-radius:9px;padding:0 7px;margin-right:-7px}"
+    },
+    {
+      "key": "ghostty.prompt.chip.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 274,
+      "snippet": ".gh-chip{background:#1a171b;color:#8f8589;border-radius:9px;padding:0 7px;margin-right:-7px}"
+    },
+    {
+      "key": "ghostty.prompt.chip.radius",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 274,
+      "snippet": "color:#8f8589;border-radius:9px;padding:0 7px;margin-right:-7px}"
+    },
+    {
+      "key": "ghostty.prompt.chip.padding",
+      "value": "0 7px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 274,
+      "snippet": "border-radius:9px;padding:0 7px;margin-right:-7px}"
+    },
+    {
+      "key": "ghostty.prompt.duration.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 273,
+      "snippet": ".gh-mute{color:#5c5459}"
+    },
+    {
+      "key": "ghostty.prompt.hollow-cursor.outline",
+      "value": "inset 0 0 0 1px #d42a35",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 277,
+      "snippet": ".gh-hc{box-shadow:inset 0 0 0 1px #d42a35}"
+    },
+    {
+      "key": "ghostty.prompt.branch.glyph.stroke-width",
+      "value": 2.2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 276,
+      "snippet": "stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='5' r='2.2'"
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.center.x",
+      "value": 0.72,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "<radialGradient id=\"ghg${w}${h}\" cx=\".72\" cy=\".1\" r=\".9\">"
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.center.y",
+      "value": 0.1,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "cx=\".72\" cy=\".1\" r=\".9\""
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.radius",
+      "value": 0.9,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "cx=\".72\" cy=\".1\" r=\".9\""
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.stop0",
+      "value": "#170a0d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "<stop offset=\"0\" stop-color=\"#170a0d\"/>"
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.stop60",
+      "value": "#080607",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "<stop offset=\".6\" stop-color=\"#080607\"/>"
+    },
+    {
+      "key": "ghostty.wallpaper.gradient.stop100",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "<stop offset=\"1\" stop-color=\"#060506\"/>"
+    },
+    {
+      "key": "ghostty.wallpaper.hill1.fill",
+      "value": "#100e11",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "fill=\"#100e11\"/>"
+    },
+    {
+      "key": "ghostty.wallpaper.hill2.fill",
+      "value": "#141115",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "fill=\"#141115\"/>"
+    },
+    {
+      "key": "ghostty.wallpaper.ridge.stroke",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "stroke=\"rgba(163,18,31,.32)\" stroke-width=\"1.2\""
+    },
+    {
+      "key": "ghostty.wallpaper.ridge.stroke-width",
+      "value": 1.2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 353,
+      "snippet": "stroke=\"rgba(163,18,31,.32)\" stroke-width=\"1.2\""
+    },
+    {
+      "key": "ghostty.wallpaper.grain.opacity",
+      "value": 0.07,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": "pointer-events:none;opacity:.07;background-image"
+    },
+    {
+      "key": "ghostty.chrome.win.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "ghostty.chrome.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "ghostty.chrome.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "ghostty.chrome.win.unfocused.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 144,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "ghostty.chrome.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px"
+    },
+    {
+      "key": "ghostty.chrome.header.padding",
+      "value": "0 12px 0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "ghostty.chrome.header.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "ghostty.chrome.title.padding",
+      "value": "0 150px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "ghostty.chrome.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "ghostty.chrome.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ghostty.chrome.title.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ghostty.chrome.title.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ghostty.chrome.title.unfocused.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 148,
+      "snippet": ".win.dim .tt{color:var(--mute)}"
+    },
+    {
+      "key": "ghostty.chrome.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "ghostty.chrome.buttons.ring.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "ghostty.chrome.buttons.ring.border",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "ghostty.chrome.buttons.ring.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "ghostty.chrome.buttons.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "ghostty.chrome.buttons.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "ghostty.chrome.buttons.glyph.minimize",
+      "value": "M6 12h12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6 12h12\"/>"
+    },
+    {
+      "key": "ghostty.chrome.buttons.glyph.close",
+      "value": "M6.5 6.5l11 11M17.5 6.5l-11 11",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>"
+    },
+    {
+      "key": "ghostty.chrome.buttons.unfocused.ring.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 151,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "key": "ghostty.chrome.buttons.hover.background.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "ghostty.chrome.buttons.hover.glyph.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "ghostty.chrome.buttons.close-hover.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "[data-page=term] .tb::before{content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.plus.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "6px 50%/14px no-repeat,linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.divider.x",
+      "value": 27,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.arrow.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.arrow.x",
+      "value": 31,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.arrow.glyph",
+      "value": "M6 9l6 6 6-6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "M6 9l6 6 6-6"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.width",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "[data-page=term] .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.margin-right",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.overview.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.overview.x",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.menu.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.menu.x",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.unfocused.header-buttons.opacity",
+      "value": 0.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 158,
+      "snippet": "[data-page=term] .win.dim .tb::before,[data-page=term] .win.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "key": "ghostty.chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px"
+    },
+    {
+      "key": "ghostty.chrome.tabbar.padding",
+      "value": "0 8px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "ghostty.chrome.tabbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "ghostty.chrome.tabbar.bottom-line",
+      "value": "inset 0 -1px 0 #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "ghostty.chrome.tab.min-width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "ghostty.chrome.tab.max-width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "ghostty.chrome.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "max-width:220px;padding:0 32px 0 14px;display:flex"
+    },
+    {
+      "key": "ghostty.chrome.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "padding:0 32px 0 14px;display:flex;align-items:center;gap:7px"
+    },
+    {
+      "key": "ghostty.chrome.tab.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ghostty.chrome.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "ghostty.chrome.tab.separator.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ghostty.chrome.tab.separator.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ghostty.chrome.tab.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ghostty.chrome.tab.hover.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ghostty.chrome.tab.hover.radius",
+      "value": "6px 6px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.line.left",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.line.right",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.line.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.line.radius",
+      "value": "0 0 2px 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "ghostty.chrome.tab.active.line.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.right",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": ".tabs>div.on::before,.tabs>div.hv::before{content:\"\";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "50% 50%/10px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.glyph.stroke-width",
+      "value": 2.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "ghostty.chrome.tab.unfocused.active-color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 177,
+      "snippet": ".win.dim .tabs>div.on{color:var(--bone)}"
+    },
+    {
+      "key": "ghostty.chrome.tab.unfocused.active-line.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 178,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "key": "ghostty.chrome.tab.zoom-mark.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 179,
+      "snippet": ".tabs .zm{display:inline-flex;color:var(--fog)}"
+    },
+    {
+      "key": "ghostty.chrome.tab.zoom-mark.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "ghostty.chrome.tab.zoom-mark.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "ghostty.chrome.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": ".term{background:rgba(11,10,12,.94);font:13px/1.55 var(--term)"
+    },
+    {
+      "key": "ghostty.chrome.term.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ghostty.chrome.term.line-height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ghostty.chrome.term.font-family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace"
+    },
+    {
+      "key": "ghostty.chrome.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ghostty.chrome.term.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "color:#d9cfcf;padding:12px 16px;white-space:pre"
+    },
+    {
+      "key": "ghostty.chrome.cursor.background.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "ghostty.chrome.cursor.text-color.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "ghostty.chrome.selection.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "ghostty.chrome.selection.text-color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "ghostty.chrome.term.bold.font-weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 165,
+      "snippet": ".bb{font-weight:600}"
+    },
+    {
+      "key": "ghostty.chrome.font.ui",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "ghostty.chrome.font.mono",
+      "value": "Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    },
+    {
+      "key": "ghostty.ansi.0.black",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a0{color:#121014}"
+    },
+    {
+      "key": "ghostty.ansi.1.red",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a1{color:#d23f48}"
+    },
+    {
+      "key": "ghostty.ansi.2.green",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a2{color:#7f9a6a}"
+    },
+    {
+      "key": "ghostty.ansi.3.yellow",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a3{color:#c9a46b}"
+    },
+    {
+      "key": "ghostty.ansi.4.blue",
+      "value": "#6f7fa8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a4{color:#6f7fa8}"
+    },
+    {
+      "key": "ghostty.ansi.5.magenta",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a5{color:#b46b9e}"
+    },
+    {
+      "key": "ghostty.ansi.6.cyan",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a6{color:#6f9a99}"
+    },
+    {
+      "key": "ghostty.ansi.7.white",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a7{color:#c9bfbf}"
+    },
+    {
+      "key": "ghostty.ansi.8.bright-black",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a8{color:#6e6469}"
+    },
+    {
+      "key": "ghostty.ansi.9.bright-red",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a9{color:#ff5c63}"
+    },
+    {
+      "key": "ghostty.ansi.10.bright-green",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a10{color:#9fb889}"
+    },
+    {
+      "key": "ghostty.ansi.11.bright-yellow",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a11{color:#e0c08d}"
+    },
+    {
+      "key": "ghostty.ansi.12.bright-blue",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a12{color:#929fc6}"
+    },
+    {
+      "key": "ghostty.ansi.13.bright-magenta",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a13{color:#d08cbc}"
+    },
+    {
+      "key": "ghostty.ansi.14.bright-cyan",
+      "value": "#8fbab8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a14{color:#8fbab8}"
+    },
+    {
+      "key": "ghostty.ansi.15.bright-white",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a15{color:#f2ebe9}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "The tab bar appears from two tabs; the header holds + (its arrow opens the split menu), the tab overview and the main menu",
+      "file": "terminal.html",
+      "line": 315,
+      "snippet": "The tab bar appears from two tabs."
+    },
+    {
+      "text": "Herdr panes use the same core (libghostty), so a shell looks identical in a Ghostty tab and in a Herdr pane",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "Herdr draws its panes with the same core (libghostty)"
+    },
+    {
+      "text": "Ghostty chosen as the only terminal with toolkit tabs, GPU text, full kitty image protocol and working KDE blur",
+      "file": "terminal.html",
+      "line": 316,
+      "snippet": "it is the only one with toolkit tabs, GPU text, the full kitty image protocol and working KDE blur together"
+    },
+    {
+      "text": "Fedora ships Ghostty from a community repository (COPR or Terra)",
+      "file": "terminal.html",
+      "line": 316,
+      "snippet": "Fedora ships it from a community repository (COPR or Terra)"
+    },
+    {
+      "text": "Native tabs and splits, GPU text",
+      "file": "terminal.html",
+      "line": 313,
+      "snippet": "native tabs and splits, text drawn on the GPU"
+    }
+  ],
+  "unknowns": [
+    "Exact Ghostty version pin and COPR/Terra repo choice",
+    "Exact shadow/blur radius KWin applies behind the window",
+    "Wallpaper used on the real desktop (chart draws a drawn stand-in)",
+    "Main menu contents (opened from the hamburger button)"
+  ],
+  "derived": [
+    {
+      "key": "ghostty.prompt.branch.glyph.size",
+      "value": "1ch x 1em",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 276,
+      "snippet": ".gh-br{display:inline-block;width:1ch;height:1em;vertical-align:-2px"
+    },
+    {
+      "key": "ghostty.chrome.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<i>${ico('<path d=\"M6 12h12\"/>')}</i>"
+    },
+    {
+      "key": "ghostty.chrome.buttons.glyph.maximize",
+      "value": "rect 11x11 rx2",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.divider.size",
+      "value": "1x12",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ghostty.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.overview.glyph",
+      "value": "2x2 grid of 7px rounded squares",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "rx='1.6'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "ghostty.chrome.right-buttons.menu.glyph",
+      "value": "three horizontal lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "M4 7h16M4 12h16M4 17h16"
+    },
+    {
+      "key": "ghostty.chrome.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ghostty.chrome.tab.separator.size",
+      "value": "1x14",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ghostty.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    }
+  ]
+}

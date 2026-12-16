@@ -1,0 +1,814 @@
+{
+  "section": "type",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "type.heading.text",
+      "value": "Geist for the interface, Monaspace Neon where characters line up",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 292,
+      "snippet": "Geist for the interface, Monaspace Neon where characters line up"
+    },
+    {
+      "key": "type.families.ui",
+      "value": "\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "type.families.mono",
+      "value": "\"Geist Mono\",ui-monospace,\"JetBrains Mono\",monospace",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--mono:\"Geist Mono\",ui-monospace,\"JetBrains Mono\",monospace"
+    },
+    {
+      "key": "type.families.term",
+      "value": "\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace"
+    },
+    {
+      "key": "type.license",
+      "value": "SIL Open Font License",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 293,
+      "snippet": "Both SIL Open Font License."
+    },
+    {
+      "key": "type.terminal.nerd_font",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 293,
+      "snippet": "Terminals use the MonaspiceNe Nerd Font build"
+    },
+    {
+      "key": "type.body.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "body{margin:0;background:var(--abyss);color:var(--bone)"
+    },
+    {
+      "key": "type.body.smoothing",
+      "value": "antialiased",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "-webkit-font-smoothing:antialiased"
+    },
+    {
+      "key": "type.body.font_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "font:16px/1.6 var(--ui)"
+    },
+    {
+      "key": "type.body.line_height",
+      "value": 1.6,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "font:16px/1.6 var(--ui)"
+    },
+    {
+      "key": "type.h1.font_size",
+      "value": "clamp(56px,9vw,128px)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 25,
+      "snippet": "h1{font-size:clamp(56px,9vw,128px);font-weight:200;line-height:.95;letter-spacing:-.05em}"
+    },
+    {
+      "key": "type.h1.weight",
+      "value": 200,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 25,
+      "snippet": "h1{font-size:clamp(56px,9vw,128px);font-weight:200;line-height:.95;letter-spacing:-.05em}"
+    },
+    {
+      "key": "type.grid2.gap",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 37,
+      "snippet": "minmax(min(100%,460px),1fr));gap:28px;align-items:start}"
+    },
+    {
+      "key": "type.grid2.margin_top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 294,
+      "snippet": "<div class=\"grid2\" style=\"margin-top:20px\">"
+    },
+    {
+      "key": "type.card.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 39,
+      "snippet": ".card{background:var(--void);border:1px solid #1d191e;border-radius:14px;padding:18px 20px}"
+    },
+    {
+      "key": "type.card.border",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 39,
+      "snippet": ".card{background:var(--void);border:1px solid #1d191e;border-radius:14px"
+    },
+    {
+      "key": "type.card.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 39,
+      "snippet": "border:1px solid #1d191e;border-radius:14px;padding:18px 20px}"
+    },
+    {
+      "key": "type.card.padding",
+      "value": "18px 20px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 39,
+      "snippet": "border-radius:14px;padding:18px 20px}"
+    },
+    {
+      "key": "type.card.heading.margin_top",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 40,
+      "snippet": ".card h3{margin-top:0}"
+    },
+    {
+      "key": "type.spec.row.columns",
+      "value": "110px minmax(0,1fr)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 85,
+      "snippet": ".spec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "type.spec.row.label_width",
+      "value": 110,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 85,
+      "snippet": "grid-template-columns:110px minmax(0,1fr);gap:14px"
+    },
+    {
+      "key": "type.spec.row.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 85,
+      "snippet": "minmax(0,1fr);gap:14px;align-items:baseline"
+    },
+    {
+      "key": "type.spec.row.padding",
+      "value": "7px 0",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 85,
+      "snippet": "align-items:baseline;padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "type.spec.row.border_bottom",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 85,
+      "snippet": "padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "type.spec.label.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 86,
+      "snippet": ".spec small{color:var(--fog)"
+    },
+    {
+      "key": "type.scale.clock.weight",
+      "value": 200,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font:200 44px/1 var(--ui);color:var(--ivory);font-variant-numeric:tabular-nums"
+    },
+    {
+      "key": "type.scale.clock.size",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font:200 44px/1 var(--ui);color:var(--ivory);font-variant-numeric:tabular-nums"
+    },
+    {
+      "key": "type.scale.clock.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font:200 44px/1 var(--ui);color:var(--ivory);font-variant-numeric:tabular-nums"
+    },
+    {
+      "key": "type.scale.title.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 298,
+      "snippet": "font:500 24px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.title.size",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 298,
+      "snippet": "font:500 24px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.title.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 298,
+      "snippet": "font:500 24px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.heading.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 299,
+      "snippet": "font:600 15px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.heading.size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 299,
+      "snippet": "font:600 15px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.heading.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 299,
+      "snippet": "font:600 15px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.body.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 300,
+      "snippet": "font:400 13px var(--ui)"
+    },
+    {
+      "key": "type.scale.body.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 300,
+      "snippet": "font:400 13px var(--ui)"
+    },
+    {
+      "key": "type.scale.body.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 300,
+      "snippet": "font:400 13px var(--ui)"
+    },
+    {
+      "key": "type.scale.window.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 301,
+      "snippet": "font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "type.scale.window.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 301,
+      "snippet": "font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "type.scale.window.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 301,
+      "snippet": "font:500 12.5px var(--ui)"
+    },
+    {
+      "key": "type.scale.label.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 302,
+      "snippet": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "type.scale.label.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 302,
+      "snippet": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "type.scale.label.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 302,
+      "snippet": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "type.scale.small.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 303,
+      "snippet": "font:400 11.5px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "type.scale.small.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 303,
+      "snippet": "font:400 11.5px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "type.scale.small.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 303,
+      "snippet": "font:400 11.5px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "type.scale.caps.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "font:500 11px var(--ui);color:var(--fog);letter-spacing:.08em;text-transform:uppercase"
+    },
+    {
+      "key": "type.scale.caps.size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "font:500 11px var(--ui);color:var(--fog);letter-spacing:.08em;text-transform:uppercase"
+    },
+    {
+      "key": "type.scale.caps.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "font:500 11px var(--ui);color:var(--fog);letter-spacing:.08em;text-transform:uppercase"
+    },
+    {
+      "key": "type.scale.clock.line_height",
+      "value": 1,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font:200 44px/1 var(--ui)"
+    },
+    {
+      "key": "type.scale.clock.tabular_nums",
+      "value": "tabular-nums",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font-variant-numeric:tabular-nums"
+    },
+    {
+      "key": "type.scale.clock.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "font:200 44px/1 var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.clock.colon_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "<span style=\"color:var(--art)\">:</span>"
+    },
+    {
+      "key": "type.scale.clock.minutes_color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "<span style=\"color:var(--fog)\">40</span>"
+    },
+    {
+      "key": "type.scale.title.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 298,
+      "snippet": "font:500 24px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.heading.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 299,
+      "snippet": "font:600 15px var(--ui);color:var(--ivory)"
+    },
+    {
+      "key": "type.scale.small.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 303,
+      "snippet": "font:400 11.5px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "type.scale.caps.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "font:500 11px var(--ui);color:var(--fog);letter-spacing"
+    },
+    {
+      "key": "type.scale.caps.letter_spacing",
+      "value": 0.08,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "letter-spacing:.08em;text-transform:uppercase"
+    },
+    {
+      "key": "type.scale.caps.transform",
+      "value": "uppercase",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 304,
+      "snippet": "text-transform:uppercase"
+    },
+    {
+      "key": "type.scale.weights_used",
+      "value": "400 and 500; 200 only for the lock-screen clock",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 306,
+      "snippet": "Weights 400 and 500; 200 only for the lock-screen clock."
+    },
+    {
+      "key": "type.kde_fonts.general",
+      "value": "Geist 10 pt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 309,
+      "snippet": "<td>General</td><td>Geist 10 pt</td>"
+    },
+    {
+      "key": "type.kde_fonts.fixed",
+      "value": "Monaspace Neon 10 pt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 310,
+      "snippet": "<td>Fixed width</td><td>Monaspace Neon 10 pt</td>"
+    },
+    {
+      "key": "type.kde_fonts.small",
+      "value": "Geist 9 pt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 311,
+      "snippet": "<td>Small</td><td>Geist 9 pt</td>"
+    },
+    {
+      "key": "type.kde_fonts.toolbar_menu",
+      "value": "Geist 10 pt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 312,
+      "snippet": "<td>Toolbar, Menu</td><td>Geist 10 pt</td>"
+    },
+    {
+      "key": "type.kde_fonts.window_title",
+      "value": "Geist Medium 10 pt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 313,
+      "snippet": "<td>Window title</td><td>Geist Medium 10 pt</td>"
+    },
+    {
+      "key": "type.kde_fonts.ghostty",
+      "value": "MonaspiceNe Nerd Font 10 pt, adjust-cell-height 4: 8 × 20 px cells at 96 dpi",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "MonaspiceNe Nerd Font 10 pt, adjust-cell-height 4: 8 × 20 px cells at 96 dpi"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.family",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "MonaspiceNe Nerd Font 10 pt, adjust-cell-height 4"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.size",
+      "value": 10,
+      "unit": "pt",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "MonaspiceNe Nerd Font 10 pt, adjust-cell-height 4"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.adjust_cell_height",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "adjust-cell-height 4: 8 × 20 px cells"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.cell_width",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "8 × 20 px cells at 96 dpi"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.cell_height",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "8 × 20 px cells at 96 dpi"
+    },
+    {
+      "key": "type.kde_fonts.ghostty.dpi",
+      "value": 96,
+      "unit": "dpi",
+      "file": "desktop.html",
+      "line": 314,
+      "snippet": "cells at 96 dpi"
+    },
+    {
+      "key": "type.kde_fonts.rendering",
+      "value": "Anti-aliasing on, slight hinting, greyscale (RGB sub-pixel fringes red on dark)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 315,
+      "snippet": "Anti-aliasing on, slight hinting, greyscale (RGB sub-pixel fringes red on dark)"
+    },
+    {
+      "key": "type.kde_fonts.rendering.antialiasing",
+      "value": "on",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 315,
+      "snippet": "Anti-aliasing on, slight hinting, greyscale"
+    },
+    {
+      "key": "type.kde_fonts.rendering.hinting",
+      "value": "slight",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 315,
+      "snippet": "slight hinting"
+    },
+    {
+      "key": "type.glyph_sample.font",
+      "value": "Monaspace Neon",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 317,
+      "snippet": "margin-top:16px;font-family:var(--term)\">0O 1lI"
+    },
+    {
+      "key": "type.glyph_sample.size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 88,
+      "snippet": ".monoblk{font-family:var(--mono);font-size:15px;color:var(--bone);line-height:1.7}"
+    },
+    {
+      "key": "type.glyph_sample.line_height",
+      "value": 1.7,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 88,
+      "snippet": "font-size:15px;color:var(--bone);line-height:1.7}"
+    },
+    {
+      "key": "type.glyph_sample.margin_top",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 317,
+      "snippet": "margin-top:16px;font-family:var(--term)\">0O 1lI"
+    },
+    {
+      "key": "type.code.font_size",
+      "value": ".88em",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 29,
+      "snippet": "code,pre{font-family:var(--mono);font-size:.88em}"
+    },
+    {
+      "key": "type.code.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 30,
+      "snippet": "code{color:var(--ivory);background:var(--ash);padding:1px 5px;border-radius:4px}"
+    },
+    {
+      "key": "type.code.padding",
+      "value": "1px 5px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 30,
+      "snippet": "background:var(--ash);padding:1px 5px;border-radius:4px}"
+    },
+    {
+      "key": "type.code.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 30,
+      "snippet": "padding:1px 5px;border-radius:4px}"
+    },
+    {
+      "key": "type.code.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 30,
+      "snippet": "code{color:var(--ivory);background:var(--ash)"
+    },
+    {
+      "key": "type.intro.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 35,
+      "snippet": ".small{font-size:13px;color:var(--fog)}"
+    },
+    {
+      "key": "type.table.td.padding",
+      "value": "10px 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c;vertical-align:top}"
+    },
+    {
+      "key": "type.table.font_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 71,
+      "snippet": "table{border-collapse:collapse;width:100%;font-size:14px}"
+    },
+    {
+      "key": "type.table.row_border",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c;vertical-align:top}"
+    },
+    {
+      "key": "type.table.td.code_wrap",
+      "value": "nowrap",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 74,
+      "snippet": "td code{white-space:nowrap}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Weights are 400 and 500 only; 200 is reserved for the lock-screen clock.",
+      "file": "desktop.html",
+      "line": 306,
+      "snippet": "Weights 400 and 500; 200 only for the lock-screen clock."
+    },
+    {
+      "text": "Figures use tabular numerals wherever numbers change in place.",
+      "file": "desktop.html",
+      "line": 293,
+      "snippet": "Figures are tabular wherever numbers change in place."
+    },
+    {
+      "text": "Terminals use the MonaspiceNe Nerd Font build so prompt and file glyphs come from one font.",
+      "file": "desktop.html",
+      "line": 293,
+      "snippet": "Terminals use the MonaspiceNe Nerd Font build, so prompt and file glyphs come from the same font."
+    },
+    {
+      "text": "Font rendering is greyscale, not RGB sub-pixel, because fringes look red on dark.",
+      "file": "desktop.html",
+      "line": 315,
+      "snippet": "Anti-aliasing on, slight hinting, greyscale (RGB sub-pixel fringes red on dark)"
+    },
+    {
+      "text": "Clock shows the colon in arterial and the minutes in fog.",
+      "file": "desktop.html",
+      "line": 297,
+      "snippet": "<span style=\"color:var(--art)\">:</span>"
+    }
+  ],
+  "unknowns": [
+    "Weight 600 appears for Heading 15 although the note says weights are 400 and 500 only.",
+    "Geist Mono font size and weight for code/mono UI text beyond swatch and glyph sample not pinned.",
+    "Line-heights for the type scale rows (other than Clock) are not pinned.",
+    "Font file paths/packages and installation source for Geist, Monaspace Neon and MonaspiceNe not stated in this section."
+  ],
+  "derived": [
+    {
+      "key": "type.numbers.tabular",
+      "value": "tabular figures wherever numbers change in place",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 293,
+      "snippet": "Figures are tabular wherever numbers change in place."
+    },
+    {
+      "key": "type.body.font",
+      "value": "400 16px/1.6 Geist",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 22,
+      "snippet": "font:16px/1.6 var(--ui)"
+    },
+    {
+      "key": "type.h1.letter_spacing",
+      "value": -0.05,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 25,
+      "snippet": "line-height:.95;letter-spacing:-.05em}"
+    },
+    {
+      "key": "type.spec.label.font",
+      "value": "13px Geist Mono",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 86,
+      "snippet": ".spec small{color:var(--fog);font-size:13px;font-family:var(--mono)}"
+    },
+    {
+      "key": "type.kde_fonts.rendering.subpixel",
+      "value": "greyscale (none)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 315,
+      "snippet": "greyscale (RGB sub-pixel fringes red on dark)"
+    },
+    {
+      "key": "type.glyph_sample.text",
+      "value": "0O 1lI {}[]() => != && ~/dotfiles",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 317,
+      "snippet": "0O 1lI {}[]() =&gt; != &amp;&amp; ~/dotfiles"
+    }
+  ]
+}

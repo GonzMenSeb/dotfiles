@@ -1,0 +1,2454 @@
+{
+  "section": "ffterm",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "ffterm.shell",
+      "value": "zsh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "The Starship prompt on zsh"
+    },
+    {
+      "key": "ffterm.prompt.tool",
+      "value": "Starship",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "The Starship prompt on zsh"
+    },
+    {
+      "key": "ffterm.prompt.dirty.indicator",
+      "value": "one arterial dot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "red only for uncommitted work (one arterial dot)"
+    },
+    {
+      "key": "ffterm.prompt.failure.indicator",
+      "value": "✕ and the exit code",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "a failed command (✕ and the exit code)"
+    },
+    {
+      "key": "ffterm.prompt.arrow.color",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "the arrow stays fog either way"
+    },
+    {
+      "key": "ffterm.prompt.k8s-chip.shown-in",
+      "value": "manifest folders",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "a Kubernetes chip in manifest folders"
+    },
+    {
+      "key": "ffterm.prompt.k8s-chip.production.text-color",
+      "value": "bright red",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "bright red text on a production context"
+    },
+    {
+      "key": "ffterm.prompt.duration.threshold",
+      "value": 2,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "the duration after 2 s"
+    },
+    {
+      "key": "ffterm.session.window.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "A working session at 1×: 1280 × 822"
+    },
+    {
+      "key": "ffterm.session.window.height",
+      "value": 822,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "A working session at 1×: 1280 × 822"
+    },
+    {
+      "key": "ffterm.session.font.family",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "MonaspiceNe Nerd Font 10 pt"
+    },
+    {
+      "key": "ffterm.session.font.size",
+      "value": 10,
+      "unit": "pt",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "MonaspiceNe Nerd Font 10 pt"
+    },
+    {
+      "key": "ffterm.session.adjust-cell-height",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "<code>adjust-cell-height = 4</code>"
+    },
+    {
+      "key": "ffterm.session.cell.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "so 8 × 20 px cells and a 156 × 36 grid"
+    },
+    {
+      "key": "ffterm.session.cell.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "so 8 × 20 px cells and a 156 × 36 grid"
+    },
+    {
+      "key": "ffterm.session.grid.cols",
+      "value": 156,
+      "unit": "cols",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "so 8 × 20 px cells and a 156 × 36 grid"
+    },
+    {
+      "key": "ffterm.session.grid.rows",
+      "value": 36,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "so 8 × 20 px cells and a 156 × 36 grid"
+    },
+    {
+      "key": "ffterm.session.cell.width.const",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 648,
+      "snippet": "const CW=8,RH=20,FR=C.seam;",
+      "expression": "CW=8"
+    },
+    {
+      "key": "ffterm.session.cell.height.const",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 648,
+      "snippet": "const CW=8,RH=20,FR=C.seam;",
+      "expression": "RH=20"
+    },
+    {
+      "key": "ffterm.session.grid.cols.const",
+      "value": 156,
+      "unit": "cols",
+      "file": "terminal.html",
+      "line": 779,
+      "snippet": "M.session=()=>{const cols=156,",
+      "expression": "cols=156"
+    },
+    {
+      "key": "ffterm.session.stage.width",
+      "value": 1360,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 615,
+      "snippet": "data-w=\"1360\" data-h=\"860\"><div class=\"ff-stage\" style=\"width:1360px;height:860px\" data-ffm=\"session\""
+    },
+    {
+      "key": "ffterm.session.stage.height",
+      "value": 860,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 615,
+      "snippet": "style=\"width:1360px;height:860px\" data-ffm=\"session\""
+    },
+    {
+      "key": "ffterm.session.window.x",
+      "value": 40,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 817,
+      "snippet": "WIN(40,36,1280,788,tabs,"
+    },
+    {
+      "key": "ffterm.session.window.y",
+      "value": 36,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 817,
+      "snippet": "WIN(40,36,1280,788,tabs,"
+    },
+    {
+      "key": "ffterm.session.window.content-height",
+      "value": 788,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 817,
+      "snippet": "WIN(40,36,1280,788,tabs,"
+    },
+    {
+      "key": "ffterm.session.window.chrome-height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "height:${h+34}px",
+      "expression": "h+34"
+    },
+    {
+      "key": "ffterm.session.window.y-offset",
+      "value": 17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 754,
+      "snippet": "top:${y-17}px",
+      "expression": "y-17"
+    },
+    {
+      "key": "ffterm.session.window.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 560,
+      "snippet": ".ff-win{position:absolute;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "ffterm.session.window.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.75),inset 0 0 0 1px rgba(242,235,233,.05),0 34px 90px -18px rgba(0,0,0,.92)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 560,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.75),inset 0 0 0 1px rgba(242,235,233,.05),0 34px 90px -18px rgba(0,0,0,.92)"
+    },
+    {
+      "key": "ffterm.session.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": ".ff-term{flex:1;position:relative;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "ffterm.session.term.blur",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter"
+    },
+    {
+      "key": "ffterm.session.term.saturate",
+      "value": 115,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter"
+    },
+    {
+      "key": "ffterm.session.term.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "-webkit-backdrop-filter:blur(20px) saturate(115%);padding:14px;font:12.9px/20px"
+    },
+    {
+      "key": "ffterm.session.term.font-size",
+      "value": 12.9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "padding:14px;font:12.9px/20px var(--term);letter-spacing:0;color:#d9cfcf"
+    },
+    {
+      "key": "ffterm.session.term.line-height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "padding:14px;font:12.9px/20px var(--term);letter-spacing:0;color:#d9cfcf"
+    },
+    {
+      "key": "ffterm.session.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 568,
+      "snippet": "letter-spacing:0;color:#d9cfcf;white-space:pre;overflow:hidden"
+    },
+    {
+      "key": "ffterm.session.split-divider.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 569,
+      "snippet": ".ff-term+.ff-term{border-left:1px solid #2e292f}"
+    },
+    {
+      "key": "ffterm.session.row.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 571,
+      "snippet": ".ff-row{height:20px;white-space:pre;position:relative}"
+    },
+    {
+      "key": "ffterm.session.glyph.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 572,
+      "snippet": ".ff-g{display:inline-block;width:8px;text-align:center"
+    },
+    {
+      "key": "ffterm.session.bold.font-weight",
+      "value": 700,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 578,
+      "snippet": ".ff-b{font-weight:700}"
+    },
+    {
+      "key": "ffterm.session.cursor.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 699,
+      "snippet": "const CUR={h:cell(C.art),n:1};"
+    },
+    {
+      "key": "ffterm.session.right-prompt.min-gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 703,
+      "snippet": "const pad=R.length?Math.max(1,cols-cells(L)-cells(R)):0;",
+      "expression": "Math.max(1,cols-cells(L)-cells(R))"
+    },
+    {
+      "key": "ffterm.palette.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "const C={void:'#0b0a0c'"
+    },
+    {
+      "key": "ffterm.palette.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "crypt:'#121014'"
+    },
+    {
+      "key": "ffterm.palette.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ash:'#1a171b'"
+    },
+    {
+      "key": "ffterm.palette.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "smoke:'#252126'"
+    },
+    {
+      "key": "ffterm.palette.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "seam:'#2e292f'"
+    },
+    {
+      "key": "ffterm.palette.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "mute:'#5c5459'"
+    },
+    {
+      "key": "ffterm.palette.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "fog:'#8f8589'"
+    },
+    {
+      "key": "ffterm.palette.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "bone:'#d9cfcf'"
+    },
+    {
+      "key": "ffterm.palette.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ivory:'#f2ebe9'"
+    },
+    {
+      "key": "ffterm.palette.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "clot:'#3d0c12'"
+    },
+    {
+      "key": "ffterm.palette.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "ox:'#6e0f17'"
+    },
+    {
+      "key": "ffterm.palette.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "blood:'#a3121f'"
+    },
+    {
+      "key": "ffterm.palette.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 646,
+      "snippet": "art:'#d42a35'"
+    },
+    {
+      "key": "ffterm.prompt.dir.color",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 717,
+      "snippet": "const L=[T(o.dir,C.bone),SP(1)]"
+    },
+    {
+      "key": "ffterm.prompt.branch.color",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 720,
+      "snippet": "mark('branch',[IC2('branch',C.fog,13,-1),T(o.br,C.fog)])"
+    },
+    {
+      "key": "ffterm.prompt.branch.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 720,
+      "snippet": "IC2('branch',C.fog,13,-1)"
+    },
+    {
+      "key": "ffterm.prompt.ahead.color",
+      "value": "mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 722,
+      "snippet": "mark('ahead',[T(o.ahead,C.mute)])"
+    },
+    {
+      "key": "ffterm.prompt.code.glyph",
+      "value": "✕",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 723,
+      "snippet": "mark('code',[T('✕ '+o.code,C.art)])"
+    },
+    {
+      "key": "ffterm.prompt.char.glyph",
+      "value": "❯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 724,
+      "snippet": "mark('char',[T('❯',C.fog)])"
+    },
+    {
+      "key": "ffterm.prompt.char.color",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 724,
+      "snippet": "mark('char',[T('❯',C.fog)])"
+    },
+    {
+      "key": "ffterm.prompt.dirty.dot.radius",
+      "value": 2.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 700,
+      "snippet": "radial-gradient(circle at 50% 52%,${c} 0 2.6px,transparent 3.1px)"
+    },
+    {
+      "key": "ffterm.prompt.dur.color",
+      "value": "mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 727,
+      "snippet": "rmark('dur',[T(o.dur,C.mute)])"
+    },
+    {
+      "key": "ffterm.prompt.k8s.icon",
+      "value": "helm",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "IC2('helm',o.k8s.prod?A[9]:C.fog,13,2)"
+    },
+    {
+      "key": "ffterm.prompt.k8s.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "IC2('helm',o.k8s.prod?A[9]:C.fog,13,2)"
+    },
+    {
+      "key": "ffterm.prompt.k8s.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "IC2('helm',o.k8s.prod?A[9]:C.fog,13,2),T(o.k8s.ctx+' · '+o.k8s.ns,o.k8s.prod?A[9]:C.fog)"
+    },
+    {
+      "key": "ffterm.prompt.k8s.production.color",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "const A=['#121014','#d23f48','#7f9a6a','#c9a46b','#6f7fa8','#b46b9e','#6f9a99','#c9bfbf','#6e6469','#ff5c63'"
+    },
+    {
+      "key": "ffterm.prompt.k8s.chip.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 701,
+      "snippet": "const CHIP=(parts,bg=C.ash)=>",
+      "expression": "bg=C.ash"
+    },
+    {
+      "key": "ffterm.prompt.terraform.icon",
+      "value": "tf",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 729,
+      "snippet": "IC2('tf',C.fog,13,1),T(o.tf,C.fog)"
+    },
+    {
+      "key": "ffterm.prompt.terraform.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 729,
+      "snippet": "IC2('tf',C.fog,13,1),T(o.tf,C.fog)"
+    },
+    {
+      "key": "ffterm.prompt.terraform.color",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 729,
+      "snippet": "IC2('tf',C.fog,13,1),T(o.tf,C.fog)"
+    },
+    {
+      "key": "ffterm.prompt.chip.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 701,
+      "snippet": "border-radius:10px 0 0 10px/10px 0 0 10px;transform:scaleX(.8);transform-origin:right"
+    },
+    {
+      "key": "ffterm.prompt.chip.scaleX",
+      "value": 0.8,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 701,
+      "snippet": "border-radius:10px 0 0 10px/10px 0 0 10px;transform:scaleX(.8);transform-origin:right"
+    },
+    {
+      "key": "ffterm.prompt.right.gap",
+      "value": 1,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "if(o.k8s){if(R.length)R.push(SP(1));rmark('k8s'"
+    },
+    {
+      "key": "ffterm.stage.anatomy.width",
+      "value": 1360,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 618,
+      "snippet": "style=\"width:1360px;height:600px\" data-ffm=\"anatomy\""
+    },
+    {
+      "key": "ffterm.stage.anatomy.height",
+      "value": 600,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 618,
+      "snippet": "style=\"width:1360px;height:600px\" data-ffm=\"anatomy\""
+    },
+    {
+      "key": "ffterm.anatomy.zoom",
+      "value": 2,
+      "unit": "x",
+      "file": "terminal.html",
+      "line": 820,
+      "snippet": "M.anatomy=()=>{const z=2,cw=CW*z,rh=RH*z,x0=48;",
+      "expression": "z=2"
+    },
+    {
+      "key": "ffterm.anatomy.x0",
+      "value": 48,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 820,
+      "snippet": "M.anatomy=()=>{const z=2,cw=CW*z,rh=RH*z,x0=48;",
+      "expression": "x0=48"
+    },
+    {
+      "key": "ffterm.anatomy.cols",
+      "value": 79,
+      "unit": "cols",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "line({dir:'~/w/platform/k8s',br:'main',dirty:1,ahead:'⇡1',dur:'14s',k8s:{ctx:'staging',ns:'proxies'},cmd:[]},50,79,"
+    },
+    {
+      "key": "ffterm.anatomy.prompt1.y",
+      "value": 50,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "cmd:[]},50,79,[['dir','directory'"
+    },
+    {
+      "key": "ffterm.anatomy.prompt2.y",
+      "value": 292,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 837,
+      "snippet": "line({dir:'~/w/p/terraform/edge',br:'main',code:'3',tf:'staging',cmd:[]},292,79"
+    },
+    {
+      "key": "ffterm.anatomy.prompt3.y",
+      "value": 456,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 839,
+      "snippet": "line({dir:'~/w/platform/k8s',br:'main',k8s:{ctx:'prod-co',ns:'proxies',prod:1},cmd:[]},456,79"
+    },
+    {
+      "key": "ffterm.anatomy.label1.top",
+      "value": 26,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 834,
+      "snippet": "<div class=\"ff-lbl\" style=\"left:${x0}px;top:26px\">Clean run in a k8s folder, with work to commit</div>"
+    },
+    {
+      "key": "ffterm.anatomy.label2.top",
+      "value": 268,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 836,
+      "snippet": "top:268px\">After a failed command, in a Terraform folder"
+    },
+    {
+      "key": "ffterm.anatomy.label3.top",
+      "value": 432,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 838,
+      "snippet": "top:432px\">Production context"
+    },
+    {
+      "key": "ffterm.anatomy.label.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": "letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.title.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 581,
+      "snippet": ".ff-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.line.color",
+      "value": "rgba(143,133,137,.42)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 583,
+      "snippet": ".ff-ln{position:absolute;background:rgba(143,133,137,.42)}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.line.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 832,
+      "snippet": "style=\"left:${it.cx}px;top:${top}px;width:1px;height:${len}px\""
+    },
+    {
+      "key": "ffterm.anatomy.callout.line.base-length",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 831,
+      "snippet": "const len=12+it.tier*42;",
+      "expression": "12+it.tier*42"
+    },
+    {
+      "key": "ffterm.anatomy.callout.line.tier-step",
+      "value": 42,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 831,
+      "snippet": "const len=12+it.tier*42;",
+      "expression": "it.tier*42"
+    },
+    {
+      "key": "ffterm.anatomy.callout.dot.size",
+      "value": 5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 584,
+      "snippet": ".ff-dotm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--fog)"
+    },
+    {
+      "key": "ffterm.anatomy.callout.dot.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 584,
+      "snippet": ".ff-dotm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--fog)"
+    },
+    {
+      "key": "ffterm.anatomy.callout.label-offset",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 833,
+      "snippet": "top:${top+len+3}px",
+      "expression": "top+len+3"
+    },
+    {
+      "key": "ffterm.anatomy.callout.top-offset",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 830,
+      "snippet": "const top=y+rh+6;",
+      "expression": "y+rh+6"
+    },
+    {
+      "key": "ffterm.anatomy.callout.max-tiers",
+      "value": 8,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 829,
+      "snippet": "while(t<8&&!ok(it,t,1))t++;"
+    },
+    {
+      "key": "ffterm.anatomy.plain-bg.gradient",
+      "value": "radial-gradient(90% 120% at 50% 0%,#0f0d10,#070607)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 749,
+      "snippet": "const plainBg=`<div class=\"ff-wall\" style=\"background:radial-gradient(90% 120% at 50% 0%,#0f0d10,#070607)\"></div>`;"
+    },
+    {
+      "key": "ffterm.anatomy.dir.shortening",
+      "value": "parents to one letter",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "'bone, parents to one letter'"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.step",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 738,
+      "snippet": "const st=10,nx=Math.ceil(W/st)+1",
+      "expression": "st=10"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.levels",
+      "value": 26,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 740,
+      "snippet": "const lv=26;let grey",
+      "expression": "lv=26"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.red-every",
+      "value": 9,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 747,
+      "snippet": "if(l%9===4)red+=d;else grey+=d;",
+      "expression": "l%9===4"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.red-offset",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 747,
+      "snippet": "if(l%9===4)red+=d;else grey+=d;",
+      "expression": "l%9===4"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.grey.stroke",
+      "value": "#4a4248",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<path d=\"${grey}\" stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\" fill=\"none\"/>"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.grey.opacity",
+      "value": 0.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\""
+    },
+    {
+      "key": "ffterm.wallpaper.contour.grey.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#4a4248\" stroke-opacity=\".55\" stroke-width=\"1\""
+    },
+    {
+      "key": "ffterm.wallpaper.contour.red.stroke",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<path d=\"${red}\" stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\" fill=\"none\"/>"
+    },
+    {
+      "key": "ffterm.wallpaper.contour.red.opacity",
+      "value": 0.75,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\""
+    },
+    {
+      "key": "ffterm.wallpaper.contour.red.width",
+      "value": 1.1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "stroke=\"#6e0f17\" stroke-opacity=\".75\" stroke-width=\"1.1\""
+    },
+    {
+      "key": "ffterm.wallpaper.gradient.inner",
+      "value": "#0d0b0d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<stop offset=\"0\" stop-color=\"#0d0b0d\"/>"
+    },
+    {
+      "key": "ffterm.wallpaper.gradient.outer",
+      "value": "#050405",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<stop offset=\"1\" stop-color=\"#050405\"/>"
+    },
+    {
+      "key": "ffterm.wallpaper.blobs",
+      "value": 14,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 736,
+      "snippet": "for(let i=0;i<14;i++)B.push("
+    },
+    {
+      "key": "ffterm.stage.frame.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": ".ff-fit{position:relative;overflow:hidden;border-radius:14px;background:var(--abyss)"
+    },
+    {
+      "key": "ffterm.stage.frame.background.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": "border-radius:14px;background:var(--abyss);margin-top:24px;border:1px solid #1a171b"
+    },
+    {
+      "key": "ffterm.stage.frame.border",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 556,
+      "snippet": "margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "ffterm.glyph.non-ascii.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 572,
+      "snippet": ".ff-g{display:inline-block;width:8px;text-align:center"
+    },
+    {
+      "key": "ffterm.glyph.ascii-allowed",
+      "value": "·×•@",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 650,
+      "snippet": "const INFONT='·×•@';"
+    },
+    {
+      "key": "ffterm.icon.cell.width",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 573,
+      "snippet": ".ff-ic{display:inline-block;width:8px;height:20px;vertical-align:top"
+    },
+    {
+      "key": "ffterm.icon.stroke-width",
+      "value": 1.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"top:${(20-s)/2}px\""
+    },
+    {
+      "key": "ffterm.icon.default.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 686,
+      "snippet": "const IC=(k,c,s=14)=>",
+      "expression": "s=14"
+    },
+    {
+      "key": "ffterm.icon.wide.cell-count",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 687,
+      "snippet": "const IC2=(k,c,s=13,off=0)"
+    },
+    {
+      "key": "ffterm.icon.wide.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 687,
+      "snippet": "const IC2=(k,c,s=13,off=0)",
+      "expression": "s=13"
+    },
+    {
+      "key": "ffterm.icon.wide.width",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 687,
+      "snippet": "<i class=\"ff-ic\" style=\"color:${c};width:16px\">"
+    },
+    {
+      "key": "ffterm.ansi.0.black.hex",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#121014'"
+    },
+    {
+      "key": "ffterm.ansi.0.black.role",
+      "value": "Background of TUI bars; never text",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 913,
+      "snippet": "['black','Background of TUI bars; never text'"
+    },
+    {
+      "key": "ffterm.ansi.1.red.hex",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#d23f48'"
+    },
+    {
+      "key": "ffterm.ansi.1.red.role",
+      "value": "Errors, deletions, failed units",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 914,
+      "snippet": "['red','Errors, deletions, failed units'"
+    },
+    {
+      "key": "ffterm.ansi.2.green.hex",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#7f9a6a'"
+    },
+    {
+      "key": "ffterm.ansi.2.green.role",
+      "value": "Additions, success, running",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 915,
+      "snippet": "['green','Additions, success, running'"
+    },
+    {
+      "key": "ffterm.ansi.3.yellow.hex",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#c9a46b'"
+    },
+    {
+      "key": "ffterm.ansi.3.yellow.role",
+      "value": "Warnings, modified files, plan changes",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 916,
+      "snippet": "['yellow','Warnings, modified files, plan changes'"
+    },
+    {
+      "key": "ffterm.ansi.4.blue.hex",
+      "value": "#6f7fa8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6f7fa8'"
+    },
+    {
+      "key": "ffterm.ansi.4.blue.role",
+      "value": "Directories in ls",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 917,
+      "snippet": "['blue','Directories in ls'"
+    },
+    {
+      "key": "ffterm.ansi.5.magenta.hex",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#b46b9e'"
+    },
+    {
+      "key": "ffterm.ansi.5.magenta.role",
+      "value": "Code keywords only",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 918,
+      "snippet": "['magenta','Code keywords only'"
+    },
+    {
+      "key": "ffterm.ansi.6.cyan.hex",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6f9a99'"
+    },
+    {
+      "key": "ffterm.ansi.6.cyan.role",
+      "value": "Symlinks, diff hunk headers",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 919,
+      "snippet": "['cyan','Symlinks, diff hunk headers'"
+    },
+    {
+      "key": "ffterm.ansi.7.white.hex",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#c9bfbf'"
+    },
+    {
+      "key": "ffterm.ansi.7.white.role",
+      "value": "Plain text where a tool asks for white",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 920,
+      "snippet": "['white','Plain text where a tool asks for white'"
+    },
+    {
+      "key": "ffterm.ansi.8.bright-black.hex",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#6e6469'"
+    },
+    {
+      "key": "ffterm.ansi.8.bright-black.role",
+      "value": "Comments, hints, untracked files",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 921,
+      "snippet": "['bright black','Comments, hints, untracked files'"
+    },
+    {
+      "key": "ffterm.ansi.9.bright-red.hex",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#ff5c63'"
+    },
+    {
+      "key": "ffterm.ansi.9.bright-red.role",
+      "value": "Production context, fatal",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 922,
+      "snippet": "['bright red','Production context, fatal'"
+    },
+    {
+      "key": "ffterm.ansi.10.bright-green.hex",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#9fb889'"
+    },
+    {
+      "key": "ffterm.ansi.10.bright-green.role",
+      "value": "Executables, active (running)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 923,
+      "snippet": "['bright green','Executables, active (running)'"
+    },
+    {
+      "key": "ffterm.ansi.11.bright-yellow.hex",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#e0c08d'"
+    },
+    {
+      "key": "ffterm.ansi.11.bright-yellow.role",
+      "value": "grep and rg matches",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 924,
+      "snippet": "['bright yellow','grep and rg matches'"
+    },
+    {
+      "key": "ffterm.ansi.12.bright-blue.hex",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#929fc6'"
+    },
+    {
+      "key": "ffterm.ansi.12.bright-blue.role",
+      "value": "Bold directory names",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 925,
+      "snippet": "['bright blue','Bold directory names'"
+    },
+    {
+      "key": "ffterm.ansi.13.bright-magenta.hex",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#d08cbc'"
+    },
+    {
+      "key": "ffterm.ansi.13.bright-magenta.role",
+      "value": "Sockets and images in ls",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 926,
+      "snippet": "['bright magenta','Sockets and images in ls'"
+    },
+    {
+      "key": "ffterm.ansi.14.bright-cyan.hex",
+      "value": "#8fbab8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#8fbab8'"
+    },
+    {
+      "key": "ffterm.ansi.14.bright-cyan.role",
+      "value": "Symlink targets, URLs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 927,
+      "snippet": "['bright cyan','Symlink targets, URLs'"
+    },
+    {
+      "key": "ffterm.ansi.15.bright-white.hex",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 647,
+      "snippet": "'#f2ebe9'"
+    },
+    {
+      "key": "ffterm.ansi.15.bright-white.role",
+      "value": "Bold headings, emphasis",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 928,
+      "snippet": "['bright white','Bold headings, emphasis'"
+    },
+    {
+      "key": "ffterm.ansi.red-slots.rule",
+      "value": "red slots carry failure and production only",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 621,
+      "snippet": "The red slots carry failure and production only"
+    },
+    {
+      "key": "ffterm.ansi.grep-matches.slot",
+      "value": "bright yellow",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 621,
+      "snippet": "matches from grep and rg use bright yellow"
+    },
+    {
+      "key": "ffterm.ansi.git-untracked.slot",
+      "value": "grey",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 621,
+      "snippet": "git lists untracked files in grey"
+    },
+    {
+      "key": "ffterm.ansi.list.columns",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 246,
+      "snippet": ".ff-aj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:12px}"
+    },
+    {
+      "key": "ffterm.ansi.list.gap",
+      "value": "0 24px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 246,
+      "snippet": ".ff-aj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:12px}"
+    },
+    {
+      "key": "ffterm.ansi.list.row.name-column",
+      "value": "12ch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 248,
+      "snippet": ".ff-aj-r{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:10px"
+    },
+    {
+      "key": "ffterm.ansi.list.row.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 248,
+      "snippet": "align-items:baseline;font-size:13px;line-height:1.4;color:var(--bone);padding:7px 0"
+    },
+    {
+      "key": "ffterm.ansi.list.row.padding",
+      "value": "7px 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 248,
+      "snippet": "align-items:baseline;font-size:13px;line-height:1.4;color:var(--bone);padding:7px 0"
+    },
+    {
+      "key": "ffterm.ansi.list.row.border",
+      "value": "#1b181c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 248,
+      "snippet": "padding:7px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "ffterm.files.config",
+      "value": "config.ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "<code>config.ghostty</code> and <code>themes/Ichor</code>, <code>starship.toml</code>"
+    },
+    {
+      "key": "ffterm.files.theme",
+      "value": "themes/Ichor",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "<code>config.ghostty</code> and <code>themes/Ichor</code>, <code>starship.toml</code>"
+    },
+    {
+      "key": "ffterm.files.starship",
+      "value": "starship.toml",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "<code>starship.toml</code>, and <code>ichor.zsh</code>"
+    },
+    {
+      "key": "ffterm.files.zsh",
+      "value": "ichor.zsh",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "and <code>ichor.zsh</code> for tool colours and fastfetch"
+    },
+    {
+      "key": "ffterm.files.dir",
+      "value": "kit/ghostty/",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "in <code>kit/ghostty/</code>.</p>"
+    },
+    {
+      "key": "ffterm.chrome.win.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "ffterm.chrome.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "ffterm.chrome.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "ffterm.chrome.win.unfocused.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 144,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "ffterm.chrome.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px"
+    },
+    {
+      "key": "ffterm.chrome.header.padding",
+      "value": "0 12px 0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "ffterm.chrome.header.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "ffterm.chrome.title.padding",
+      "value": "0 150px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "ffterm.chrome.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "ffterm.chrome.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ffterm.chrome.title.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ffterm.chrome.title.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "ffterm.chrome.title.unfocused.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 148,
+      "snippet": ".win.dim .tt{color:var(--mute)}"
+    },
+    {
+      "key": "ffterm.chrome.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "ffterm.chrome.buttons.ring.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "ffterm.chrome.buttons.ring.border",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "ffterm.chrome.buttons.ring.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "ffterm.chrome.buttons.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "ffterm.chrome.buttons.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "ffterm.chrome.buttons.glyph.minimize",
+      "value": "M6 12h12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6 12h12\"/>"
+    },
+    {
+      "key": "ffterm.chrome.buttons.glyph.close",
+      "value": "M6.5 6.5l11 11M17.5 6.5l-11 11",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>"
+    },
+    {
+      "key": "ffterm.chrome.buttons.unfocused.ring.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 151,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "key": "ffterm.chrome.buttons.hover.background.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "ffterm.chrome.buttons.hover.glyph.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "ffterm.chrome.buttons.close-hover.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "[data-page=term] .tb::before{content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.plus.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "6px 50%/14px no-repeat,linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.divider.x",
+      "value": 27,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.arrow.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.arrow.x",
+      "value": 31,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.arrow.glyph",
+      "value": "M6 9l6 6 6-6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "M6 9l6 6 6-6"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.width",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "[data-page=term] .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.margin-right",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.overview.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.overview.x",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.menu.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.menu.x",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.unfocused.header-buttons.opacity",
+      "value": 0.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 158,
+      "snippet": "[data-page=term] .win.dim .tb::before,[data-page=term] .win.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "key": "ffterm.chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px"
+    },
+    {
+      "key": "ffterm.chrome.tabbar.padding",
+      "value": "0 8px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "ffterm.chrome.tabbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "ffterm.chrome.tabbar.bottom-line",
+      "value": "inset 0 -1px 0 #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "ffterm.chrome.tab.min-width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "ffterm.chrome.tab.max-width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "ffterm.chrome.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "max-width:220px;padding:0 32px 0 14px;display:flex"
+    },
+    {
+      "key": "ffterm.chrome.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "padding:0 32px 0 14px;display:flex;align-items:center;gap:7px"
+    },
+    {
+      "key": "ffterm.chrome.tab.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ffterm.chrome.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "ffterm.chrome.tab.separator.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ffterm.chrome.tab.separator.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ffterm.chrome.tab.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ffterm.chrome.tab.hover.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ffterm.chrome.tab.hover.radius",
+      "value": "6px 6px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.line.left",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.line.right",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.line.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.line.radius",
+      "value": "0 0 2px 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "ffterm.chrome.tab.active.line.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "ffterm.chrome.tab.close.right",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": ".tabs>div.on::before,.tabs>div.hv::before{content:\"\";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "ffterm.chrome.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%"
+    },
+    {
+      "key": "ffterm.chrome.tab.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "50% 50%/10px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.tab.close.glyph.stroke-width",
+      "value": 2.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "ffterm.chrome.tab.unfocused.active-color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 177,
+      "snippet": ".win.dim .tabs>div.on{color:var(--bone)}"
+    },
+    {
+      "key": "ffterm.chrome.tab.unfocused.active-line.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 178,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "key": "ffterm.chrome.tab.zoom-mark.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 179,
+      "snippet": ".tabs .zm{display:inline-flex;color:var(--fog)}"
+    },
+    {
+      "key": "ffterm.chrome.tab.zoom-mark.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "ffterm.chrome.tab.zoom-mark.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "ffterm.chrome.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": ".term{background:rgba(11,10,12,.94);font:13px/1.55 var(--term)"
+    },
+    {
+      "key": "ffterm.chrome.term.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ffterm.chrome.term.line-height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ffterm.chrome.term.font-family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace"
+    },
+    {
+      "key": "ffterm.chrome.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "ffterm.chrome.term.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "color:#d9cfcf;padding:12px 16px;white-space:pre"
+    },
+    {
+      "key": "ffterm.chrome.cursor.background.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "ffterm.chrome.cursor.text-color.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "ffterm.chrome.selection.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "ffterm.chrome.selection.text-color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "ffterm.chrome.term.bold.font-weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 165,
+      "snippet": ".bb{font-weight:600}"
+    },
+    {
+      "key": "ffterm.chrome.font.ui",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "ffterm.chrome.font.mono",
+      "value": "Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "The Starship prompt on zsh shows red only for uncommitted work (one arterial dot) and a failed command (✕ and the exit code)",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "red only for uncommitted work (one arterial dot) and a failed command (✕ and the exit code)"
+    },
+    {
+      "text": "The prompt arrow stays fog whether or not the last command failed",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "the arrow stays fog either way"
+    },
+    {
+      "text": "Right side of the prompt appears only when it matters",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "The right side appears only when it matters"
+    },
+    {
+      "text": "Kubernetes chip appears in manifest folders; on a production context its text turns bright red while the chip stays ash",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "a Kubernetes chip in manifest folders (bright red text on a production context)"
+    },
+    {
+      "text": "Terraform chip appears where .terraform exists",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "a Terraform chip where <code>.terraform</code> exists"
+    },
+    {
+      "text": "Command duration shows after 2 s",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "the duration after 2 s"
+    },
+    {
+      "text": "Block cursor is arterial at the prompt as everywhere else",
+      "file": "terminal.html",
+      "line": 616,
+      "snippet": "The block cursor is arterial at the prompt as everywhere else."
+    },
+    {
+      "text": "Red ANSI slots carry failure and production only; grep/rg matches use bright yellow; git lists untracked files in grey",
+      "file": "terminal.html",
+      "line": 621,
+      "snippet": "The red slots carry failure and production only; matches from grep and rg use bright yellow, and git lists untracked files in grey."
+    },
+    {
+      "text": "Tools pick ANSI slots, so each slot has one job",
+      "file": "terminal.html",
+      "line": 621,
+      "snippet": "Tools pick ANSI slots, so each slot has one job"
+    },
+    {
+      "text": "Nerd Font glyphs are drawn as vector stand-ins of the same size in the chart",
+      "file": "terminal.html",
+      "line": 619,
+      "snippet": "Nerd Font glyphs are drawn as vector stand-ins of the same size."
+    },
+    {
+      "text": "Prompt anatomy chart is shown at 2x",
+      "file": "terminal.html",
+      "line": 619,
+      "snippet": "Three prompts at 2×."
+    },
+    {
+      "text": "ichor.zsh sets tool colours and fastfetch",
+      "file": "terminal.html",
+      "line": 623,
+      "snippet": "<code>ichor.zsh</code> for tool colours and fastfetch"
+    }
+  ],
+  "unknowns": [
+    "Starship module list and format string (starship.toml contents) are not written in the chart",
+    "Directory truncation length and substitution rules for the one-letter parent shortening",
+    "How \"manifest folders\" are detected for the Kubernetes chip (files/extensions)",
+    "Which Kubernetes contexts count as production (name match rule)",
+    "Exact ls/grep/git/htop colour environment variables set by ichor.zsh (LS_COLORS, GREP_COLORS)",
+    "Whether the prompt has a second line or a transient prompt",
+    "Nerd Font glyph codepoints used for the branch, k8s and terraform icons"
+  ],
+  "derived": [
+    {
+      "key": "ffterm.prompt.terraform-chip.shown-where",
+      "value": ".terraform exists",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 613,
+      "snippet": "a Terraform chip where <code>.terraform</code> exists"
+    },
+    {
+      "key": "ffterm.session.tabs.count",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 816,
+      "snippet": "const tabs=TAB('dotfiles',0)+TAB('k8s',0)+TAB('edge',1)+TAB('w1 (ssh)',0);"
+    },
+    {
+      "key": "ffterm.session.cursor.style",
+      "value": "block, one cell",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 699,
+      "snippet": "const CUR={h:cell(C.art),n:1};"
+    },
+    {
+      "key": "ffterm.prompt.dirty.color",
+      "value": "arterial dot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 721,
+      "snippet": "mark('dirty',[DOT(C.art)])"
+    },
+    {
+      "key": "ffterm.prompt.code.color",
+      "value": "arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 723,
+      "snippet": "mark('code',[T('✕ '+o.code,C.art)])"
+    },
+    {
+      "key": "ffterm.prompt.k8s.text.format",
+      "value": "context · namespace",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "T(o.k8s.ctx+' · '+o.k8s.ns"
+    },
+    {
+      "key": "ffterm.prompt.k8s.production.slot",
+      "value": "bright red (A[9])",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 728,
+      "snippet": "o.k8s.prod?A[9]:C.fog,13,2"
+    },
+    {
+      "key": "ffterm.prompt.right.order",
+      "value": "duration, k8s, terraform",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 727,
+      "snippet": "if(o.dur){rmark('dur',[T(o.dur,C.mute)]);}"
+    },
+    {
+      "key": "ffterm.anatomy.label.font",
+      "value": "500 11px Geist, uppercase, .14em",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 579,
+      "snippet": ".ff-lbl{position:absolute;font:500 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)"
+    },
+    {
+      "key": "ffterm.anatomy.callout.font",
+      "value": "12px/1.4 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 580,
+      "snippet": ".ff-co{position:absolute;font:12px/1.4 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.title.font",
+      "value": "500 12.5px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 581,
+      "snippet": ".ff-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "ffterm.anatomy.callout.dir",
+      "value": "directory: bone, parents to one letter",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['dir','directory','bone, parents to one letter'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.branch",
+      "value": "branch: fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['branch','branch','fog'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.dirty",
+      "value": "dirty: arterial dot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['dirty','dirty','arterial dot'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.ahead",
+      "value": "ahead of remote: mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['ahead','ahead of remote','mute'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.char",
+      "value": "prompt arrow: fog, never red",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['char','prompt arrow','fog, never red'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.rdur",
+      "value": "duration: mute, from 2 s",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['rdur','duration','mute, from 2 s'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.rk8s",
+      "value": "k8s context · namespace: fog on an ash chip",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 835,
+      "snippet": "['rk8s','k8s context · namespace','fog on an ash chip'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.code",
+      "value": "exit code: arterial, failures only",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 837,
+      "snippet": "['code','exit code','arterial, failures only'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.rtf",
+      "value": "terraform workspace: same chip, only with .terraform",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 837,
+      "snippet": "['rtf','terraform workspace','same chip, only with .terraform'"
+    },
+    {
+      "key": "ffterm.anatomy.callout.production",
+      "value": "production: text turns bright red, chip stays ash",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 839,
+      "snippet": "['rk8s','production','text turns bright red, chip stays ash',1]"
+    },
+    {
+      "key": "ffterm.wallpaper.gradient.center",
+      "value": "50% 45%, r 75%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 748,
+      "snippet": "<radialGradient id=\"ffv${seed}\" cx=\"50%\" cy=\"45%\" r=\"75%\">"
+    },
+    {
+      "key": "ffterm.stage.font",
+      "value": "13px/1.4 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 557,
+      "snippet": ".ff-stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "ffterm.ansi.0.black.sample-style",
+      "value": "background #121014, text #8f8589, padding 0 4px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 930,
+      "snippet": "i===0?'background:#121014;color:#8f8589;padding:0 4px'"
+    },
+    {
+      "key": "ffterm.chrome.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<i>${ico('<path d=\"M6 12h12\"/>')}</i>"
+    },
+    {
+      "key": "ffterm.chrome.buttons.glyph.maximize",
+      "value": "rect 11x11 rx2",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.divider.size",
+      "value": "1x12",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "ffterm.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.overview.glyph",
+      "value": "2x2 grid of 7px rounded squares",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "rx='1.6'"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "ffterm.chrome.right-buttons.menu.glyph",
+      "value": "three horizontal lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "M4 7h16M4 12h16M4 17h16"
+    },
+    {
+      "key": "ffterm.chrome.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "ffterm.chrome.tab.separator.size",
+      "value": "1x14",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "ffterm.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    }
+  ]
+}

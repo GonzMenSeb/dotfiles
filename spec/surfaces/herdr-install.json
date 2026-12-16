@@ -1,0 +1,530 @@
+{
+  "section": "herdr-install",
+  "file": "apps.html",
+  "entries": [
+    {
+      "key": "herdr-install.requirements.herdr.version",
+      "value": "0.1.21",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Needs Herdr 0.1.21 or newer and git on the PATH.",
+      "expression": "0.1.21"
+    },
+    {
+      "key": "herdr-install.requirements.herdr.constraint",
+      "value": ">= 0.1.21",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Needs Herdr 0.1.21 or newer and git on the PATH.",
+      "expression": "0.1.21 or newer"
+    },
+    {
+      "key": "herdr-install.requirements.git",
+      "value": "git on the PATH",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Needs Herdr 0.1.21 or newer and git on the PATH.",
+      "expression": "git on the PATH"
+    },
+    {
+      "key": "herdr-install.repo.url",
+      "value": "github.com/GonzMenSeb/herdr-ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "\"add the Ichor layout from github.com/GonzMenSeb/herdr-ichor\"",
+      "expression": "github.com/GonzMenSeb/herdr-ichor"
+    },
+    {
+      "key": "herdr-install.repo.clone",
+      "value": "git clone https://github.com/GonzMenSeb/herdr-ichor && cd herdr-ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1193,
+      "snippet": "git clone https://github.com/GonzMenSeb/herdr-ichor && cd herdr-ichor"
+    },
+    {
+      "key": "herdr-install.agent.prompt",
+      "value": "add the Ichor layout from github.com/GonzMenSeb/herdr-ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Ask a Herdr agent to \"add the Ichor layout from github.com/GonzMenSeb/herdr-ichor\"",
+      "expression": "add the Ichor layout from github.com/GonzMenSeb/herdr-ichor"
+    },
+    {
+      "key": "herdr-install.layout.switch-back.shortcut",
+      "value": "Ctrl+Shift+L",
+      "unit": "key",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Ctrl+Shift+L switches back",
+      "expression": "Ctrl+Shift+L"
+    },
+    {
+      "key": "herdr-install.layout.picker",
+      "value": "pick Ichor in the layout menu",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "copy the files and pick Ichor in the layout menu",
+      "expression": "pick Ichor in the layout menu"
+    },
+    {
+      "key": "herdr-install.font.shipped",
+      "value": "the code font ships inside the layout",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "The code font ships inside the layout, so restart Herdr once.",
+      "expression": "The code font ships inside the layout"
+    },
+    {
+      "key": "herdr-install.font.restart",
+      "value": "restart Herdr once",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "so restart Herdr once.",
+      "expression": "restart Herdr once"
+    },
+    {
+      "key": "herdr-install.copy.layouts.files",
+      "value": "layouts/ichor.json, layouts/ichor.svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1194,
+      "snippet": "cp layouts/ichor.json layouts/ichor.svg ~/.config/herdr-app/layouts/",
+      "expression": "layouts/ichor.json layouts/ichor.svg"
+    },
+    {
+      "key": "herdr-install.copy.layouts.dest",
+      "value": "~/.config/herdr-app/layouts/",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1194,
+      "snippet": "cp layouts/ichor.json layouts/ichor.svg ~/.config/herdr-app/layouts/",
+      "expression": "~/.config/herdr-app/layouts/"
+    },
+    {
+      "key": "herdr-install.copy.theme.file",
+      "value": "themes/ichor.json",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1195,
+      "snippet": "cp themes/ichor.json ~/.config/herdr-app/themes/",
+      "expression": "themes/ichor.json"
+    },
+    {
+      "key": "herdr-install.copy.theme.dest",
+      "value": "~/.config/herdr-app/themes/",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1195,
+      "snippet": "cp themes/ichor.json ~/.config/herdr-app/themes/",
+      "expression": "~/.config/herdr-app/themes/"
+    },
+    {
+      "key": "herdr-install.copy.mods.glob",
+      "value": "mods/ichor-*",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1196,
+      "snippet": "cp -r mods/ichor-* ~/.config/herdr-app/mods/",
+      "expression": "mods/ichor-*"
+    },
+    {
+      "key": "herdr-install.copy.mods.dest",
+      "value": "~/.config/herdr-app/mods/",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1196,
+      "snippet": "cp -r mods/ichor-* ~/.config/herdr-app/mods/",
+      "expression": "~/.config/herdr-app/mods/"
+    },
+    {
+      "key": "herdr-install.copy.mods.flag",
+      "value": "cp -r (recursive)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1196,
+      "snippet": "cp -r mods/ichor-* ~/.config/herdr-app/mods/",
+      "expression": "cp -r"
+    },
+    {
+      "key": "herdr-install.programs.file",
+      "value": "programs.ichor.json",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
+      "expression": "programs.ichor.json"
+    },
+    {
+      "key": "herdr-install.programs.dest",
+      "value": "~/.config/herdr-app/programs.json",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
+      "expression": "~/.config/herdr-app/programs.json"
+    },
+    {
+      "key": "herdr-install.programs.step",
+      "value": "optional: merge, not copy",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json",
+      "expression": "# optional: merge"
+    },
+    {
+      "key": "herdr-install.config.root",
+      "value": "~/.config/herdr-app",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1195,
+      "snippet": "cp themes/ichor.json ~/.config/herdr-app/themes/",
+      "expression": "~/.config/herdr-app"
+    },
+    {
+      "key": "herdr-install.limits.graph.commits",
+      "value": 400,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
+      "expression": "400 commits"
+    },
+    {
+      "key": "herdr-install.limits.tree.entries",
+      "value": 5000,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
+      "expression": "5,000 entries"
+    },
+    {
+      "key": "herdr-install.limits.blame.lines",
+      "value": 20000,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines.",
+      "expression": "20,000 lines"
+    },
+    {
+      "key": "herdr-install.limits.state-source",
+      "value": "state comes from Herdr and the agent, the plugin adds no hooks",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "Limits: state comes from Herdr and the agent, the plugin adds no hooks."
+    },
+    {
+      "key": "herdr-install.limits.show-commit.remote",
+      "value": "Show commit on a remote space opens on the focused space's machine",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "Show commit on a remote space opens on the focused space's machine."
+    },
+    {
+      "key": "herdr-install.credits.herdr.license",
+      "value": "Apache-2.0",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "adapted from Herdr 0.1.21 (Apache-2.0)",
+      "expression": "Apache-2.0"
+    },
+    {
+      "key": "herdr-install.credits.herdr.version",
+      "value": "0.1.21",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "adapted from Herdr 0.1.21 (Apache-2.0)",
+      "expression": "0.1.21"
+    },
+    {
+      "key": "herdr-install.credits.adapted",
+      "value": "sidebar, tab bar, pane header and layout",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "Credits: sidebar, tab bar, pane header and layout adapted from Herdr 0.1.21",
+      "expression": "sidebar, tab bar, pane header and layout"
+    },
+    {
+      "key": "herdr-install.credits.blame-parser.source",
+      "value": "vscode-gitblame (https://github.com/Sertion/vscode-gitblame)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "blame parser ported from <a href=\"https://github.com/Sertion/vscode-gitblame\">vscode-gitblame</a> (MIT)",
+      "expression": "https://github.com/Sertion/vscode-gitblame"
+    },
+    {
+      "key": "herdr-install.credits.blame-parser.license",
+      "value": "MIT",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "blame parser ported from <a href=\"https://github.com/Sertion/vscode-gitblame\">vscode-gitblame</a> (MIT)",
+      "expression": "(MIT)"
+    },
+    {
+      "key": "herdr-install.credits.logos.source",
+      "value": "https://github.com/lobehub/lobe-icons",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "four logos from <a href=\"https://github.com/lobehub/lobe-icons\">LobeHub icons</a> (MIT)",
+      "expression": "https://github.com/lobehub/lobe-icons"
+    },
+    {
+      "key": "herdr-install.credits.logos.license",
+      "value": "MIT",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "four logos from <a href=\"https://github.com/lobehub/lobe-icons\">LobeHub icons</a> (MIT)",
+      "expression": "(MIT)"
+    },
+    {
+      "key": "herdr-install.credits.glyphs.source",
+      "value": "https://lucide.dev",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "glyphs <a href=\"https://lucide.dev\">Lucide</a> (ISC)",
+      "expression": "https://lucide.dev"
+    },
+    {
+      "key": "herdr-install.credits.glyphs.license",
+      "value": "ISC",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "glyphs <a href=\"https://lucide.dev\">Lucide</a> (ISC)",
+      "expression": "(ISC)"
+    },
+    {
+      "key": "herdr-install.credits.font.name",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "MonaspiceNe Nerd Font (OFL)",
+      "expression": "MonaspiceNe Nerd Font"
+    },
+    {
+      "key": "herdr-install.credits.font.license",
+      "value": "OFL",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "MonaspiceNe Nerd Font (OFL)",
+      "expression": "(OFL)"
+    },
+    {
+      "key": "herdr-install.credits.source.repo",
+      "value": "https://github.com/GonzMenSeb/herdr-ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 843,
+      "snippet": "Source: <a href=\"https://github.com/GonzMenSeb/herdr-ichor\">GonzMenSeb/herdr-ichor</a>.",
+      "expression": "https://github.com/GonzMenSeb/herdr-ichor"
+    },
+    {
+      "key": "herdr-install.pre.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "background:#0b0a0c"
+    },
+    {
+      "key": "herdr-install.pre.border",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "border:1px solid #1d191e"
+    },
+    {
+      "key": "herdr-install.pre.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "border-radius:10px"
+    },
+    {
+      "key": "herdr-install.pre.padding",
+      "value": "12px 14px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "padding:12px 14px"
+    },
+    {
+      "key": "herdr-install.pre.font",
+      "value": "12px/1.6 var(--mono)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "font:12px/1.6 var(--mono)"
+    },
+    {
+      "key": "herdr-install.pre.color",
+      "value": "var(--bone)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": ".hd-pre{background:#0b0a0c;border:1px solid #1d191e;border-radius:10px;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--bone)",
+      "expression": "color:var(--bone)"
+    },
+    {
+      "key": "herdr-install.pre.margin-top",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 731,
+      "snippet": "white-space:pre;overflow-x:auto;margin-top:10px}",
+      "expression": "margin-top:10px"
+    },
+    {
+      "key": "herdr-install.limits.note.margin-top",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "<p class=\"small\" style=\"margin-top:16px\">Limits:",
+      "expression": "margin-top:16px"
+    },
+    {
+      "key": "herdr-install.credits.margin-top",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 567,
+      "snippet": ".hd-src{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:none;line-height:1.7}",
+      "expression": "margin-top:26px"
+    },
+    {
+      "key": "herdr-install.credits.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 567,
+      "snippet": ".hd-src{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:none;line-height:1.7}",
+      "expression": "font-size:12.5px"
+    },
+    {
+      "key": "herdr-install.credits.color",
+      "value": "var(--mute)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 567,
+      "snippet": ".hd-src{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:none;line-height:1.7}",
+      "expression": "color:var(--mute)"
+    },
+    {
+      "key": "herdr-install.credits.line-height",
+      "value": 1.7,
+      "unit": "ratio",
+      "file": "apps.html",
+      "line": 567,
+      "snippet": ".hd-src{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:none;line-height:1.7}",
+      "expression": "line-height:1.7"
+    },
+    {
+      "key": "herdr-install.credits.link.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 568,
+      "snippet": ".hd-src a{color:var(--fog);text-decoration-color:var(--seam)}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-install.credits.link.underline",
+      "value": "var(--seam)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 568,
+      "snippet": ".hd-src a{color:var(--fog);text-decoration-color:var(--seam)}",
+      "expression": "text-decoration-color:var(--seam)"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Install by asking a Herdr agent to add the layout from the GitHub repo, or by copying the files and picking Ichor in the layout menu",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Ask a Herdr agent to \"add the Ichor layout from github.com/GonzMenSeb/herdr-ichor\", or copy the files and pick Ichor in the layout menu"
+    },
+    {
+      "text": "Ctrl+Shift+L switches back to the previous layout",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "Ctrl+Shift+L switches back"
+    },
+    {
+      "text": "The code font ships inside the layout, so Herdr needs one restart",
+      "file": "apps.html",
+      "line": 840,
+      "snippet": "The code font ships inside the layout, so restart Herdr once."
+    },
+    {
+      "text": "Manual install copies layouts, theme and mods into ~/.config/herdr-app/",
+      "file": "apps.html",
+      "line": 1194,
+      "snippet": "cp layouts/ichor.json layouts/ichor.svg ~/.config/herdr-app/layouts/"
+    },
+    {
+      "text": "Merging programs.ichor.json into programs.json is optional",
+      "file": "apps.html",
+      "line": 1197,
+      "snippet": "# optional: merge programs.ichor.json into ~/.config/herdr-app/programs.json"
+    },
+    {
+      "text": "Agent state comes from Herdr and the agent; the plugin installs no hooks",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "state comes from Herdr and the agent, the plugin adds no hooks"
+    },
+    {
+      "text": "The git views are bounded: graph 400 commits, tree 5,000 entries, blame 20,000 lines",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "The graph reads 400 commits, the tree 5,000 entries, blame 20,000 lines."
+    },
+    {
+      "text": "Show commit on a remote space opens on the focused space's machine",
+      "file": "apps.html",
+      "line": 842,
+      "snippet": "Show commit on a remote space opens on the focused space's machine."
+    }
+  ],
+  "unknowns": [
+    "How Herdr discovers the mods in ~/.config/herdr-app/mods/ (names of the ichor-* mods other than ichor-side, which appears in agents section)",
+    "Exact content of layouts/ichor.json, layouts/ichor.svg and themes/ichor.json",
+    "How the programs.json merge is done (manual vs tool)",
+    "Uninstall and update steps",
+    "Behaviour if Herdr is older than 0.1.21",
+    "Where the pinned commit b00501b is required in the install steps (clone is unpinned in the chart)"
+  ],
+  "derived": []
+}

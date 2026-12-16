@@ -1,0 +1,1579 @@
+{
+  "section": "overview",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "overview.heading.text",
+      "value": "Overview opens on every monitor at once",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 413,
+      "snippet": "Overview opens on every monitor at once"
+    },
+    {
+      "key": "overview.shortcut",
+      "value": "Meta+W",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "Meta+W or the top-left corner"
+    },
+    {
+      "key": "overview.hot_corner",
+      "value": "top-left",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "Meta+W or the top-left corner"
+    },
+    {
+      "key": "overview.wallpaper.dim.text",
+      "value": "dimmed",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "over its own wallpaper, dimmed (Plasma does not blur it)"
+    },
+    {
+      "key": "overview.wallpaper.blur",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${wall(0,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.opacity.left",
+      "value": 0.8,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${wall(0,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.opacity.main",
+      "value": 0.8,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${wall(1920,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.opacity.right",
+      "value": 0.8,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "wall(3840,0,1080,1920*1080/1920*1.78,.8,0)"
+    },
+    {
+      "key": "overview.wallpaper.left.viewbox_x",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${wall(0,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.left.viewbox_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${wall(0,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.left.viewbox_height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${wall(0,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.main.viewbox_x",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${wall(1920,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.main.viewbox_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${wall(1920,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.main.viewbox_height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${wall(1920,0,1920,1080,.8,0)}"
+    },
+    {
+      "key": "overview.wallpaper.right.viewbox_x",
+      "value": 3840,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "wall(3840,0,1080,1920*1080/1920*1.78,.8,0)"
+    },
+    {
+      "key": "overview.wallpaper.right.viewbox_width",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "wall(3840,0,1080,1920*1080/1920*1.78,.8,0)"
+    },
+    {
+      "key": "overview.wallpaper.right.viewbox_height",
+      "value": 1922.4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "1920*1080/1920*1.78",
+      "expression": "1920*1080/1920*1.78"
+    },
+    {
+      "key": "overview.wallpaper.file",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\""
+    },
+    {
+      "key": "overview.wallpaper.panorama_width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\""
+    },
+    {
+      "key": "overview.wallpaper.grain_opacity",
+      "value": 0.07,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "inset:0;pointer-events:none;opacity:.07"
+    },
+    {
+      "key": "overview.shade.color",
+      "value": "rgba(6,5,6,.55)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 751,
+      "snippet": "<div style=\"position:absolute;inset:0;background:rgba(6,5,6,.55)\"></div>"
+    },
+    {
+      "key": "overview.shade.opacity",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 751,
+      "snippet": "background:rgba(6,5,6,.55)"
+    },
+    {
+      "key": "overview.stage.width",
+      "value": 1880,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 415,
+      "snippet": "style=\"width:1880px;height:620px\""
+    },
+    {
+      "key": "overview.stage.height",
+      "value": 620,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 415,
+      "snippet": "style=\"width:1880px;height:620px\""
+    },
+    {
+      "key": "overview.screen.left.x",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "left:20px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.left.y",
+      "value": 140,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "left:20px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.left.width",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "left:20px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.left.height",
+      "value": 304,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "left:20px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.left.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "left:20px;top:140px;width:540px;height:304px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.left.strip.x",
+      "value": 162,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${strip(162,12)}"
+    },
+    {
+      "key": "overview.screen.left.strip.y",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "${strip(162,12)}"
+    },
+    {
+      "key": "overview.screen.main.x",
+      "value": 600,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "left:600px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.main.y",
+      "value": 80,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "left:600px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.main.width",
+      "value": 760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "left:600px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.main.height",
+      "value": 428,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "left:600px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.main.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "left:600px;top:80px;width:760px;height:428px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.main.strip.x",
+      "value": 240,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${strip(240,14)}"
+    },
+    {
+      "key": "overview.screen.main.strip.y",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 755,
+      "snippet": "${strip(240,14)}"
+    },
+    {
+      "key": "overview.screen.right.x",
+      "value": 1400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "left:1400px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.right.y",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "left:1400px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.right.width",
+      "value": 304,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "left:1400px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.right.height",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "left:1400px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.right.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "left:1400px;top:20px;width:304px;height:540px;border-radius:6px"
+    },
+    {
+      "key": "overview.screen.right.strip.scale",
+      "value": 0.8,
+      "unit": "x",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "<div style=\"transform:scale(.8);transform-origin:top left\">${strip(24,14)}</div>"
+    },
+    {
+      "key": "overview.screen.right.strip.x",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "${strip(24,14)}"
+    },
+    {
+      "key": "overview.screen.right.strip.y",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "${strip(24,14)}"
+    },
+    {
+      "key": "overview.screen.frame.ring_outer",
+      "value": "0 0 0 6px #050405",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e"
+    },
+    {
+      "key": "overview.screen.frame.ring_outer.color",
+      "value": "#050405",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e"
+    },
+    {
+      "key": "overview.screen.frame.bezel_width",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e"
+    },
+    {
+      "key": "overview.screen.frame.edge_line",
+      "value": "0 0 0 7px #1d191e",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e"
+    },
+    {
+      "key": "overview.screen.frame.edge_line.color",
+      "value": "#1d191e",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "box-shadow:0 0 0 6px #050405,0 0 0 7px #1d191e"
+    },
+    {
+      "key": "overview.screen.frame.overflow",
+      "value": "hidden",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 753,
+      "snippet": "border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #050405"
+    },
+    {
+      "key": "overview.screen.left.size_label",
+      "value": "24 in",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 760,
+      "snippet": "<b>Left · 24 in</b> · its own windows"
+    },
+    {
+      "key": "overview.screen.main.size_label",
+      "value": "27 in",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "<b>Main · 27 in</b> · search lives here, filters all screens"
+    },
+    {
+      "key": "overview.screen.right.orientation",
+      "value": "portrait",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<b>Right · portrait</b>"
+    },
+    {
+      "key": "overview.search.x",
+      "value": 250,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "class=\"inp\" style=\"position:absolute;left:250px;top:66px;width:260px;height:30px"
+    },
+    {
+      "key": "overview.search.y",
+      "value": 66,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "class=\"inp\" style=\"position:absolute;left:250px;top:66px;width:260px;height:30px"
+    },
+    {
+      "key": "overview.search.width",
+      "value": 260,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "class=\"inp\" style=\"position:absolute;left:250px;top:66px;width:260px;height:30px"
+    },
+    {
+      "key": "overview.search.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "class=\"inp\" style=\"position:absolute;left:250px;top:66px;width:260px;height:30px"
+    },
+    {
+      "key": "overview.search.background",
+      "value": "rgba(26,23,27,.85)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "height:30px;background:rgba(26,23,27,.85);border-color:var(--gline)"
+    },
+    {
+      "key": "overview.search.border_color",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "background:rgba(26,23,27,.85);border-color:var(--gline)"
+    },
+    {
+      "key": "overview.search.icon",
+      "value": "search",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "${ic('search',14)}"
+    },
+    {
+      "key": "overview.search.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "${ic('search',14)}"
+    },
+    {
+      "key": "overview.search.placeholder",
+      "value": "Type to filter windows",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "Type to filter windows"
+    },
+    {
+      "key": "overview.search.placeholder.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "<span style=\"color:var(--mute)\">Type to filter windows</span>"
+    },
+    {
+      "key": "overview.search.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "overview.search.border_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "overview.search.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px"
+    },
+    {
+      "key": "overview.search.padding",
+      "value": "0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px"
+    },
+    {
+      "key": "overview.search.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "padding:0 10px;color:var(--fog);font-size:12.5px"
+    },
+    {
+      "key": "overview.search.scope",
+      "value": "filters all screens",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "search lives here, filters all screens"
+    },
+    {
+      "key": "overview.strip.desktops.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${[1,2,3,4].map(i=>`<div style=\"width:64px;height:38px"
+    },
+    {
+      "key": "overview.strip.thumb.width",
+      "value": 64,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "style=\"width:64px;height:38px;border-radius:6px;overflow:hidden"
+    },
+    {
+      "key": "overview.strip.thumb.height",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "style=\"width:64px;height:38px;border-radius:6px;overflow:hidden"
+    },
+    {
+      "key": "overview.strip.thumb.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "style=\"width:64px;height:38px;border-radius:6px;overflow:hidden"
+    },
+    {
+      "key": "overview.strip.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "top:${y}px;display:flex;gap:8px\">"
+    },
+    {
+      "key": "overview.strip.thumb.wallpaper_dim",
+      "value": 0.8,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${wallC(64,38,.8)}"
+    },
+    {
+      "key": "overview.strip.active.ring_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}"
+    },
+    {
+      "key": "overview.strip.active.ring_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}"
+    },
+    {
+      "key": "overview.strip.inactive.ring_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}"
+    },
+    {
+      "key": "overview.strip.inactive.ring_color",
+      "value": "rgba(242,235,233,.12)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}"
+    },
+    {
+      "key": "overview.strip.add.width",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "<div style=\"width:38px;height:38px;border-radius:6px;border:1px dashed rgba(242,235,233,.2)"
+    },
+    {
+      "key": "overview.strip.add.height",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "<div style=\"width:38px;height:38px;border-radius:6px;border:1px dashed rgba(242,235,233,.2)"
+    },
+    {
+      "key": "overview.strip.add.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "<div style=\"width:38px;height:38px;border-radius:6px;border:1px dashed rgba(242,235,233,.2)"
+    },
+    {
+      "key": "overview.strip.add.border",
+      "value": "1px dashed rgba(242,235,233,.2)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "border:1px dashed rgba(242,235,233,.2)"
+    },
+    {
+      "key": "overview.strip.add.icon",
+      "value": "plus",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${ic('plus',14)}"
+    },
+    {
+      "key": "overview.strip.add.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${ic('plus',14)}"
+    },
+    {
+      "key": "overview.strip.add.icon.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "justify-content:center;color:var(--fog)\">${ic('plus',14)}"
+    },
+    {
+      "key": "overview.window.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "height:${h}px;border-radius:8px;overflow:hidden;background:var(--void)"
+    },
+    {
+      "key": "overview.window.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "border-radius:8px;overflow:hidden;background:var(--void);box-shadow"
+    },
+    {
+      "key": "overview.window.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 16px 40px -10px rgba(0,0,0,.8)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "0 0 0 1px rgba(0,0,0,.6),0 16px 40px -10px rgba(0,0,0,.8)"
+    },
+    {
+      "key": "overview.window.hover.ring",
+      "value": "0 0 0 3px #a3121f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": ",0 0 0 3px #a3121f"
+    },
+    {
+      "key": "overview.window.hover.ring_width",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": ",0 0 0 3px #a3121f"
+    },
+    {
+      "key": "overview.window.hover.ring_color",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": ",0 0 0 3px #a3121f"
+    },
+    {
+      "key": "overview.window.titlebar.height",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "<div style=\"height:16px;background:var(--crypt)\"></div>"
+    },
+    {
+      "key": "overview.window.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "<div style=\"height:16px;background:var(--crypt)\"></div>"
+    },
+    {
+      "key": "overview.window.label.margin_top",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "justify-content:center;margin-top:10px;gap:6px;font-size:12px"
+    },
+    {
+      "key": "overview.window.label.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "justify-content:center;margin-top:10px;gap:6px;font-size:12px"
+    },
+    {
+      "key": "overview.window.label.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "justify-content:center;margin-top:10px;gap:6px;font-size:12px"
+    },
+    {
+      "key": "overview.window.label.color.hover",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "color:${hov?'var(--ivory)':'var(--fog)'}"
+    },
+    {
+      "key": "overview.window.label.color.rest",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "color:${hov?'var(--ivory)':'var(--fog)'}"
+    },
+    {
+      "key": "overview.window.label.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "${tile(ic1,18,0)}"
+    },
+    {
+      "key": "overview.window.label.icon.bead",
+      "value": 0,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "${tile(ic1,18,0)}"
+    },
+    {
+      "key": "overview.window.preview.native_width",
+      "value": 960,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 743,
+      "snippet": "const mini=(html,w,h,nw=960)=>{const k=w/nw;"
+    },
+    {
+      "key": "overview.window.preview.origin",
+      "value": "top left",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 743,
+      "snippet": "transform:scale(${k});transform-origin:top left;overflow:hidden"
+    },
+    {
+      "key": "overview.left.window1.x",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(30,90,230,140,'globe'"
+    },
+    {
+      "key": "overview.left.window1.y",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(30,90,230,140,'globe'"
+    },
+    {
+      "key": "overview.left.window1.width",
+      "value": 230,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(30,90,230,140,'globe'"
+    },
+    {
+      "key": "overview.left.window1.height",
+      "value": 140,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(30,90,230,140,'globe'"
+    },
+    {
+      "key": "overview.left.window1.preview_height",
+      "value": 124,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "mini(fWeb(),230,124)"
+    },
+    {
+      "key": "overview.left.window2.x",
+      "value": 285,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(285,90,225,140,'hash'"
+    },
+    {
+      "key": "overview.left.window2.y",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(285,90,225,140,'hash'"
+    },
+    {
+      "key": "overview.left.window2.width",
+      "value": 225,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(285,90,225,140,'hash'"
+    },
+    {
+      "key": "overview.left.window2.height",
+      "value": 140,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "owin(285,90,225,140,'hash'"
+    },
+    {
+      "key": "overview.left.window2.preview_height",
+      "value": 124,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 754,
+      "snippet": "mini(fChat(),225,124)"
+    },
+    {
+      "key": "overview.main.window1.x",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(40,122,330,200,'term'"
+    },
+    {
+      "key": "overview.main.window1.y",
+      "value": 122,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(40,122,330,200,'term'"
+    },
+    {
+      "key": "overview.main.window1.width",
+      "value": 330,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(40,122,330,200,'term'"
+    },
+    {
+      "key": "overview.main.window1.height",
+      "value": 200,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(40,122,330,200,'term'"
+    },
+    {
+      "key": "overview.main.window1.hovered",
+      "value": 1,
+      "unit": "flag",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "'dotfiles — Ghostty',1,mini(fTerm(),330,184,900)"
+    },
+    {
+      "key": "overview.main.window1.preview_height",
+      "value": 184,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "mini(fTerm(),330,184,900)"
+    },
+    {
+      "key": "overview.main.window1.preview_native_width",
+      "value": 900,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "mini(fTerm(),330,184,900)"
+    },
+    {
+      "key": "overview.main.window2.x",
+      "value": 392,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(392,122,330,200,'folder'"
+    },
+    {
+      "key": "overview.main.window2.y",
+      "value": 122,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(392,122,330,200,'folder'"
+    },
+    {
+      "key": "overview.main.window2.width",
+      "value": 330,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(392,122,330,200,'folder'"
+    },
+    {
+      "key": "overview.main.window2.height",
+      "value": 200,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "owin(392,122,330,200,'folder'"
+    },
+    {
+      "key": "overview.main.window2.preview_height",
+      "value": 184,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 757,
+      "snippet": "mini(fDol(),330,184)"
+    },
+    {
+      "key": "overview.right.window1.x",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,80,244,150,'code'"
+    },
+    {
+      "key": "overview.right.window1.y",
+      "value": 80,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,80,244,150,'code'"
+    },
+    {
+      "key": "overview.right.window1.width",
+      "value": 244,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,80,244,150,'code'"
+    },
+    {
+      "key": "overview.right.window1.height",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,80,244,150,'code'"
+    },
+    {
+      "key": "overview.right.window1.preview_height",
+      "value": 134,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "mini(fCode(),244,134,760)"
+    },
+    {
+      "key": "overview.right.window1.preview_native_width",
+      "value": 760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "mini(fCode(),244,134,760)"
+    },
+    {
+      "key": "overview.right.window2.x",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,280,244,150,'waves'"
+    },
+    {
+      "key": "overview.right.window2.y",
+      "value": 280,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,280,244,150,'waves'"
+    },
+    {
+      "key": "overview.right.window2.width",
+      "value": 244,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,280,244,150,'waves'"
+    },
+    {
+      "key": "overview.right.window2.height",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "owin(30,280,244,150,'waves'"
+    },
+    {
+      "key": "overview.right.window2.preview_height",
+      "value": 134,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "mini(fMusic(),244,134,900)"
+    },
+    {
+      "key": "overview.right.window2.preview_native_width",
+      "value": 900,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 759,
+      "snippet": "mini(fMusic(),244,134,900)"
+    },
+    {
+      "key": "overview.hover.accent",
+      "value": "blood",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "The hovered window takes the accent, blood."
+    },
+    {
+      "key": "overview.hover.accent.hex",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": ",0 0 0 3px #a3121f"
+    },
+    {
+      "key": "overview.tile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%"
+    },
+    {
+      "key": "overview.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "overview.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "overview.tile.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "0 4px 10px rgba(0,0,0,.5);color:var(--bone);position:relative"
+    },
+    {
+      "key": "overview.tile.icon_ratio",
+      "value": 0.5,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "ic(n,Math.round(s*.5)",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "overview.tile.stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "overview.tile.stroke_width.large",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "overview.tile.stroke_threshold",
+      "value": 1.9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "overview.tile.bead.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 215,
+      "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
+    },
+    {
+      "key": "overview.folder_tile.gradient",
+      "value": "linear-gradient(160deg,#7a1520,#4a0b12)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9"
+    },
+    {
+      "key": "overview.callout.left.x",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 760,
+      "snippet": "<div class=\"callout big\" style=\"left:20px;top:470px\">"
+    },
+    {
+      "key": "overview.callout.left.y",
+      "value": 470,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 760,
+      "snippet": "<div class=\"callout big\" style=\"left:20px;top:470px\">"
+    },
+    {
+      "key": "overview.callout.main.x",
+      "value": 600,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "<div class=\"callout big\" style=\"left:600px;top:530px\">"
+    },
+    {
+      "key": "overview.callout.main.y",
+      "value": 530,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "<div class=\"callout big\" style=\"left:600px;top:530px\">"
+    },
+    {
+      "key": "overview.callout.right.x",
+      "value": 1400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<div class=\"callout big\" style=\"left:1400px;top:578px\">"
+    },
+    {
+      "key": "overview.callout.right.y",
+      "value": 578,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<div class=\"callout big\" style=\"left:1400px;top:578px\">"
+    },
+    {
+      "key": "overview.callout.font_size",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 224,
+      "snippet": ".big{font-size:20px}"
+    },
+    {
+      "key": "overview.callout.label_color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "overview.callout.bold_color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 218,
+      "snippet": ".callout b{color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "overview.callout.bold_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 218,
+      "snippet": ".callout b{color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "overview.callout.right.text",
+      "value": "Right · portrait",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<b>Right · portrait</b>"
+    },
+    {
+      "key": "overview.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "overview.font.ui",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "overview.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "overview.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "overview.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "overview.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "overview.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "overview.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "overview.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "overview.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "overview.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Overview opens on every monitor at once, each showing that screen's own windows over its own wallpaper slice",
+      "file": "desktop.html",
+      "line": 413,
+      "snippet": "Overview opens on every monitor at once"
+    },
+    {
+      "text": "Triggered by Meta+W or by moving the pointer to the top-left corner",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "Meta+W or the top-left corner"
+    },
+    {
+      "text": "Wallpaper behind overview is dimmed (to 80% opacity over the abyss base, with 55% abyss shade) and not blurred",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "Plasma does not blur it"
+    },
+    {
+      "text": "Typing filters windows on all screens at once; the search field lives on the main monitor only",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "Typing filters all screens"
+    },
+    {
+      "text": "The hovered window takes the blood accent: a 3 px #a3121f ring and an ivory (instead of fog) title",
+      "file": "desktop.html",
+      "line": 414,
+      "snippet": "The hovered window takes the accent, blood."
+    },
+    {
+      "text": "Hover ring is drawn as an extra box-shadow 0 0 0 3px #a3121f on the thumbnail",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": ",0 0 0 3px #a3121f"
+    },
+    {
+      "text": "Each screen shows a strip of 4 virtual-desktop thumbnails plus a dashed add button; the active desktop has a 2 px arterial ring",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${[1,2,3,4].map(i=>`<div style=\"width:64px;height:38px"
+    },
+    {
+      "text": "Active desktop thumbnail ring is 2 px #d42a35; inactive ones get a 1 px rgba(242,235,233,.12) ring",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "1px rgba(242,235,233,.12)"
+    },
+    {
+      "text": "Each window card is its window preview scaled down with a title row beneath: app icon tile then window title, centred",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "justify-content:center;margin-top:10px;gap:6px;font-size:12px"
+    },
+    {
+      "text": "Left monitor (24 in) shows only its own windows",
+      "file": "desktop.html",
+      "line": 760,
+      "snippet": "<b>Left · 24 in</b> · its own windows"
+    },
+    {
+      "text": "Main monitor (27 in) hosts the search box and its input filters windows on all screens",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "<b>Main · 27 in</b> · search lives here, filters all screens"
+    },
+    {
+      "text": "Right monitor is portrait and gets a narrower column of window cards stacked vertically",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<b>Right · portrait</b>"
+    },
+    {
+      "text": "Portrait screen scales its desktop strip to 0.8",
+      "file": "desktop.html",
+      "line": 758,
+      "snippet": "<div style=\"transform:scale(.8);transform-origin:top left\">${strip(24,14)}</div>"
+    },
+    {
+      "text": "Search placeholder reads 'Type to filter windows' with a 14 px search icon",
+      "file": "desktop.html",
+      "line": 756,
+      "snippet": "Type to filter windows"
+    },
+    {
+      "text": "Overview windows use the 3 spans of the panorama: left 0-1920, main 1920-3840, right 3840 onwards",
+      "file": "desktop.html",
+      "line": 548,
+      "snippet": "center monitor is x 1920..3840"
+    }
+  ],
+  "unknowns": [
+    "Overview animation: durations, easing, and window-to-card transition are not specified",
+    "Backdrop dim percentage in the real effect: the chart dims the wallpaper to .8 plus a 55% shade, but a KWin Overview effect option for this is not named",
+    "KWin config keys for the Overview effect (shortcut, hot corner action, search plugins, desktop bar) are not written in the chart",
+    "Plasma overview does not blur; whether any blur on the strip or search field is applied in the real implementation is not stated",
+    "Screen layout and resolutions: the chart gives only '24 in', '27 in' and 'portrait' and the panorama slices; actual output names and resolutions are not given",
+    "Right (portrait) screen mock height 540 vs source slice of 1080 x 1922.4 (1.78 factor) is a drawing choice; the real portrait resolution is not stated",
+    "Window card selection state besides hover (keyboard focus) is not shown",
+    "Number of windows per screen and how many fit before scrolling or reflow is not pinned",
+    "Behaviour for empty search results is not shown",
+    "Virtual desktop strip: how desktops are named, labelled or reordered is not shown",
+    "Hover colour for the add-desktop button is not shown"
+  ],
+  "derived": [
+    {
+      "key": "overview.wallpaper.panorama.screen_slices",
+      "value": "left 0..1920, main 1920..3840, right 3840..",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 548,
+      "snippet": "center monitor is x 1920..3840"
+    },
+    {
+      "key": "overview.screens.count",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 762,
+      "snippet": "<b>Right · portrait</b>"
+    },
+    {
+      "key": "overview.strip.active.ring",
+      "value": "0 0 0 2px #d42a35",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 750,
+      "snippet": "${i===1?'2px #d42a35':'1px rgba(242,235,233,.12)'}"
+    },
+    {
+      "key": "overview.window.label.align",
+      "value": "centre",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "justify-content:center;margin-top:10px"
+    },
+    {
+      "key": "overview.window.label.text",
+      "value": "app icon tile then window title",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 741,
+      "snippet": "${tile(ic1,18,0)}<span>${title}</span>"
+    },
+    {
+      "key": "overview.window.preview.scale",
+      "value": "mini: scale(w/nw), nw default 960",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 743,
+      "snippet": "const mini=(html,w,h,nw=960)=>{const k=w/nw;"
+    },
+    {
+      "key": "overview.tile.bead.size",
+      "value": "max(4px, 9% of tile)",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "overview.tile.bead.offset",
+      "value": "16% of tile from right and top",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px"
+    },
+    {
+      "key": "overview.callout.left.text",
+      "value": "Left · 24 in · its own windows",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 760,
+      "snippet": "<b>Left · 24 in</b> · its own windows"
+    },
+    {
+      "key": "overview.callout.main.text",
+      "value": "Main · 27 in · search lives here, filters all screens",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 761,
+      "snippet": "<b>Main · 27 in</b> · search lives here, filters all screens"
+    }
+  ]
+}

@@ -1,0 +1,1603 @@
+{
+  "section": "bar",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "bar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 377,
+      "snippet": "The bar: hidden, 30 px, one icon for machine load"
+    },
+    {
+      "key": "bar.tint",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "slides in over 55% void glass"
+    },
+    {
+      "key": "bar.tray.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "Right: vitals and four tray icons"
+    },
+    {
+      "key": "bar.tint.glass",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "bar.blur.strength",
+      "value": 4,
+      "unit": "of 15",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "bar.blur.noise",
+      "value": 3,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "bar.height.css",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "top:0;height:30px;display:flex;align-items:center;padding:0 10px"
+    },
+    {
+      "key": "bar.padding.horizontal",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "align-items:center;padding:0 10px;background:var(--gbar)"
+    },
+    {
+      "key": "bar.background.gbar",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "bar.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--abyss:#060506;--void:#0b0a0c"
+    },
+    {
+      "key": "bar.border-bottom.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "border-bottom:1px solid rgba(242,235,233,.06)"
+    },
+    {
+      "key": "bar.border-bottom.colour",
+      "value": "rgba(242,235,233,.06)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "border-bottom:1px solid rgba(242,235,233,.06)"
+    },
+    {
+      "key": "bar.backdrop.blur",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "bar.backdrop.saturate",
+      "value": 120,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "bar.z-index",
+      "value": 5,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "saturate(120%);z-index:5;color:var(--bone)"
+    },
+    {
+      "key": "bar.text.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "z-index:5;color:var(--bone)"
+    },
+    {
+      "key": "bar.left.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 128,
+      "snippet": ".bar .l,.bar .r{flex:1;display:flex;align-items:center;gap:12px}"
+    },
+    {
+      "key": "bar.right.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 129,
+      "snippet": ".bar .r{justify-content:flex-end;gap:14px}"
+    },
+    {
+      "key": "bar.right.gap.rule",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "bar icon gap 14"
+    },
+    {
+      "key": "bar.clock.font-weight",
+      "value": 500,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "bar.clock.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "bar.clock.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 130,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "bar.clock.date.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "bar.clock.date.font-weight",
+      "value": 400,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "bar.clock.date.margin-right",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 131,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "bar.clock.callout",
+      "value": "Geist Medium 12.5, date in fog",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 636,
+      "snippet": "<b>Clock</b> · Geist Medium 12.5, date in fog"
+    },
+    {
+      "key": "bar.pager.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 132,
+      "snippet": ".pg{display:flex;gap:6px;align-items:center}"
+    },
+    {
+      "key": "bar.pager.dot.size",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "bar.pager.dot.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "bar.pager.dot.border.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "bar.pager.dot.border.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 133,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "bar.pager.occupied.background.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 134,
+      "snippet": ".pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}"
+    },
+    {
+      "key": "bar.pager.occupied.opacity",
+      "value": 0.55,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 134,
+      "snippet": ".pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}"
+    },
+    {
+      "key": "bar.pager.active.width",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 135,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
+    },
+    {
+      "key": "bar.pager.active.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 135,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
+    },
+    {
+      "key": "bar.hot.inset",
+      "value": "-5px -6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "bar.hot.radius",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "bar.hot.background",
+      "value": "rgba(242,235,233,.07)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 137,
+      "snippet": ".hot::after{content:\"\";position:absolute;inset:-5px -6px;border-radius:7px;background:rgba(242,235,233,.07)}"
+    },
+    {
+      "key": "bar.badge.size",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "key": "bar.badge.offset",
+      "value": -1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": ".bdg::before{content:\"\";position:absolute;right:-1px;top:-1px;width:6px;height:6px;border-radius:50%"
+    },
+    {
+      "key": "bar.badge.colour.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}"
+    },
+    {
+      "key": "bar.badge.ring",
+      "value": "0 0 0 2px #121014",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}"
+    },
+    {
+      "key": "bar.badge.z-index",
+      "value": 1,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 139,
+      "snippet": "background:var(--alarm);box-shadow:0 0 0 2px #121014;z-index:1}"
+    },
+    {
+      "key": "bar.mark.size",
+      "value": 17,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('mark',17)}"
+    },
+    {
+      "key": "bar.mark.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span class=\"${o.hm?'hot':''}\" style=\"color:var(--bone)\">"
+    },
+    {
+      "key": "bar.tray.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}"
+    },
+    {
+      "key": "bar.vitals.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('pulse',16)}"
+    },
+    {
+      "key": "bar.mic.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('mic',15)}"
+    },
+    {
+      "key": "bar.mic.icon.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${o.micon?`<span style=\"color:var(--art)\">"
+    },
+    {
+      "key": "bar.vitals.icon.colour.default.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "color:${o.load||'var(--bone)'}"
+    },
+    {
+      "key": "bar.separator.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "bar.separator.height",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "bar.separator.colour",
+      "value": "rgba(242,235,233,.12)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<span style=\"width:1px;height:14px;background:rgba(242,235,233,.12)\"></span>"
+    },
+    {
+      "key": "bar.icon.viewbox",
+      "value": "0 0 24 24",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\""
+    },
+    {
+      "key": "bar.icon.stroke-width.default",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "bar.icon.stroke-linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\""
+    },
+    {
+      "key": "bar.icon.stroke-linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\""
+    },
+    {
+      "key": "bar.icon.stroke.rule",
+      "value": "1.5 px, round caps and joins",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 335,
+      "snippet": "<td>1.5 px, round caps and joins</td>"
+    },
+    {
+      "key": "bar.tray.icon.network",
+      "value": "wifi",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}"
+    },
+    {
+      "key": "bar.tray.icon.audio",
+      "value": "vol",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('vol',16)}"
+    },
+    {
+      "key": "bar.tray.icon.power",
+      "value": "bolt",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('bolt',16)}"
+    },
+    {
+      "key": "bar.tray.icon.notifications",
+      "value": "bell",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('bell',16)}"
+    },
+    {
+      "key": "bar.tray.callout",
+      "value": "network, audio, power, notifications",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 638,
+      "snippet": "<b>Tray</b> · network, audio, power, notifications"
+    },
+    {
+      "key": "bar.vitals.icon.name",
+      "value": "pulse",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('pulse',16)}"
+    },
+    {
+      "key": "bar.mark.icon.name",
+      "value": "mark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('mark',17)}"
+    },
+    {
+      "key": "bar.mark.bead.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<circle cx=\"12\" cy=\"14.6\" r=\"1.9\" fill=\"#d42a35\" stroke=\"none\"/>"
+    },
+    {
+      "key": "bar.icon.mark.svg",
+      "value": "<path d=\"M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.9\" fill=\"#d42a35\" stroke=\"none\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<path d=\"M12 3.2c3.3 4.4 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.3 5.6-10.7z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.9\" fill=\"#d42a35\" stroke=\"none\"/>"
+    },
+    {
+      "key": "bar.icon.pulse.svg",
+      "value": "<path d=\"M2.5 12.5h4.2l2.1-4.8 3.6 9.6 2.6-7 1.6 2.2h4.9\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 463,
+      "snippet": "<path d=\"M2.5 12.5h4.2l2.1-4.8 3.6 9.6 2.6-7 1.6 2.2h4.9\"/>"
+    },
+    {
+      "key": "bar.icon.vol.svg",
+      "value": "<path d=\"M4 9.5h3.4L12 6v12l-4.6-3.5H4z\"/><path d=\"M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 472,
+      "snippet": "<path d=\"M4 9.5h3.4L12 6v12l-4.6-3.5H4z\"/><path d=\"M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10\"/>"
+    },
+    {
+      "key": "bar.icon.mic.svg",
+      "value": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 474,
+      "snippet": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/>"
+    },
+    {
+      "key": "bar.icon.bell.svg",
+      "value": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 478,
+      "snippet": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>"
+    },
+    {
+      "key": "bar.icon.bolt.svg",
+      "value": "<path d=\"M13 3L5.5 13.5H12l-1 7.5 7.5-10.5H12z\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 539,
+      "snippet": "<path d=\"M13 3L5.5 13.5H12l-1 7.5 7.5-10.5H12z\"/>"
+    },
+    {
+      "key": "bar.stage.width",
+      "value": 1400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 379,
+      "snippet": "data-w=\"1400\" data-h=\"380\"><div class=\"stage\" style=\"width:1400px;height:380px\" data-m=\"barstates\""
+    },
+    {
+      "key": "bar.hidden.edge.height",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 631,
+      "snippet": "The top 1 px of the screen is a live edge"
+    },
+    {
+      "key": "bar.hidden.edge.colour",
+      "value": "rgba(212,42,53,.45)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 631,
+      "snippet": "background:linear-gradient(90deg,transparent,rgba(212,42,53,.45) 20%,rgba(212,42,53,.45) 80%,transparent)"
+    },
+    {
+      "key": "bar.revealing.translate-y",
+      "value": -14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 632,
+      "snippet": "transform:translateY(-14px);opacity:.55"
+    },
+    {
+      "key": "bar.revealing.opacity",
+      "value": 0.55,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 632,
+      "snippet": "transform:translateY(-14px);opacity:.55"
+    },
+    {
+      "key": "bar.reveal.slide.distance",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 632,
+      "snippet": "the bar slides down 30 px at the global animation speed"
+    },
+    {
+      "key": "bar.reveal.slide.speed",
+      "value": "global animation speed",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 632,
+      "snippet": "the bar slides down 30 px at the global animation speed"
+    },
+    {
+      "key": "bar.reveal.motion.rule",
+      "value": "Plasma's global speed, one step faster than default",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 357,
+      "snippet": "Plasma's global speed, one step faster than default"
+    },
+    {
+      "key": "bar.vitals.load.low.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "['var(--bone)','Under 50% CPU','Bone, same as every other icon.']"
+    },
+    {
+      "key": "bar.vitals.load.low.threshold",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "'Under 50% CPU'"
+    },
+    {
+      "key": "bar.vitals.load.mid.colour.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "['#c46a3c','50 to 85%'"
+    },
+    {
+      "key": "bar.vitals.load.mid.range",
+      "value": "50 to 85",
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "'50 to 85%'"
+    },
+    {
+      "key": "bar.vitals.load.high.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "['#d42a35','Over 85%, or any sensor over its limit'"
+    },
+    {
+      "key": "bar.vitals.load.high.threshold",
+      "value": 85,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "'Over 85%, or any sensor over its limit'"
+    },
+    {
+      "key": "bar.vitals.card.width",
+      "value": 340,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "const vitalsCard=()=>`<div class=\"glass\" style=\"width:340px;padding:16px\">"
+    },
+    {
+      "key": "bar.vitals.card.padding",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "const vitalsCard=()=>`<div class=\"glass\" style=\"width:340px;padding:16px\">"
+    },
+    {
+      "key": "bar.vitals.card.offset.top",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 641,
+      "snippet": "<div style=\"position:absolute;left:640px;top:38px\">${vitalsCard()}</div>"
+    },
+    {
+      "key": "bar.vitals.card.glass.background.gpop",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "bar.vitals.card.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "bar.vitals.card.border.colour.gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "bar.vitals.card.border.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop);border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "bar.vitals.card.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "bar.vitals.card.backdrop.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "bar.vitals.card.backdrop.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "bar.vitals.card.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "bar.vitals.card.header.margin-bottom",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "justify-content:space-between;margin-bottom:12px\"><span style=\"font:600 13px var(--ui);color:var(--ivory)\">"
+    },
+    {
+      "key": "bar.vitals.card.header.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">${t}</span>"
+    },
+    {
+      "key": "bar.vitals.card.header.title",
+      "value": "Vitals",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "${hdr('Vitals',"
+    },
+    {
+      "key": "bar.vitals.label.font-size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "bar.vitals.label.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "bar.vitals.cpu.row.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div class=\"row\" style=\"align-items:flex-end;gap:14px\">"
+    },
+    {
+      "key": "bar.vitals.cpu.label",
+      "value": "CPU",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div><div class=\"lab\">CPU</div>"
+    },
+    {
+      "key": "bar.vitals.cpu.value.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div style=\"font:300 34px/1 var(--ui);color:var(--ivory)\">34"
+    },
+    {
+      "key": "bar.vitals.cpu.unit.font-size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<span style=\"font-size:16px;color:var(--fog)\">%</span>"
+    },
+    {
+      "key": "bar.vitals.cpu.unit.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<span style=\"font-size:16px;color:var(--fog)\">%</span>"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.width",
+      "value": 190,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "${spark(190,44,cpuHist,'#d9cfcf','rgba(217,207,207,.08)')}"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.height",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "${spark(190,44,cpuHist,'#d9cfcf','rgba(217,207,207,.08)')}"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.stroke.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "${spark(190,44,cpuHist,'#d9cfcf','rgba(217,207,207,.08)')}"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.fill",
+      "value": "rgba(217,207,207,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "${spark(190,44,cpuHist,'#d9cfcf','rgba(217,207,207,.08)')}"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.stroke.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 554,
+      "snippet": "stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>`;"
+    },
+    {
+      "key": "bar.vitals.cpu.graph.window",
+      "value": 60,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 645,
+      "snippet": "CPU with a 60 s graph and one bar per thread"
+    },
+    {
+      "key": "bar.vitals.threads.columns",
+      "value": 16,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0 14px;height:22px;align-items:end"
+    },
+    {
+      "key": "bar.vitals.threads.gap",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0 14px;height:22px;align-items:end"
+    },
+    {
+      "key": "bar.vitals.threads.height",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0 14px;height:22px;align-items:end"
+    },
+    {
+      "key": "bar.vitals.threads.margin",
+      "value": "10px 0 14px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0 14px;height:22px;align-items:end"
+    },
+    {
+      "key": "bar.vitals.threads.bar.min-height",
+      "value": 10,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "height:${Math.max(10,v)}%;border-radius:2px"
+    },
+    {
+      "key": "bar.vitals.threads.bar.radius",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "height:${Math.max(10,v)}%;border-radius:2px"
+    },
+    {
+      "key": "bar.vitals.threads.bar.colour.normal",
+      "value": "rgba(217,207,207,.55)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "v>50?'#c46a3c':'rgba(217,207,207,.55)'"
+    },
+    {
+      "key": "bar.vitals.threads.bar.colour.warm.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "v>50?'#c46a3c'"
+    },
+    {
+      "key": "bar.vitals.threads.bar.colour.hot.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "background:${v>85?'#d42a35'"
+    },
+    {
+      "key": "bar.vitals.threads.bar.threshold.warm",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "v>50?'#c46a3c'"
+    },
+    {
+      "key": "bar.vitals.threads.bar.threshold.hot",
+      "value": 85,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "v>85?'#d42a35'"
+    },
+    {
+      "key": "bar.vitals.row.memory.icon",
+      "value": "ram",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['ram','Memory','11.2 / 32 GB',35]"
+    },
+    {
+      "key": "bar.vitals.row.gpu.icon",
+      "value": "gpu",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['gpu','GPU"
+    },
+    {
+      "key": "bar.vitals.row.temp.icon",
+      "value": "temp",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['temp','CPU temperature','61 °C',61]"
+    },
+    {
+      "key": "bar.vitals.row.temp.label",
+      "value": "CPU temperature",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['temp','CPU temperature','61 °C',61]"
+    },
+    {
+      "key": "bar.vitals.row.disk.icon",
+      "value": "disk",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['disk','nvme0 · /','519 / 931 GB',56]"
+    },
+    {
+      "key": "bar.vitals.row.margin-bottom",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<div style=\"margin-bottom:11px\"><div class=\"row\" style=\"margin-bottom:5px\">"
+    },
+    {
+      "key": "bar.vitals.row.label.margin-bottom",
+      "value": 5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<div style=\"margin-bottom:11px\"><div class=\"row\" style=\"margin-bottom:5px\">"
+    },
+    {
+      "key": "bar.vitals.row.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<span style=\"color:var(--fog)\">${ic(r[0],14)}</span><span style=\"font-size:12px\">${r[1]}</span>"
+    },
+    {
+      "key": "bar.vitals.row.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<span style=\"color:var(--fog)\">${ic(r[0],14)}</span><span style=\"font-size:12px\">${r[1]}</span>"
+    },
+    {
+      "key": "bar.vitals.row.label.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<span style=\"font-size:12px\">${r[1]}</span><span class=\"lab\" style=\"margin-left:auto;color:var(--bone)\">"
+    },
+    {
+      "key": "bar.vitals.row.value.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<span class=\"lab\" style=\"margin-left:auto;color:var(--bone)\">${r[2]}</span>"
+    },
+    {
+      "key": "bar.vitals.meter.height",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "bar.vitals.meter.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "bar.vitals.meter.track.colour.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "bar.vitals.meter.fill.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 557,
+      "snippet": "const meter=(v,c='var(--bone)')"
+    },
+    {
+      "key": "bar.vitals.meter.fill.colour.warm.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "r[3]>58?'#c46a3c'"
+    },
+    {
+      "key": "bar.vitals.meter.fill.colour.hot.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "meter(r[3],r[3]>85?'#d42a35'"
+    },
+    {
+      "key": "bar.vitals.meter.threshold.warm",
+      "value": 58,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "r[3]>58?'#c46a3c'"
+    },
+    {
+      "key": "bar.vitals.meter.threshold.hot",
+      "value": 85,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "meter(r[3],r[3]>85?'#d42a35'"
+    },
+    {
+      "key": "bar.vitals.net.row.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.net.row.padding",
+      "value": "10px 0",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.net.row.margin",
+      "value": "4px 0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.net.row.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.net.down.icon",
+      "value": "dn",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--lichen)\">${ic('dn',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.down.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--lichen)\">${ic('dn',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.down.colour.lichen",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--lichen)\">${ic('dn',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.up.icon",
+      "value": "up",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--plum)\">${ic('up',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.up.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--plum)\">${ic('up',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.up.colour.plum",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span style=\"color:var(--plum)\">${ic('up',13)}</span>"
+    },
+    {
+      "key": "bar.vitals.net.icon.gap",
+      "value": 5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span class=\"row\" style=\"gap:5px\"><span style=\"color:var(--lichen)\">"
+    },
+    {
+      "key": "bar.vitals.proc.count",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 645,
+      "snippet": "top three processes"
+    },
+    {
+      "key": "bar.vitals.proc.row.height",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 620,
+      "snippet": "<div class=\"row\" style=\"height:22px;font-size:12px\"><span style=\"flex:1\">${r[0]}</span>"
+    },
+    {
+      "key": "bar.vitals.proc.row.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 620,
+      "snippet": "<div class=\"row\" style=\"height:22px;font-size:12px\"><span style=\"flex:1\">${r[0]}</span>"
+    },
+    {
+      "key": "bar.vitals.proc.cpu.width",
+      "value": 48,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 620,
+      "snippet": "<span class=\"lab\" style=\"width:48px;text-align:right\">${r[1]}</span>"
+    },
+    {
+      "key": "bar.vitals.proc.mem.width",
+      "value": 60,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 620,
+      "snippet": "<span class=\"lab\" style=\"width:60px;text-align:right\">${r[2]}</span>"
+    },
+    {
+      "key": "bar.vitals.footer.text",
+      "value": "Click for System Monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 621,
+      "snippet": "Click for System Monitor ${ic('ext',12)}"
+    },
+    {
+      "key": "bar.vitals.footer.icon",
+      "value": "ext",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 621,
+      "snippet": "${ic('ext',12)}"
+    },
+    {
+      "key": "bar.vitals.footer.icon.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 621,
+      "snippet": "${ic('ext',12)}"
+    },
+    {
+      "key": "bar.vitals.footer.margin-top",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 621,
+      "snippet": "<div class=\"lab\" style=\"margin-top:10px;display:flex;align-items:center;gap:6px\">"
+    },
+    {
+      "key": "bar.vitals.footer.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 621,
+      "snippet": "<div class=\"lab\" style=\"margin-top:10px;display:flex;align-items:center;gap:6px\">"
+    },
+    {
+      "key": "bar.vitals.hover.delay",
+      "value": 300,
+      "unit": "ms",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Hover 300 ms','the card opens under the icon']"
+    },
+    {
+      "key": "bar.vitals.leave.fade",
+      "value": 150,
+      "unit": "ms",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Pointer leaves','the card fades out in 150 ms']"
+    },
+    {
+      "key": "bar.vitals.interaction.rows.height",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "<div class=\"row\" style=\"height:32px;border-bottom:1px solid var(--gline);font-size:12.5px\">"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Bar is hidden by default and auto-hides; it slides in over 55% void glass",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "Top of every monitor, auto-hide, slides in over 55% void glass"
+    },
+    {
+      "text": "Left holds the mark and pager, centre date and time, right vitals and four tray icons; there is no task list",
+      "file": "desktop.html",
+      "line": 378,
+      "snippet": "Left: the mark and the pager. Centre: date and time. Right: vitals and four tray icons. No task list."
+    },
+    {
+      "text": "Hidden state draws nothing; the top 1 px of the screen is a live edge that reveals the bar",
+      "file": "desktop.html",
+      "line": 631,
+      "snippet": "<b>Hidden</b> · nothing drawn. The top 1 px of the screen is a live edge"
+    },
+    {
+      "text": "Pointer touching the edge slides the bar down 30 px at the global animation speed",
+      "file": "desktop.html",
+      "line": 632,
+      "snippet": "<b>Revealing</b> · pointer touches the edge, the bar slides down 30 px"
+    },
+    {
+      "text": "Mark opens Kickoff",
+      "file": "desktop.html",
+      "line": 634,
+      "snippet": "<b>Mark</b> · Kickoff"
+    },
+    {
+      "text": "Pager: current desktop is the long red pill, occupied desktops are filled dots",
+      "file": "desktop.html",
+      "line": 635,
+      "snippet": "<b>Pager</b> · current desktop is the long red pill, occupied desktops are filled dots"
+    },
+    {
+      "text": "Hovering the vitals icon opens the vitals card",
+      "file": "desktop.html",
+      "line": 637,
+      "snippet": "<b>Vitals</b> · hover for the card"
+    },
+    {
+      "text": "Each monitor has its own hidden 30 px bar; primary has the full set, the others show pager and clock only",
+      "file": "desktop.html",
+      "line": 447,
+      "snippet": "Each monitor has its own hidden 30 px bar. The primary has the full set; the others show the pager and clock only."
+    },
+    {
+      "text": "Primary monitor bar has tray, vitals and notifications",
+      "file": "desktop.html",
+      "line": 822,
+      "snippet": "<b>Primary</b> · full bar with tray, vitals, notifications"
+    },
+    {
+      "text": "Portrait monitor bar stays hidden until its own edge",
+      "file": "desktop.html",
+      "line": 823,
+      "snippet": "<b>Right</b> · portrait, bar hidden until its own edge"
+    },
+    {
+      "text": "Glass is only used at the edges: bar, popups, menus, launcher and OSD frost",
+      "file": "desktop.html",
+      "line": 265,
+      "snippet": "Bar, popups, menus, launcher and OSD frost. Content stays solid."
+    },
+    {
+      "text": "The mark is the launcher button and the only coloured icon at rest",
+      "file": "desktop.html",
+      "line": 367,
+      "snippet": "The mark, a drop with one arterial bead, is the launcher button and the only coloured icon at rest."
+    },
+    {
+      "text": "Bar shows red at rest only when vitals load is over 85% or a sensor exceeds its limit",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "Arterial. The only time the bar shows red at rest."
+    },
+    {
+      "text": "Vitals icon is bone under 50% CPU, copper from 50 to 85%, arterial over 85% or when any sensor is over its limit",
+      "file": "desktop.html",
+      "line": 644,
+      "snippet": "'Under 50% CPU','Bone, same as every other icon.'"
+    },
+    {
+      "text": "The vitals icon changes colour so you do not need to look",
+      "file": "desktop.html",
+      "line": 643,
+      "snippet": "The icon changes before you need to look"
+    },
+    {
+      "text": "Per-thread bars turn arterial above 85%, copper above 50%, otherwise bone at 55%",
+      "file": "desktop.html",
+      "line": 617,
+      "snippet": "background:${v>85?'#d42a35':v>50?'#c46a3c':'rgba(217,207,207,.55)'}"
+    },
+    {
+      "text": "Resource meters turn arterial above 85% and copper above 58%, otherwise bone",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "meter(r[3],r[3]>85?'#d42a35':r[3]>58?'#c46a3c':'var(--bone)')"
+    },
+    {
+      "text": "Vitals card order is fixed: CPU with 60 s graph and one bar per thread, memory, GPU, temperature, disk, network, top three processes",
+      "file": "desktop.html",
+      "line": 645,
+      "snippet": "Card order is fixed so your eye learns it"
+    },
+    {
+      "text": "Hovering the vitals icon for 300 ms opens the card under the icon",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Hover 300 ms','the card opens under the icon']"
+    },
+    {
+      "text": "Pointer leaving fades the card out in 150 ms",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Pointer leaves','the card fades out in 150 ms']"
+    },
+    {
+      "text": "Click on the vitals icon opens System Monitor",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Click','opens System Monitor']"
+    },
+    {
+      "text": "Middle-click on the vitals icon opens btop in Ghostty",
+      "file": "desktop.html",
+      "line": 646,
+      "snippet": "['Middle-click','opens btop in Ghostty']"
+    }
+  ],
+  "unknowns": [
+    "Pager desktop count: chart draws four dots; how many virtual desktops exist and the rule for which are occupied is not pinned beyond the callout",
+    "Exact reveal/hide animation duration in ms (chart only says Plasma global speed, one step faster than default)",
+    "Auto-hide delay before the bar hides again after the pointer leaves",
+    "Date and time format strings (chart shows sample Mon 14 Dec / 22:40 only)",
+    "Which sensors count as \"over its limit\" and the per-sensor limits for the vitals icon red state",
+    "Meter warm threshold (58 in code) differs from the icon/thread-bar threshold (50) with no chart explanation",
+    "CPU graph sampling interval and number of samples (chart draws 30 points for a 60 s graph)",
+    "Mic icon trigger: chart shows a mic icon in arterial when o.micon is set but does not state the condition",
+    "Notification badge rule: dot shown on the bell, no stated condition or count behaviour",
+    "Hover state of tray icons beyond the .hot highlight, and what each tray icon opens on click",
+    "Bar behaviour over fullscreen windows and on the portrait monitor beyond hiding until its own edge"
+  ],
+  "derived": [
+    {
+      "key": "bar.position",
+      "value": "absolute, left 0, right 0, top 0",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": ".bar{position:absolute;left:0;right:0;top:0;height:30px"
+    },
+    {
+      "key": "bar.layout.sections",
+      "value": "left, centre, right; left and right flex:1",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 128,
+      "snippet": ".bar .l,.bar .r{flex:1;display:flex;align-items:center;gap:12px}"
+    },
+    {
+      "key": "bar.font.family",
+      "value": "Geist, system-ui, -apple-system, Segoe UI, sans-serif",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "bar.pager.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "<i class=\"a\"></i><i class=\"o\"></i><i class=\"o\"></i><i></i>"
+    },
+    {
+      "key": "bar.pager.radius.rule",
+      "value": "pill",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "Pill toggles, pager, sliders."
+    },
+    {
+      "key": "bar.tray.order",
+      "value": "vitals, separator, mic (when active), network, audio, power, notifications",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 552,
+      "snippet": "${ic('wifi',16)}</span><span class=\"${o.ha?'hot':''}\">${ic('vol',16)}</span><span class=\"${o.hp?'hot':''}\">${ic('bolt',16)}</span><span class=\"bdg"
+    },
+    {
+      "key": "bar.vitals.card.header.font",
+      "value": "600 13px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 558,
+      "snippet": "<span style=\"font:600 13px var(--ui);color:var(--ivory)\">${t}</span>"
+    },
+    {
+      "key": "bar.vitals.card.header.right",
+      "value": "uptime, label style",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 615,
+      "snippet": "<span class=\"lab\">up 14 h 28 m</span>"
+    },
+    {
+      "key": "bar.vitals.cpu.value.font",
+      "value": "300 34px/1 Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 616,
+      "snippet": "<div style=\"font:300 34px/1 var(--ui);color:var(--ivory)\">34"
+    },
+    {
+      "key": "bar.vitals.rows.order",
+      "value": "Memory, GPU, CPU temperature, disk",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "['ram','Memory','11.2 / 32 GB',35]"
+    },
+    {
+      "key": "bar.vitals.row.value.align",
+      "value": "right (margin-left:auto)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 618,
+      "snippet": "<span class=\"lab\" style=\"margin-left:auto;color:var(--bone)\">${r[2]}</span>"
+    },
+    {
+      "key": "bar.vitals.net.row.border",
+      "value": "1px solid gline top and bottom",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<div class=\"row\" style=\"gap:18px;padding:10px 0;border-top:1px solid var(--gline);border-bottom:1px solid var(--gline);margin:4px 0 10px;font-size:12px\">"
+    },
+    {
+      "key": "bar.vitals.net.interface.style",
+      "value": "lab, right aligned",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 619,
+      "snippet": "<span class=\"lab\" style=\"margin-left:auto\">enp6s0</span>"
+    },
+    {
+      "key": "bar.vitals.card.order",
+      "value": "CPU graph, thread bars, memory, GPU, temperature, disk, network, top three processes",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 645,
+      "snippet": "Card order is fixed so your eye learns it: CPU with a 60 s graph and one bar per thread, then memory, GPU, temperature, disk, network, top three processes."
+    }
+  ]
+}

@@ -1,0 +1,1842 @@
+{
+  "section": "apps",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "apps.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 435,
+      "snippet": "<div class=\"fit\" data-w=\"1240\" data-h=\"720\"><div class=\"stage\" style=\"width:1240px;height:720px\" data-m=\"dolphin\">"
+    },
+    {
+      "key": "apps.stage.height",
+      "value": 720,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 435,
+      "snippet": "<div class=\"fit\" data-w=\"1240\" data-h=\"720\"><div class=\"stage\" style=\"width:1240px;height:720px\" data-m=\"dolphin\">"
+    },
+    {
+      "key": "apps.stage.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui)",
+      "expression": "var(--ui)"
+    },
+    {
+      "key": "apps.stage.font_family_stack",
+      "value": "\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "apps.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "apps.stage.line_height",
+      "value": 1.4,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "apps.stage.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone)",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.stage.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 114,
+      "snippet": ".stage *{letter-spacing:0}"
+    },
+    {
+      "key": "apps.wallpaper.image",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "apps.wallpaper.image.width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "apps.wallpaper.image.height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "apps.wallpaper.panorama_size",
+      "value": "5760x1080",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 545,
+      "snippet": "panorama 5760x1080"
+    },
+    {
+      "key": "apps.wallpaper.floor_fill",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<rect x=\"-200\" y=\"-200\" width=\"6200\" height=\"2400\" fill=\"#060506\"/>"
+    },
+    {
+      "key": "apps.wallpaper.slice_mode",
+      "value": "xMidYMid slice",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<svg viewBox=\"${x} ${y} ${w} ${h}\" preserveAspectRatio=\"xMidYMid slice\">"
+    },
+    {
+      "key": "apps.grain.opacity",
+      "value": 0.07,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": ".grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07",
+      "expression": ".07"
+    },
+    {
+      "key": "apps.grain.base_frequency",
+      "value": 0.9,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'",
+      "expression": ".9"
+    },
+    {
+      "key": "apps.grain.octaves",
+      "value": 2,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'"
+    },
+    {
+      "key": "apps.grain.tile_size",
+      "value": 160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "width='160' height='160'%3E%3Cfilter id='n'"
+    },
+    {
+      "key": "apps.icon.viewbox",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"${w}\""
+    },
+    {
+      "key": "apps.icon.default_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "apps.icon.default_stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "apps.icon.linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "apps.icon.linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "apps.icon.fill",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\""
+    },
+    {
+      "key": "apps.wallpaper.opacity",
+      "value": 0.7,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 790,
+      "snippet": "M.dolphin=()=>`${wallC(1240,720,.7)}",
+      "expression": ".7"
+    },
+    {
+      "key": "apps.wallpaper.slice_x",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
+      "expression": "2880-vw/2"
+    },
+    {
+      "key": "apps.wallpaper.slice_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
+      "expression": "1080*w/h"
+    },
+    {
+      "key": "apps.wallpaper.slice_height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;"
+    },
+    {
+      "key": "apps.window.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "apps.window.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "apps.window.shadow_ring",
+      "value": "0 0 0 1px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset"
+    },
+    {
+      "key": "apps.window.shadow_inner_highlight",
+      "value": "0 0 0 1px rgba(242,235,233,.05) inset",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "apps.window.shadow_drop",
+      "value": "0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 141,
+      "snippet": "0 28px 70px -14px rgba(0,0,0,.85);display:flex;flex-direction:column}"
+    },
+    {
+      "key": "apps.window.inactive.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 142,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "apps.window.inactive.title_color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 145,
+      "snippet": ".win.dim .tt{color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "apps.window.inactive.button_border.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 148,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "apps.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": ".tb{height:34px;flex:none;display:flex;align-items:center;padding:0 12px"
+    },
+    {
+      "key": "apps.titlebar.padding",
+      "value": "0 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": ".tb{height:34px;flex:none;display:flex;align-items:center;padding:0 12px"
+    },
+    {
+      "key": "apps.titlebar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 143,
+      "snippet": "padding:0 12px;background:var(--crypt);position:relative}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "apps.titlebar.title.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": ".tb .tt{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:12.5px"
+    },
+    {
+      "key": "apps.titlebar.title.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "apps.titlebar.title.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": "font-size:12.5px;color:var(--bone);pointer-events:none}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.titlebar.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 144,
+      "snippet": ".tb .tt{position:absolute;left:0;right:0;text-align:center"
+    },
+    {
+      "key": "apps.titlebar.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 146,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "apps.titlebar.buttons.size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "apps.titlebar.buttons.radius",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "apps.titlebar.buttons.border",
+      "value": "1.5px solid #8f8589",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)",
+      "expression": "1.5px solid var(--fog)"
+    },
+    {
+      "key": "apps.titlebar.buttons.icon_size",
+      "value": 9,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 553,
+      "snippet": "${ic('min',9,'currentColor',2)}"
+    },
+    {
+      "key": "apps.titlebar.buttons.icon_stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 553,
+      "snippet": "${ic('min',9,'currentColor',2)}"
+    },
+    {
+      "key": "apps.titlebar.buttons.icon_color_rest",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 147,
+      "snippet": "justify-content:center;color:transparent}"
+    },
+    {
+      "key": "apps.titlebar.buttons.hover.background.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 149,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}",
+      "expression": "var(--smoke)"
+    },
+    {
+      "key": "apps.titlebar.buttons.hover.icon_color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 149,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.titlebar.buttons.close_hover.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 150,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}",
+      "expression": "var(--blood)"
+    },
+    {
+      "key": "apps.titlebar.buttons.pressed.background.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 151,
+      "snippet": ".wb i.pr{background:var(--ox);border-color:var(--ox);color:var(--ivory)}",
+      "expression": "var(--ox)"
+    },
+    {
+      "key": "apps.content.flex",
+      "value": 1,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 157,
+      "snippet": ".wc{flex:1;position:relative;overflow:hidden;min-height:0}"
+    },
+    {
+      "key": "apps.window.x",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 790,
+      "snippet": "{x:40,y:30,w:1160,h:660}"
+    },
+    {
+      "key": "apps.window.y",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 790,
+      "snippet": "{x:40,y:30,w:1160,h:660}"
+    },
+    {
+      "key": "apps.window.width",
+      "value": 1160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 790,
+      "snippet": "{x:40,y:30,w:1160,h:660}"
+    },
+    {
+      "key": "apps.window.height",
+      "value": 660,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 790,
+      "snippet": "{x:40,y:30,w:1160,h:660}"
+    },
+    {
+      "key": "apps.toolbar.height",
+      "value": 42,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"height:42px;flex:none;background:var(--crypt);display:flex;align-items:center;gap:8px;padding:0 10px\">"
+    },
+    {
+      "key": "apps.toolbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "height:42px;flex:none;background:var(--crypt);display:flex;align-items:center;gap:8px;padding:0 10px",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "apps.toolbar.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "flex:none;background:var(--crypt);display:flex;align-items:center;gap:8px;padding:0 10px\">"
+    },
+    {
+      "key": "apps.toolbar.padding",
+      "value": "0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px\"><span class=\"btn g\""
+    },
+    {
+      "key": "apps.toolbar.button.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span class=\"btn g\" style=\"height:28px;padding:0 6px\">${ic('back',16)}</span>"
+    },
+    {
+      "key": "apps.toolbar.button.padding",
+      "value": "0 6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span class=\"btn g\" style=\"height:28px;padding:0 6px\">${ic('back',16)}</span>"
+    },
+    {
+      "key": "apps.toolbar.button.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic('back',16)}</span>"
+    },
+    {
+      "key": "apps.toolbar.forward.opacity",
+      "value": 0.4,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span class=\"btn g\" style=\"height:28px;padding:0 6px;opacity:.4\">${ic('chev',16)}</span>",
+      "expression": ".4"
+    },
+    {
+      "key": "apps.toolbar.forward.icon",
+      "value": "chev",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "opacity:.4\">${ic('chev',16)}</span>"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"inp\" style=\"flex:1;height:28px;background:rgba(242,235,233,.04);border-color:transparent\">"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.background",
+      "value": "rgba(242,235,233,.04)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "height:28px;background:rgba(242,235,233,.04);border-color:transparent\">"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.border_color",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "background:rgba(242,235,233,.04);border-color:transparent\">${ic('home',14)}"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.flex",
+      "value": 1,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"inp\" style=\"flex:1;height:28px;"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.home_icon_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic('home',14)} <span style=\"color:var(--fog)\">"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.parent_color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"color:var(--fog)\">mendo</span>",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.separator_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "</span> ${ic('chev',12)} <span style=\"color:var(--ivory)\">"
+    },
+    {
+      "key": "apps.toolbar.breadcrumb.current_color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"color:var(--ivory)\">dotfiles</span>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.toolbar.view_icons.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span class=\"btn g\" style=\"height:28px;padding:0 6px;color:var(--bone)\">${ic('icons',16)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.toolbar.view_list.active.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "style=\"height:28px;padding:0 6px;color:var(--ivory);background:var(--ash)\">${ic('list',16)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.toolbar.view_list.active.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "padding:0 6px;color:var(--ivory);background:var(--ash)\">${ic('list',16)}",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "apps.toolbar.view_default",
+      "value": "list",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "background:var(--ash)\">${ic('list',16)}</span>"
+    },
+    {
+      "key": "apps.toolbar.split_icon",
+      "value": "split",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic('split',16)}</span><span class=\"btn g\""
+    },
+    {
+      "key": "apps.toolbar.search_icon",
+      "value": "search",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic('search',16)}</span></div><div style=\"flex:1;display:flex;min-height:0\">"
+    },
+    {
+      "key": "apps.sidebar.width_ratio",
+      "value": 0.24,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"width:${Math.round(w*.24)}px;background:var(--crypt);padding:8px 8px;flex:none\">",
+      "expression": ".24"
+    },
+    {
+      "key": "apps.sidebar.width",
+      "value": 278,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"width:${Math.round(w*.24)}px;background:var(--crypt)",
+      "expression": "Math.round(w*.24)"
+    },
+    {
+      "key": "apps.sidebar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "width:${Math.round(w*.24)}px;background:var(--crypt);padding:8px 8px;flex:none\">",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "apps.sidebar.padding",
+      "value": "8px 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "background:var(--crypt);padding:8px 8px;flex:none\">${[['Places']"
+    },
+    {
+      "key": "apps.sidebar.places",
+      "value": "Home,Desktop,Documents,Downloads,Code,dotfiles,Trash",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']",
+      "expression": "[['Places'],['home','Home'],['folder','Desktop'],['doc','Documents'],['down','Downloads'],['code','Code'],['folder','dotfiles',1],['trash','Trash']"
+    },
+    {
+      "key": "apps.sidebar.remote",
+      "value": "Network",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "['Remote'],['net','Network'],['Devices']"
+    },
+    {
+      "key": "apps.sidebar.remote_icon",
+      "value": "net",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "['Remote'],['net','Network'],['Devices']"
+    },
+    {
+      "key": "apps.sidebar.devices_icon",
+      "value": "disk",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "['Devices'],['disk','nvme0 · 931 GB'],['disk','Backup']]"
+    },
+    {
+      "key": "apps.sidebar.group_label.margin",
+      "value": "12px 8px 4px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"sec\" style=\"margin:12px 8px 4px\">${r[0]}</div>"
+    },
+    {
+      "key": "apps.sidebar.item.icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic(r[0],15)}<span>${r[1]}</span></div>"
+    },
+    {
+      "key": "apps.sidebar.current_place.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${r[2]?'background:var(--clot);color:var(--ivory)':''}",
+      "expression": "var(--clot)"
+    },
+    {
+      "key": "apps.sidebar.current_place.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${r[2]?'background:var(--clot);color:var(--ivory)':''}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.content.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"flex:1;background:var(--void);position:relative;padding:6px 10px\">",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "apps.content.padding",
+      "value": "6px 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "background:var(--void);position:relative;padding:6px 10px\">"
+    },
+    {
+      "key": "apps.header.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"row\" style=\"height:30px;font-size:11.5px;color:var(--fog);border-bottom:1px solid #1d191e;padding:0 8px\">"
+    },
+    {
+      "key": "apps.header.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "style=\"height:30px;font-size:11.5px;color:var(--fog);border-bottom:1px solid #1d191e"
+    },
+    {
+      "key": "apps.header.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "font-size:11.5px;color:var(--fog);border-bottom:1px solid #1d191e;padding:0 8px\">",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.header.border_bottom",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "color:var(--fog);border-bottom:1px solid #1d191e;padding:0 8px\">"
+    },
+    {
+      "key": "apps.header.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "border-bottom:1px solid #1d191e;padding:0 8px\"><span style=\"flex:1\">Name</span>"
+    },
+    {
+      "key": "apps.header.columns",
+      "value": "Name,Size,Modified",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>",
+      "expression": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
+    },
+    {
+      "key": "apps.header.name_column.flex",
+      "value": 1,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span>"
+    },
+    {
+      "key": "apps.header.size_column.width",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
+    },
+    {
+      "key": "apps.header.modified_column.width",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
+    },
+    {
+      "key": "apps.row.height",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"row\" style=\"height:34px;padding:0 8px;border-radius:6px;margin-top:2px;"
+    },
+    {
+      "key": "apps.row.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "style=\"height:34px;padding:0 8px;border-radius:6px;margin-top:2px;"
+    },
+    {
+      "key": "apps.row.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "height:34px;padding:0 8px;border-radius:6px;margin-top:2px;"
+    },
+    {
+      "key": "apps.row.margin_top",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "padding:0 8px;border-radius:6px;margin-top:2px;${i===sel"
+    },
+    {
+      "key": "apps.row.selected.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${i===sel?'background:var(--clot);color:var(--ivory)':''}",
+      "expression": "var(--clot)"
+    },
+    {
+      "key": "apps.row.selected.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${i===sel?'background:var(--clot);color:var(--ivory)':''}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.row.selected.meta_color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}\">${f[2]}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.row.meta.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}\">${f[2]}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.row.meta.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"width:90px;font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}\">${f[2]}"
+    },
+    {
+      "key": "apps.row.size_column.width",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"width:90px;font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}\">${f[2]}"
+    },
+    {
+      "key": "apps.row.modified_column.width",
+      "value": 90,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"width:90px;font-size:12px;color:${i===sel?'var(--bone)':'var(--fog)'}\">${f[3]}"
+    },
+    {
+      "key": "apps.row.name.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"flex:1;font-size:12.5px\">${f[1]}</span>"
+    },
+    {
+      "key": "apps.row.icon.width",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "width:22px;display:flex;justify-content:center\">${ic(f[0],17)}"
+    },
+    {
+      "key": "apps.row.icon.size",
+      "value": 17,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${ic(f[0],17)}</span>"
+    },
+    {
+      "key": "apps.row.icon.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "color:${i===sel?'var(--ivory)':'var(--fog)'};width:22px",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.row.icon.selected_color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "color:${i===sel?'var(--ivory)':'var(--fog)'};width:22px",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.row.folder_tile.size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${f[4]?ftile(22):"
+    },
+    {
+      "key": "apps.row.default_selected_index",
+      "value": 5,
+      "unit": "index",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "const dolphinBody=(w,h,sel=5)=>"
+    },
+    {
+      "key": "apps.folder_tile.background",
+      "value": "linear-gradient(160deg,#7a1520,#4a0b12)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9\">"
+    },
+    {
+      "key": "apps.folder_tile.background_top",
+      "value": "#7a1520",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9\">"
+    },
+    {
+      "key": "apps.folder_tile.background_bottom",
+      "value": "#4a0b12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9\">"
+    },
+    {
+      "key": "apps.folder_tile.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "background:linear-gradient(160deg,#7a1520,#4a0b12);color:#f2ebe9\">"
+    },
+    {
+      "key": "apps.folder_tile.icon",
+      "value": "folder",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "${ic('folder',Math.round(s*.5),'currentColor',1.6)}</div>`;"
+    },
+    {
+      "key": "apps.folder_tile.icon_scale",
+      "value": 0.5,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "${ic('folder',Math.round(s*.5),'currentColor',1.6)}</div>`;",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "apps.folder_tile.icon_stroke",
+      "value": 1.6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "${ic('folder',Math.round(s*.5),'currentColor',1.6)}</div>`;"
+    },
+    {
+      "key": "apps.folder_tile.default_size",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 543,
+      "snippet": "const ftile=(s=40)=>"
+    },
+    {
+      "key": "apps.tile.radius",
+      "value": 24,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%;background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "apps.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "border-radius:24%;background:linear-gradient(160deg,#211d22,#121014);box-shadow"
+    },
+    {
+      "key": "apps.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "apps.tile.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "0 4px 10px rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.scrollbar.right",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 231,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "apps.scrollbar.top",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 231,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "apps.scrollbar.bottom",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 231,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "apps.scrollbar.width",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 231,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "apps.scrollbar.thumb.inset_x",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 232,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "apps.scrollbar.thumb.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 232,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "apps.scrollbar.thumb.background",
+      "value": "rgba(242,235,233,.18)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 232,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "apps.scrollbar.thumb_hover.background",
+      "value": "rgba(242,235,233,.38)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 233,
+      "snippet": ".sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}"
+    },
+    {
+      "key": "apps.scrollbar.thumb_hover.inset_x",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 233,
+      "snippet": ".sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}"
+    },
+    {
+      "key": "apps.scrollbar.thumb.top",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"sb\"><b style=\"top:0;height:40%\"></b></div>"
+    },
+    {
+      "key": "apps.scrollbar.thumb.height",
+      "value": 40,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div class=\"sb\"><b style=\"top:0;height:40%\"></b></div>"
+    },
+    {
+      "key": "apps.statusbar.height",
+      "value": 26,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<div style=\"height:26px;flex:none;background:var(--crypt);display:flex;align-items:center;padding:0 14px;font-size:11.5px;color:var(--fog);gap:16px\">"
+    },
+    {
+      "key": "apps.statusbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "height:26px;flex:none;background:var(--crypt);display:flex",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "apps.statusbar.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "align-items:center;padding:0 14px;font-size:11.5px;color:var(--fog);gap:16px\">"
+    },
+    {
+      "key": "apps.statusbar.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "padding:0 14px;font-size:11.5px;color:var(--fog);gap:16px\">"
+    },
+    {
+      "key": "apps.statusbar.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "padding:0 14px;font-size:11.5px;color:var(--fog);gap:16px\">",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.statusbar.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "font-size:11.5px;color:var(--fog);gap:16px\"><span>3 folders"
+    },
+    {
+      "key": "apps.statusbar.selection.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"color:var(--bone)\">ichor.colors selected (4.2 KB)</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.statusbar.free_space.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"margin-left:auto;display:flex;align-items:center;gap:8px\">412 GB free"
+    },
+    {
+      "key": "apps.statusbar.free_space.align",
+      "value": "margin-left:auto",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"margin-left:auto;display:flex;align-items:center;gap:8px\">412 GB free"
+    },
+    {
+      "key": "apps.statusbar.free_space.meter_width",
+      "value": 80,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "412 GB free <span style=\"width:80px\">${meter(56,'var(--fog)')}</span>"
+    },
+    {
+      "key": "apps.statusbar.free_space.meter_fill.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${meter(56,'var(--fog)')}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.meter.height",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "apps.meter.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}"
+    },
+    {
+      "key": "apps.meter.track.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 201,
+      "snippet": ".meter{height:6px;border-radius:3px;background:var(--smoke);overflow:hidden}",
+      "expression": "var(--smoke)"
+    },
+    {
+      "key": "apps.meter.fill_default.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 202,
+      "snippet": ".meter b{display:block;height:100%;border-radius:3px;background:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.button.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px"
+    },
+    {
+      "key": "apps.button.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "justify-content:center;gap:6px;height:30px;padding:0 14px"
+    },
+    {
+      "key": "apps.button.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "gap:6px;height:30px;padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "apps.button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "height:30px;padding:0 14px;border-radius:6px;background:var(--ash)"
+    },
+    {
+      "key": "apps.button.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border-radius:6px;background:var(--ash);border:1px solid var(--seam);color:var(--bone)",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "apps.button.border",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "background:var(--ash);border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui)",
+      "expression": "1px solid var(--seam)"
+    },
+    {
+      "key": "apps.button.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.button.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "apps.button.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "apps.button_ghost.background",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "apps.button_ghost.border_color",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "apps.button_ghost.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.menu_item.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px"
+    },
+    {
+      "key": "apps.menu_item.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px"
+    },
+    {
+      "key": "apps.menu_item.padding",
+      "value": "0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px"
+    },
+    {
+      "key": "apps.menu_item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "apps.menu_item.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "apps.menu_item.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "apps.menu_item.icon_color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 211,
+      "snippet": ".mi .ic{color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.menu_item.hover.background",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "apps.menu_item.hover.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.menu_item.hover.icon_color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 212,
+      "snippet": ".mi.h .ic{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "apps.section_label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "apps.section_label.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.section_label.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "apps.section_label.margin",
+      "value": "4px 0 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "apps.input.height",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "apps.input.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "apps.input.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "border-radius:6px;background:var(--ash);border:1px solid var(--seam);display:flex",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "apps.input.border",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "background:var(--ash);border:1px solid var(--seam);display:flex;align-items:center;gap:8px",
+      "expression": "1px solid var(--seam)"
+    },
+    {
+      "key": "apps.input.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "border:1px solid var(--seam);display:flex;align-items:center;gap:8px;padding:0 10px"
+    },
+    {
+      "key": "apps.input.padding",
+      "value": "0 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px}"
+    },
+    {
+      "key": "apps.input.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.input.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "padding:0 10px;color:var(--fog);font-size:12.5px}"
+    },
+    {
+      "key": "apps.row.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 203,
+      "snippet": ".row{display:flex;align-items:center;gap:10px}"
+    },
+    {
+      "key": "apps.label.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "apps.label.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "apps.stage.palette.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "apps.stage.palette.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "apps.stage.palette.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--clot:#3d0c12"
+    },
+    {
+      "key": "apps.stage.palette.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "apps.stage.palette.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--smoke:#252126"
+    },
+    {
+      "key": "apps.stage.palette.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "apps.stage.palette.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "apps.stage.palette.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--bone:#d9cfcf"
+    },
+    {
+      "key": "apps.stage.palette.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "apps.stage.palette.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "apps.stage.palette.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--ox:#6e0f17"
+    },
+    {
+      "key": "apps.stage.palette.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Dolphin uses solid surfaces (no blur/glass); the current place in the sidebar and the selected file row use a clot fill with ivory text.",
+      "file": "desktop.html",
+      "line": 434,
+      "snippet": "Dolphin: solid surfaces, clot for the current place and selection"
+    },
+    {
+      "text": "Sidebar current place is highlighted with clot fill and ivory text.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${r[2]?'background:var(--clot);color:var(--ivory)':''}"
+    },
+    {
+      "text": "Selected file row is a clot fill with ivory name and bone metadata.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${i===sel?'background:var(--clot);color:var(--ivory)':''}"
+    },
+    {
+      "text": "Folders are drawn as red folder tiles (gradient from #7a1520 to #4a0b12) in the file list; other files use fog line icons.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "${f[4]?ftile(22):"
+    },
+    {
+      "text": "Forward button is shown disabled (40% opacity) when there is nothing to go forward to.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "style=\"height:28px;padding:0 6px;opacity:.4\">${ic('chev',16)}</span>"
+    },
+    {
+      "text": "Breadcrumb path field in the toolbar is a borderless input with a 4% ivory fill showing home icon then path segments with chevrons; last segment ivory, earlier ones fog.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"color:var(--fog)\">mendo</span> ${ic('chev',12)}"
+    },
+    {
+      "text": "Active view mode button (list/details) gets ash background and ivory icon; inactive view buttons are ghost.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "color:var(--ivory);background:var(--ash)\">${ic('list',16)}"
+    },
+    {
+      "text": "Details view columns are Name (flexible), Size (90 px) and Modified (90 px) with a 30 px header row.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span style=\"flex:1\">Name</span><span style=\"width:90px\">Size</span><span style=\"width:90px\">Modified</span>"
+    },
+    {
+      "text": "Status bar shows item counts, the selected file with size, and free space with a fog meter at the right.",
+      "file": "desktop.html",
+      "line": 613,
+      "snippet": "<span>3 folders, 5 files</span>"
+    },
+    {
+      "text": "Window buttons are rings that fill on hover (smoke; close hovers blood; pressed ox).",
+      "file": "desktop.html",
+      "line": 150,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "text": "Inactive windows use a smaller shadow, mute title and seam button rings.",
+      "file": "desktop.html",
+      "line": 148,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "text": "Scrollbar has no track and no arrows.",
+      "file": "desktop.html",
+      "line": 810,
+      "snippet": "no track, no arrows"
+    }
+  ],
+  "unknowns": [
+    "Hover state of file rows and sidebar items in Dolphin (chart shows only .mi.h menu hover colour, not applied in Dolphin)",
+    "Dolphin KDE config keys (dolphinrc, ViewMode, sidebar width, status bar enablement, toolbar layout) for reproducing this look",
+    "Sort indicator and which column is sorted by default in the details view",
+    "Information panel, tabs, split view appearance and context menu in Dolphin",
+    "Selection style for multiple selection and focus ring on a file row",
+    "Icon theme providing file type icons (the chart draws its own line icon set and a folder tile)",
+    "Sidebar width at other window sizes (chart pins 24% of window width only at 1160 px)",
+    "Klassy window decoration settings (title bar height, button style) that produce the 34 px title bar and 14 px ring buttons",
+    "Scrollbar fade/auto-hide behaviour and minimum thumb length",
+    "Dolphin title format rule for real folders (chart shows \"dotfiles — Dolphin\" sample)"
+  ],
+  "derived": [
+    {
+      "key": "apps.meter.default_fill_param",
+      "value": "var(--bone)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 557,
+      "snippet": "const meter=(v,c='var(--bone)')=>"
+    }
+  ]
+}

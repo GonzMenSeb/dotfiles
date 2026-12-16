@@ -1,0 +1,1899 @@
+{
+  "section": "lock",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "lock.lockscreen.stage.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 426,
+      "snippet": "data-w=\"1280\" data-h=\"720\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:720px\" data-m=\"lockscr\""
+    },
+    {
+      "key": "lock.lockscreen.stage.height",
+      "value": 720,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 426,
+      "snippet": "data-w=\"1280\" data-h=\"720\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:720px\" data-m=\"lockscr\""
+    },
+    {
+      "key": "lock.login.stage.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 427,
+      "snippet": "data-w=\"1280\" data-h=\"720\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:720px\" data-m=\"sddm\""
+    },
+    {
+      "key": "lock.login.stage.height",
+      "value": 720,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 427,
+      "snippet": "data-w=\"1280\" data-h=\"720\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:720px\" data-m=\"sddm\""
+    },
+    {
+      "key": "lock.splash.stage.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 428,
+      "snippet": "data-w=\"1280\" data-h=\"400\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:400px\" data-m=\"splash\""
+    },
+    {
+      "key": "lock.splash.stage.height",
+      "value": 400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 428,
+      "snippet": "data-w=\"1280\" data-h=\"400\" style=\"margin-top:0\"><div class=\"stage\" style=\"width:1280px;height:400px\" data-m=\"splash\""
+    },
+    {
+      "key": "lock.stage.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui)",
+      "expression": "var(--ui)"
+    },
+    {
+      "key": "lock.stage.font_family_stack",
+      "value": "\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "lock.stage.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "lock.stage.line_height",
+      "value": 1.4,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": "font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "lock.stage.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 113,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone)",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.stage.letter_spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 114,
+      "snippet": ".stage *{letter-spacing:0}"
+    },
+    {
+      "key": "lock.wallpaper.image",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "lock.wallpaper.image.width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "lock.wallpaper.image.height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<image href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "lock.wallpaper.panorama_size",
+      "value": "5760x1080",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 545,
+      "snippet": "panorama 5760x1080"
+    },
+    {
+      "key": "lock.wallpaper.floor_fill",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<rect x=\"-200\" y=\"-200\" width=\"6200\" height=\"2400\" fill=\"#060506\"/>"
+    },
+    {
+      "key": "lock.wallpaper.slice_mode",
+      "value": "xMidYMid slice",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "<svg viewBox=\"${x} ${y} ${w} ${h}\" preserveAspectRatio=\"xMidYMid slice\">"
+    },
+    {
+      "key": "lock.grain.opacity",
+      "value": 0.07,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": ".grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07",
+      "expression": ".07"
+    },
+    {
+      "key": "lock.grain.base_frequency",
+      "value": 0.9,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'",
+      "expression": ".9"
+    },
+    {
+      "key": "lock.grain.octaves",
+      "value": 2,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2' stitchTiles='stitch'"
+    },
+    {
+      "key": "lock.grain.tile_size",
+      "value": 160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "width='160' height='160'%3E%3Cfilter id='n'"
+    },
+    {
+      "key": "lock.icon.viewbox",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"${w}\""
+    },
+    {
+      "key": "lock.icon.default_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "lock.icon.default_stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "lock.icon.linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "lock.icon.linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "lock.icon.fill",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\""
+    },
+    {
+      "key": "lock.stage.layout_columns",
+      "value": "repeat(auto-fit,minmax(min(100%,460px),1fr))",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 37,
+      "snippet": ".grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px"
+    },
+    {
+      "key": "lock.lockscreen.wallpaper.opacity",
+      "value": 0.6,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 769,
+      "snippet": "M.lockscr=()=>`${wallC(1280,720,.6)}",
+      "expression": ".6"
+    },
+    {
+      "key": "lock.lockscreen.wallpaper.darkened",
+      "value": 60,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 429,
+      "snippet": "Lock and login sit on Strata darkened to 60%"
+    },
+    {
+      "key": "lock.login.wallpaper.opacity",
+      "value": 0.6,
+      "unit": "opacity",
+      "file": "desktop.html",
+      "line": 775,
+      "snippet": "M.sddm=()=>`${wallC(1280,720,.6)}",
+      "expression": ".6"
+    },
+    {
+      "key": "lock.wallpaper.center_monitor_x_range",
+      "value": "1920..3840",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 548,
+      "snippet": "center monitor is x 1920..3840"
+    },
+    {
+      "key": "lock.wallpaper.slice_x",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "return wall(2880-vw/2,0,vw,vh,dim,blur)",
+      "expression": "2880-vw/2"
+    },
+    {
+      "key": "lock.wallpaper.slice_width",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;",
+      "expression": "1080*w/h"
+    },
+    {
+      "key": "lock.wallpaper.slice_height",
+      "value": 1080,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 549,
+      "snippet": "const wallC=(w,h,dim=1,blur=0)=>{const vh=1080, vw=1080*w/h;"
+    },
+    {
+      "key": "lock.lockscreen.overlay.background",
+      "value": "rgba(6,5,6,.35)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 769,
+      "snippet": "background:rgba(6,5,6,.35)\"></div>"
+    },
+    {
+      "key": "lock.clock.top",
+      "value": 128,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 770,
+      "snippet": "top:128px;display:flex;flex-direction:column;align-items:center\">${lkClock(1)}"
+    },
+    {
+      "key": "lock.clock.scale",
+      "value": 1,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 770,
+      "snippet": "${lkClock(1)}"
+    },
+    {
+      "key": "lock.clock.scale_default",
+      "value": 1,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "const lkClock=(sc=1)=>"
+    },
+    {
+      "key": "lock.clock.date.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "font:500 ${12*sc}px var(--ui);letter-spacing:.34em",
+      "expression": "12*sc"
+    },
+    {
+      "key": "lock.clock.date.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "font:500 ${12*sc}px var(--ui);letter-spacing:.34em"
+    },
+    {
+      "key": "lock.clock.date.letter_spacing",
+      "value": 0.34,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "letter-spacing:.34em;color:var(--fog);text-transform:uppercase;padding-left:.34em",
+      "expression": ".34"
+    },
+    {
+      "key": "lock.clock.date.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "letter-spacing:.34em;color:var(--fog);text-transform:uppercase",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.clock.date.text_transform",
+      "value": "uppercase",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "color:var(--fog);text-transform:uppercase;padding-left:.34em"
+    },
+    {
+      "key": "lock.clock.date.padding_left",
+      "value": 0.34,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "text-transform:uppercase;padding-left:.34em",
+      "expression": ".34"
+    },
+    {
+      "key": "lock.clock.digits.gap",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "display:flex;align-items:center;gap:${24*sc}px;margin-top:${20*sc}px",
+      "expression": "24*sc"
+    },
+    {
+      "key": "lock.clock.digits.margin_top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "gap:${24*sc}px;margin-top:${20*sc}px",
+      "expression": "20*sc"
+    },
+    {
+      "key": "lock.clock.hours.font_size",
+      "value": 124,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<span class=\"lkd\" style=\"font-size:${124*sc}px\">",
+      "expression": "124*sc"
+    },
+    {
+      "key": "lock.clock.minutes.font_size",
+      "value": 124,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<span class=\"lkd m\" style=\"font-size:${124*sc}px\">",
+      "expression": "124*sc"
+    },
+    {
+      "key": "lock.clock.digits.font_weight",
+      "value": 200,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": ".lkd{font-weight:200;line-height:.9;font-family:var(--ui);font-variant-numeric:tabular-nums"
+    },
+    {
+      "key": "lock.clock.digits.line_height",
+      "value": 0.9,
+      "unit": "unitless",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": ".lkd{font-weight:200;line-height:.9;font-family:var(--ui)",
+      "expression": ".9"
+    },
+    {
+      "key": "lock.clock.digits.font_family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": ".lkd{font-weight:200;line-height:.9;font-family:var(--ui)",
+      "expression": "var(--ui)"
+    },
+    {
+      "key": "lock.clock.digits.numerals",
+      "value": "tabular-nums",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "font-family:var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.035em"
+    },
+    {
+      "key": "lock.clock.digits.letter_spacing",
+      "value": -0.035,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "font-variant-numeric:tabular-nums;letter-spacing:-.035em",
+      "expression": "-.035"
+    },
+    {
+      "key": "lock.clock.hours.gradient",
+      "value": "linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%)"
+    },
+    {
+      "key": "lock.clock.hours.gradient_top",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%)"
+    },
+    {
+      "key": "lock.clock.hours.gradient_mid",
+      "value": "#e4dad9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%)"
+    },
+    {
+      "key": "lock.clock.hours.gradient_bottom",
+      "value": "#9a8f93",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 226,
+      "snippet": "linear-gradient(180deg,#f2ebe9 0%,#e4dad9 50%,#9a8f93 100%)"
+    },
+    {
+      "key": "lock.clock.minutes.gradient",
+      "value": "linear-gradient(180deg,#a99ea2 0%,#6a6166 100%)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 227,
+      "snippet": ".lkd.m{background:linear-gradient(180deg,#a99ea2 0%,#6a6166 100%)"
+    },
+    {
+      "key": "lock.clock.minutes.gradient_top",
+      "value": "#a99ea2",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 227,
+      "snippet": ".lkd.m{background:linear-gradient(180deg,#a99ea2 0%,#6a6166 100%)"
+    },
+    {
+      "key": "lock.clock.minutes.gradient_bottom",
+      "value": "#6a6166",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 227,
+      "snippet": ".lkd.m{background:linear-gradient(180deg,#a99ea2 0%,#6a6166 100%)"
+    },
+    {
+      "key": "lock.clock.colon.gap",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<span class=\"lks\" style=\"gap:${22*sc}px\">",
+      "expression": "22*sc"
+    },
+    {
+      "key": "lock.clock.colon.dot_size",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<i style=\"width:${7*sc}px;height:${7*sc}px\"></i>",
+      "expression": "7*sc"
+    },
+    {
+      "key": "lock.clock.colon.dot_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 229,
+      "snippet": ".lks i{display:block;border-radius:50%;background:#d42a35"
+    },
+    {
+      "key": "lock.clock.colon.dot_glow",
+      "value": "0 0 14px rgba(212,42,53,.75),0 0 3px #ff4545",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 229,
+      "snippet": "box-shadow:0 0 14px rgba(212,42,53,.75),0 0 3px #ff4545}"
+    },
+    {
+      "key": "lock.clock.colon.dot_glow_core",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 229,
+      "snippet": "0 0 3px #ff4545}"
+    },
+    {
+      "key": "lock.clock.colon.direction",
+      "value": "column",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 228,
+      "snippet": ".lks{display:flex;flex-direction:column}"
+    },
+    {
+      "key": "lock.clock.hairline.width",
+      "value": 170,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<div style=\"width:${170*sc}px;height:1px;margin-top:${24*sc}px",
+      "expression": "170*sc"
+    },
+    {
+      "key": "lock.clock.hairline.height",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "<div style=\"width:${170*sc}px;height:1px;margin-top:${24*sc}px"
+    },
+    {
+      "key": "lock.clock.hairline.margin_top",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "height:1px;margin-top:${24*sc}px;background:linear-gradient(90deg",
+      "expression": "24*sc"
+    },
+    {
+      "key": "lock.clock.hairline.gradient",
+      "value": "linear-gradient(90deg,transparent,rgba(212,42,53,.85),transparent)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "linear-gradient(90deg,transparent,rgba(212,42,53,.85),transparent)"
+    },
+    {
+      "key": "lock.clock.hairline.peak_color",
+      "value": "rgba(212,42,53,.85)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "linear-gradient(90deg,transparent,rgba(212,42,53,.85),transparent)"
+    },
+    {
+      "key": "lock.password.left",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "<div style=\"position:absolute;left:50%;top:430px;transform:translateX(-50%);width:320px;text-align:center\">"
+    },
+    {
+      "key": "lock.password.top",
+      "value": 430,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "left:50%;top:430px;transform:translateX(-50%);width:320px"
+    },
+    {
+      "key": "lock.password.width",
+      "value": 320,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "transform:translateX(-50%);width:320px;text-align:center\"><div class=\"glass\""
+    },
+    {
+      "key": "lock.password.field.height",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "<div class=\"glass\" style=\"height:44px;border-radius:22px;display:flex;align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7)\">"
+    },
+    {
+      "key": "lock.password.field.radius",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "<div class=\"glass\" style=\"height:44px;border-radius:22px;display:flex"
+    },
+    {
+      "key": "lock.password.field.padding",
+      "value": "0 6px 0 18px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "border-radius:22px;display:flex;align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7)\"><span style=\"flex:1"
+    },
+    {
+      "key": "lock.password.field.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7)\"><span style=\"flex:1"
+    },
+    {
+      "key": "lock.password.field.background",
+      "value": "rgba(18,16,20,.7)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "gap:10px;background:rgba(18,16,20,.7)\"><span style=\"flex:1;text-align:left;color:var(--bone)"
+    },
+    {
+      "key": "lock.password.text.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "text-align:left;color:var(--bone);letter-spacing:4px;font-size:15px\">",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.password.text.letter_spacing",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "color:var(--bone);letter-spacing:4px;font-size:15px\">"
+    },
+    {
+      "key": "lock.password.text.font_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "letter-spacing:4px;font-size:15px\">••••••••</span>"
+    },
+    {
+      "key": "lock.password.text.mask_glyph",
+      "value": "•",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "font-size:15px\">••••••••</span>"
+    },
+    {
+      "key": "lock.password.submit.size",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "<span style=\"width:32px;height:32px;border-radius:50%;background:var(--blood)"
+    },
+    {
+      "key": "lock.password.submit.radius",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "height:32px;border-radius:50%;background:var(--blood);display:flex"
+    },
+    {
+      "key": "lock.password.submit.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "border-radius:50%;background:var(--blood);display:flex;align-items:center",
+      "expression": "var(--blood)"
+    },
+    {
+      "key": "lock.password.submit.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "justify-content:center;color:var(--ivory)\">${ic('chev',16)}</span></div><div class=\"lab\"",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "lock.password.submit.icon",
+      "value": "chev",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "${ic('chev',16)}</span></div><div class=\"lab\""
+    },
+    {
+      "key": "lock.password.submit.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "${ic('chev',16)}</span></div><div class=\"lab\""
+    },
+    {
+      "key": "lock.password.hint.margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "<div class=\"lab\" style=\"margin-top:14px\">mendo · fingerprint or password</div>"
+    },
+    {
+      "key": "lock.password.hint.font_size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "lock.password.hint.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.password.hint.methods",
+      "value": "fingerprint or password",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "mendo · fingerprint or password"
+    },
+    {
+      "key": "lock.password.text_align",
+      "value": "center",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "width:320px;text-align:center\"><div class=\"glass\""
+    },
+    {
+      "key": "lock.glass.background.gpop",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "lock.glass.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop);border:1px solid var(--gline)",
+      "expression": "1px solid var(--gline)"
+    },
+    {
+      "key": "lock.glass.border_color.gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "lock.glass.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "lock.glass.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "lock.glass.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "lock.glass.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "lock.corner_left.left",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "<div style=\"position:absolute;left:28px;bottom:24px;display:flex;gap:18px;color:var(--fog);font-size:12px;align-items:center\">"
+    },
+    {
+      "key": "lock.corner_left.bottom",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "left:28px;bottom:24px;display:flex;gap:18px;color:var(--fog)"
+    },
+    {
+      "key": "lock.corner_left.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "bottom:24px;display:flex;gap:18px;color:var(--fog);font-size:12px"
+    },
+    {
+      "key": "lock.corner_left.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "gap:18px;color:var(--fog);font-size:12px;align-items:center\">${ic('kbd',15)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.corner_left.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "color:var(--fog);font-size:12px;align-items:center\">${ic('kbd',15)}"
+    },
+    {
+      "key": "lock.corner_left.keyboard_icon",
+      "value": "kbd",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "${ic('kbd',15)} US<span>"
+    },
+    {
+      "key": "lock.corner_left.icon_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "${ic('kbd',15)} US<span>${ic('wifi',15)}</span>"
+    },
+    {
+      "key": "lock.corner_left.network_icon",
+      "value": "wifi",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "<span>${ic('wifi',15)}</span></div>"
+    },
+    {
+      "key": "lock.corner_left.layout_label_sample",
+      "value": "US",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 772,
+      "snippet": "${ic('kbd',15)} US<span>"
+    },
+    {
+      "key": "lock.corner_right.right",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "<div style=\"position:absolute;right:28px;bottom:20px;display:flex;gap:6px\">"
+    },
+    {
+      "key": "lock.corner_right.bottom",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "right:28px;bottom:20px;display:flex;gap:6px\">${['user','moon','power']"
+    },
+    {
+      "key": "lock.corner_right.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "bottom:20px;display:flex;gap:6px\">${['user','moon','power']"
+    },
+    {
+      "key": "lock.corner_right.buttons",
+      "value": "user,moon,power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "${['user','moon','power'].map(n=>",
+      "expression": "['user','moon','power']"
+    },
+    {
+      "key": "lock.corner_right.button.width",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "<span class=\"btn g\" style=\"width:34px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "lock.corner_right.button.padding",
+      "value": 0,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "class=\"btn g\" style=\"width:34px;padding:0;color:var(--bone)\">${ic(n,16)}"
+    },
+    {
+      "key": "lock.corner_right.button.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "style=\"width:34px;padding:0;color:var(--bone)\">${ic(n,16)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.corner_right.button.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "color:var(--bone)\">${ic(n,16)}</span>`).join('')}</div>"
+    },
+    {
+      "key": "lock.button.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px"
+    },
+    {
+      "key": "lock.button.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "justify-content:center;gap:6px;height:30px;padding:0 14px"
+    },
+    {
+      "key": "lock.button.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "gap:6px;height:30px;padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "lock.button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "height:30px;padding:0 14px;border-radius:6px;background:var(--ash)"
+    },
+    {
+      "key": "lock.button.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border-radius:6px;background:var(--ash);border:1px solid var(--seam);color:var(--bone)",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "lock.button.border",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "background:var(--ash);border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui)",
+      "expression": "1px solid var(--seam)"
+    },
+    {
+      "key": "lock.button.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "border:1px solid var(--seam);color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.button.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "lock.button.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": "color:var(--bone);font:500 12.5px var(--ui);white-space:nowrap}"
+    },
+    {
+      "key": "lock.button_ghost.background",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "lock.button_ghost.border_color",
+      "value": "transparent",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "lock.button_ghost.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.login.overlay.background",
+      "value": "rgba(6,5,6,.45)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 775,
+      "snippet": "M.sddm=()=>`${wallC(1280,720,.6)}<div style=\"position:absolute;inset:0;background:rgba(6,5,6,.45)\">"
+    },
+    {
+      "key": "lock.login.date.top",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "<div style=\"position:absolute;left:0;right:0;top:36px;text-align:center;font:500 13px var(--ui);color:var(--fog)\">"
+    },
+    {
+      "key": "lock.login.date.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "top:36px;text-align:center;font:500 13px var(--ui);color:var(--fog)\">"
+    },
+    {
+      "key": "lock.login.date.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "top:36px;text-align:center;font:500 13px var(--ui);color:var(--fog)\">"
+    },
+    {
+      "key": "lock.login.date.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "text-align:center;font:500 13px var(--ui);color:var(--fog)\">Mon 14 Dec",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.login.column.left",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 777,
+      "snippet": "<div style=\"position:absolute;left:50%;top:180px;transform:translateX(-50%);width:340px;text-align:center\">"
+    },
+    {
+      "key": "lock.login.column.top",
+      "value": 180,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 777,
+      "snippet": "left:50%;top:180px;transform:translateX(-50%);width:340px"
+    },
+    {
+      "key": "lock.login.column.width",
+      "value": 340,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 777,
+      "snippet": "top:180px;transform:translateX(-50%);width:340px;text-align:center\">"
+    },
+    {
+      "key": "lock.login.avatar.size",
+      "value": 112,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "<div style=\"width:112px;height:112px;margin:0 auto;border-radius:50%;"
+    },
+    {
+      "key": "lock.login.avatar.radius",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "height:112px;margin:0 auto;border-radius:50%;background:radial-gradient"
+    },
+    {
+      "key": "lock.login.avatar.background",
+      "value": "radial-gradient(circle at 35% 30%,#3a0c12,#121014 70%)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "background:radial-gradient(circle at 35% 30%,#3a0c12,#121014 70%)"
+    },
+    {
+      "key": "lock.login.avatar.background_highlight",
+      "value": "#3a0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "radial-gradient(circle at 35% 30%,#3a0c12,#121014 70%)"
+    },
+    {
+      "key": "lock.login.avatar.background_base",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "radial-gradient(circle at 35% 30%,#3a0c12,#121014 70%)"
+    },
+    {
+      "key": "lock.login.avatar.ring_inner.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "box-shadow:0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25)",
+      "expression": "var(--ox)"
+    },
+    {
+      "key": "lock.login.avatar.ring_inner_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "box-shadow:0 0 0 2px var(--ox),0 0 0 7px"
+    },
+    {
+      "key": "lock.login.avatar.ring_outer",
+      "value": "rgba(110,15,23,.25)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "0 0 0 7px rgba(110,15,23,.25),0 20px 50px"
+    },
+    {
+      "key": "lock.login.avatar.ring_outer_width",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "0 0 0 7px rgba(110,15,23,.25),0 20px 50px"
+    },
+    {
+      "key": "lock.login.avatar.icon",
+      "value": "user",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "color:var(--bone)\">${ic('user',46,'currentColor',1.2)}</div>"
+    },
+    {
+      "key": "lock.login.avatar.icon_size",
+      "value": 46,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "${ic('user',46,'currentColor',1.2)}</div>"
+    },
+    {
+      "key": "lock.login.avatar.icon_stroke",
+      "value": 1.2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "${ic('user',46,'currentColor',1.2)}</div>"
+    },
+    {
+      "key": "lock.login.avatar.icon_color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "justify-content:center;color:var(--bone)\">${ic('user',46",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.login.name.font_size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 779,
+      "snippet": "<div style=\"font:500 22px var(--ui);color:var(--ivory);margin-top:20px\">"
+    },
+    {
+      "key": "lock.login.name.font_weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 779,
+      "snippet": "<div style=\"font:500 22px var(--ui);color:var(--ivory);margin-top:20px\">"
+    },
+    {
+      "key": "lock.login.name.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 779,
+      "snippet": "font:500 22px var(--ui);color:var(--ivory);margin-top:20px",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "lock.login.name.margin_top",
+      "value": 20,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 779,
+      "snippet": "color:var(--ivory);margin-top:20px\">Mendo</div>"
+    },
+    {
+      "key": "lock.login.field.margin_top",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "<div class=\"glass\" style=\"margin-top:22px;height:44px;border-radius:22px"
+    },
+    {
+      "key": "lock.login.field.height",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "margin-top:22px;height:44px;border-radius:22px;display:flex"
+    },
+    {
+      "key": "lock.login.field.radius",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "height:44px;border-radius:22px;display:flex;align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7);border-color"
+    },
+    {
+      "key": "lock.login.field.padding",
+      "value": "0 6px 0 18px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "align-items:center;padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7);border-color"
+    },
+    {
+      "key": "lock.login.field.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "padding:0 6px 0 18px;gap:10px;background:rgba(18,16,20,.7);border-color"
+    },
+    {
+      "key": "lock.login.field.background",
+      "value": "rgba(18,16,20,.7)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "gap:10px;background:rgba(18,16,20,.7);border-color:rgba(212,42,53,.6)"
+    },
+    {
+      "key": "lock.login.field.border_color",
+      "value": "rgba(212,42,53,.6)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "border-color:rgba(212,42,53,.6);box-shadow:0 0 0 3px rgba(212,42,53,.18)"
+    },
+    {
+      "key": "lock.login.field.focus_ring",
+      "value": "0 0 0 3px rgba(212,42,53,.18)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "box-shadow:0 0 0 3px rgba(212,42,53,.18)\">"
+    },
+    {
+      "key": "lock.login.field.focus_ring_width",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "box-shadow:0 0 0 3px rgba(212,42,53,.18)\">"
+    },
+    {
+      "key": "lock.login.field.placeholder.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "<span style=\"flex:1;text-align:left;color:var(--mute);font-size:13.5px\">Password</span>",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "lock.login.field.placeholder.font_size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "text-align:left;color:var(--mute);font-size:13.5px\">Password</span>"
+    },
+    {
+      "key": "lock.login.field.placeholder.text",
+      "value": "Password",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "font-size:13.5px\">Password</span>"
+    },
+    {
+      "key": "lock.login.field.submit.size",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "Password</span><span style=\"width:32px;height:32px;border-radius:50%;background:var(--blood)"
+    },
+    {
+      "key": "lock.login.field.submit.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "Password</span><span style=\"width:32px;height:32px;border-radius:50%;background:var(--blood)",
+      "expression": "var(--blood)"
+    },
+    {
+      "key": "lock.login.session_row.margin_top",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "<div class=\"row\" style=\"justify-content:center;margin-top:18px;gap:28px\">"
+    },
+    {
+      "key": "lock.login.session_row.gap",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "style=\"justify-content:center;margin-top:18px;gap:28px\">"
+    },
+    {
+      "key": "lock.login.session_item.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "<span class=\"row lab\" style=\"gap:6px;font-size:12px\">"
+    },
+    {
+      "key": "lock.login.session_item.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "<span class=\"row lab\" style=\"gap:6px;font-size:12px\">"
+    },
+    {
+      "key": "lock.login.session_item.icon_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "${ic(o[0],14)}${o[1]}${o[0]==='grid'?ic('chevd',12):''}"
+    },
+    {
+      "key": "lock.login.session_item.chevron_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "${o[0]==='grid'?ic('chevd',12):''}"
+    },
+    {
+      "key": "lock.login.session_item.items",
+      "value": "Other user,Plasma (Wayland)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "[['user','Other user'],['grid','Plasma (Wayland)']]",
+      "expression": "[['user','Other user'],['grid','Plasma (Wayland)']]"
+    },
+    {
+      "key": "lock.login.session_item.chevron_icon",
+      "value": "chevd",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "ic('chevd',12)"
+    },
+    {
+      "key": "lock.login.corner_right.right",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "<div style=\"position:absolute;right:28px;bottom:22px;display:flex;gap:6px\">"
+    },
+    {
+      "key": "lock.login.corner_right.bottom",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "right:28px;bottom:22px;display:flex;gap:6px\">${['moon','restart','power']"
+    },
+    {
+      "key": "lock.login.corner_right.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "bottom:22px;display:flex;gap:6px\">${['moon','restart','power']"
+    },
+    {
+      "key": "lock.login.corner_right.buttons",
+      "value": "moon,restart,power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "${['moon','restart','power'].map(n=>",
+      "expression": "['moon','restart','power']"
+    },
+    {
+      "key": "lock.login.corner_right.button.width",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "<span class=\"btn g\" style=\"width:34px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "lock.login.corner_right.button.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "color:var(--bone)\">${ic(n,16)}</span>`).join('')}</div>"
+    },
+    {
+      "key": "lock.login.corner_left.left",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "<div style=\"position:absolute;left:28px;bottom:26px;color:var(--fog);display:flex;align-items:center;gap:10px;font-size:12px\">"
+    },
+    {
+      "key": "lock.login.corner_left.bottom",
+      "value": 26,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "left:28px;bottom:26px;color:var(--fog);display:flex"
+    },
+    {
+      "key": "lock.login.corner_left.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "color:var(--fog);display:flex;align-items:center;gap:10px;font-size:12px\">${ic('mark',16)}"
+    },
+    {
+      "key": "lock.login.corner_left.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "align-items:center;gap:10px;font-size:12px\">${ic('mark',16)}"
+    },
+    {
+      "key": "lock.login.corner_left.icon",
+      "value": "mark",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "${ic('mark',16)} fedora"
+    },
+    {
+      "key": "lock.login.corner_left.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "${ic('mark',16)} fedora"
+    },
+    {
+      "key": "lock.login.corner_left.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "left:28px;bottom:26px;color:var(--fog);display:flex",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.login.session.default",
+      "value": "Plasma (Wayland)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "['grid','Plasma (Wayland)']"
+    },
+    {
+      "key": "lock.splash.background",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 785,
+      "snippet": "<div style=\"position:absolute;inset:0;background:#060506\"></div><div class=\"grain\""
+    },
+    {
+      "key": "lock.splash.mark.top",
+      "value": 130,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<div style=\"position:absolute;left:50%;top:130px;transform:translateX(-50%);text-align:center;color:var(--bone)\">"
+    },
+    {
+      "key": "lock.splash.mark.left",
+      "value": 50,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<div style=\"position:absolute;left:50%;top:130px;transform:translateX(-50%)"
+    },
+    {
+      "key": "lock.splash.mark.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "transform:translateX(-50%);text-align:center;color:var(--bone)\">${ic('mark',64",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.splash.mark.size",
+      "value": 64,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "${ic('mark',64,'currentColor',1.1)}<div style=\"width:160px"
+    },
+    {
+      "key": "lock.splash.mark.stroke_width",
+      "value": 1.1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "${ic('mark',64,'currentColor',1.1)}"
+    },
+    {
+      "key": "lock.splash.mark.bead_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 462,
+      "snippet": "<circle cx=\"12\" cy=\"14.6\" r=\"1.9\" fill=\"#d42a35\" stroke=\"none\"/>"
+    },
+    {
+      "key": "lock.splash.mark.size_callout",
+      "value": 64,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 787,
+      "snippet": "Abyss, the mark at 64 px"
+    },
+    {
+      "key": "lock.splash.hairline.width",
+      "value": 160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<div style=\"width:160px;height:2px;background:#1a171b;border-radius:1px;margin:34px auto 0;overflow:hidden\">"
+    },
+    {
+      "key": "lock.splash.hairline.height",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<div style=\"width:160px;height:2px;background:#1a171b;border-radius:1px"
+    },
+    {
+      "key": "lock.splash.hairline.track",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "height:2px;background:#1a171b;border-radius:1px;margin:34px auto 0"
+    },
+    {
+      "key": "lock.splash.hairline.radius",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "background:#1a171b;border-radius:1px;margin:34px auto 0;overflow:hidden"
+    },
+    {
+      "key": "lock.splash.hairline.margin_top",
+      "value": 34,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "border-radius:1px;margin:34px auto 0;overflow:hidden\">"
+    },
+    {
+      "key": "lock.splash.hairline.fill.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<b style=\"display:block;width:62%;height:100%;background:var(--art)\"></b>",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "lock.splash.hairline.fill.height",
+      "value": 100,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 786,
+      "snippet": "<b style=\"display:block;width:62%;height:100%;background:var(--art)\">"
+    },
+    {
+      "key": "lock.splash.fade_duration",
+      "value": 300,
+      "unit": "ms",
+      "file": "desktop.html",
+      "line": 787,
+      "snippet": "Fades into the desktop in 300 ms."
+    },
+    {
+      "key": "lock.splash.callout.left",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 787,
+      "snippet": "<div class=\"callout\" style=\"left:40px;top:350px\">Abyss, the mark"
+    },
+    {
+      "key": "lock.splash.callout.top",
+      "value": 350,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 787,
+      "snippet": "<div class=\"callout\" style=\"left:40px;top:350px\">Abyss, the mark"
+    },
+    {
+      "key": "lock.callout.font",
+      "value": "12px/1.35 Geist",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "12px/1.35 var(--ui)"
+    },
+    {
+      "key": "lock.callout.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 217,
+      "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "lock.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "lock.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "lock.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "lock.token.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--alarm:#ff4545"
+    },
+    {
+      "key": "lock.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "lock.token.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--ox:#6e0f17"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Lock screen clock: hours ivory, minutes fog, Geist 200 with tabular figures; colon breathes once a second.",
+      "file": "desktop.html",
+      "line": 426,
+      "snippet": "the colon breathes once a second"
+    },
+    {
+      "text": "Lock screen is our own file inside the Ichor Global Theme.",
+      "file": "desktop.html",
+      "line": 426,
+      "snippet": "Our own file inside the Ichor Global Theme"
+    },
+    {
+      "text": "Fedora 45 defaults to Plasma Login Manager which only shows Breeze, so Ichor switches back to SDDM and ships its own SDDM theme.",
+      "file": "desktop.html",
+      "line": 427,
+      "snippet": "Fedora 45 defaults to Plasma Login Manager, which shows only Breeze, so Ichor switches back to SDDM with its own theme."
+    },
+    {
+      "text": "Lock and login backgrounds are the Strata wallpaper darkened to 60%; lock adds a 35% abyss overlay, login a 45% abyss overlay.",
+      "file": "desktop.html",
+      "line": 429,
+      "snippet": "Lock and login sit on Strata darkened to 60%"
+    },
+    {
+      "text": "Splash is plain abyss with the mark and one arterial hairline (progress fill), nothing else.",
+      "file": "desktop.html",
+      "line": 429,
+      "snippet": "The splash is plain abyss with the mark and one arterial hairline"
+    },
+    {
+      "text": "Splash hairline fills arterial as progress, then fades into the desktop over 300 ms.",
+      "file": "desktop.html",
+      "line": 787,
+      "snippet": "a 160 px hairline that fills arterial. Nothing else. Fades into the desktop in 300 ms."
+    },
+    {
+      "text": "Lock screen supports fingerprint or password unlock (hint line under the password field).",
+      "file": "desktop.html",
+      "line": 771,
+      "snippet": "fingerprint or password"
+    },
+    {
+      "text": "Login password field is shown focused: arterial border at 60% and a 3 px arterial ring at 18%.",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "border-color:rgba(212,42,53,.6);box-shadow:0 0 0 3px rgba(212,42,53,.18)"
+    },
+    {
+      "text": "Login offers an Other user entry and a session chooser defaulting to Plasma (Wayland).",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "['grid','Plasma (Wayland)']"
+    },
+    {
+      "text": "Lock screen bottom-left shows keyboard layout and network; bottom-right shows user, dark/night (moon) and power buttons.",
+      "file": "desktop.html",
+      "line": 773,
+      "snippet": "['user','moon','power']"
+    },
+    {
+      "text": "Login bottom-right shows moon, restart and power buttons.",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "['moon','restart','power']"
+    }
+  ],
+  "unknowns": [
+    "Colon breathing animation keyframes: opacity range, easing and exact timing curve over the 1 s period",
+    "Lock screen wrong-password, locked-out and fingerprint-scanning visual states",
+    "Lock screen dot-mask behaviour: glyph count, per-keystroke animation, caps-lock indicator",
+    "Date and time format rules for lock (weekday · day month, 24h) and login (Mon 14 Dec · 22:40), locale handling",
+    "Avatar image source and fallback for the login screen; whether the lock screen shows an avatar",
+    "SDDM theme file layout (Main.qml, theme.conf, metadata.desktop), theme name and how install.sh sets it as current theme",
+    "Splash progress driver (real startup stages vs timed) and when the splash ends",
+    "Whether the grain overlay is applied on real lock/login/splash or only in the mockup",
+    "Session chooser dropdown popup design and Other user flow",
+    "Keyboard-layout and network indicator interactions on the lock screen",
+    "Power button menu behaviour (suspend/restart/shutdown) on lock and login",
+    "Lock screen idle timeout and fade-in/out durations",
+    "Hours and minutes font sizes at other resolutions (chart pins only 124 px at 1280x720)"
+  ],
+  "derived": [
+    {
+      "key": "lock.login.avatar.shadow",
+      "value": "0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "box-shadow:0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)"
+    }
+  ]
+}

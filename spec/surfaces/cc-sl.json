@@ -1,0 +1,2705 @@
+{
+  "section": "cc-sl",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "cc-sl.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2600,
+      "snippet": "style=\"width:1240px;height:300px\""
+    },
+    {
+      "key": "cc-sl.stage.height",
+      "value": 300,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2600,
+      "snippet": "style=\"width:1240px;height:300px\""
+    },
+    {
+      "key": "cc-sl.anatomy.left",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2601,
+      "snippet": "class=\"cc-anat\" style=\"position:absolute;left:52px;top:96px;font:13px var(--term)\""
+    },
+    {
+      "key": "cc-sl.anatomy.top",
+      "value": 96,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2601,
+      "snippet": "class=\"cc-anat\" style=\"position:absolute;left:52px;top:96px;font:13px var(--term)\""
+    },
+    {
+      "key": "cc-sl.anatomy.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2601,
+      "snippet": "class=\"cc-anat\" style=\"position:absolute;left:52px;top:96px;font:13px var(--term)\""
+    },
+    {
+      "key": "cc-sl.strip.width",
+      "value": 120,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "style=\"width:calc(120ch + 34px)"
+    },
+    {
+      "key": "cc-sl.strip.width_extra",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "style=\"width:calc(120ch + 34px)"
+    },
+    {
+      "key": "cc-sl.strip.padding",
+      "value": "14px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "style=\"width:calc(120ch + 34px);padding:14px 16px\""
+    },
+    {
+      "key": "cc-sl.callout.project.column",
+      "value": 0,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<div class=\"cc-co up\" style=\"--c:0;bottom:calc(100% + 0px);--l:22px\"><b>Project</b>"
+    },
+    {
+      "key": "cc-sl.callout.project.direction",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<div class=\"cc-co up\" style=\"--c:0;bottom:calc(100% + 0px);--l:22px\"><b>Project</b>"
+    },
+    {
+      "key": "cc-sl.callout.project.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<div class=\"cc-co up\" style=\"--c:0;bottom:calc(100% + 0px);--l:22px\"><b>Project</b>"
+    },
+    {
+      "key": "cc-sl.callout.project.offset",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<div class=\"cc-co up\" style=\"--c:0;bottom:calc(100% + 0px);--l:22px\"><b>Project</b>"
+    },
+    {
+      "key": "cc-sl.callout.project.label",
+      "value": "Project",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<div class=\"cc-co up\" style=\"--c:0;bottom:calc(100% + 0px);--l:22px\"><b>Project</b>"
+    },
+    {
+      "key": "cc-sl.callout.branch.column",
+      "value": 15,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "--c:15;bottom:calc(100% + 0px);--l:22px\"><b>Branch and git</b>"
+    },
+    {
+      "key": "cc-sl.callout.branch.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "--c:15;bottom:calc(100% + 0px);--l:22px\"><b>Branch and git</b>"
+    },
+    {
+      "key": "cc-sl.callout.branch.offset",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "--c:15;bottom:calc(100% + 0px);--l:22px\"><b>Branch and git</b>"
+    },
+    {
+      "key": "cc-sl.callout.branch.label",
+      "value": "Branch and git",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "--c:15;bottom:calc(100% + 0px);--l:22px\"><b>Branch and git</b>"
+    },
+    {
+      "key": "cc-sl.callout.diff.column",
+      "value": 49,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "--c:49;bottom:calc(100% + 32px);--l:54px\"><b>Session diff</b>"
+    },
+    {
+      "key": "cc-sl.callout.diff.leader_length",
+      "value": 54,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "--c:49;bottom:calc(100% + 32px);--l:54px\"><b>Session diff</b>"
+    },
+    {
+      "key": "cc-sl.callout.diff.offset",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "--c:49;bottom:calc(100% + 32px);--l:54px\"><b>Session diff</b>"
+    },
+    {
+      "key": "cc-sl.callout.diff.label",
+      "value": "Session diff",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "--c:49;bottom:calc(100% + 32px);--l:54px\"><b>Session diff</b>"
+    },
+    {
+      "key": "cc-sl.callout.context.column",
+      "value": 0,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "--c:0;top:calc(100% + 0px);--l:22px\"><b>Context</b>"
+    },
+    {
+      "key": "cc-sl.callout.context.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "--c:0;top:calc(100% + 0px);--l:22px\"><b>Context</b>"
+    },
+    {
+      "key": "cc-sl.callout.context.offset",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "--c:0;top:calc(100% + 0px);--l:22px\"><b>Context</b>"
+    },
+    {
+      "key": "cc-sl.callout.context.label",
+      "value": "Context",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "--c:0;top:calc(100% + 0px);--l:22px\"><b>Context</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.column",
+      "value": 33,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "--c:33;top:calc(100% + 32px);--l:54px\"><b>5-hour limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.leader_length",
+      "value": 54,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "--c:33;top:calc(100% + 32px);--l:54px\"><b>5-hour limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.offset",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "--c:33;top:calc(100% + 32px);--l:54px\"><b>5-hour limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.label",
+      "value": "5-hour limit",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "--c:33;top:calc(100% + 32px);--l:54px\"><b>5-hour limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.column",
+      "value": 55,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "--c:55;top:calc(100% + 0px);--l:22px\"><b>7-day limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "--c:55;top:calc(100% + 0px);--l:22px\"><b>7-day limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.offset",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "--c:55;top:calc(100% + 0px);--l:22px\"><b>7-day limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.label",
+      "value": "7-day limit",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "--c:55;top:calc(100% + 0px);--l:22px\"><b>7-day limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.project.text",
+      "value": "plum, name #d08cbc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2603,
+      "snippet": "<b>Project</b>plum, name #d08cbc</div>"
+    },
+    {
+      "key": "cc-sl.callout.branch.text",
+      "value": "dusk, ahead lichen, behind ember, changed fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "<b>Branch and git</b>dusk, ahead lichen, behind ember, changed fog"
+    },
+    {
+      "key": "cc-sl.callout.diff.text",
+      "value": "lichen added, fog removed",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "<b>Session diff</b>lichen added, fog removed"
+    },
+    {
+      "key": "cc-sl.callout.model.label",
+      "value": "Model and effort",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2606,
+      "snippet": "<b>Model and effort</b>#929fc6, effort by level"
+    },
+    {
+      "key": "cc-sl.callout.model.text",
+      "value": "#929fc6, effort by level",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2606,
+      "snippet": "<b>Model and effort</b>#929fc6, effort by level"
+    },
+    {
+      "key": "cc-sl.callout.model.right",
+      "value": 17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2606,
+      "snippet": "right:calc(17px + 0ch);bottom:calc(100% + 0px);--l:22px\"><b>Model and effort",
+      "expression": "calc(17px + 0ch)"
+    },
+    {
+      "key": "cc-sl.callout.model.direction",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2606,
+      "snippet": "class=\"cc-co up r\" style=\"right:calc(17px + 0ch);bottom:calc(100% + 0px)"
+    },
+    {
+      "key": "cc-sl.callout.model.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2606,
+      "snippet": "right:calc(17px + 0ch);bottom:calc(100% + 0px);--l:22px\"><b>Model and effort"
+    },
+    {
+      "key": "cc-sl.callout.context.text",
+      "value": "bar, % of the compact window, tokens",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "<b>Context</b>bar, % of the compact window, tokens"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.text",
+      "value": "used, time to reset",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "<b>5-hour limit</b>used, time to reset"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.text",
+      "value": "used, time to reset",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "<b>7-day limit</b>used, time to reset"
+    },
+    {
+      "key": "cc-sl.callout.cache.label",
+      "value": "Prompt cache",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2610,
+      "snippet": "<b>Prompt cache</b>dot, hit ratio, time to cold"
+    },
+    {
+      "key": "cc-sl.callout.cache.text",
+      "value": "dot, hit ratio, time to cold",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2610,
+      "snippet": "<b>Prompt cache</b>dot, hit ratio, time to cold"
+    },
+    {
+      "key": "cc-sl.callout.cache.right",
+      "value": 17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2610,
+      "snippet": "class=\"cc-co dn r\" style=\"right:calc(17px + 0ch);top:calc(100% + 0px);--l:22px\"",
+      "expression": "calc(17px + 0ch)"
+    },
+    {
+      "key": "cc-sl.callout.cache.direction",
+      "value": "dn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2610,
+      "snippet": "class=\"cc-co dn r\" style=\"right:calc(17px + 0ch);top:calc(100% + 0px);--l:22px\""
+    },
+    {
+      "key": "cc-sl.callout.cache.leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2610,
+      "snippet": "class=\"cc-co dn r\" style=\"right:calc(17px + 0ch);top:calc(100% + 0px);--l:22px\""
+    },
+    {
+      "key": "cc-sl.callout.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2523,
+      "snippet": ".cc-co{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "cc-sl.callout.label.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2524,
+      "snippet": ".cc-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "cc-sl.callout.label.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2524,
+      "snippet": ".cc-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "cc-sl.callout.label.weight",
+      "value": 500,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2524,
+      "snippet": ".cc-co b{display:block;color:var(--ivory);font-weight:500;font-size:12.5px}"
+    },
+    {
+      "key": "cc-sl.callout.leader.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2525,
+      "snippet": ".cc-co::before{content:\"\";position:absolute;left:0;width:1px;background:rgba(143,133,137,.5)}"
+    },
+    {
+      "key": "cc-sl.callout.leader.colour",
+      "value": "rgba(143,133,137,.5)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2525,
+      "snippet": ".cc-co::before{content:\"\";position:absolute;left:0;width:1px;background:rgba(143,133,137,.5)}"
+    },
+    {
+      "key": "cc-sl.callout.left_origin",
+      "value": 17,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2526,
+      "snippet": ".cc-co:not(.r){left:calc(17px + var(--c) * var(--ch, 7.8px))}"
+    },
+    {
+      "key": "cc-sl.callout.default_cell_width",
+      "value": 7.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2526,
+      "snippet": ".cc-co:not(.r){left:calc(17px + var(--c) * var(--ch, 7.8px))}"
+    },
+    {
+      "key": "cc-sl.callout.padding_left",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2527,
+      "snippet": ".cc-co.up{padding-left:10px}.cc-co.up::before{top:100%;height:var(--l,22px)}"
+    },
+    {
+      "key": "cc-sl.callout.default_leader_length",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2527,
+      "snippet": ".cc-co.up{padding-left:10px}.cc-co.up::before{top:100%;height:var(--l,22px)}"
+    },
+    {
+      "key": "cc-sl.callout.right.padding",
+      "value": "0 10px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2529,
+      "snippet": ".cc-co.r{text-align:right;padding:0 10px 0 0}"
+    },
+    {
+      "key": "cc-sl.fixture.context.percent",
+      "value": 71,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "context 71% (142k of 200k)"
+    },
+    {
+      "key": "cc-sl.fixture.context.window",
+      "value": "200k",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "context 71% (142k of 200k)"
+    },
+    {
+      "key": "cc-sl.fixture.limit5h.percent",
+      "value": 34,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "5-hour limit 34% with 2h10m to reset"
+    },
+    {
+      "key": "cc-sl.fixture.limit7d.percent",
+      "value": 58,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "week 58%, cache warm at 96% hits with 47 minutes left"
+    },
+    {
+      "key": "cc-sl.fixture.cache.hit_ratio",
+      "value": 96,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "week 58%, cache warm at 96% hits with 47 minutes left"
+    },
+    {
+      "key": "cc-sl.width.limit_bars_hidden_below",
+      "value": 100,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "Under 100 columns the limit bars go"
+    },
+    {
+      "key": "cc-sl.width.context_bar_and_diff_hidden_below",
+      "value": 70,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "under 70 the context bar and the diff go too"
+    },
+    {
+      "key": "cc-sl.bar.context.cells",
+      "value": 12,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "the glint steps along the 12-cell context bar and the 4-cell 7d bar"
+    },
+    {
+      "key": "cc-sl.bar.7d.cells_filled_in_frames",
+      "value": 4,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "the glint steps along the 12-cell context bar and the 4-cell 7d bar"
+    },
+    {
+      "key": "cc-sl.bar.5h.cells_filled_in_frames",
+      "value": 2,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "the tip of the 2-cell 5h bar runs one full pulse"
+    },
+    {
+      "key": "cc-sl.colour.plum",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2616,
+      "snippet": "<i style=\"background:#b46b9e\"></i><div><b>plum <em>#b46b9e, name #d08cbc</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.plum.role",
+      "value": "Project folder, sub-folder, worktree",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2616,
+      "snippet": "<span>Project folder, sub-folder, worktree</span>"
+    },
+    {
+      "key": "cc-sl.colour.dusk",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2617,
+      "snippet": "<i style=\"background:#7b86a8\"></i><div><b>dusk <em>#7b86a8, name #929fc6</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.dusk.role",
+      "value": "Branch, PR number; the model name in #929fc6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2617,
+      "snippet": "<span>Branch, PR number; the model name in #929fc6</span>"
+    },
+    {
+      "key": "cc-sl.colour.lichen",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2618,
+      "snippet": "<b>lichen <em>#7f9a6a</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.lichen.role",
+      "value": "Commits ahead, lines added, warm cache dot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2618,
+      "snippet": "<span>Commits ahead, lines added, warm cache dot</span>"
+    },
+    {
+      "key": "cc-sl.colour.ember",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2619,
+      "snippet": "<b>ember <em>#c4876a</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.ember.role",
+      "value": "Commits behind",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2619,
+      "snippet": "<span>Commits behind</span>"
+    },
+    {
+      "key": "cc-sl.colour.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2620,
+      "snippet": "<b>copper <em>#c46a3c</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.copper.role",
+      "value": "Cache in its last 5 minutes",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2620,
+      "snippet": "<span>Cache in its last 5 minutes</span>"
+    },
+    {
+      "key": "cc-sl.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2621,
+      "snippet": "<b>fog <em>#8f8589</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.fog.role",
+      "value": "Changed files, lines removed (on purpose: deleting code is not an alarm), reset times",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2621,
+      "snippet": "<span>Changed files, lines removed (on purpose: deleting code is not an alarm), reset times</span>"
+    },
+    {
+      "key": "cc-sl.colour.oxblood",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2623,
+      "snippet": "<b>oxblood <em>#6e0f17, track #3c353d</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.oxblood.role",
+      "value": "The filled part of every bar; the bar is a gauge, not a warning",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2623,
+      "snippet": "<span>The filled part of every bar; the bar is a gauge, not a warning</span>"
+    },
+    {
+      "key": "cc-sl.colour.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2625,
+      "snippet": "<b>alarm <em>#ff4545</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.alarm.role",
+      "value": "A percentage at 90% or more; its reset time turns bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2625,
+      "snippet": "<span>A percentage at 90% or more; its reset time turns bone</span>"
+    },
+    {
+      "key": "cc-sl.colour.label",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2626,
+      "snippet": "<b>label <em>#6e6469</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.label.role",
+      "value": "ctx, 5h, 7d, cache",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2626,
+      "snippet": "<span>ctx, 5h, 7d, cache</span>"
+    },
+    {
+      "key": "cc-sl.colour.plum.name",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2616,
+      "snippet": "<b>plum <em>#b46b9e, name #d08cbc</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.dusk.name",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2617,
+      "snippet": "<b>dusk <em>#7b86a8, name #929fc6</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.bar.track",
+      "value": "#3c353d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2623,
+      "snippet": "<b>oxblood <em>#6e0f17, track #3c353d</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.glint.behind",
+      "value": "#a31219",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2624,
+      "snippet": "<b>glint <em>#a31219, #d42a35, #891019</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.glint.cell",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2624,
+      "snippet": "<b>glint <em>#a31219, #d42a35, #891019</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.glint.ahead",
+      "value": "#891019",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2624,
+      "snippet": "<b>glint <em>#a31219, #d42a35, #891019</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.glint.role",
+      "value": "Behind, the glint cell, ahead; never lighter than arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2624,
+      "snippet": "<span>Behind, the glint cell, ahead; never lighter than arterial</span>"
+    },
+    {
+      "key": "cc-sl.colour.effort.low",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.medium",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.high",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.xhigh",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.max",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<b>effort <em>lichen, fog, ember, copper, arterial</em></b>"
+    },
+    {
+      "key": "cc-sl.colour.effort.gradient",
+      "value": "linear-gradient(90deg,#7f9a6a 0 20%,#8f8589 20% 40%,#c4876a 40% 60%,#c46a3c 60% 80%,#d42a35 80%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "background:linear-gradient(90deg,#7f9a6a 0 20%,#8f8589 20% 40%,#c4876a 40% 60%,#c46a3c 60% 80%,#d42a35 80%)"
+    },
+    {
+      "key": "cc-sl.colour.effort.role",
+      "value": "low, medium (and any other level), high, xhigh, max; the dot before it mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "<span>low, medium (and any other level), high, xhigh, max; the dot before it mute</span>"
+    },
+    {
+      "key": "cc-sl.colour.effort.separator",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#5c5459\"> · </span><span style=\"color:#c46a3c\">xhigh</span>"
+    },
+    {
+      "key": "cc-sl.map.row.columns",
+      "value": "30px minmax(0,360px) minmax(0,1fr)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2542,
+      "snippet": ".cc-mrow{display:grid;grid-template-columns:30px minmax(0,360px) minmax(0,1fr);gap:16px"
+    },
+    {
+      "key": "cc-sl.map.row.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2542,
+      "snippet": "minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "cc-sl.map.row.padding",
+      "value": "10px 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2542,
+      "snippet": "gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "cc-sl.map.row.border",
+      "value": "1px solid #1b181c",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2542,
+      "snippet": "padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "cc-sl.map.swatch.size",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2543,
+      "snippet": ".cc-mrow>i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-sl.map.swatch.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2543,
+      "snippet": ".cc-mrow>i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-sl.map.swatch.border",
+      "value": "1px solid rgba(242,235,233,.1)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2543,
+      "snippet": "border-radius:8px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "cc-sl.map.name.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2544,
+      "snippet": ".cc-mrow b{display:block;font:500 13px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-sl.map.hex.colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2545,
+      "snippet": ".cc-mrow b em{font-style:normal;font-weight:400;color:var(--mute);margin-left:8px;font-size:12px}"
+    },
+    {
+      "key": "cc-sl.map.hex.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2545,
+      "snippet": ".cc-mrow b em{font-style:normal;font-weight:400;color:var(--mute);margin-left:8px;font-size:12px}"
+    },
+    {
+      "key": "cc-sl.map.role.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2546,
+      "snippet": ".cc-mrow span{font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "cc-sl.map.role.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2546,
+      "snippet": ".cc-mrow span{font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "cc-sl.map.margin_top",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2541,
+      "snippet": ".cc-map{display:grid;gap:0;margin-top:14px}"
+    },
+    {
+      "key": "cc-sl.map.mobile.breakpoint",
+      "value": 760,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2548,
+      "snippet": "@media(max-width:760px){.cc-mrow{grid-template-columns:30px minmax(0,1fr)}"
+    },
+    {
+      "key": "cc-sl.heartbeat.step",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "Every second one arterial cell steps along the oxblood fill"
+    },
+    {
+      "key": "cc-sl.heartbeat.glint.behind",
+      "value": "#a31219",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "with #a31219 one cell behind and #891019 one cell ahead"
+    },
+    {
+      "key": "cc-sl.heartbeat.glint.ahead",
+      "value": "#891019",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "with #a31219 one cell behind and #891019 one cell ahead"
+    },
+    {
+      "key": "cc-sl.heartbeat.tip_pulse.cells_max",
+      "value": 2,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "On a bar with 1 or 2 filled cells the tip pulses instead"
+    },
+    {
+      "key": "cc-sl.heartbeat.tip_pulse.sequence",
+      "value": "oxblood, blood, arterial, blood",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "the tip pulses instead: oxblood, blood, arterial, blood, one step a second"
+    },
+    {
+      "key": "cc-sl.heartbeat.tip_pulse.js",
+      "value": "[FILL,TRAIL,ART,TRAIL]",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2896,
+      "snippet": "TIP=[FILL,TRAIL,ART,TRAIL];"
+    },
+    {
+      "key": "cc-sl.heartbeat.fill",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2896,
+      "snippet": "const FILL='#6e0f17',TRAIL='#a31219',ART='#d42a35',LEAD='#891019'"
+    },
+    {
+      "key": "cc-sl.heartbeat.trail",
+      "value": "#a31219",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2896,
+      "snippet": "const FILL='#6e0f17',TRAIL='#a31219',ART='#d42a35',LEAD='#891019'"
+    },
+    {
+      "key": "cc-sl.heartbeat.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2896,
+      "snippet": "const FILL='#6e0f17',TRAIL='#a31219',ART='#d42a35',LEAD='#891019'"
+    },
+    {
+      "key": "cc-sl.heartbeat.lead",
+      "value": "#891019",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2896,
+      "snippet": "const FILL='#6e0f17',TRAIL='#a31219',ART='#d42a35',LEAD='#891019'"
+    },
+    {
+      "key": "cc-sl.heartbeat.tick",
+      "value": 1000,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 2903,
+      "snippet": "tick();setInterval(tick,1000)})();"
+    },
+    {
+      "key": "cc-sl.heartbeat.pulse_threshold_cells",
+      "value": 3,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2898,
+      "snippet": "if(n<3){cells.forEach((c,i)=>c.style.color=i<n-1?FILL:TIP[t%4]);return}"
+    },
+    {
+      "key": "cc-sl.heartbeat.disable.env",
+      "value": "ICHOR_SL_PULSE=0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "Off with <code>ICHOR_SL_PULSE=0</code>"
+    },
+    {
+      "key": "cc-sl.heartbeat.disable.installer_flag",
+      "value": "install.sh --no-pulse",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "<code>install.sh --no-pulse</code>"
+    },
+    {
+      "key": "cc-sl.heartbeat.tmux_colours",
+      "value": "256",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "so tmux's 256 colours keep them red"
+    },
+    {
+      "key": "cc-sl.demo.label.column",
+      "value": 110,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2549,
+      "snippet": ".cc-ramp{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px 18px"
+    },
+    {
+      "key": "cc-sl.demo.gap",
+      "value": "14px 18px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2549,
+      "snippet": "gap:14px 18px;align-items:start;margin-top:30px;padding-right:46px}"
+    },
+    {
+      "key": "cc-sl.demo.padding_right",
+      "value": 46,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2549,
+      "snippet": "gap:14px 18px;align-items:start;margin-top:30px;padding-right:46px}"
+    },
+    {
+      "key": "cc-sl.demo.margin_top",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2549,
+      "snippet": "gap:14px 18px;align-items:start;margin-top:30px;padding-right:46px}"
+    },
+    {
+      "key": "cc-sl.demo.label.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2550,
+      "snippet": ".cc-rl{font:500 13px var(--ui);color:var(--ivory);padding-top:1px}"
+    },
+    {
+      "key": "cc-sl.demo.track.height",
+      "value": 56,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2551,
+      "snippet": ".cc-rtrack{position:relative;height:56px}"
+    },
+    {
+      "key": "cc-sl.demo.bar.height",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2556,
+      "snippet": ".cc-hbar{position:relative;height:10px;display:flex;align-items:center;gap:2px}"
+    },
+    {
+      "key": "cc-sl.demo.bar.gap",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2556,
+      "snippet": ".cc-hbar{position:relative;height:10px;display:flex;align-items:center;gap:2px}"
+    },
+    {
+      "key": "cc-sl.demo.bar.on.height",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2557,
+      "snippet": ".cc-hbar .on{flex:1;height:10px;background:#6e0f17}"
+    },
+    {
+      "key": "cc-sl.demo.bar.on.background",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2557,
+      "snippet": ".cc-hbar .on{flex:1;height:10px;background:#6e0f17}"
+    },
+    {
+      "key": "cc-sl.demo.bar.on.first_radius",
+      "value": "3px 0 0 3px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2558,
+      "snippet": ".cc-hbar .on:first-child{border-radius:3px 0 0 3px}"
+    },
+    {
+      "key": "cc-sl.demo.bar.off.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2559,
+      "snippet": ".cc-hbar .off{flex:1;height:2px;background:#3c353d;align-self:center}"
+    },
+    {
+      "key": "cc-sl.demo.bar.off.background",
+      "value": "#3c353d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2559,
+      "snippet": ".cc-hbar .off{flex:1;height:2px;background:#3c353d;align-self:center}"
+    },
+    {
+      "key": "cc-sl.demo.label.glint_position",
+      "value": "left:34%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2634,
+      "snippet": "<span style=\"left:34%\">glint, one cell a second<br>"
+    },
+    {
+      "key": "cc-sl.demo.label.track_position",
+      "value": "left:91.6%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2634,
+      "snippet": "<span style=\"left:91.6%\">track<br><em>#3c353d</em>"
+    },
+    {
+      "key": "cc-sl.demo.label.fill_text",
+      "value": "oxblood #6e0f17",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2634,
+      "snippet": "<span style=\"left:0\">fill<br><em>oxblood #6e0f17</em></span>"
+    },
+    {
+      "key": "cc-sl.demo.label.glint_text",
+      "value": "#a31219 · #d42a35 · #891019",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2634,
+      "snippet": "<em>#a31219 · #d42a35 · #891019</em>"
+    },
+    {
+      "key": "cc-sl.demo.label.top",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2569,
+      "snippet": ".cc-rtrack span{position:absolute;top:16px;font:11.5px/1.35 var(--mono)"
+    },
+    {
+      "key": "cc-sl.demo.label.border",
+      "value": "1px solid #3c353d",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2569,
+      "snippet": "padding-left:6px;border-left:1px solid #3c353d}"
+    },
+    {
+      "key": "cc-sl.demo.label.em_colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2570,
+      "snippet": ".cc-rtrack span em{font-style:normal;color:var(--mute)}"
+    },
+    {
+      "key": "cc-sl.demo.step.height",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2552,
+      "snippet": ".cc-rstep{height:10px;border-radius:3px;overflow:hidden;display:flex}"
+    },
+    {
+      "key": "cc-sl.demo.step.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2552,
+      "snippet": ".cc-rstep{height:10px;border-radius:3px;overflow:hidden;display:flex}"
+    },
+    {
+      "key": "cc-sl.demo.step.bone.width",
+      "value": 90,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2636,
+      "snippet": "<i style=\"width:90%;background:#d9cfcf\"></i>"
+    },
+    {
+      "key": "cc-sl.demo.step.bone.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2636,
+      "snippet": "<i style=\"width:90%;background:#d9cfcf\"></i>"
+    },
+    {
+      "key": "cc-sl.demo.step.alarm.width",
+      "value": 10,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2636,
+      "snippet": "<i style=\"width:10%;background:#ff4545\"></i>"
+    },
+    {
+      "key": "cc-sl.demo.step.alarm.colour",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2636,
+      "snippet": "<i style=\"width:10%;background:#ff4545\"></i>"
+    },
+    {
+      "key": "cc-sl.demo.step.label.alarm_position",
+      "value": "left:90%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2637,
+      "snippet": "<span style=\"left:90%\">90%<br><em>alarm</em></span>"
+    },
+    {
+      "key": "cc-sl.alarm.threshold",
+      "value": 90,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2637,
+      "snippet": "<span style=\"left:90%\">90%<br><em>alarm</em></span>"
+    },
+    {
+      "key": "cc-sl.alarm.colour",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2636,
+      "snippet": "<i style=\"width:10%;background:#ff4545\"></i>"
+    },
+    {
+      "key": "cc-sl.frames.count",
+      "value": 4,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "Four real frames, one per second"
+    },
+    {
+      "key": "cc-sl.frames.context.percent",
+      "value": 96,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "Four real frames, one per second, context at 96% (alarm)"
+    },
+    {
+      "key": "cc-sl.frames.width",
+      "value": 87,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2639,
+      "snippet": "style=\"width:calc(87ch + 34px)\">"
+    },
+    {
+      "key": "cc-sl.frames.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2561,
+      "snippet": ".cc-frames{padding:12px 16px;white-space:normal}"
+    },
+    {
+      "key": "cc-sl.frames.time.width",
+      "value": 12,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2565,
+      "snippet": ".cc-frt{flex:none;width:12ch;color:#6e6469}"
+    },
+    {
+      "key": "cc-sl.frames.time.colour",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2565,
+      "snippet": ".cc-frt{flex:none;width:12ch;color:#6e6469}"
+    },
+    {
+      "key": "cc-sl.frames.gap",
+      "value": 2,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2564,
+      "snippet": ".cc-fr{display:flex;align-items:flex-start;gap:2ch}"
+    },
+    {
+      "key": "cc-sl.frames.line.width",
+      "value": 73,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2567,
+      "snippet": ".cc-frl{width:73ch;overflow:hidden;flex:none}"
+    },
+    {
+      "key": "cc-sl.frames.line_one_hidden",
+      "value": "display:none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2568,
+      "snippet": ".cc-frl .cc-r:first-child{display:none}"
+    },
+    {
+      "key": "cc-sl.frames.timestamp.first",
+      "value": "10:30:00",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2640,
+      "snippet": "<span class=\"cc-frt\">10:30:00</span>"
+    },
+    {
+      "key": "cc-sl.frames.step",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2641,
+      "snippet": "<span class=\"cc-frt\">10:30:01</span>"
+    },
+    {
+      "key": "cc-sl.states.strip.width",
+      "value": 124,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2650,
+      "snippet": "style=\"width:calc(124ch + 34px)\"><!--sl:fresh-->"
+    },
+    {
+      "key": "cc-sl.states.gap_early_block",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 251,
+      "snippet": ".cc-states{gap:14px}"
+    },
+    {
+      "key": "cc-sl.strips.gap",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2509,
+      "snippet": ".cc-strips{display:grid;gap:22px;margin-top:22px}"
+    },
+    {
+      "key": "cc-sl.strips.margin_top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2509,
+      "snippet": ".cc-strips{display:grid;gap:22px;margin-top:22px}"
+    },
+    {
+      "key": "cc-sl.state.header.title.size",
+      "value": 15,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2512,
+      "snippet": ".cc-st-h b{color:var(--ivory);font-weight:500;font-size:15px}"
+    },
+    {
+      "key": "cc-sl.state.header.title.colour",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2512,
+      "snippet": ".cc-st-h b{color:var(--ivory);font-weight:500;font-size:15px}"
+    },
+    {
+      "key": "cc-sl.state.header.note.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2513,
+      "snippet": ".cc-st-h span{color:var(--fog);font-size:13.5px}"
+    },
+    {
+      "key": "cc-sl.state.header.note.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2513,
+      "snippet": ".cc-st-h span{color:var(--fog);font-size:13.5px}"
+    },
+    {
+      "key": "cc-sl.state.header.gap",
+      "value": "4px 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2511,
+      "snippet": ".cc-st-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}"
+    },
+    {
+      "key": "cc-sl.state.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2510,
+      "snippet": ".cc-st{display:grid;gap:8px;min-width:0}"
+    },
+    {
+      "key": "cc-sl.state.fresh.title",
+      "value": "Fresh session",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2649,
+      "snippet": "<b>Fresh session</b><span>No cache, limits or diff yet.</span>"
+    },
+    {
+      "key": "cc-sl.state.context.title",
+      "value": "Context at 79%, then 93%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2651,
+      "snippet": "<b>Context at 79%, then 93%</b><span>Only the bar grows until 90%; then the number turns alarm.</span>"
+    },
+    {
+      "key": "cc-sl.state.limit_close.title",
+      "value": "Rate limit close",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2653,
+      "snippet": "<b>Rate limit close</b><span>5h at 92%: alarm number, the reset time brightens to bone.</span>"
+    },
+    {
+      "key": "cc-sl.state.cache.title",
+      "value": "Cache cooling, then cold",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2655,
+      "snippet": "<b>Cache cooling, then cold</b><span>Copper dot and countdown, then a hollow dot and the tokens to rewrite.</span>"
+    },
+    {
+      "key": "cc-sl.state.worktree.title",
+      "value": "Worktree session",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2657,
+      "snippet": "<b>Worktree session</b><span>The plum tree and name stand in for the worktree-… branch.</span>"
+    },
+    {
+      "key": "cc-sl.fresh.context.free_text",
+      "value": "200k free",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2650,
+      "snippet": "<span style=\"color:#8f8589\">200k free</span>"
+    },
+    {
+      "key": "cc-sl.fresh.context.free_text.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2650,
+      "snippet": "<span style=\"color:#8f8589\">200k free</span>"
+    },
+    {
+      "key": "cc-sl.context.warm.percent_colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#d9cfcf\">79%</span>"
+    },
+    {
+      "key": "cc-sl.context.near.percent_colour",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#ff4545\">93%</span>"
+    },
+    {
+      "key": "cc-sl.context.near.reset_colour_normal",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#d9cfcf\">42%</span> <span style=\"color:#8f8589\">2h10m</span>"
+    },
+    {
+      "key": "cc-sl.context.tokens.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#d9cfcf\">158k</span><span style=\"color:#8f8589\">/200k</span>"
+    },
+    {
+      "key": "cc-sl.context.tokens.window_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#d9cfcf\">158k</span><span style=\"color:#8f8589\">/200k</span>"
+    },
+    {
+      "key": "cc-sl.context.tokens.window_text",
+      "value": "/200k",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2652,
+      "snippet": "<span style=\"color:#d9cfcf\">158k</span><span style=\"color:#8f8589\">/200k</span>"
+    },
+    {
+      "key": "cc-sl.limit_close.percent_colour",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2654,
+      "snippet": "<span style=\"color:#ff4545\">92%</span> <span style=\"color:#d9cfcf\">38m</span>"
+    },
+    {
+      "key": "cc-sl.limit_close.reset_colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2654,
+      "snippet": "<span style=\"color:#ff4545\">92%</span> <span style=\"color:#d9cfcf\">38m</span>"
+    },
+    {
+      "key": "cc-sl.limit.normal.percent_colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">34%</span> <span style=\"color:#8f8589\">2h10m</span>"
+    },
+    {
+      "key": "cc-sl.limit.normal.reset_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">34%</span> <span style=\"color:#8f8589\">2h10m</span>"
+    },
+    {
+      "key": "cc-sl.limit.reset_format.hours_minutes",
+      "value": "2h10m",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">34%</span> <span style=\"color:#8f8589\">2h10m</span>"
+    },
+    {
+      "key": "cc-sl.limit.reset_format.days_hours",
+      "value": "3d4h",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">58%</span> <span style=\"color:#8f8589\">3d4h</span>"
+    },
+    {
+      "key": "cc-sl.limit.reset_format.minutes",
+      "value": "38m",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2654,
+      "snippet": "<span style=\"color:#d9cfcf\">38m</span>"
+    },
+    {
+      "key": "cc-sl.cache.label",
+      "value": "cache",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">cache</span> <span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-dot\"></i></span>"
+    },
+    {
+      "key": "cc-sl.cache.label.colour",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">cache</span> <span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-dot\"></i></span>"
+    },
+    {
+      "key": "cc-sl.cache.warm.dot_colour",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-dot\"></i></span> <span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#8f8589\">47m</span>"
+    },
+    {
+      "key": "cc-sl.cache.warm.percent_colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#8f8589\">47m</span>"
+    },
+    {
+      "key": "cc-sl.cache.warm.countdown_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#8f8589\">47m</span>"
+    },
+    {
+      "key": "cc-sl.cache.cooling.dot_colour",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#c46a3c\"><i class=\"cc-g cc-g-dot\"></i></span> <span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#c46a3c\">4m</span>"
+    },
+    {
+      "key": "cc-sl.cache.cooling.countdown_colour",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#c46a3c\">4m</span>"
+    },
+    {
+      "key": "cc-sl.cache.cooling.threshold",
+      "value": 5,
+      "unit": "min",
+      "file": "terminal.html",
+      "line": 2620,
+      "snippet": "Cache in its last 5 minutes"
+    },
+    {
+      "key": "cc-sl.cache.cold.glyph",
+      "value": "ring",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\"><i class=\"cc-g cc-g-ring\"></i></span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.glyph_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\"><i class=\"cc-g cc-g-ring\"></i></span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.word",
+      "value": "cold",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\">cold</span><span style=\"color:#5c5459\"> · </span><span style=\"color:#8f8589\">142k to rewrite</span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.word_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\">cold</span><span style=\"color:#5c5459\"> · </span><span style=\"color:#8f8589\">142k to rewrite</span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.separator_colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\">cold</span><span style=\"color:#5c5459\"> · </span><span style=\"color:#8f8589\">142k to rewrite</span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.tokens_colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\">142k to rewrite</span>"
+    },
+    {
+      "key": "cc-sl.cache.cold.percent_colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#d9cfcf\">88%</span> <span style=\"color:#8f8589\">cold</span>"
+    },
+    {
+      "key": "cc-sl.line1.project.glyph",
+      "value": "dir",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#b46b9e\"><i class=\"cc-g cc-g-dir\"></i></span> <span style=\"color:#d08cbc;font-weight:600\">proxy-pool</span>"
+    },
+    {
+      "key": "cc-sl.line1.project.glyph_colour",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#b46b9e\"><i class=\"cc-g cc-g-dir\"></i></span>"
+    },
+    {
+      "key": "cc-sl.line1.project.name_colour",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d08cbc;font-weight:600\">proxy-pool</span>"
+    },
+    {
+      "key": "cc-sl.line1.project.name_weight",
+      "value": 600,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d08cbc;font-weight:600\">proxy-pool</span>"
+    },
+    {
+      "key": "cc-sl.line1.branch.glyph",
+      "value": "branch",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7b86a8\"><i class=\"cc-g cc-g-branch\"></i></span>"
+    },
+    {
+      "key": "cc-sl.line1.branch.glyph_colour",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7b86a8\"><i class=\"cc-g cc-g-branch\"></i></span>"
+    },
+    {
+      "key": "cc-sl.line1.branch.name_colour",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#929fc6\">fix/health-threshold</span>"
+    },
+    {
+      "key": "cc-sl.line1.ahead.glyph",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-up\"></i>2</span>"
+    },
+    {
+      "key": "cc-sl.line1.ahead.colour",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-up\"></i>2</span>"
+    },
+    {
+      "key": "cc-sl.line1.behind.glyph",
+      "value": "dn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#c4876a\"><i class=\"cc-g cc-g-dn\"></i>1</span>"
+    },
+    {
+      "key": "cc-sl.line1.behind.colour",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#c4876a\"><i class=\"cc-g cc-g-dn\"></i>1</span>"
+    },
+    {
+      "key": "cc-sl.line1.changed.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">~4</span>"
+    },
+    {
+      "key": "cc-sl.line1.changed.prefix",
+      "value": "~",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">~4</span>"
+    },
+    {
+      "key": "cc-sl.line1.diff.added.colour",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7f9a6a\">+563</span>"
+    },
+    {
+      "key": "cc-sl.line1.diff.added.prefix",
+      "value": "+",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#7f9a6a\">+563</span>"
+    },
+    {
+      "key": "cc-sl.line1.diff.removed.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">−45</span>"
+    },
+    {
+      "key": "cc-sl.line1.diff.removed.prefix",
+      "value": "−",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">−45</span>"
+    },
+    {
+      "key": "cc-sl.line1.model.colour",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#929fc6\">Sonnet 5.5</span><span style=\"color:#5c5459\"> · </span><span style=\"color:#c46a3c\">xhigh</span>"
+    },
+    {
+      "key": "cc-sl.line1.model_effort.separator",
+      "value": "·",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#929fc6\">Sonnet 5.5</span><span style=\"color:#5c5459\"> · </span><span style=\"color:#c46a3c\">xhigh</span>"
+    },
+    {
+      "key": "cc-sl.line1.model_effort.separator_colour",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#5c5459\"> · </span><span style=\"color:#c46a3c\">xhigh</span>"
+    },
+    {
+      "key": "cc-sl.line1.group_gap",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">~4</span>   <span style=\"color:#7f9a6a\">+563</span>"
+    },
+    {
+      "key": "cc-sl.line1.main_branch.fresh",
+      "value": "main",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2650,
+      "snippet": "<span style=\"color:#929fc6\">main</span>"
+    },
+    {
+      "key": "cc-sl.line2.label.colour",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">ctx</span> <span class=\"cc-fill\""
+    },
+    {
+      "key": "cc-sl.line2.ctx.label",
+      "value": "ctx",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">ctx</span> <span class=\"cc-fill\""
+    },
+    {
+      "key": "cc-sl.line2.5h.label",
+      "value": "5h",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">5h</span> <span class=\"cc-fill\""
+    },
+    {
+      "key": "cc-sl.line2.7d.label",
+      "value": "7d",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">7d</span> <span class=\"cc-fill\""
+    },
+    {
+      "key": "cc-sl.line2.bar.fill_colour",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span class=\"cc-fill\" style=\"color:#6e0f17\">"
+    },
+    {
+      "key": "cc-sl.line2.bar.track_colour",
+      "value": "#3c353d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#3c353d\"><i class=\"cc-g cc-g-off\"></i>"
+    },
+    {
+      "key": "cc-sl.line2.bar.fill_glyph",
+      "value": "on",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<i class=\"cc-g cc-g-on\"></i>"
+    },
+    {
+      "key": "cc-sl.line2.bar.track_glyph",
+      "value": "off",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<i class=\"cc-g cc-g-off\"></i>"
+    },
+    {
+      "key": "cc-sl.line2.percent.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#d9cfcf\">71%</span> <span style=\"color:#d9cfcf\">142k</span>"
+    },
+    {
+      "key": "cc-sl.worktree.glyph",
+      "value": "tree",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2658,
+      "snippet": "<span style=\"color:#b46b9e\"><i class=\"cc-g cc-g-tree\"></i></span> <span style=\"color:#d08cbc\">health-threshold</span>"
+    },
+    {
+      "key": "cc-sl.worktree.glyph_colour",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2658,
+      "snippet": "<span style=\"color:#b46b9e\"><i class=\"cc-g cc-g-tree\"></i></span>"
+    },
+    {
+      "key": "cc-sl.worktree.name_colour",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2658,
+      "snippet": "<span style=\"color:#d08cbc\">health-threshold</span>"
+    },
+    {
+      "key": "cc-sl.narrow.columns",
+      "value": 92,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 2811,
+      "snippet": "pane(92,'cc-tpl-narrow','proxy-pool')"
+    },
+    {
+      "key": "cc-sl.tiny.columns",
+      "value": 64,
+      "unit": "columns",
+      "file": "terminal.html",
+      "line": 2811,
+      "snippet": "pane(64,'cc-tpl-tiny','proxy-pool, split')"
+    },
+    {
+      "key": "cc-sl.tiny.branch.truncated",
+      "value": "fix/health-thre…",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "<span style=\"color:#929fc6\">fix/health-thre…</span>"
+    },
+    {
+      "key": "cc-sl.tiny.truncation.char",
+      "value": "…",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "fix/health-thre…</span>"
+    },
+    {
+      "key": "cc-sl.herdr.stage.width",
+      "value": 1380,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2660,
+      "snippet": "style=\"width:1380px;height:250px\""
+    },
+    {
+      "key": "cc-sl.herdr.stage.height",
+      "value": 250,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2660,
+      "snippet": "style=\"width:1380px;height:250px\""
+    },
+    {
+      "key": "cc-sl.herdr.pane.left",
+      "value": 28,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2811,
+      "snippet": "position:absolute;left:28px;top:26px;display:flex;gap:18px"
+    },
+    {
+      "key": "cc-sl.herdr.pane.top",
+      "value": 26,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2811,
+      "snippet": "position:absolute;left:28px;top:26px;display:flex;gap:18px"
+    },
+    {
+      "key": "cc-sl.herdr.pane.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2811,
+      "snippet": "position:absolute;left:28px;top:26px;display:flex;gap:18px"
+    },
+    {
+      "key": "cc-sl.herdr.pane.width_extra",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2808,
+      "snippet": "width:calc(${cols}ch + 32px);height:196px",
+      "expression": "calc(${cols}ch + 32px)"
+    },
+    {
+      "key": "cc-sl.herdr.pane.height",
+      "value": 196,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2808,
+      "snippet": "width:calc(${cols}ch + 32px);height:196px"
+    },
+    {
+      "key": "cc-sl.herdr.pane.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2808,
+      "snippet": "background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "cc-sl.herdr.pane.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2808,
+      "snippet": "background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "cc-sl.herdr.pane.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2808,
+      "snippet": "background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.height",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "height:30px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.padding",
+      "value": "0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "height:30px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "height:30px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "padding:0 14px;border-bottom:1px solid #1d191e;background:#0e0c0f"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.background",
+      "value": "#0e0c0f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "border-bottom:1px solid #1d191e;background:#0e0c0f;font:12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.colour",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "background:#0e0c0f;font:12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.dot.size",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "<i style=\"width:7px;height:7px;border-radius:50%;background:${K.art};display:inline-block\"></i>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.dot.colour",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "<i style=\"width:7px;height:7px;border-radius:50%;background:${K.art};display:inline-block\"></i>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.name.colour",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "<b style=\"color:var(--bone);font-weight:500\">${name}</b>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.name.weight",
+      "value": 500,
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "<b style=\"color:var(--bone);font-weight:500\">${name}</b>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.body.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2810,
+      "snippet": "<div style=\"padding:12px 16px\">${rule(K.seam)}${row(g('chev',K.fog)"
+    },
+    {
+      "key": "cc-sl.herdr.pane.body.rule_colour",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2810,
+      "snippet": "${rule(K.seam)}${row(g('chev',K.fog)"
+    },
+    {
+      "key": "cc-sl.scroll.overflow_x",
+      "value": "auto",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2514,
+      "snippet": ".cc-scroll{overflow-x:auto;scrollbar-width:thin}"
+    },
+    {
+      "key": "cc-sl.scroll.scrollbar_width",
+      "value": "thin",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2514,
+      "snippet": ".cc-scroll{overflow-x:auto;scrollbar-width:thin}"
+    },
+    {
+      "key": "cc-sl.sw3.gap",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2571,
+      "snippet": ".cc-sw3{display:inline-flex;gap:3px;vertical-align:1px;margin-left:10px}"
+    },
+    {
+      "key": "cc-sl.sw3.swatch.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2572,
+      "snippet": ".cc-sw3 i{width:10px;height:10px;border-radius:3px;display:inline-block}"
+    },
+    {
+      "key": "cc-sl.sw3.swatch.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2572,
+      "snippet": ".cc-sw3 i{width:10px;height:10px;border-radius:3px;display:inline-block}"
+    },
+    {
+      "key": "cc-sl.fill.height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2555,
+      "snippet": ".cc-fill{display:inline-block;vertical-align:top;height:20px;position:relative}"
+    },
+    {
+      "key": "cc-sl.map.columns_early_block",
+      "value": "repeat(auto-fill,minmax(min(100%,520px),1fr))",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 252,
+      "snippet": ".cc-map{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));column-gap:28px}"
+    },
+    {
+      "key": "cc-sl.map.column_gap_early_block",
+      "value": 28,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 252,
+      "snippet": ".cc-map{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));column-gap:28px}"
+    },
+    {
+      "key": "cc-sl.map.row.columns_early_block",
+      "value": "30px minmax(0,1fr)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 253,
+      "snippet": ".cc-mrow{grid-template-columns:30px minmax(0,1fr);padding:8px 0}"
+    },
+    {
+      "key": "cc-sl.map.row.padding_early_block",
+      "value": "8px 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 253,
+      "snippet": ".cc-mrow{grid-template-columns:30px minmax(0,1fr);padding:8px 0}"
+    },
+    {
+      "key": "cc-sl.map.row.swatch_label_gap_mobile",
+      "value": "30px minmax(0,1fr)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2548,
+      "snippet": "@media(max-width:760px){.cc-mrow{grid-template-columns:30px minmax(0,1fr)}.cc-mrow p{grid-column:2}}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Things leave when they stop mattering: no upstream, no arrows; no rate limits, no limit bars; before the first reply, no cache",
+      "file": "terminal.html",
+      "line": 2599,
+      "snippet": "Things leave when they stop mattering: no upstream, no arrows; no rate limits, no limit bars; before the first reply, no cache."
+    },
+    {
+      "text": "Line one is the place (project, branch, git state, diff, model and effort at the right edge); line two is the budget (ctx, 5h, 7d bars, prompt cache at the right edge)",
+      "file": "terminal.html",
+      "line": 2599,
+      "snippet": "Line one is the place, line two the budget."
+    },
+    {
+      "text": "Hues name things on line one; line two measures with one red",
+      "file": "terminal.html",
+      "line": 2599,
+      "snippet": "Hues name things on line one; line two measures with one red."
+    },
+    {
+      "text": "Right edge of line one holds the model and effort; right edge of line two holds the prompt cache",
+      "file": "terminal.html",
+      "line": 2599,
+      "snippet": "The right edge holds the model and effort above the prompt cache."
+    },
+    {
+      "text": "At narrow widths the script steps down: under 100 columns the limit bars go, under 70 the context bar and diff go too",
+      "file": "terminal.html",
+      "line": 2612,
+      "snippet": "Under 100 columns the limit bars go; under 70 the context bar and the diff go too."
+    },
+    {
+      "text": "The script reads COLUMNS and steps down so Claude Code never cuts a line",
+      "file": "terminal.html",
+      "line": 2661,
+      "snippet": "the script reads <code>COLUMNS</code> and steps down so Claude Code never cuts a line"
+    },
+    {
+      "text": "ICHOR_SL_STYLE=line and stack are two alternative layouts tried and not chosen",
+      "file": "terminal.html",
+      "line": 2661,
+      "snippet": "<code>ICHOR_SL_STYLE=line</code> and <code>stack</code> are the two layouts tried and not chosen"
+    },
+    {
+      "text": "Effort colour by level: low lichen, medium (and any other level) fog, high ember, xhigh copper, max arterial",
+      "file": "terminal.html",
+      "line": 2622,
+      "snippet": "low, medium (and any other level), high, xhigh, max; the dot before it mute"
+    },
+    {
+      "text": "Percentage turns alarm (#ff4545) at 90% or more and its reset time turns bone",
+      "file": "terminal.html",
+      "line": 2625,
+      "snippet": "A percentage at 90% or more; its reset time turns bone"
+    },
+    {
+      "text": "Removed lines are fog on purpose: deleting code is not an alarm",
+      "file": "terminal.html",
+      "line": 2621,
+      "snippet": "lines removed (on purpose: deleting code is not an alarm)"
+    },
+    {
+      "text": "The bar fill is oxblood: the bar is a gauge, not a warning",
+      "file": "terminal.html",
+      "line": 2623,
+      "snippet": "The filled part of every bar; the bar is a gauge, not a warning"
+    },
+    {
+      "text": "Glint colours are never lighter than arterial",
+      "file": "terminal.html",
+      "line": 2624,
+      "snippet": "Behind, the glint cell, ahead; never lighter than arterial"
+    },
+    {
+      "text": "Each run of the script picks its heartbeat frame from the clock; every second one arterial cell steps along the oxblood fill from the start of the bar to the tip",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "so each run picks its frame from the clock. Every second one arterial cell steps along the oxblood fill from the start of the bar to the tip"
+    },
+    {
+      "text": "The glint neighbours carry less blue than blood so tmux 256 colours keep them red",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "(both carry less blue than blood, so tmux's 256 colours keep them red)"
+    },
+    {
+      "text": "Bars with 1 or 2 filled cells pulse their tip instead of moving a glint",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "On a bar with 1 or 2 filled cells the tip pulses instead"
+    },
+    {
+      "text": "Heartbeat can be turned off with ICHOR_SL_PULSE=0 or install.sh --no-pulse",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "Off with <code>ICHOR_SL_PULSE=0</code> or <code>install.sh --no-pulse</code>."
+    },
+    {
+      "text": "In the chart the heartbeat is skipped when the user prefers reduced motion",
+      "file": "terminal.html",
+      "line": 2895,
+      "snippet": "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+    },
+    {
+      "text": "The /usage-style frames are real captured frames, one per second, nothing animated",
+      "file": "terminal.html",
+      "line": 2560,
+      "snippet": "real terminal frames, one per second: nothing animated here, this is what the script printed"
+    },
+    {
+      "text": "Four real frames one per second at context 96% (alarm): the glint steps along the 12-cell context bar and the 4-cell 7d bar, and the tip of the 2-cell 5h bar runs one full pulse",
+      "file": "terminal.html",
+      "line": 2645,
+      "snippet": "Four real frames, one per second, context at 96% (alarm)"
+    },
+    {
+      "text": "Percentages are bone from 0% up to 90%, then alarm",
+      "file": "terminal.html",
+      "line": 2637,
+      "snippet": "<span style=\"left:0\">0%<br><em>bone</em></span><span style=\"left:90%\">90%<br><em>alarm</em></span>"
+    },
+    {
+      "text": "Frames show only line two (the budget line); line one is hidden",
+      "file": "terminal.html",
+      "line": 2568,
+      "snippet": ".cc-frl .cc-r:first-child{display:none}"
+    },
+    {
+      "text": "No cache, limits or diff yet.",
+      "file": "terminal.html",
+      "line": 2649,
+      "snippet": "No cache, limits or diff yet."
+    },
+    {
+      "text": "Only the bar grows until 90%; then the number turns alarm.",
+      "file": "terminal.html",
+      "line": 2651,
+      "snippet": "Only the bar grows until 90%; then the number turns alarm."
+    },
+    {
+      "text": "5h at 92%: alarm number, the reset time brightens to bone.",
+      "file": "terminal.html",
+      "line": 2653,
+      "snippet": "5h at 92%: alarm number, the reset time brightens to bone."
+    },
+    {
+      "text": "Copper dot and countdown, then a hollow dot and the tokens to rewrite.",
+      "file": "terminal.html",
+      "line": 2655,
+      "snippet": "Copper dot and countdown, then a hollow dot and the tokens to rewrite."
+    },
+    {
+      "text": "The plum tree and name stand in for the worktree-… branch.",
+      "file": "terminal.html",
+      "line": 2657,
+      "snippet": "The plum tree and name stand in for the worktree-… branch."
+    },
+    {
+      "text": "In a worktree session the plum tree glyph and name replace the worktree-... branch; upstream arrows are absent",
+      "file": "terminal.html",
+      "line": 2657,
+      "snippet": "The plum tree and name stand in for the worktree-… branch."
+    },
+    {
+      "text": "At 92 columns the context bar shrinks to 8 cells, limit bars go, cache label goes, diff stays",
+      "file": "terminal.html",
+      "line": 2675,
+      "snippet": "<template id=\"cc-tpl-narrow\">"
+    },
+    {
+      "text": "At 64 columns the diff, effort, context bar and cache label go; the branch name is truncated with an ellipsis",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "<template id=\"cc-tpl-tiny\">"
+    }
+  ],
+  "unknowns": [
+    "Rounding rule from percentage to filled-cell count (fixtures are consistent with round-to-nearest: 71% of 12 = 9 cells, 34% of 6 = 2 cells) is not stated",
+    "Total cell count of the 5h and 7d bars (6 in every fixture with bars) is only visible by counting glyphs, not stated in text",
+    "Cell count of the context bar at widths between 70 and 124 columns other than 8 (92 col) and 12 (124 col)",
+    "Exact column breakpoints between the 124, 92 and 64 column layouts beyond \"under 100\" and \"under 70\"",
+    "Right-alignment rule for model/effort and cache: padding is pre-baked spaces in the fixtures, the algorithm is not given",
+    "Format rules for reset times (2h10m, 3d4h, 38m) and token counts (142k) beyond the examples",
+    "What upstream-absent branches show (no arrows) is described only in prose; exact omission of ahead/behind zeros is not pinned",
+    "Colour of the dot before effort (\"the dot before it mute\") is described but not drawn",
+    "Behaviour of the changed-files count when 0 and of the diff when both 0 (fixtures omit them in fresh state)",
+    "Behaviour when 7d reaches 90%: assumed same as 5h (alarm number, bone reset time) but only 5h and ctx are drawn",
+    "Chart CSS has two cascades for .cc-map, .cc-mrow and .cc-states (an early head block at lines 251-253 and the later cc- block); the later block sets gap:0, 30px 360px 1fr columns and 22px strip gap, so the early values (28px column gap, 8px row padding, 14px gap) are overridden; page layout of the swatch grid is a chart-only presentation",
+    "Cell counts per bar are only visible by counting glyphs in the strips: context bar 12 cells at 124 columns, 8 cells at 92 columns; 5h and 7d bars 6 cells; no track cells when full (92%)"
+  ],
+  "derived": [
+    {
+      "key": "cc-sl.callout.branch.direction",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2604,
+      "snippet": "--c:15;bottom:calc(100% + 0px);--l:22px\"><b>Branch and git</b>"
+    },
+    {
+      "key": "cc-sl.callout.diff.direction",
+      "value": "up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2605,
+      "snippet": "--c:49;bottom:calc(100% + 32px);--l:54px\"><b>Session diff</b>"
+    },
+    {
+      "key": "cc-sl.callout.context.direction",
+      "value": "dn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2607,
+      "snippet": "--c:0;top:calc(100% + 0px);--l:22px\"><b>Context</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit5h.direction",
+      "value": "dn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2608,
+      "snippet": "--c:33;top:calc(100% + 32px);--l:54px\"><b>5-hour limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.limit7d.direction",
+      "value": "dn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2609,
+      "snippet": "--c:55;top:calc(100% + 0px);--l:22px\"><b>7-day limit</b>"
+    },
+    {
+      "key": "cc-sl.callout.font",
+      "value": "12px/1.35 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2523,
+      "snippet": ".cc-co{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}"
+    },
+    {
+      "key": "cc-sl.map.name.font",
+      "value": "500 13px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2544,
+      "snippet": ".cc-mrow b{display:block;font:500 13px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "cc-sl.heartbeat.max_rate",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "Claude Code reruns the script at most once a second"
+    },
+    {
+      "key": "cc-sl.heartbeat.glint_index",
+      "value": "t % cell_count",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2899,
+      "snippet": "const k=t%n;cells.forEach((c,i)=>{const d=i-k;c.style.color=d===0?ART:d===-1?TRAIL:d===1?LEAD:FILL})"
+    },
+    {
+      "key": "cc-sl.demo.label.font",
+      "value": "500 13px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2550,
+      "snippet": ".cc-rl{font:500 13px var(--ui);color:var(--ivory);padding-top:1px}"
+    },
+    {
+      "key": "cc-sl.demo.track_label.font",
+      "value": "11.5px/1.35 Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2569,
+      "snippet": ".cc-rtrack span{position:absolute;top:16px;font:11.5px/1.35 var(--mono);color:var(--fog);white-space:nowrap;padding-left:6px;border-left:1px solid #3c353d}"
+    },
+    {
+      "key": "cc-sl.cache.cold.tokens_text_format",
+      "value": "<tokens> to rewrite",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2656,
+      "snippet": "<span style=\"color:#8f8589\">142k to rewrite</span>"
+    },
+    {
+      "key": "cc-sl.line1.model_effort.alignment",
+      "value": "right edge",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#929fc6\">Sonnet 5.5</span><span style=\"color:#5c5459\"> · </span>"
+    },
+    {
+      "key": "cc-sl.line1.project_branch_gap",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "proxy-pool</span>   <span style=\"color:#7b86a8\">"
+    },
+    {
+      "key": "cc-sl.line2.group_gap",
+      "value": 3,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#8f8589\">/200k</span>   <span style=\"color:#6e6469\">5h</span>"
+    },
+    {
+      "key": "cc-sl.line2.cache.alignment",
+      "value": "right edge",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2602,
+      "snippet": "<span style=\"color:#6e6469\">cache</span>"
+    },
+    {
+      "key": "cc-sl.worktree.name_weight",
+      "value": "normal (no font-weight)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2658,
+      "snippet": "<span style=\"color:#d08cbc\">health-threshold</span>"
+    },
+    {
+      "key": "cc-sl.narrow.limits.bars",
+      "value": "none (percent and reset only)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2675,
+      "snippet": "<span style=\"color:#6e6469\">5h</span> <span style=\"color:#d9cfcf\">34%</span> <span style=\"color:#8f8589\">2h10m</span>"
+    },
+    {
+      "key": "cc-sl.narrow.cache.label",
+      "value": "omitted, dot kept",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2675,
+      "snippet": "<span style=\"color:#7f9a6a\"><i class=\"cc-g cc-g-dot\"></i></span> <span style=\"color:#d9cfcf\">96%</span> <span style=\"color:#8f8589\">47m</span>"
+    },
+    {
+      "key": "cc-sl.tiny.line1.model_only",
+      "value": "Sonnet 5.5 (no effort)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "<span style=\"color:#929fc6\">Sonnet 5.5</span></div><div class=\"cc-r\"><span style=\"color:#6e6469\">ctx</span>"
+    },
+    {
+      "key": "cc-sl.tiny.ctx.bar",
+      "value": "none (percent and tokens only)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "<span style=\"color:#6e6469\">ctx</span> <span style=\"color:#d9cfcf\">71%</span> <span style=\"color:#d9cfcf\">142k</span>"
+    },
+    {
+      "key": "cc-sl.tiny.tokens.window_omitted",
+      "value": "142k (no /200k)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2676,
+      "snippet": "<span style=\"color:#d9cfcf\">71%</span> <span style=\"color:#d9cfcf\">142k</span>   <span style=\"color:#6e6469\">5h</span>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.font",
+      "value": "12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "background:#0e0c0f;font:12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "cc-sl.herdr.pane.header.cols_label",
+      "value": "<cols> columns",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2809,
+      "snippet": "<span style=\"margin-left:auto\">${cols} columns</span>"
+    },
+    {
+      "key": "cc-sl.herdr.pane.body.order",
+      "value": "rule, prompt, rule, status line, mode line",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2810,
+      "snippet": "${rule(K.seam)}${row(g('chev',K.fog)+' '+'<span class=\"cc-cur\"> </span>')}${rule(K.seam)}${slRows(id)}${modeLine("
+    }
+  ]
+}

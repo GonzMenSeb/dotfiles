@@ -1,0 +1,2229 @@
+{
+  "section": "gh-splits",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "gh-splits.unfocused-pane.opacity",
+      "value": 84,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "the others dim to 84% over void and show a hollow cursor"
+    },
+    {
+      "key": "gh-splits.unfocused-pane.opacity.css",
+      "value": 0.84,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 280,
+      "snippet": ".gh-pane.gh-unf .term{opacity:.84}"
+    },
+    {
+      "key": "gh-splits.divider.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "The divider is 1 px seam."
+    },
+    {
+      "key": "gh-splits.divider.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 281,
+      "snippet": ".gh-div{position:absolute;background:#2e292f}"
+    },
+    {
+      "key": "gh-splits.divider.vertical.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 446,
+      "snippet": "class=\"gh-div\" style=\"left:${LW}px;top:0;width:1px;bottom:0\""
+    },
+    {
+      "key": "gh-splits.divider.horizontal.height",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 448,
+      "snippet": "right:0;top:${RH}px;height:1px\"></div>"
+    },
+    {
+      "key": "gh-splits.focused-pane.opacity",
+      "value": "full strength",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "The focused pane is drawn at full strength"
+    },
+    {
+      "key": "gh-splits.focused-pane.cursor",
+      "value": "solid arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "full strength with the solid arterial cursor"
+    },
+    {
+      "key": "gh-splits.unfocused-pane.cursor",
+      "value": "hollow",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "show a hollow cursor"
+    },
+    {
+      "key": "gh-splits.unfocused-pane.cursor.outline",
+      "value": "inset 0 0 0 1px #d42a35",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 277,
+      "snippet": ".gh-hc{box-shadow:inset 0 0 0 1px #d42a35}"
+    },
+    {
+      "key": "gh-splits.pane.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 278,
+      "snippet": ".gh-pane{position:absolute;overflow:hidden;background:rgba(11,10,12,.94)}"
+    },
+    {
+      "key": "gh-splits.pane.term.padding",
+      "value": "10px 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 279,
+      "snippet": ".gh-pane .term{background:transparent;padding:10px 14px}"
+    },
+    {
+      "key": "gh-splits.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 322,
+      "snippet": "data-w=\"1240\" data-h=\"770\"><div class=\"stage\" style=\"width:1240px;height:770px\" id=\"gh-split\""
+    },
+    {
+      "key": "gh-splits.stage.height",
+      "value": 770,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 322,
+      "snippet": "style=\"width:1240px;height:770px\" id=\"gh-split\""
+    },
+    {
+      "key": "gh-splits.window.width",
+      "value": 1180,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "const W=1180,H=708,top=34+32,LW=640",
+      "expression": "W=1180"
+    },
+    {
+      "key": "gh-splits.window.height",
+      "value": 708,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "const W=1180,H=708,top=34+32,LW=640",
+      "expression": "H=708"
+    },
+    {
+      "key": "gh-splits.window.x",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 459,
+      "snippet": "{x:30,y:24,w:W,h:H}"
+    },
+    {
+      "key": "gh-splits.window.y",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 459,
+      "snippet": "{x:30,y:24,w:W,h:H}"
+    },
+    {
+      "key": "gh-splits.window.top-chrome",
+      "value": 66,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "top=34+32,LW=640",
+      "expression": "34+32"
+    },
+    {
+      "key": "gh-splits.layout.left-pane.width",
+      "value": 640,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "top=34+32,LW=640",
+      "expression": "LW=640"
+    },
+    {
+      "key": "gh-splits.layout.right-pane.height",
+      "value": 321,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 409,
+      "snippet": "RH=Math.round((H-top)/2)",
+      "expression": "Math.round((H-top)/2)"
+    },
+    {
+      "key": "gh-splits.layout.panes.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 323,
+      "snippet": "Three panes in one tab, pods on the left focused."
+    },
+    {
+      "key": "gh-splits.layout.left-pane.focused",
+      "value": "pods",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 323,
+      "snippet": "Three panes in one tab, pods on the left focused."
+    },
+    {
+      "key": "gh-splits.menu.position.left",
+      "value": 60,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 450,
+      "snippet": "<div class=\"glass menu gh-pop\" style=\"left:60px;top:60px\">"
+    },
+    {
+      "key": "gh-splits.menu.position.top",
+      "value": 60,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 450,
+      "snippet": "<div class=\"glass menu gh-pop\" style=\"left:60px;top:60px\">"
+    },
+    {
+      "key": "gh-splits.menu.width",
+      "value": 232,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 282,
+      "snippet": ".gh-pop{position:absolute;padding:6px;width:232px;z-index:6}"
+    },
+    {
+      "key": "gh-splits.menu.padding",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 282,
+      "snippet": ".gh-pop{position:absolute;padding:6px;width:232px;z-index:6}"
+    },
+    {
+      "key": "gh-splits.menu.z-index",
+      "value": 6,
+      "unit": "int",
+      "file": "terminal.html",
+      "line": 282,
+      "snippet": ".gh-pop{position:absolute;padding:6px;width:232px;z-index:6}"
+    },
+    {
+      "key": "gh-splits.menu.background.gmenu",
+      "value": "rgba(18,16,20,.90)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 17,
+      "snippet": "--gmenu:rgba(18,16,20,.90)"
+    },
+    {
+      "key": "gh-splits.menu.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 127,
+      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}"
+    },
+    {
+      "key": "gh-splits.menu.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 126,
+      "snippet": "border:1px solid var(--gline);box-shadow:inset 0 1px 0"
+    },
+    {
+      "key": "gh-splits.menu.border.gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "gh-splits.menu.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 126,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-splits.menu.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 126,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter"
+    },
+    {
+      "key": "gh-splits.menu.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 126,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter"
+    },
+    {
+      "key": "gh-splits.glass.background.gpop",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "gh-splits.glass.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 126,
+      "snippet": "-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "gh-splits.menu.item.height",
+      "value": 28,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px"
+    },
+    {
+      "key": "gh-splits.menu.item.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px"
+    },
+    {
+      "key": "gh-splits.menu.item.padding",
+      "value": "0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": "gap:10px;height:28px;padding:0 10px;border-radius:6px"
+    },
+    {
+      "key": "gh-splits.menu.item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": "height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "gh-splits.menu.item.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "gh-splits.menu.item.font-family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 283,
+      "snippet": ".gh-pop .mi{font-family:var(--ui)}"
+    },
+    {
+      "key": "gh-splits.menu.item.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 208,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "gh-splits.menu.item.hover.background",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 210,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-splits.menu.item.hover.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 210,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-splits.menu.item.hover.shortcut.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 211,
+      "snippet": ".mi.h kbd{color:var(--fog)}"
+    },
+    {
+      "key": "gh-splits.menu.item.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 451,
+      "snippet": "<path d=\"M12 5v14M5 12h14\"/>',14,1.8)}"
+    },
+    {
+      "key": "gh-splits.menu.item.icon.stroke.new-tab",
+      "value": 1.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 451,
+      "snippet": "<path d=\"M12 5v14M5 12h14\"/>',14,1.8)}"
+    },
+    {
+      "key": "gh-splits.menu.item.icon.stroke.split",
+      "value": 1.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 453,
+      "snippet": "<path d=\"M3.5 10h17\"/>',14,1.6)} Split Up"
+    },
+    {
+      "key": "gh-splits.menu.item.icon.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 213,
+      "snippet": ".mi .ic{color:var(--fog)}"
+    },
+    {
+      "key": "gh-splits.menu.item.icon.hover.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 214,
+      "snippet": ".mi.h .ic{color:var(--ivory)}"
+    },
+    {
+      "key": "gh-splits.menu.shortcut.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 209,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "gh-splits.menu.separator.height",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 215,
+      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}"
+    },
+    {
+      "key": "gh-splits.menu.separator.margin",
+      "value": "5px 4px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 215,
+      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}"
+    },
+    {
+      "key": "gh-splits.menu.items.1",
+      "value": "New Tab",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 451,
+      "snippet": "New Tab<kbd>Ctrl+Shift+T</kbd>"
+    },
+    {
+      "key": "gh-splits.menu.items.2",
+      "value": "Split Up",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 453,
+      "snippet": "Split Up</div>"
+    },
+    {
+      "key": "gh-splits.menu.items.3",
+      "value": "Split Down",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 454,
+      "snippet": "Split Down<kbd>Ctrl+Shift+E</kbd>"
+    },
+    {
+      "key": "gh-splits.menu.items.4",
+      "value": "Split Left",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 455,
+      "snippet": "Split Left</div>"
+    },
+    {
+      "key": "gh-splits.menu.items.5",
+      "value": "Split Right",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 456,
+      "snippet": "Split Right<kbd>Ctrl+Shift+O</kbd>"
+    },
+    {
+      "key": "gh-splits.shortcut.new-tab",
+      "value": "Ctrl+Shift+T",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 451,
+      "snippet": "New Tab<kbd>Ctrl+Shift+T</kbd>"
+    },
+    {
+      "key": "gh-splits.shortcut.split-down",
+      "value": "Ctrl+Shift+E",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "Ctrl+Shift+E splits down"
+    },
+    {
+      "key": "gh-splits.shortcut.split-right",
+      "value": "Ctrl+Shift+O",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "Ctrl+Shift+O splits right"
+    },
+    {
+      "key": "gh-splits.shortcut.zoom-pane",
+      "value": "Ctrl+Shift+Enter",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "Ctrl+Shift+Enter zooms a pane"
+    },
+    {
+      "key": "gh-splits.shortcut.tab-overview",
+      "value": "Ctrl+Shift+A",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 328,
+      "snippet": "Tab overview, Ctrl+Shift+A"
+    },
+    {
+      "key": "gh-splits.shortcut.quick-terminal",
+      "value": "F12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "Quick terminal, F12 from any app"
+    },
+    {
+      "key": "gh-splits.button-hover.x",
+      "value": 40,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 458,
+      "snippet": "<div class=\"gh-btnhv\" style=\"left:${30+10}px;top:${24+6}px;width:44px;height:22px\">",
+      "expression": "30+10"
+    },
+    {
+      "key": "gh-splits.button-hover.y",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 458,
+      "snippet": "top:${24+6}px;width:44px;height:22px\"></div>",
+      "expression": "24+6"
+    },
+    {
+      "key": "gh-splits.button-hover.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 458,
+      "snippet": "top:${24+6}px;width:44px;height:22px\"></div>"
+    },
+    {
+      "key": "gh-splits.button-hover.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 458,
+      "snippet": "top:${24+6}px;width:44px;height:22px\"></div>"
+    },
+    {
+      "key": "gh-splits.button-hover.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 284,
+      "snippet": ".gh-btnhv{position:absolute;border-radius:6px;background:rgba(242,235,233,.09);z-index:3}"
+    },
+    {
+      "key": "gh-splits.button-hover.background",
+      "value": "rgba(242,235,233,.09)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 284,
+      "snippet": ".gh-btnhv{position:absolute;border-radius:6px;background:rgba(242,235,233,.09);z-index:3}"
+    },
+    {
+      "key": "gh-splits.qt.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 325,
+      "snippet": "data-w=\"1240\" data-h=\"720\"><div class=\"stage\" style=\"width:1240px;height:720px\" id=\"gh-qt\""
+    },
+    {
+      "key": "gh-splits.qt.stage.height",
+      "value": 720,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 325,
+      "snippet": "style=\"width:1240px;height:720px\" id=\"gh-qt\""
+    },
+    {
+      "key": "gh-splits.qt.width",
+      "value": "full",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "full width under the Plasma bar"
+    },
+    {
+      "key": "gh-splits.qt.height",
+      "value": 42,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "42% of the screen height"
+    },
+    {
+      "key": "gh-splits.qt.height.computed",
+      "value": 290,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 469,
+      "snippet": "QH=Math.round((H-30)*.42)",
+      "expression": "Math.round((H-30)*.42)"
+    },
+    {
+      "key": "gh-splits.qt.top",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": ".gh-qt{position:absolute;left:0;right:0;top:30px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "gh-splits.qt.radius.bottom",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "border-radius:0 0 12px 12px;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-splits.qt.radius.top",
+      "value": 0,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "border-radius:0 0 12px 12px;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-splits.qt.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": ".gh-qt{position:absolute;left:0;right:0;top:30px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "gh-splits.qt.hairline.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "a 1 px ivory hairline at 8%"
+    },
+    {
+      "key": "gh-splits.qt.hairline.opacity",
+      "value": 8,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "a 1 px ivory hairline at 8%"
+    },
+    {
+      "key": "gh-splits.qt.hairline.shadow",
+      "value": "inset 0 -1px 0 rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "inset 0 -1px 0 rgba(242,235,233,.08)"
+    },
+    {
+      "key": "gh-splits.qt.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),inset 0 -1px 0 rgba(242,235,233,.08),0 30px 70px -10px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 -1px 0 rgba(242,235,233,.08),0 30px 70px -10px rgba(0,0,0,.8)"
+    },
+    {
+      "key": "gh-splits.qt.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "z-index:4;backdrop-filter:blur(18px)"
+    },
+    {
+      "key": "gh-splits.qt.z-index",
+      "value": 4,
+      "unit": "int",
+      "file": "terminal.html",
+      "line": 289,
+      "snippet": "overflow:hidden;z-index:4;backdrop-filter"
+    },
+    {
+      "key": "gh-splits.qt.term.padding",
+      "value": "14px 18px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 485,
+      "snippet": "term(qt,'padding:14px 18px;background:transparent')"
+    },
+    {
+      "key": "gh-splits.qt.background-window.x",
+      "value": 90,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 474,
+      "snippet": "{x:90,y:64,w:1060,h:620,dim:1}"
+    },
+    {
+      "key": "gh-splits.qt.background-window.y",
+      "value": 64,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 474,
+      "snippet": "{x:90,y:64,w:1060,h:620,dim:1}"
+    },
+    {
+      "key": "gh-splits.qt.background-window.width",
+      "value": 1060,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 474,
+      "snippet": "{x:90,y:64,w:1060,h:620,dim:1}"
+    },
+    {
+      "key": "gh-splits.qt.background-window.height",
+      "value": 620,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 474,
+      "snippet": "{x:90,y:64,w:1060,h:620,dim:1}"
+    },
+    {
+      "key": "gh-splits.qt.background-window.unfocused",
+      "value": 1,
+      "unit": "bool",
+      "file": "terminal.html",
+      "line": 474,
+      "snippet": "{x:90,y:64,w:1060,h:620,dim:1}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": ".bar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;padding:0 10px"
+    },
+    {
+      "key": "gh-splits.plasma-bar.padding",
+      "value": "0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": "height:30px;display:flex;align-items:center;padding:0 10px;background:var(--gbar)"
+    },
+    {
+      "key": "gh-splits.plasma-bar.background.gbar",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "gh-splits.plasma-bar.border-bottom",
+      "value": "1px solid rgba(242,235,233,.06)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": "border-bottom:1px solid rgba(242,235,233,.06);backdrop-filter:blur(16px) saturate(120%)"
+    },
+    {
+      "key": "gh-splits.plasma-bar.blur",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "gh-splits.plasma-bar.saturate",
+      "value": 120,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "gh-splits.plasma-bar.z-index",
+      "value": 5,
+      "unit": "int",
+      "file": "terminal.html",
+      "line": 129,
+      "snippet": "-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5;color:var(--bone)"
+    },
+    {
+      "key": "gh-splits.plasma-bar.clock.date.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 133,
+      "snippet": ".bar .c span{color:var(--fog);font-weight:400;margin-right:8px}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.pager.dot.size",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 135,
+      "snippet": ".pg i{width:6px;height:6px;border-radius:3px;border:1.5px solid var(--fog);display:block}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.pager.active.width",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 137,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.pager.active.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 137,
+      "snippet": ".pg i.a{width:16px;background:var(--art);border-color:var(--art)}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.pager.other.opacity",
+      "value": 0.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 136,
+      "snippet": ".pg i.o{background:var(--fog);border-color:var(--fog);opacity:.55}"
+    },
+    {
+      "key": "gh-splits.plasma-bar.pager.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 134,
+      "snippet": ".pg{display:flex;gap:6px;align-items:center}"
+    },
+    {
+      "key": "gh-splits.overview.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 327,
+      "snippet": "data-w=\"1240\" data-h=\"720\"><div class=\"stage\" style=\"width:1240px;height:720px\" id=\"gh-ov\""
+    },
+    {
+      "key": "gh-splits.overview.window.x",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 507,
+      "snippet": "<div class=\"win\" style=\"left:30px;top:24px;width:1180px;height:672px\">"
+    },
+    {
+      "key": "gh-splits.overview.window.y",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 507,
+      "snippet": "<div class=\"win\" style=\"left:30px;top:24px;width:1180px;height:672px\">"
+    },
+    {
+      "key": "gh-splits.overview.window.width",
+      "value": 1180,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 507,
+      "snippet": "<div class=\"win\" style=\"left:30px;top:24px;width:1180px;height:672px\">"
+    },
+    {
+      "key": "gh-splits.overview.window.height",
+      "value": 672,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 507,
+      "snippet": "<div class=\"win\" style=\"left:30px;top:24px;width:1180px;height:672px\">"
+    },
+    {
+      "key": "gh-splits.overview.background",
+      "value": "#0e0c0f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 290,
+      "snippet": ".gh-ov{position:absolute;inset:0;background:#0e0c0f;display:flex;flex-direction:column}"
+    },
+    {
+      "key": "gh-splits.overview.search.row.height",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 291,
+      "snippet": ".gh-ovh{height:52px;display:flex;align-items:center;justify-content:center"
+    },
+    {
+      "key": "gh-splits.overview.search.width",
+      "value": 340,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": ".gh-ovs{width:340px;height:32px;border-radius:8px;background:var(--ash)"
+    },
+    {
+      "key": "gh-splits.overview.search.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": ".gh-ovs{width:340px;height:32px;border-radius:8px;background:var(--ash)"
+    },
+    {
+      "key": "gh-splits.overview.search.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": ".gh-ovs{width:340px;height:32px;border-radius:8px;background:var(--ash)"
+    },
+    {
+      "key": "gh-splits.overview.search.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": ".gh-ovs{width:340px;height:32px;border-radius:8px;background:var(--ash)"
+    },
+    {
+      "key": "gh-splits.overview.search.border.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": "background:var(--ash);border:1px solid var(--seam);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--mute)"
+    },
+    {
+      "key": "gh-splits.overview.search.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": "border:1px solid var(--seam);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--mute)"
+    },
+    {
+      "key": "gh-splits.overview.search.padding",
+      "value": "0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": "align-items:center;gap:8px;padding:0 10px;color:var(--mute);font-size:12.5px"
+    },
+    {
+      "key": "gh-splits.overview.search.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": "padding:0 10px;color:var(--mute);font-size:12.5px}"
+    },
+    {
+      "key": "gh-splits.overview.search.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 292,
+      "snippet": "padding:0 10px;color:var(--mute);font-size:12.5px}"
+    },
+    {
+      "key": "gh-splits.overview.search.placeholder",
+      "value": "Search tabs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "Search tabs</div></div><div class=\"gh-ovg\">"
+    },
+    {
+      "key": "gh-splits.overview.search.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/>',14,1.8)} Search tabs"
+    },
+    {
+      "key": "gh-splits.overview.search.icon.stroke",
+      "value": 1.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/>',14,1.8)} Search tabs"
+    },
+    {
+      "key": "gh-splits.overview.grid.columns",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 293,
+      "snippet": ".gh-ovg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 28px"
+    },
+    {
+      "key": "gh-splits.overview.grid.gap",
+      "value": "26px 28px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 293,
+      "snippet": "grid-template-columns:repeat(3,1fr);gap:26px 28px;padding:14px 56px 80px;align-content:start"
+    },
+    {
+      "key": "gh-splits.overview.grid.padding",
+      "value": "14px 56px 80px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 293,
+      "snippet": "grid-template-columns:repeat(3,1fr);gap:26px 28px;padding:14px 56px 80px;align-content:start"
+    },
+    {
+      "key": "gh-splits.overview.card.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 294,
+      "snippet": ".gh-card{display:flex;flex-direction:column;gap:9px}"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.height",
+      "value": 190,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 295,
+      "snippet": ".gh-thumb{height:190px;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 295,
+      "snippet": ".gh-thumb{height:190px;border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.background",
+      "value": "rgba(11,10,12,.96)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 295,
+      "snippet": "background:rgba(11,10,12,.96);box-shadow:0 0 0 1px #1d191e"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.shadow",
+      "value": "0 0 0 1px #1d191e,0 10px 28px -10px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 295,
+      "snippet": "box-shadow:0 0 0 1px #1d191e,0 10px 28px -10px rgba(0,0,0,.8);position:relative"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.term.font-size",
+      "value": 7.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 296,
+      "snippet": ".gh-thumb .term{font-size:7.6px;line-height:1.55;padding:10px 12px}"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.term.line-height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 296,
+      "snippet": ".gh-thumb .term{font-size:7.6px;line-height:1.55;padding:10px 12px}"
+    },
+    {
+      "key": "gh-splits.overview.card.thumb.term.padding",
+      "value": "10px 12px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 296,
+      "snippet": ".gh-thumb .term{font-size:7.6px;line-height:1.55;padding:10px 12px}"
+    },
+    {
+      "key": "gh-splits.overview.card.selected.ring.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 297,
+      "snippet": "0 0 0 4px var(--art),0 10px 28px -10px rgba(0,0,0,.8)"
+    },
+    {
+      "key": "gh-splits.overview.card.selected.ring.gap-color",
+      "value": "#0e0c0f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 297,
+      "snippet": "0 0 0 2px #0e0c0f,0 0 0 4px var(--art)"
+    },
+    {
+      "key": "gh-splits.overview.card.title.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 298,
+      "snippet": ".gh-ct{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fog);padding:0 4px}"
+    },
+    {
+      "key": "gh-splits.overview.card.title.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 298,
+      "snippet": ".gh-ct{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fog);padding:0 4px}"
+    },
+    {
+      "key": "gh-splits.overview.card.title.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 298,
+      "snippet": ".gh-ct{display:flex;align-items:center;gap:8px;font-size:12px"
+    },
+    {
+      "key": "gh-splits.overview.card.title.padding",
+      "value": "0 4px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 298,
+      "snippet": "font-size:12px;color:var(--fog);padding:0 4px}"
+    },
+    {
+      "key": "gh-splits.overview.card.selected.title.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 299,
+      "snippet": ".gh-card.gh-sel .gh-ct{color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-splits.overview.card.selected.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 299,
+      "snippet": ".gh-card.gh-sel .gh-ct{color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-splits.overview.card.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 300,
+      "snippet": ".gh-ct .gh-x{margin-left:auto;width:16px;height:16px;border-radius:50%"
+    },
+    {
+      "key": "gh-splits.overview.card.close.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 300,
+      "snippet": "align-items:center;justify-content:center;color:var(--fog)}"
+    },
+    {
+      "key": "gh-splits.overview.card.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 504,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>',10,2.4)"
+    },
+    {
+      "key": "gh-splits.overview.card.close.glyph.stroke",
+      "value": 2.4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 504,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>',10,2.4)"
+    },
+    {
+      "key": "gh-splits.overview.card.corner-radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 328,
+      "snippet": "Crypt cards with 10 px corners"
+    },
+    {
+      "key": "gh-splits.overview.card.current-tab.ring",
+      "value": "arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 328,
+      "snippet": "the current tab ringed in arterial with an ivory title"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.height",
+      "value": 36,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": ".gh-newtab{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);height:36px;padding:0 18px;border-radius:18px"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.bottom",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": ".gh-newtab{position:absolute;left:50%;bottom:24px;transform:translateX(-50%)"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.padding",
+      "value": "0 18px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "transform:translateX(-50%);height:36px;padding:0 18px;border-radius:18px"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.radius",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "transform:translateX(-50%);height:36px;padding:0 18px;border-radius:18px"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "border-radius:18px;background:var(--blood);color:var(--ivory);font:500 13px var(--ui)"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "border-radius:18px;background:var(--blood);color:var(--ivory);font:500 13px var(--ui)"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "font:500 13px var(--ui);display:flex;align-items:center;gap:8px;box-shadow"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.shadow",
+      "value": "0 10px 24px -6px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "box-shadow:0 10px 24px -6px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.icon.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "<path d=\"M12 5v14M5 12h14\"/>',14,2)} New Tab</div></div>"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.icon.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "<path d=\"M12 5v14M5 12h14\"/>',14,2)} New Tab</div></div>"
+    },
+    {
+      "key": "gh-splits.chrome.win.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "gh-splits.chrome.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "gh-splits.chrome.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "gh-splits.chrome.win.unfocused.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 144,
+      "snippet": ".win.dim{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 36px -14px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "gh-splits.chrome.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px"
+    },
+    {
+      "key": "gh-splits.chrome.header.padding",
+      "value": "0 12px 0 10px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-splits.chrome.header.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-splits.chrome.title.padding",
+      "value": "0 150px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "gh-splits.chrome.title.align",
+      "value": "center",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "gh-splits.chrome.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-splits.chrome.title.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-splits.chrome.title.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none"
+    },
+    {
+      "key": "gh-splits.chrome.title.unfocused.color.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 148,
+      "snippet": ".win.dim .tt{color:var(--mute)}"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.ring.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.ring.border",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.ring.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": "border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 354,
+      "snippet": "const ico=(d,s=9,sw=2)"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.glyph.minimize",
+      "value": "M6 12h12",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6 12h12\"/>"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.glyph.close",
+      "value": "M6.5 6.5l11 11M17.5 6.5l-11 11",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.unfocused.ring.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 151,
+      "snippet": ".win.dim .wb i{border-color:var(--seam)}"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.hover.background.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.hover.glyph.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.close-hover.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "[data-page=term] .tb::before{content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.plus.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "6px 50%/14px no-repeat,linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.divider.x",
+      "value": 27,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.arrow.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.arrow.x",
+      "value": 31,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "31px 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.arrow.glyph",
+      "value": "M6 9l6 6 6-6",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "M6 9l6 6 6-6"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.width",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "[data-page=term] .tb .wb::before{content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.margin-right",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.overview.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.overview.x",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "6px 50%/14px no-repeat,url("
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.menu.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.menu.x",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "32px 50%/14px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.unfocused.header-buttons.opacity",
+      "value": 0.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 158,
+      "snippet": "[data-page=term] .win.dim .tb::before,[data-page=term] .win.dim .tb .wb::before{opacity:.45}"
+    },
+    {
+      "key": "gh-splits.chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none;align-items:stretch;padding:0 8px"
+    },
+    {
+      "key": "gh-splits.chrome.tabbar.padding",
+      "value": "0 8px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "height:32px;flex:none;align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "gh-splits.chrome.tabbar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt);box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "gh-splits.chrome.tabbar.bottom-line",
+      "value": "inset 0 -1px 0 #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "gh-splits.chrome.tab.min-width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.max-width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "min-width:120px;max-width:220px;padding:0 32px 0 14px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "max-width:220px;padding:0 32px 0 14px;display:flex"
+    },
+    {
+      "key": "gh-splits.chrome.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "padding:0 32px 0 14px;display:flex;align-items:center;gap:7px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.radius",
+      "value": "7px 7px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.separator.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.separator.color.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.hover.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.hover.radius",
+      "value": "6px 6px 0 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone);border-radius:6px 6px 0 0}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.line.left",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": ".tabs>div.on::after{content:\"\";position:absolute;left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.line.right",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.line.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.line.radius",
+      "value": "0 0 2px 2px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.active.line.color.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.right",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": ".tabs>div.on::before,.tabs>div.hv::before{content:\"\";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.glyph.size",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "50% 50%/10px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.glyph.stroke-width",
+      "value": 2.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "gh-splits.chrome.tab.unfocused.active-color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 177,
+      "snippet": ".win.dim .tabs>div.on{color:var(--bone)}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.unfocused.active-line.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 178,
+      "snippet": ".win.dim .tabs>div.on::after{background:var(--mute)}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.zoom-mark.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 179,
+      "snippet": ".tabs .zm{display:inline-flex;color:var(--fog)}"
+    },
+    {
+      "key": "gh-splits.chrome.tab.zoom-mark.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.zoom-mark.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 356,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M8 10.5h5M10.5 8v5\"/>',12,2)"
+    },
+    {
+      "key": "gh-splits.chrome.term.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": ".term{background:rgba(11,10,12,.94);font:13px/1.55 var(--term)"
+    },
+    {
+      "key": "gh-splits.chrome.term.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-splits.chrome.term.line-height",
+      "value": 1.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-splits.chrome.term.font-family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--term:\"Monaspace Neon\",\"Geist Mono\",ui-monospace,monospace"
+    },
+    {
+      "key": "gh-splits.chrome.term.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "font:13px/1.55 var(--term);color:#d9cfcf;padding:12px 16px"
+    },
+    {
+      "key": "gh-splits.chrome.term.padding",
+      "value": "12px 16px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 161,
+      "snippet": "color:#d9cfcf;padding:12px 16px;white-space:pre"
+    },
+    {
+      "key": "gh-splits.chrome.cursor.background.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "gh-splits.chrome.cursor.text-color.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 166,
+      "snippet": ".cur{background:#d42a35;color:#0b0a0c}"
+    },
+    {
+      "key": "gh-splits.chrome.selection.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "gh-splits.chrome.selection.text-color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 167,
+      "snippet": ".selx{background:#3d0c12;color:#f2ebe9}"
+    },
+    {
+      "key": "gh-splits.chrome.term.bold.font-weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 165,
+      "snippet": ".bb{font-weight:600}"
+    },
+    {
+      "key": "gh-splits.chrome.font.ui",
+      "value": "Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui"
+    },
+    {
+      "key": "gh-splits.chrome.font.mono",
+      "value": "Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 18,
+      "snippet": "--mono:\"Geist Mono\",ui-monospace"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Focused pane drawn at full strength with solid arterial cursor; other panes dim to 84% over void with a hollow cursor",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "the others dim to 84% over void and show a hollow cursor"
+    },
+    {
+      "text": "No focus border is drawn",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "No focus border."
+    },
+    {
+      "text": "Ctrl+Shift+O splits right, Ctrl+Shift+E splits down, Ctrl+Shift+Enter zooms a pane",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "Ctrl+Shift+O splits right, Ctrl+Shift+E splits down, Ctrl+Shift+Enter zooms a pane"
+    },
+    {
+      "text": "The split menu opens from the arrow beside +",
+      "file": "terminal.html",
+      "line": 323,
+      "snippet": "The split menu is open from the arrow beside +."
+    },
+    {
+      "text": "Quick terminal opens with F12 from any app, full width under the Plasma bar, 42% of the screen height, with no header",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "Quick terminal, F12 from any app: full width under the Plasma bar, 42% of the screen height, no header"
+    },
+    {
+      "text": "KWin's Sliding Popups effect slides the quick terminal in",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "KWin's Sliding Popups effect slides it in."
+    },
+    {
+      "text": "Tab overview opens with Ctrl+Shift+A; libadwaita grid restyled",
+      "file": "terminal.html",
+      "line": 328,
+      "snippet": "Tab overview, Ctrl+Shift+A: libadwaita's grid restyled."
+    },
+    {
+      "text": "Current tab is ringed in arterial with an ivory title; New Tab is the one blood button",
+      "file": "terminal.html",
+      "line": 328,
+      "snippet": "the current tab ringed in arterial with an ivory title, New Tab the one blood button"
+    },
+    {
+      "text": "Overview card shows a close button beside its title",
+      "file": "terminal.html",
+      "line": 505,
+      "snippet": "<span class=\"gh-x\">${xs}</span>"
+    },
+    {
+      "text": "Unfocused split divider color is seam #2e292f",
+      "file": "terminal.html",
+      "line": 461,
+      "snippet": "1 px seam divider"
+    }
+  ],
+  "unknowns": [
+    "Overview card thumbnails: whether live-rendered (Ghostty/libadwaita draws these itself) or restyled only",
+    "Sliding Popups effect duration and direction settings",
+    "Quick terminal screen/monitor choice and animation duration",
+    "Overview card hover state and keyboard focus state",
+    "Search tabs field focus state and filtering behaviour"
+  ],
+  "derived": [
+    {
+      "key": "gh-splits.focus-border",
+      "value": "none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 321,
+      "snippet": "No focus border."
+    },
+    {
+      "key": "gh-splits.menu.shortcut.font",
+      "value": "11px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 209,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "gh-splits.menu.highlight",
+      "value": "Split Right",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 456,
+      "snippet": "<div class=\"mi h\">"
+    },
+    {
+      "key": "gh-splits.qt.position",
+      "value": "top",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "Quick terminal, F12 from any app: full width under the Plasma bar"
+    },
+    {
+      "key": "gh-splits.qt.header",
+      "value": "none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 326,
+      "snippet": "42% of the screen height, no header"
+    },
+    {
+      "key": "gh-splits.plasma-bar.clock.font",
+      "value": "500 12.5px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 132,
+      "snippet": ".bar .c{font-weight:500;font-size:12.5px;color:var(--bone);white-space:nowrap}"
+    },
+    {
+      "key": "gh-splits.overview.card.selected.ring",
+      "value": "0 0 0 2px #0e0c0f,0 0 0 4px var(--art)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 297,
+      "snippet": ".gh-card.gh-sel .gh-thumb{box-shadow:0 0 0 2px #0e0c0f,0 0 0 4px var(--art)"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.font",
+      "value": "500 13px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 301,
+      "snippet": "color:var(--ivory);font:500 13px var(--ui);display:flex"
+    },
+    {
+      "key": "gh-splits.overview.new-tab.label",
+      "value": "New Tab",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 506,
+      "snippet": "</div><div class=\"gh-newtab\">"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<i>${ico('<path d=\"M6 12h12\"/>')}</i>"
+    },
+    {
+      "key": "gh-splits.chrome.buttons.glyph.maximize",
+      "value": "rect 11x11 rx2",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 355,
+      "snippet": "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/>"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.plus.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.divider.size",
+      "value": "1x12",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gh-splits.chrome.newtab-button.arrow.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.overview.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.overview.glyph",
+      "value": "2x2 grid of 7px rounded squares",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "rx='1.6'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.menu.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'"
+    },
+    {
+      "key": "gh-splits.chrome.right-buttons.menu.glyph",
+      "value": "three horizontal lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "M4 7h16M4 12h16M4 17h16"
+    },
+    {
+      "key": "gh-splits.chrome.tab.font",
+      "value": "400 12px Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.separator.size",
+      "value": "1x14",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gh-splits.chrome.tab.close.glyph.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    }
+  ]
+}

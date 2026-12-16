@@ -1,0 +1,1089 @@
+{
+  "section": "nv-syntax",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "nv-syntax.group.keyword.color",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2309,
+      "snippet": "['@keyword, Keyword','plum','#b46b9e'"
+    },
+    {
+      "key": "nv-syntax.group.keyword.token-class",
+      "value": "nv-k",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1991,
+      "snippet": ".nv-k{color:#b46b9e}.nv-f{color:#7b86a8}.nv-s{color:#7f9a6a}.nv-n,.nv-e{color:#c46a3c}.nv-t,.nv-cn{color:#f2ebe9}"
+    },
+    {
+      "key": "nv-syntax.group.function.color",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2310,
+      "snippet": "['@function, @function.call, @function.method','dusk','#7b86a8'"
+    },
+    {
+      "key": "nv-syntax.group.function.token-class",
+      "value": "nv-f",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1991,
+      "snippet": ".nv-k{color:#b46b9e}.nv-f{color:#7b86a8}.nv-s{color:#7f9a6a}.nv-n,.nv-e{color:#c46a3c}.nv-t,.nv-cn{color:#f2ebe9}"
+    },
+    {
+      "key": "nv-syntax.group.string.color",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2311,
+      "snippet": "['@string','lichen','#7f9a6a'"
+    },
+    {
+      "key": "nv-syntax.group.string.token-class",
+      "value": "nv-s",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1991,
+      "snippet": ".nv-k{color:#b46b9e}.nv-f{color:#7b86a8}.nv-s{color:#7f9a6a}.nv-n,.nv-e{color:#c46a3c}.nv-t,.nv-cn{color:#f2ebe9}"
+    },
+    {
+      "key": "nv-syntax.group.string-escape.color",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2312,
+      "snippet": "['@string.escape (and HCL ${ })','copper','#c46a3c'"
+    },
+    {
+      "key": "nv-syntax.group.number-boolean.color",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2313,
+      "snippet": "['@number, @boolean, @constant.builtin','copper','#c46a3c'"
+    },
+    {
+      "key": "nv-syntax.group.type-constant.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2314,
+      "snippet": "['@type, @constant (declared)','ivory','#f2ebe9'"
+    },
+    {
+      "key": "nv-syntax.group.variable.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2315,
+      "snippet": "['@variable, @variable.parameter','bone','#d9cfcf'"
+    },
+    {
+      "key": "nv-syntax.group.variable.token-class",
+      "value": "nv-v",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1992,
+      "snippet": ".nv-tb,.nv-m,.nv-mod,.nv-o{color:#8f8589}.nv-p{color:#5c5459}.nv-c{color:#5c5459;font-style:italic}.nv-v{color:#d9cfcf}"
+    },
+    {
+      "key": "nv-syntax.group.type-builtin.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2316,
+      "snippet": "['@type.builtin','fog','#8f8589'"
+    },
+    {
+      "key": "nv-syntax.group.member-property-module.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2317,
+      "snippet": "['@variable.member, @property, @module','fog','#8f8589'"
+    },
+    {
+      "key": "nv-syntax.group.operator.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2318,
+      "snippet": "['@operator','fog','#8f8589'"
+    },
+    {
+      "key": "nv-syntax.group.variable-builtin.color",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2319,
+      "snippet": "['@variable.builtin (HCL var, each)','plum','#b46b9e'"
+    },
+    {
+      "key": "nv-syntax.group.variable-builtin.hcl-names",
+      "value": "var each local module data path count self",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2112,
+      "snippet": "bi:S('var each local module data path count self')"
+    },
+    {
+      "key": "nv-syntax.group.punctuation.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2320,
+      "snippet": "['@punctuation','mute','#5c5459'"
+    },
+    {
+      "key": "nv-syntax.group.punctuation.token-class",
+      "value": "nv-p",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1992,
+      "snippet": ".nv-tb,.nv-m,.nv-mod,.nv-o{color:#8f8589}.nv-p{color:#5c5459}.nv-c{color:#5c5459;font-style:italic}.nv-v{color:#d9cfcf}"
+    },
+    {
+      "key": "nv-syntax.group.comment.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2321,
+      "snippet": "['@comment','mute, italic','#5c5459'"
+    },
+    {
+      "key": "nv-syntax.group.comment.style",
+      "value": "italic",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1992,
+      "snippet": ".nv-c{color:#5c5459;font-style:italic}"
+    },
+    {
+      "key": "nv-syntax.group.comment.alt-color",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2082,
+      "snippet": "swap them to <code>#6e6469</code> (ANSI bright black, 3.5:1)"
+    },
+    {
+      "key": "nv-syntax.group.comment.contrast-on-void",
+      "value": 2.9,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2082,
+      "snippet": "Comments at mute measure about 2.9:1 on void"
+    },
+    {
+      "key": "nv-syntax.group.comment.alt-contrast",
+      "value": 3.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 2082,
+      "snippet": "(ANSI bright black, 3.5:1)"
+    },
+    {
+      "key": "nv-syntax.group.diagnostic-error.color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2322,
+      "snippet": "['DiagnosticError (not syntax)','alarm','#ff4545'"
+    },
+    {
+      "key": "nv-syntax.group.cursor.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2323,
+      "snippet": "['Cursor (Ghostty theme)','arterial','#d42a35'"
+    },
+    {
+      "key": "nv-syntax.group.cursor.source",
+      "value": "Ghostty theme",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2325,
+      "snippet": "'Cursor (Ghostty theme)':'The cursor, from the Ghostty theme'"
+    },
+    {
+      "key": "nv-syntax.hue.keywords",
+      "value": "plum",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+    },
+    {
+      "key": "nv-syntax.hue.calls",
+      "value": "dusk",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+    },
+    {
+      "key": "nv-syntax.hue.strings",
+      "value": "lichen",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+    },
+    {
+      "key": "nv-syntax.hue.literals",
+      "value": "copper",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "plum for keywords, dusk for calls, lichen for strings, copper for literal values"
+    },
+    {
+      "key": "nv-syntax.hue.count",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "Four muted hues mark the kinds"
+    },
+    {
+      "key": "nv-syntax.hue.red-in-syntax",
+      "value": "never",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "Red never appears in syntax."
+    },
+    {
+      "key": "nv-syntax.language.go.comment-leader",
+      "value": "//",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2109,
+      "snippet": "go:{cm:'//',kw:S('package import func return"
+    },
+    {
+      "key": "nv-syntax.language.hcl.comment-leader",
+      "value": "#",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2112,
+      "snippet": "hcl:{cm:'#',kw:S(''),bt:S('')"
+    },
+    {
+      "key": "nv-syntax.language.lua.comment-leader",
+      "value": "--",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2113,
+      "snippet": "lua:{cm:'--',kw:S('local function return end if then else elseif not and or for in do while')"
+    },
+    {
+      "key": "nv-syntax.language.go.keywords",
+      "value": "package import func return defer for if else range type struct const var go select case switch default break continue map chan interface",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2109,
+      "snippet": "kw:S('package import func return defer for if else range type struct const var go select case switch default break continue map chan interface')"
+    },
+    {
+      "key": "nv-syntax.language.go.builtin-types",
+      "value": "int int64 string bool error byte rune float64 uint any",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2110,
+      "snippet": "bt:S('int int64 string bool error byte rune float64 uint any')"
+    },
+    {
+      "key": "nv-syntax.language.go.builtin-constants",
+      "value": "nil true false iota",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2110,
+      "snippet": "cb:S('nil true false iota')"
+    },
+    {
+      "key": "nv-syntax.language.lua.keywords",
+      "value": "local function return end if then else elseif not and or for in do while",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2113,
+      "snippet": "kw:S('local function return end if then else elseif not and or for in do while')"
+    },
+    {
+      "key": "nv-syntax.language.lua.constants",
+      "value": "true false nil",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2113,
+      "snippet": "cb:S('true false nil')"
+    },
+    {
+      "key": "nv-syntax.language.hcl.constants",
+      "value": "true false null",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2112,
+      "snippet": "cb:S('true false null')"
+    },
+    {
+      "key": "nv-syntax.language.tab-width",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 2203,
+      "snippet": "tw=o.tw||4;"
+    },
+    {
+      "key": "nv-syntax.row.grid.min-column",
+      "value": 360,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2039,
+      "snippet": ".nv-syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 28px"
+    },
+    {
+      "key": "nv-syntax.row.grid.gap",
+      "value": "0 28px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2039,
+      "snippet": "minmax(min(100%,360px),1fr));gap:0 28px;margin-top:22px}"
+    },
+    {
+      "key": "nv-syntax.row.grid.margin-top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2039,
+      "snippet": "minmax(min(100%,360px),1fr));gap:0 28px;margin-top:22px}"
+    },
+    {
+      "key": "nv-syntax.row.padding",
+      "value": "12px 0",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2040,
+      "snippet": ".nv-si{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "nv-syntax.row.gap",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2040,
+      "snippet": ".nv-si{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "nv-syntax.row.border-bottom",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2040,
+      "snippet": ".nv-si{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "nv-syntax.row.header.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2041,
+      "snippet": ".nv-si header{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.row.header.font-size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2041,
+      "snippet": ".nv-si header{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.row.header.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2041,
+      "snippet": ".nv-si header{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.row.swatch.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2042,
+      "snippet": ".nv-si header i{width:12px;height:12px;border-radius:3px;flex:none"
+    },
+    {
+      "key": "nv-syntax.row.swatch.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2042,
+      "snippet": ".nv-si header i{width:12px;height:12px;border-radius:3px;flex:none"
+    },
+    {
+      "key": "nv-syntax.row.swatch.ring",
+      "value": "0 0 0 1px rgba(242,235,233,.1)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2042,
+      "snippet": "box-shadow:0 0 0 1px rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "nv-syntax.row.tag.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2043,
+      "snippet": ".nv-si header small{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "nv-syntax.row.example.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": ".nv-ex{font:13px/1.5 var(--term);white-space:pre;background:var(--void)"
+    },
+    {
+      "key": "nv-syntax.row.example.padding",
+      "value": "3px 8px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": "background:var(--void);padding:3px 8px;border-radius:5px;display:inline-block"
+    },
+    {
+      "key": "nv-syntax.row.example.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": "background:var(--void);padding:3px 8px;border-radius:5px;display:inline-block"
+    },
+    {
+      "key": "nv-syntax.row.description.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2045,
+      "snippet": ".nv-si p{margin:0;font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "nv-syntax.row.description.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2045,
+      "snippet": ".nv-si p{margin:0;font-size:12.5px;color:var(--fog)}"
+    },
+    {
+      "key": "nv-syntax.share.height",
+      "value": 26,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2029,
+      "snippet": ".nv-share{display:flex;height:26px;border-radius:6px;overflow:hidden;margin-top:18px}"
+    },
+    {
+      "key": "nv-syntax.share.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2029,
+      "snippet": ".nv-share{display:flex;height:26px;border-radius:6px;overflow:hidden;margin-top:18px}"
+    },
+    {
+      "key": "nv-syntax.share.margin-top",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2029,
+      "snippet": ".nv-share{display:flex;height:26px;border-radius:6px;overflow:hidden;margin-top:18px}"
+    },
+    {
+      "key": "nv-syntax.share.red.color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2348,
+      "snippet": "['copper',P.copper],['red',P.alarm]];",
+      "expression": "P.alarm"
+    },
+    {
+      "key": "nv-syntax.share.key.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2031,
+      "snippet": ".nv-skey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--fog)}"
+    },
+    {
+      "key": "nv-syntax.share.key.gap",
+      "value": "6px 18px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2031,
+      "snippet": ".nv-skey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--fog)}"
+    },
+    {
+      "key": "nv-syntax.share.key.dot.size",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 78,
+      "snippet": ".dot{display:inline-block;width:12px;height:12px;border-radius:50%"
+    },
+    {
+      "key": "nv-syntax.mode.normal.label",
+      "value": "NORMAL",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2297,
+      "snippet": "['n','NORMAL','Bone on smoke. The resting state stays grey.','a #d9cfcf on #252126']"
+    },
+    {
+      "key": "nv-syntax.mode.normal.foreground",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2297,
+      "snippet": "'a #d9cfcf on #252126']"
+    },
+    {
+      "key": "nv-syntax.mode.normal.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2297,
+      "snippet": "'a #d9cfcf on #252126']"
+    },
+    {
+      "key": "nv-syntax.mode.insert.label",
+      "value": "INSERT",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2298,
+      "snippet": "['i','INSERT','Ivory on oxblood."
+    },
+    {
+      "key": "nv-syntax.mode.insert.foreground",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2298,
+      "snippet": "'a #f2ebe9 on #6e0f17']"
+    },
+    {
+      "key": "nv-syntax.mode.insert.background",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2298,
+      "snippet": "'a #f2ebe9 on #6e0f17']"
+    },
+    {
+      "key": "nv-syntax.mode.visual.label",
+      "value": "VISUAL",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2299,
+      "snippet": "['v','VISUAL','Ivory on clot, the same colour as the selection.'"
+    },
+    {
+      "key": "nv-syntax.mode.visual.foreground",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2299,
+      "snippet": "'a #f2ebe9 on #3d0c12']"
+    },
+    {
+      "key": "nv-syntax.mode.visual.background",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2299,
+      "snippet": "'a #f2ebe9 on #3d0c12']"
+    },
+    {
+      "key": "nv-syntax.mode.visual-line.label",
+      "value": "V-LINE",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2181,
+      "snippet": "V:['V-LINE',P.ivory,P.clot]"
+    },
+    {
+      "key": "nv-syntax.mode.visual-line.foreground",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2181,
+      "snippet": "V:['V-LINE',P.ivory,P.clot]",
+      "expression": "P.ivory"
+    },
+    {
+      "key": "nv-syntax.mode.visual-line.background",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2181,
+      "snippet": "V:['V-LINE',P.ivory,P.clot]",
+      "expression": "P.clot"
+    },
+    {
+      "key": "nv-syntax.mode.replace.label",
+      "value": "REPLACE",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2300,
+      "snippet": "['r','REPLACE','Void on copper."
+    },
+    {
+      "key": "nv-syntax.mode.replace.foreground",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2300,
+      "snippet": "'a #0b0a0c on #c46a3c']"
+    },
+    {
+      "key": "nv-syntax.mode.replace.background",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2300,
+      "snippet": "'a #0b0a0c on #c46a3c']"
+    },
+    {
+      "key": "nv-syntax.mode.command.label",
+      "value": "COMMAND",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2301,
+      "snippet": "['c','COMMAND','Void on bone."
+    },
+    {
+      "key": "nv-syntax.mode.command.foreground",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2301,
+      "snippet": "'a #0b0a0c on #d9cfcf']"
+    },
+    {
+      "key": "nv-syntax.mode.command.background",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2301,
+      "snippet": "'a #0b0a0c on #d9cfcf']"
+    },
+    {
+      "key": "nv-syntax.mode.inactive.label",
+      "value": "INACTIVE",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2302,
+      "snippet": "['x','INACTIVE','Mute on crypt for statuslines of windows without focus.'"
+    },
+    {
+      "key": "nv-syntax.mode.inactive.foreground",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2302,
+      "snippet": "'a, b, c #5c5459 on #121014']"
+    },
+    {
+      "key": "nv-syntax.mode.inactive.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2302,
+      "snippet": "'a, b, c #5c5459 on #121014']"
+    },
+    {
+      "key": "nv-syntax.mode.inactive.segment.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2184,
+      "snippet": "const B=ina?P.crypt:P.ash,Bf=ina?P.mute:P.fog;",
+      "expression": "P.crypt"
+    },
+    {
+      "key": "nv-syntax.mode.inactive.segment.foreground",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2184,
+      "snippet": "const B=ina?P.crypt:P.ash,Bf=ina?P.mute:P.fog;",
+      "expression": "P.mute"
+    },
+    {
+      "key": "nv-syntax.mode.active.segment.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2184,
+      "snippet": "const B=ina?P.crypt:P.ash,Bf=ina?P.mute:P.fog;",
+      "expression": "P.ash"
+    },
+    {
+      "key": "nv-syntax.mode.active.segment.foreground",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2184,
+      "snippet": "const B=ina?P.crypt:P.ash,Bf=ina?P.mute:P.fog;",
+      "expression": "P.fog"
+    },
+    {
+      "key": "nv-syntax.mode.cap.left.outer.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2188,
+      "snippet": "${cap('l',bg,P.crypt)}<span class=\"nv-sa\"",
+      "expression": "P.crypt"
+    },
+    {
+      "key": "nv-syntax.mode.block.font-weight",
+      "value": 700,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 2015,
+      "snippet": ".nv-sa{padding:0 1ch;font-weight:700}"
+    },
+    {
+      "key": "nv-syntax.mode.block.padding",
+      "value": "0 1ch",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2015,
+      "snippet": ".nv-sa{padding:0 1ch;font-weight:700}"
+    },
+    {
+      "key": "nv-syntax.mode.cap.width",
+      "value": 1,
+      "unit": "ch",
+      "file": "terminal.html",
+      "line": 2018,
+      "snippet": ".nv-cap{width:1ch;position:relative;flex:none}"
+    },
+    {
+      "key": "nv-syntax.mode.cap.right.radius",
+      "value": "0 999px 999px 0",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2020,
+      "snippet": ".nv-cap.r i{border-radius:0 999px 999px 0}"
+    },
+    {
+      "key": "nv-syntax.mode.cap.left.radius",
+      "value": "999px 0 0 999px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2021,
+      "snippet": ".nv-cap.l i{border-radius:999px 0 0 999px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2035,
+      "snippet": ".nv-mc{background:var(--void);border:1px solid #1d191e;border-radius:12px;padding:16px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.border",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 2035,
+      "snippet": ".nv-mc{background:var(--void);border:1px solid #1d191e;border-radius:12px;padding:16px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2035,
+      "snippet": ".nv-mc{background:var(--void);border:1px solid #1d191e;border-radius:12px;padding:16px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.padding",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2035,
+      "snippet": ".nv-mc{background:var(--void);border:1px solid #1d191e;border-radius:12px;padding:16px}"
+    },
+    {
+      "key": "nv-syntax.mode.grid.min-column",
+      "value": 340,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2034,
+      "snippet": ".nv-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}"
+    },
+    {
+      "key": "nv-syntax.mode.grid.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2034,
+      "snippet": ".nv-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2036,
+      "snippet": ".nv-mc .nv-sl{font:13px/20px var(--term);white-space:pre;border-radius:4px;overflow:hidden}"
+    },
+    {
+      "key": "nv-syntax.mode.card.description.font-size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2037,
+      "snippet": ".nv-mc p{margin:10px 0 0;font-size:13.5px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.mode.card.description.margin-top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 2037,
+      "snippet": ".nv-mc p{margin:10px 0 0;font-size:13.5px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.mode.card.description.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 2037,
+      "snippet": ".nv-mc p{margin:10px 0 0;font-size:13.5px;color:var(--bone)}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.file",
+      "value": "health.go",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2303,
+      "snippet": "statusline({mode:m[0],label:m[1],file:'health.go',right:false})"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Four muted hues mark the kinds: plum keywords, dusk calls, lichen strings, copper literal values; red never appears in syntax",
+      "file": "terminal.html",
+      "line": 2077,
+      "snippet": "Four muted hues mark the kinds: plum for keywords, dusk for calls, lichen for strings, copper for literal values. Red never appears in syntax."
+    },
+    {
+      "text": "Only lualine's mode block changes with the mode",
+      "file": "terminal.html",
+      "line": 2084,
+      "snippet": "Only lualine's mode block changes with the mode."
+    },
+    {
+      "text": "Insert is the one mode in oxblood because the file is changing",
+      "file": "terminal.html",
+      "line": 2084,
+      "snippet": "Insert is the one mode in oxblood, because the file is changing"
+    },
+    {
+      "text": "Visual takes clot from the selection it draws",
+      "file": "terminal.html",
+      "line": 2084,
+      "snippet": "Visual takes clot from the selection it draws."
+    },
+    {
+      "text": "Replace is a warning (void on copper); Command is inverted (void on bone) so the eye drops to the cmdline",
+      "file": "terminal.html",
+      "line": 2301,
+      "snippet": "['c','COMMAND','Void on bone. Inverted, so the eye drops to the cmdline.'"
+    },
+    {
+      "text": "Inactive windows' statuslines use mute on crypt for all three sections",
+      "file": "terminal.html",
+      "line": 2302,
+      "snippet": "['x','INACTIVE','Mute on crypt for statuslines of windows without focus.'"
+    },
+    {
+      "text": "Names you define (types, declared constants) are ivory; used variables bone; struct fields set via first identifier on a line are fog",
+      "file": "terminal.html",
+      "line": 2271,
+      "snippet": "const GOOV={12:{DefaultTimeout:'cn'},16:{_first:'m'}"
+    },
+    {
+      "text": "For heavy doc-comment use, swap comments from mute to #6e6469 in one line",
+      "file": "terminal.html",
+      "line": 2082,
+      "snippet": "For a lot of doc comments, swap them to <code>#6e6469</code>"
+    },
+    {
+      "text": "Share of visible characters in the hero buffer is counted by colour class to show greys dominate and red is only the cursor cell and the error",
+      "file": "terminal.html",
+      "line": 2347,
+      "snippet": "tot.red=(tot.red||0)+1+'sleepCtx'.length; // cursor cell and underlined call"
+    },
+    {
+      "text": "Error diagnostics and the Cursor are not syntax: DiagnosticError uses alarm, Cursor comes from the Ghostty theme",
+      "file": "terminal.html",
+      "line": 2322,
+      "snippet": "['DiagnosticError (not syntax)','alarm','#ff4545',null],"
+    },
+    {
+      "text": "Format verbs (%s %d %v %q %w) and escapes inside Go strings take the copper escape colour; HCL ${ } interpolation does too",
+      "file": "terminal.html",
+      "line": 2131,
+      "snippet": "push(/^(%[sdvqw]|\\\\.)$/.test(p)?'e':'s',p)"
+    },
+    {
+      "text": "In HCL, builtins (var, each, local...) followed by a dot are keyword colour, calls are function colour, attributes before = are fog",
+      "file": "terminal.html",
+      "line": 2145,
+      "snippet": "if(C.bi.has(t)&&next=='.')c='k';"
+    }
+  ],
+  "unknowns": [
+    "Treesitter capture names other than the 14 rows in the table (e.g. @tag, @attribute, @label, markup groups) are not given",
+    "Which HCL/Lua captures differ from the Go mapping is shown only through the tokenizer, not as a rule list",
+    "Visual line and block mode label colours beyond V-LINE (V-BLOCK, SELECT, TERMINAL) are not pinned",
+    "Mode colours for the statusline of terminal mode and operator-pending are not given",
+    "Exact Neovim highlight group names behind each colour (e.g. @keyword vs Keyword fallback links) are only listed by capture name"
+  ],
+  "derived": [
+    {
+      "key": "nv-syntax.group.string-escape.pattern",
+      "value": "%s %d %v %q %w and backslash escapes",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2131,
+      "snippet": "t.split(/(%[sdvqw]|\\\\.)/)"
+    },
+    {
+      "key": "nv-syntax.group.hcl-interpolation.token",
+      "value": "${ and } in copper",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2129,
+      "snippet": "push('e','${');for(const x of tok(p.slice(2,-1),'hcl'))out.push(x);push('e','}');"
+    },
+    {
+      "key": "nv-syntax.group.number-boolean.token-class",
+      "value": "nv-n, nv-e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1991,
+      "snippet": ".nv-k{color:#b46b9e}.nv-f{color:#7b86a8}.nv-s{color:#7f9a6a}.nv-n,.nv-e{color:#c46a3c}.nv-t,.nv-cn{color:#f2ebe9}"
+    },
+    {
+      "key": "nv-syntax.group.type-constant.token-class",
+      "value": "nv-t, nv-cn",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1991,
+      "snippet": ".nv-k{color:#b46b9e}.nv-f{color:#7b86a8}.nv-s{color:#7f9a6a}.nv-n,.nv-e{color:#c46a3c}.nv-t,.nv-cn{color:#f2ebe9}"
+    },
+    {
+      "key": "nv-syntax.group.fog-token-classes",
+      "value": "nv-tb, nv-m, nv-mod, nv-o",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1992,
+      "snippet": ".nv-tb,.nv-m,.nv-mod,.nv-o{color:#8f8589}.nv-p{color:#5c5459}.nv-c{color:#5c5459;font-style:italic}.nv-v{color:#d9cfcf}"
+    },
+    {
+      "key": "nv-syntax.override.hero.constant.DefaultTimeout",
+      "value": "nv-cn (ivory)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2271,
+      "snippet": "const GOOV={12:{DefaultTimeout:'cn'}"
+    },
+    {
+      "key": "nv-syntax.override.hero.struct-fields",
+      "value": "nv-m (fog) for first identifier on lines 16-18",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2271,
+      "snippet": "16:{_first:'m'},17:{_first:'m'},18:{_first:'m'}"
+    },
+    {
+      "key": "nv-syntax.row.tag.font",
+      "value": "11.5px Geist Mono",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 2043,
+      "snippet": ".nv-si header small{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}"
+    },
+    {
+      "key": "nv-syntax.row.tag.format",
+      "value": "colour name then hex",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2338,
+      "snippet": "<small>${r[1]} ${r[2]}</small>"
+    },
+    {
+      "key": "nv-syntax.row.example.font",
+      "value": "13px/1.5 Monaspace Neon",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 2033,
+      "snippet": ".nv-ex{font:13px/1.5 var(--term);white-space:pre;background:var(--void)"
+    },
+    {
+      "key": "nv-syntax.share.order",
+      "value": "ivory, bone, fog, mute, plum, dusk, lichen, copper, red",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2348,
+      "snippet": "const order=[['ivory',P.ivory],['bone',P.bone],['fog',P.fog],['mute',P.mute],['plum',P.plum]"
+    },
+    {
+      "key": "nv-syntax.share.key.value.font",
+      "value": "500 12px Geist Mono",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 2032,
+      "snippet": ".nv-skey b{color:var(--ivory);font-weight:500;font-family:var(--mono);font-size:12px;margin-left:4px}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.font",
+      "value": "13px/20px Monaspace Neon",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 2036,
+      "snippet": ".nv-mc .nv-sl{font:13px/20px var(--term);white-space:pre;border-radius:4px;overflow:hidden}"
+    },
+    {
+      "key": "nv-syntax.mode.card.hint.font",
+      "value": "12px Geist Mono",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 2038,
+      "snippet": ".nv-mc small{display:block;margin-top:6px;color:var(--fog);font:12px var(--mono)}"
+    },
+    {
+      "key": "nv-syntax.mode.card.statusline.right",
+      "value": "hidden",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2303,
+      "snippet": "statusline({mode:m[0],label:m[1],file:'health.go',right:false})"
+    }
+  ]
+}

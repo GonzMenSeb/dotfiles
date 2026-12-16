@@ -1,0 +1,1093 @@
+{
+  "section": "geometry",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "geometry.radius.ladder.4",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:44px;height:44px;border-radius:4px"
+    },
+    {
+      "key": "geometry.radius.ladder.6",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:64px;height:44px;border-radius:6px"
+    },
+    {
+      "key": "geometry.radius.ladder.8",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:80px;height:54px;border-radius:8px"
+    },
+    {
+      "key": "geometry.radius.ladder.10",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:96px;height:64px;border-radius:10px"
+    },
+    {
+      "key": "geometry.radius.ladder.14",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:120px;height:80px;border-radius:14px"
+    },
+    {
+      "key": "geometry.radius.ladder.pill",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:64px;height:28px;border-radius:14px"
+    },
+    {
+      "key": "geometry.radius.pill.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 326,
+      "snippet": "width:64px;height:28px;border-radius:14px"
+    },
+    {
+      "key": "geometry.radius.checkbox",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "4 checkboxes, chips, scrollbar thumbs"
+    },
+    {
+      "key": "geometry.radius.chip",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "4 checkboxes, chips, scrollbar thumbs"
+    },
+    {
+      "key": "geometry.radius.scrollbar_thumb",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "4 checkboxes, chips, scrollbar thumbs"
+    },
+    {
+      "key": "geometry.radius.button",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "6 buttons, inputs, menu rows"
+    },
+    {
+      "key": "geometry.radius.input",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "6 buttons, inputs, menu rows"
+    },
+    {
+      "key": "geometry.radius.menu_row",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "6 buttons, inputs, menu rows"
+    },
+    {
+      "key": "geometry.radius.herdr_layout",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "8 Herdr's one layout radius"
+    },
+    {
+      "key": "geometry.radius.window",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "10 windows, menus, switcher cards"
+    },
+    {
+      "key": "geometry.radius.menu",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "10 windows, menus, switcher cards"
+    },
+    {
+      "key": "geometry.radius.switcher_card",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "10 windows, menus, switcher cards"
+    },
+    {
+      "key": "geometry.radius.popup",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD"
+    },
+    {
+      "key": "geometry.radius.launcher",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD"
+    },
+    {
+      "key": "geometry.radius.notification",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD"
+    },
+    {
+      "key": "geometry.radius.osd",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD"
+    },
+    {
+      "key": "geometry.spacing.grid_step",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 328,
+      "snippet": "Spacing on a 4 px grid"
+    },
+    {
+      "key": "geometry.spacing.scale",
+      "value": "4,8,12,16,24,32,48",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 841,
+      "snippet": "[4,8,12,16,24,32,48]"
+    },
+    {
+      "key": "geometry.spacing.popup_padding",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12"
+    },
+    {
+      "key": "geometry.spacing.menu_row_height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12"
+    },
+    {
+      "key": "geometry.spacing.list_row_height",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12"
+    },
+    {
+      "key": "geometry.spacing.bar_icon_gap",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12"
+    },
+    {
+      "key": "geometry.spacing.window_content_margin",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36, bar icon gap 14, window content margins 12"
+    },
+    {
+      "key": "geometry.lines.solid_surface.seam_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 333,
+      "snippet": "1 px seam <code>#2e292f</code>"
+    },
+    {
+      "key": "geometry.lines.solid_surface.seam_color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 333,
+      "snippet": "1 px seam <code>#2e292f</code>"
+    },
+    {
+      "key": "geometry.lines.glass.border_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 334,
+      "snippet": "1 px ivory at 8% plus a 4% top highlight"
+    },
+    {
+      "key": "geometry.lines.glass.border_opacity",
+      "value": 8,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 334,
+      "snippet": "1 px ivory at 8% plus a 4% top highlight"
+    },
+    {
+      "key": "geometry.lines.glass.border_color",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)",
+      "expression": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "geometry.lines.glass.top_highlight_opacity",
+      "value": 4,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 334,
+      "snippet": "1 px ivory at 8% plus a 4% top highlight"
+    },
+    {
+      "key": "geometry.lines.glass.top_highlight_css",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04)"
+    },
+    {
+      "key": "geometry.lines.stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 335,
+      "snippet": "1.5 px, round caps and joins"
+    },
+    {
+      "key": "geometry.lines.stroke_caps",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 335,
+      "snippet": "1.5 px, round caps and joins"
+    },
+    {
+      "key": "geometry.lines.stroke_joins",
+      "value": "round",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 335,
+      "snippet": "1.5 px, round caps and joins"
+    },
+    {
+      "key": "geometry.lines.window.outline_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 336,
+      "snippet": "No border: 1 px black outline and a shadow"
+    },
+    {
+      "key": "geometry.lines.window.outline_color",
+      "value": "black",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 336,
+      "snippet": "No border: 1 px black outline and a shadow"
+    },
+    {
+      "key": "geometry.shadow.window_active.y",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_active.blur",
+      "value": 70,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_active.color",
+      "value": "#000",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_active.opacity",
+      "value": 85,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive.y",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive.blur",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive.color",
+      "value": "#000",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive.opacity",
+      "value": 70,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu.y",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu.blur",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu.color",
+      "value": "#000",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu.opacity",
+      "value": 70,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.glass.better_blur_dx.strength",
+      "value": 4,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "geometry.glass.better_blur_dx.strength_max",
+      "value": 15,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "geometry.glass.better_blur_dx.noise",
+      "value": 3,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "geometry.glass.tint.bar",
+      "value": 55,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "geometry.glass.tint.popup",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "geometry.glass.tint.launcher",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "geometry.glass.tint.menu",
+      "value": 90,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "geometry.glass.tint.bar.color",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "geometry.glass.tint.popup.color",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "geometry.glass.tint.menu.color",
+      "value": "rgba(18,16,20,.90)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gmenu:rgba(18,16,20,.90)"
+    },
+    {
+      "key": "geometry.glass.terminal.ghostty_opacity",
+      "value": 94,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Ghostty's terminal at 94%"
+    },
+    {
+      "key": "geometry.glass.content_windows",
+      "value": "solid",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Content windows, Herdr included, stay solid"
+    },
+    {
+      "key": "geometry.glass.mock.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "geometry.glass.mock.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "geometry.glass.mock.shadow",
+      "value": "0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "geometry.glass.mock.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "border-radius:14px}"
+    },
+    {
+      "key": "geometry.glass.demo.height",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 97,
+      "snippet": "height:150px;border-radius:14px;overflow:hidden"
+    },
+    {
+      "key": "geometry.glass.demo.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 97,
+      "snippet": "height:150px;border-radius:14px;overflow:hidden"
+    },
+    {
+      "key": "geometry.glass.demo.panel.top",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "top:18px;bottom:18px;width:28%"
+    },
+    {
+      "key": "geometry.glass.demo.panel.bottom",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "top:18px;bottom:18px;width:28%"
+    },
+    {
+      "key": "geometry.glass.demo.panel.width",
+      "value": 28,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "top:18px;bottom:18px;width:28%"
+    },
+    {
+      "key": "geometry.glass.demo.panel.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "width:28%;border-radius:12px;border:1px solid var(--gline)"
+    },
+    {
+      "key": "geometry.glass.demo.panel.padding",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "align-items:flex-end;padding:10px"
+    },
+    {
+      "key": "geometry.glass.demo.panel.blur",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "backdrop-filter:blur(14px) saturate(120%)"
+    },
+    {
+      "key": "geometry.glass.demo.panel.saturate",
+      "value": 120,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "backdrop-filter:blur(14px) saturate(120%)"
+    },
+    {
+      "key": "geometry.glass.demo.panel.bar_left",
+      "value": 5,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 842,
+      "snippet": "['5%','Bar · 55% tint','rgba(11,10,12,.55)']"
+    },
+    {
+      "key": "geometry.glass.demo.panel.popup_left",
+      "value": 36,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 842,
+      "snippet": "['36%','Popup · 80%','rgba(18,16,20,.80)']"
+    },
+    {
+      "key": "geometry.glass.demo.panel.menu_left",
+      "value": 67,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 842,
+      "snippet": "['67%','Menu · 90%','rgba(18,16,20,.90)']"
+    },
+    {
+      "key": "geometry.wallpaper.image",
+      "value": "img/strata-pano.jpg",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "geometry.wallpaper.image.width",
+      "value": 5760,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "geometry.wallpaper.image.height",
+      "value": 1920,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "href=\"img/strata-pano.jpg\" x=\"0\" y=\"0\" width=\"5760\" height=\"1920\""
+    },
+    {
+      "key": "geometry.wallpaper.backing_fill",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "width=\"6200\" height=\"2400\" fill=\"#060506\""
+    },
+    {
+      "key": "geometry.wallpaper.grain.opacity",
+      "value": 0.07,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "pointer-events:none;opacity:.07;background-image"
+    },
+    {
+      "key": "geometry.wallpaper.grain.base_frequency",
+      "value": 0.9,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2'"
+    },
+    {
+      "key": "geometry.wallpaper.grain.octaves",
+      "value": 2,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "baseFrequency='.9' numOctaves='2'"
+    },
+    {
+      "key": "geometry.wallpaper.grain.tile",
+      "value": 160,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 122,
+      "snippet": "width='160' height='160'"
+    },
+    {
+      "key": "geometry.wallpaper.blur_stddev",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 547,
+      "snippet": "stdDeviation=\"${blur?14:0}\""
+    },
+    {
+      "key": "geometry.focus.desktop_control.ring_width",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 346,
+      "snippet": "2 px arterial ring plus 3 px arterial at 22%"
+    },
+    {
+      "key": "geometry.focus.desktop_control.ring_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 346,
+      "snippet": "2 px arterial ring plus 3 px arterial at 22%"
+    },
+    {
+      "key": "geometry.focus.desktop_control.halo_width",
+      "value": 3,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 346,
+      "snippet": "2 px arterial ring plus 3 px arterial at 22%"
+    },
+    {
+      "key": "geometry.focus.desktop_control.halo_opacity",
+      "value": 22,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 346,
+      "snippet": "2 px arterial ring plus 3 px arterial at 22%"
+    },
+    {
+      "key": "geometry.focus.herdr.pane_outline_width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 347,
+      "snippet": "Focused pane: 1 px arterial outline"
+    },
+    {
+      "key": "geometry.focus.herdr.pane_outline_color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 347,
+      "snippet": "Focused pane: 1 px arterial outline"
+    },
+    {
+      "key": "geometry.focus.herdr.selected_row",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 347,
+      "snippet": "Selected row: smoke"
+    },
+    {
+      "key": "geometry.focus.selection.fill",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "Clot fill, ivory text"
+    },
+    {
+      "key": "geometry.focus.selection.text",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "Clot fill, ivory text"
+    },
+    {
+      "key": "geometry.motion.claude_code_spinner.verb",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 353,
+      "snippet": "Its own shimmer: verb arterial, shimmer bone"
+    },
+    {
+      "key": "geometry.motion.claude_code_spinner.shimmer",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 353,
+      "snippet": "Its own shimmer: verb arterial, shimmer bone"
+    },
+    {
+      "key": "geometry.motion.status_bar_glint.cell_count",
+      "value": 1,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "One arterial cell glints along the oxblood fill, one cell a second"
+    },
+    {
+      "key": "geometry.motion.status_bar_glint.rate",
+      "value": 1,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "one cell a second"
+    },
+    {
+      "key": "geometry.motion.status_bar_glint.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "One arterial cell glints along the oxblood fill"
+    },
+    {
+      "key": "geometry.motion.status_bar_glint.fill",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "glints along the oxblood fill"
+    },
+    {
+      "key": "geometry.motion.herdr_logo.scale",
+      "value": 136,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 355,
+      "snippet": "Beats to 136% every 1.1 s while the agent needs you"
+    },
+    {
+      "key": "geometry.motion.herdr_logo.period",
+      "value": 1.1,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 355,
+      "snippet": "Beats to 136% every 1.1 s while the agent needs you"
+    },
+    {
+      "key": "geometry.motion.lock_colon.dots",
+      "value": 2,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "key": "geometry.motion.lock_colon.opacity_from",
+      "value": 100,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "key": "geometry.motion.lock_colon.opacity_to",
+      "value": 45,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "key": "geometry.motion.lock_colon.period",
+      "value": 1,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "key": "geometry.motion.lock_colon.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Only live or waiting things move; everything else is static",
+      "file": "desktop.html",
+      "line": 351,
+      "snippet": "Motion: only live or waiting things move"
+    },
+    {
+      "text": "Windows have no border; a 1px black outline plus shadow instead",
+      "file": "desktop.html",
+      "line": 336,
+      "snippet": "No border: 1 px black outline and a shadow"
+    },
+    {
+      "text": "Active windows use a bigger shadow than inactive ones",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "Active window</td><td><code>0 28 70"
+    },
+    {
+      "text": "Content windows (Herdr included) stay solid; Ghostty's terminal at 94% is the only translucent window",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Content windows, Herdr included, stay solid; Ghostty's terminal at 94% is the one exception"
+    },
+    {
+      "text": "Glass tint over the blur varies by surface: bar lightest, menus heaviest",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "text": "Desktop controls get an arterial focus ring with a soft halo; Herdr focused pane gets a thin arterial outline; Ghostty has no focus border and dims unfocused splits",
+      "file": "desktop.html",
+      "line": 348,
+      "snippet": "No focus border; unfocused splits dim"
+    },
+    {
+      "text": "Selection is a clot fill with ivory text",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "Clot fill, ivory text"
+    },
+    {
+      "text": "Herdr agent logo pulses only while the agent needs the user",
+      "file": "desktop.html",
+      "line": 355,
+      "snippet": "Beats to 136% every 1.1 s while the agent needs you"
+    },
+    {
+      "text": "Lock-screen colon dots fade in and out once per second",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
+    },
+    {
+      "text": "Status-line bars: a single arterial cell glints along the fill, never lighter than arterial",
+      "file": "desktop.html",
+      "line": 354,
+      "snippet": "never lighter than arterial"
+    },
+    {
+      "text": "Claude Code spinner keeps its own shimmer",
+      "file": "desktop.html",
+      "line": 353,
+      "snippet": "Its own shimmer: verb arterial, shimmer bone"
+    },
+    {
+      "text": "Shell slide animations follow Plasma's global speed, one step faster than default",
+      "file": "desktop.html",
+      "line": 357,
+      "snippet": "Plasma's global speed, one step faster than default"
+    },
+    {
+      "text": "All spacing sits on a 4px grid",
+      "file": "desktop.html",
+      "line": 328,
+      "snippet": "Spacing on a 4 px grid"
+    }
+  ],
+  "unknowns": [
+    "Duration/easing in ms of Plasma shell slides (only 'one step faster than default')",
+    "Exact animation easing curve for Herdr logo beat, lock colon fade and status-bar glint",
+    "Whether Plasma global animation speed is a numeric value or a slider position (chart gives only relative wording)",
+    "Scrollbar thumb width/height, checkbox size, chip height",
+    "Button, input and slider heights and widths",
+    "Opacity/colour of the focus halo beyond '3 px arterial at 22%' for non-desktop-control surfaces (e.g. Qt controls vs Plasma)",
+    "Dim amount for unfocused Ghostty splits",
+    "Which shadows apply to launcher, notifications and OSD (only 'popup, menu' shadow is given)",
+    "Better Blur DX contrast/brightness/saturation values (only strength and noise given)",
+    "Inactive window title/outline handling beyond 1 px black outline"
+  ],
+  "derived": [
+    {
+      "key": "geometry.radius.toggle",
+      "value": "pill",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "Pill toggles, pager, sliders"
+    },
+    {
+      "key": "geometry.radius.pager",
+      "value": "pill",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "Pill toggles, pager, sliders"
+    },
+    {
+      "key": "geometry.radius.slider",
+      "value": "pill",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "Pill toggles, pager, sliders"
+    },
+    {
+      "key": "geometry.lines.window.border",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 336,
+      "snippet": "No border: 1 px black outline and a shadow"
+    },
+    {
+      "key": "geometry.shadow.window_active",
+      "value": "0 28 70 -14 #000 85%",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_active.spread",
+      "value": -14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 337,
+      "snippet": "0 28 70 −14 #000 85%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive",
+      "value": "0 14 36 -14 #000 70%",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.window_inactive.spread",
+      "value": -14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 338,
+      "snippet": "0 14 36 −14 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu",
+      "value": "0 18 44 -8 #000 70%",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.shadow.popup_menu.spread",
+      "value": -8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "0 18 44 −8 #000 70%"
+    },
+    {
+      "key": "geometry.glass.demo.panel.border",
+      "value": "1px solid var(--gline)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "border:1px solid var(--gline)"
+    },
+    {
+      "key": "geometry.focus.ghostty.border",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 348,
+      "snippet": "No focus border; unfocused splits dim"
+    },
+    {
+      "key": "geometry.motion.shell_slides",
+      "value": "Plasma global speed, one step faster than default",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 357,
+      "snippet": "Plasma's global speed, one step faster than default"
+    }
+  ]
+}

@@ -1,0 +1,1648 @@
+{
+  "section": "launcher",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "launcher.heading",
+      "value": "The mark opens Kickoff; Meta opens KRunner",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 384,
+      "snippet": "The mark opens Kickoff; Meta opens KRunner"
+    },
+    {
+      "key": "launcher.krunner.shortcut.primary",
+      "value": "Meta",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 385,
+      "snippet": "KRunner (Meta or Alt+Space) for searching"
+    },
+    {
+      "key": "launcher.krunner.shortcut.secondary",
+      "value": "Alt+Space",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 385,
+      "snippet": "KRunner (Meta or Alt+Space) for searching"
+    },
+    {
+      "key": "launcher.kickoff.width",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 669,
+      "snippet": "Kickoff</b> · from the mark, 540 px"
+    },
+    {
+      "key": "launcher.glass.tint",
+      "value": 80,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Tint over the blur: bar 55%, popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "launcher.glass.blur.strength",
+      "value": 4,
+      "unit": "of 15",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "launcher.glass.blur.noise",
+      "value": 3,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "launcher.glass.radius.rule",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "14 popups, launcher, notifications, OSD"
+    },
+    {
+      "key": "launcher.padding.popup.rule",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36"
+    },
+    {
+      "key": "launcher.row.menu.height.rule",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36"
+    },
+    {
+      "key": "launcher.row.list.height.rule",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 330,
+      "snippet": "Popup padding 16, menu rows 28, list rows 36"
+    },
+    {
+      "key": "launcher.radius.button.rule",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 327,
+      "snippet": "6 buttons, inputs, menu rows."
+    },
+    {
+      "key": "launcher.selection.rule",
+      "value": "Clot fill, ivory text",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "<td>Clot fill, ivory text</td>"
+    },
+    {
+      "key": "launcher.focus.rule",
+      "value": "2 px arterial ring plus 3 px arterial at 22%",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 346,
+      "snippet": "<td>2 px arterial ring plus 3 px arterial at 22%</td>"
+    },
+    {
+      "key": "launcher.glass.background.gpop",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "launcher.glass.border.colour.gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "launcher.glass.border.width",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": ".glass{background:var(--gpop);border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "launcher.glass.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "launcher.glass.backdrop.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "launcher.glass.backdrop.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "launcher.glass.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border-radius:14px}"
+    },
+    {
+      "key": "launcher.stage.width",
+      "value": 1400,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 386,
+      "snippet": "data-w=\"1400\" data-h=\"760\"><div class=\"stage\" style=\"width:1400px;height:760px\" data-m=\"launch\""
+    },
+    {
+      "key": "launcher.kickoff.offset.left",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 650,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:10px;top:38px;width:540px;padding:16px\">"
+    },
+    {
+      "key": "launcher.kickoff.offset.top",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 650,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:10px;top:38px;width:540px;padding:16px\">"
+    },
+    {
+      "key": "launcher.kickoff.width.css",
+      "value": 540,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 650,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:10px;top:38px;width:540px;padding:16px\">"
+    },
+    {
+      "key": "launcher.kickoff.padding",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 650,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:10px;top:38px;width:540px;padding:16px\">"
+    },
+    {
+      "key": "launcher.kickoff.search.height",
+      "value": 38,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<div class=\"inp f\" style=\"height:38px;font-size:14px\">${ic('search',16)}"
+    },
+    {
+      "key": "launcher.kickoff.search.font-size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<div class=\"inp f\" style=\"height:38px;font-size:14px\">${ic('search',16)}"
+    },
+    {
+      "key": "launcher.kickoff.search.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<div class=\"inp f\" style=\"height:38px;font-size:14px\">${ic('search',16)}"
+    },
+    {
+      "key": "launcher.kickoff.search.icon.name",
+      "value": "search",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<div class=\"inp f\" style=\"height:38px;font-size:14px\">${ic('search',16)}"
+    },
+    {
+      "key": "launcher.kickoff.search.placeholder",
+      "value": "Search apps, files, settings…",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "Search apps, files, settings…"
+    },
+    {
+      "key": "launcher.kickoff.search.placeholder.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<span style=\"color:var(--mute)\">Search apps, files, settings…</span>"
+    },
+    {
+      "key": "launcher.kickoff.search.focus.border.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 187,
+      "snippet": ".inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.kickoff.search.focus.ring",
+      "value": "0 0 0 3px rgba(212,42,53,.22)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 187,
+      "snippet": ".inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.input.base.height",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "launcher.input.base.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "launcher.input.base.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "launcher.input.base.border.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": ".inp{height:32px;border-radius:6px;background:var(--ash);border:1px solid var(--seam)"
+    },
+    {
+      "key": "launcher.input.base.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px}"
+    },
+    {
+      "key": "launcher.input.base.padding",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 186,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fog);font-size:12.5px}"
+    },
+    {
+      "key": "launcher.input.focus.text.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 187,
+      "snippet": ".inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22);color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.kickoff.pinned.header.margin",
+      "value": "18px 2px 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 652,
+      "snippet": "<div class=\"row\" style=\"justify-content:space-between;margin:18px 2px 10px\"><span class=\"sec\" style=\"margin:0\">Pinned</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.header.title",
+      "value": "Pinned",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 652,
+      "snippet": "<span class=\"sec\" style=\"margin:0\">Pinned</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.header.link",
+      "value": "All apps",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 652,
+      "snippet": "<span class=\"lab\">All apps ${ic('chev',12)}</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.header.link.icon",
+      "value": "chev",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 652,
+      "snippet": "All apps ${ic('chev',12)}"
+    },
+    {
+      "key": "launcher.kickoff.pinned.header.link.icon.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 652,
+      "snippet": "All apps ${ic('chev',12)}"
+    },
+    {
+      "key": "launcher.kickoff.section.label.font-size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "launcher.kickoff.section.label.font-weight",
+      "value": 500,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "launcher.kickoff.section.label.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 205,
+      "snippet": ".sec{font-size:11.5px;color:var(--fog);font-weight:500;margin:4px 0 8px}"
+    },
+    {
+      "key": "launcher.kickoff.pinned.columns",
+      "value": 6,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "grid-template-columns:repeat(6,1fr);gap:6px 4px"
+    },
+    {
+      "key": "launcher.kickoff.pinned.gap",
+      "value": "6px 4px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "grid-template-columns:repeat(6,1fr);gap:6px 4px"
+    },
+    {
+      "key": "launcher.kickoff.pinned.cell.padding",
+      "value": "10px 0",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:10px;"
+    },
+    {
+      "key": "launcher.kickoff.pinned.cell.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:10px;"
+    },
+    {
+      "key": "launcher.kickoff.pinned.cell.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:10px;"
+    },
+    {
+      "key": "launcher.kickoff.pinned.cell.selected.background",
+      "value": "rgba(163,18,31,.28)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "i===1?'background:rgba(163,18,31,.28)':''"
+    },
+    {
+      "key": "launcher.kickoff.pinned.tile.size",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "${tile(p[0],44,i===1)}"
+    },
+    {
+      "key": "launcher.kickoff.pinned.label.font-size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<span style=\"font-size:11.5px;color:${i===1?'var(--ivory)':'var(--bone)'}\">${p[1]}</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.label.colour.selected.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<span style=\"font-size:11.5px;color:${i===1?'var(--ivory)':'var(--bone)'}\">${p[1]}</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.label.colour.idle.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 653,
+      "snippet": "<span style=\"font-size:11.5px;color:${i===1?'var(--ivory)':'var(--bone)'}\">${p[1]}</span>"
+    },
+    {
+      "key": "launcher.kickoff.pinned.01.app",
+      "value": "Firefox",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['globe','Firefox']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.01.icon",
+      "value": "globe",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['globe','Firefox']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.02.app",
+      "value": "Ghostty",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['term','Ghostty']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.02.icon",
+      "value": "term",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['term','Ghostty']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.03.app",
+      "value": "Dolphin",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['folder','Dolphin']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.03.icon",
+      "value": "folder",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['folder','Dolphin']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.04.app",
+      "value": "Code",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['code','Code']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.04.icon",
+      "value": "code",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['code','Code']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.05.app",
+      "value": "Slack",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['hash','Slack']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.05.icon",
+      "value": "hash",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['hash','Slack']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.06.app",
+      "value": "Discord",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['chat','Discord']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.06.icon",
+      "value": "chat",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['chat','Discord']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.07.app",
+      "value": "Spotify",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['waves','Spotify']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.07.icon",
+      "value": "waves",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['waves','Spotify']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.08.app",
+      "value": "Steam",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pad','Steam']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.08.icon",
+      "value": "pad",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pad','Steam']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.09.app",
+      "value": "Obsidian",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['gem','Obsidian']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.09.icon",
+      "value": "gem",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['gem','Obsidian']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.10.app",
+      "value": "Kate",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pen','Kate']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.10.icon",
+      "value": "pen",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pen','Kate']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.11.app",
+      "value": "Monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pulse','Monitor']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.11.icon",
+      "value": "pulse",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['pulse','Monitor']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.12.app",
+      "value": "Settings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['sliders','Settings']"
+    },
+    {
+      "key": "launcher.kickoff.pinned.12.icon",
+      "value": "sliders",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['sliders','Settings']"
+    },
+    {
+      "key": "launcher.tile.radius",
+      "value": "24%",
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": ".tile{display:flex;align-items:center;justify-content:center;border-radius:24%;background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "launcher.tile.background",
+      "value": "linear-gradient(160deg,#211d22,#121014)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "border-radius:24%;background:linear-gradient(160deg,#211d22,#121014)"
+    },
+    {
+      "key": "launcher.tile.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)"
+    },
+    {
+      "key": "launcher.tile.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 214,
+      "snippet": "0 4px 10px rgba(0,0,0,.5);color:var(--bone);position:relative;flex:none}"
+    },
+    {
+      "key": "launcher.tile.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "${ic(n,Math.round(s*.5),'currentColor',",
+      "expression": "Math.round(s*.5)"
+    },
+    {
+      "key": "launcher.tile.icon.stroke-width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "1.5*24/(s*.5)>1.9?1.6:1.5",
+      "expression": "1.5*24/(s*.5)>1.9?1.6:1.5"
+    },
+    {
+      "key": "launcher.tile.bead.size",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "width:${Math.max(4,s*.09)}px;height:${Math.max(4,s*.09)}px;right:${s*.16}px;top:${s*.16}px",
+      "expression": "Math.max(4,s*.09)"
+    },
+    {
+      "key": "launcher.tile.bead.offset",
+      "value": 7.04,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 542,
+      "snippet": "right:${s*.16}px;top:${s*.16}px",
+      "expression": "s*.16"
+    },
+    {
+      "key": "launcher.tile.bead.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 215,
+      "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
+    },
+    {
+      "key": "launcher.tile.bead.radius",
+      "value": "50%",
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 215,
+      "snippet": ".tile .ad{position:absolute;border-radius:50%;background:var(--art)}"
+    },
+    {
+      "key": "launcher.kickoff.recent.title",
+      "value": "Recent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 654,
+      "snippet": "<div class=\"sec\" style=\"margin:18px 2px 8px\">Recent</div>"
+    },
+    {
+      "key": "launcher.kickoff.recent.title.margin",
+      "value": "18px 2px 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 654,
+      "snippet": "<div class=\"sec\" style=\"margin:18px 2px 8px\">Recent</div>"
+    },
+    {
+      "key": "launcher.kickoff.recent.row.height",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "<div class=\"mi\" style=\"height:44px\"><span style=\"color:var(--fog)\">${ic(r[0],18)}</span>"
+    },
+    {
+      "key": "launcher.kickoff.recent.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "<span style=\"color:var(--fog)\">${ic(r[0],18)}</span><div><div style=\"font-size:12.5px\">${r[1]}</div>"
+    },
+    {
+      "key": "launcher.kickoff.recent.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "<span style=\"color:var(--fog)\">${ic(r[0],18)}</span><div><div style=\"font-size:12.5px\">${r[1]}</div>"
+    },
+    {
+      "key": "launcher.kickoff.recent.name.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "<div><div style=\"font-size:12.5px\">${r[1]}</div><div class=\"lab\">${r[2]}</div></div>"
+    },
+    {
+      "key": "launcher.mi.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.padding",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "launcher.mi.hover.background",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.mi.hover.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.mi.kbd.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "launcher.mi.hover.kbd.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 209,
+      "snippet": ".mi.h kbd{color:var(--fog)}"
+    },
+    {
+      "key": "launcher.mi.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 211,
+      "snippet": ".mi .ic{color:var(--fog)}"
+    },
+    {
+      "key": "launcher.mi.hover.icon.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 212,
+      "snippet": ".mi.h .ic{color:var(--ivory)}"
+    },
+    {
+      "key": "launcher.lab.font-size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "launcher.lab.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}"
+    },
+    {
+      "key": "launcher.kickoff.footer.margin-top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div class=\"row\" style=\"border-top:1px solid var(--gline);margin-top:12px;padding-top:12px\">"
+    },
+    {
+      "key": "launcher.kickoff.footer.padding-top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div class=\"row\" style=\"border-top:1px solid var(--gline);margin-top:12px;padding-top:12px\">"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.size",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div style=\"width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#4a0b12,#1a171b)"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.radius",
+      "value": "50%",
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div style=\"width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#4a0b12,#1a171b)"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.background",
+      "value": "linear-gradient(140deg,#4a0b12,#1a171b)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "background:linear-gradient(140deg,#4a0b12,#1a171b)"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.ring.colour.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "box-shadow:0 0 0 1.5px var(--ox);display:flex;align-items:center;justify-content:center;color:var(--bone)\">"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.icon",
+      "value": "user",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "${ic('user',16)}</div><span style=\"font-size:12.5px\">mendo</span>"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "${ic('user',16)}</div><span style=\"font-size:12.5px\">mendo</span>"
+    },
+    {
+      "key": "launcher.kickoff.user.name.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "${ic('user',16)}</div><span style=\"font-size:12.5px\">mendo</span>"
+    },
+    {
+      "key": "launcher.kickoff.power.gap",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<span style=\"margin-left:auto;display:flex;gap:4px\">"
+    },
+    {
+      "key": "launcher.kickoff.power.button.width",
+      "value": 32,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<span class=\"btn g\" style=\"width:32px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "launcher.kickoff.power.button.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<span class=\"btn g\" style=\"width:32px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "launcher.kickoff.power.button.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<span class=\"btn g\" style=\"width:32px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "launcher.btn.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "launcher.btn.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 179,
+      "snippet": ".btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px;border-radius:6px"
+    },
+    {
+      "key": "launcher.btn.ghost.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "launcher.btn.ghost.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 182,
+      "snippet": ".btn.g{background:transparent;border-color:transparent;color:var(--fog)}"
+    },
+    {
+      "key": "launcher.krunner.offset.left",
+      "value": 720,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 657,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:720px;top:150px;width:620px;padding:10px\">"
+    },
+    {
+      "key": "launcher.krunner.offset.top",
+      "value": 150,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 657,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:720px;top:150px;width:620px;padding:10px\">"
+    },
+    {
+      "key": "launcher.krunner.mockup.width",
+      "value": 620,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 657,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:720px;top:150px;width:620px;padding:10px\">"
+    },
+    {
+      "key": "launcher.krunner.padding",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 657,
+      "snippet": "<div class=\"glass\" style=\"position:absolute;left:720px;top:150px;width:620px;padding:10px\">"
+    },
+    {
+      "key": "launcher.krunner.input.height",
+      "value": 44,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "<div class=\"inp\" style=\"height:44px;font-size:16px;background:transparent;border-color:transparent;color:var(--ivory)\">"
+    },
+    {
+      "key": "launcher.krunner.input.font-size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "<div class=\"inp\" style=\"height:44px;font-size:16px;background:transparent;border-color:transparent;color:var(--ivory)\">"
+    },
+    {
+      "key": "launcher.krunner.input.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "<div class=\"inp\" style=\"height:44px;font-size:16px;background:transparent;border-color:transparent;color:var(--ivory)\">"
+    },
+    {
+      "key": "launcher.krunner.input.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "<div class=\"inp\" style=\"height:44px;font-size:16px;background:transparent;border-color:transparent;color:var(--ivory)\">"
+    },
+    {
+      "key": "launcher.krunner.input.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "${ic('search',18,'var(--fog)')}"
+    },
+    {
+      "key": "launcher.krunner.input.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "${ic('search',18,'var(--fog)')}"
+    },
+    {
+      "key": "launcher.krunner.caret.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "display:inline-block;width:1.5px;height:18px;background:var(--art);vertical-align:-3px;margin-left:1px"
+    },
+    {
+      "key": "launcher.krunner.caret.height",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "display:inline-block;width:1.5px;height:18px;background:var(--art);vertical-align:-3px;margin-left:1px"
+    },
+    {
+      "key": "launcher.krunner.caret.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "display:inline-block;width:1.5px;height:18px;background:var(--art);vertical-align:-3px;margin-left:1px"
+    },
+    {
+      "key": "launcher.krunner.divider.height",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 659,
+      "snippet": "<div style=\"height:1px;background:var(--gline);margin:6px 0 8px\"></div>"
+    },
+    {
+      "key": "launcher.krunner.divider.colour.gline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 659,
+      "snippet": "<div style=\"height:1px;background:var(--gline);margin:6px 0 8px\"></div>"
+    },
+    {
+      "key": "launcher.krunner.divider.margin",
+      "value": "6px 0 8px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 659,
+      "snippet": "<div style=\"height:1px;background:var(--gline);margin:6px 0 8px\"></div>"
+    },
+    {
+      "key": "launcher.krunner.group.first.margin",
+      "value": "4px 10px 4px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 660,
+      "snippet": "<div class=\"sec\" style=\"margin:4px 10px 4px\">Applications</div>"
+    },
+    {
+      "key": "launcher.krunner.group.next.margin",
+      "value": "10px 10px 4px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 663,
+      "snippet": "<div class=\"sec\" style=\"margin:10px 10px 4px\">Files</div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.selected.height",
+      "value": 48,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 661,
+      "snippet": "<div class=\"mi h\" style=\"height:48px\">${tile('globe',30,0)}<div><div>Firefox</div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.selected.tile.size",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 661,
+      "snippet": "${tile('globe',30,0)}<div><div>Firefox</div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.selected.subtitle.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 661,
+      "snippet": "<div class=\"lab\" style=\"color:var(--bone)\">Web browser</div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.selected.hint",
+      "value": "Enter",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 661,
+      "snippet": "<kbd>Enter</kbd></div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.action.height",
+      "value": 40,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 662,
+      "snippet": "<div class=\"mi\" style=\"height:40px\">${tile('globe',26,0)}<span>Firefox — New private window</span></div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.action.tile.size",
+      "value": 26,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 662,
+      "snippet": "${tile('globe',26,0)}<span>Firefox — New private window</span>"
+    },
+    {
+      "key": "launcher.krunner.result.file.height",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 664,
+      "snippet": "<div class=\"mi\" style=\"height:36px\">${ic('doc',16)}<span>firewall-rules.md</span><kbd>~/notes</kbd></div>"
+    },
+    {
+      "key": "launcher.krunner.result.file.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 664,
+      "snippet": "${ic('doc',16)}<span>firewall-rules.md</span>"
+    },
+    {
+      "key": "launcher.krunner.result.setting.height",
+      "value": 36,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 667,
+      "snippet": "<div class=\"mi\" style=\"height:36px\">${ic('shield',16)}<span>Firewall</span><kbd>System Settings</kbd></div>"
+    },
+    {
+      "key": "launcher.krunner.result.setting.trailing",
+      "value": "System Settings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 667,
+      "snippet": "<kbd>System Settings</kbd>"
+    },
+    {
+      "key": "launcher.krunner.footer.padding",
+      "value": "10px 10px 4px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<div class=\"row\" style=\"padding:10px 10px 4px;gap:16px;font-size:11px;color:var(--mute)\">"
+    },
+    {
+      "key": "launcher.krunner.footer.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<div class=\"row\" style=\"padding:10px 10px 4px;gap:16px;font-size:11px;color:var(--mute)\">"
+    },
+    {
+      "key": "launcher.krunner.footer.font-size",
+      "value": 11,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<div class=\"row\" style=\"padding:10px 10px 4px;gap:16px;font-size:11px;color:var(--mute)\">"
+    },
+    {
+      "key": "launcher.krunner.footer.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<div class=\"row\" style=\"padding:10px 10px 4px;gap:16px;font-size:11px;color:var(--mute)\">"
+    },
+    {
+      "key": "launcher.icon.search.svg",
+      "value": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 464,
+      "snippet": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/>"
+    },
+    {
+      "key": "launcher.icon.globe.svg",
+      "value": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.6 3.4 5.6 3.4 8.5s-1 5.9-3.4 8.5c-2.4-2.6-3.4-5.6-3.4-8.5s1-5.9 3.4-8.5z\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 513,
+      "snippet": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.6 3.4 5.6 3.4 8.5s-1 5.9-3.4 8.5c-2.4-2.6-3.4-5.6-3.4-8.5s1-5.9 3.4-8.5z\"/>"
+    },
+    {
+      "key": "launcher.icon.term.svg",
+      "value": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\" rx=\"2.5\"/><path d=\"M7 10l3 2.5L7 15M12.5 15.5h4\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 483,
+      "snippet": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\" rx=\"2.5\"/><path d=\"M7 10l3 2.5L7 15M12.5 15.5h4\"/>"
+    },
+    {
+      "key": "launcher.icon.folder.svg",
+      "value": "<path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 482,
+      "snippet": "<path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/>"
+    },
+    {
+      "key": "launcher.icon.code.svg",
+      "value": "<path d=\"M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5M13.2 5.5l-2.4 13\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 514,
+      "snippet": "<path d=\"M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5M13.2 5.5l-2.4 13\"/>"
+    },
+    {
+      "key": "launcher.icon.shield.svg",
+      "value": "<path d=\"M12 3.5l7 2.8v5.2c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.3z\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 537,
+      "snippet": "<path d=\"M12 3.5l7 2.8v5.2c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.3z\"/>"
+    },
+    {
+      "key": "launcher.icon.lock.svg",
+      "value": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 484,
+      "snippet": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>"
+    },
+    {
+      "key": "launcher.icon.moon.svg",
+      "value": "<path d=\"M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 467,
+      "snippet": "<path d=\"M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z\"/>"
+    },
+    {
+      "key": "launcher.icon.restart.svg",
+      "value": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5V8H16\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 511,
+      "snippet": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5V8H16\"/>"
+    },
+    {
+      "key": "launcher.icon.power.svg",
+      "value": "<path d=\"M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 477,
+      "snippet": "<path d=\"M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0\"/>"
+    },
+    {
+      "key": "launcher.icon.user.svg",
+      "value": "<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 485,
+      "snippet": "<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/>"
+    },
+    {
+      "key": "launcher.icon.chev.svg",
+      "value": "<path d=\"M9.5 6l6 6-6 6\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 491,
+      "snippet": "<path d=\"M9.5 6l6 6-6 6\"/>"
+    },
+    {
+      "key": "launcher.icon.doc.svg",
+      "value": "<path d=\"M6.5 3.5h7l4 4v13h-11z\"/><path d=\"M13.5 3.5v4h4M9 12h6M9 16h6\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 499,
+      "snippet": "<path d=\"M6.5 3.5h7l4 4v13h-11z\"/><path d=\"M13.5 3.5v4h4M9 12h6M9 16h6\"/>"
+    },
+    {
+      "key": "launcher.icon.image.svg",
+      "value": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 17l5-4.5 4 3.5 3-2.5 4 3.5\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 497,
+      "snippet": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 17l5-4.5 4 3.5 3-2.5 4 3.5\"/>"
+    },
+    {
+      "key": "launcher.icon.pulse.svg",
+      "value": "<path d=\"M2.5 12.5h4.2l2.1-4.8 3.6 9.6 2.6-7 1.6 2.2h4.9\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 463,
+      "snippet": "<path d=\"M2.5 12.5h4.2l2.1-4.8 3.6 9.6 2.6-7 1.6 2.2h4.9\"/>"
+    },
+    {
+      "key": "launcher.icon.sliders.svg",
+      "value": "<path d=\"M4 7h9M18 7h2M4 17h3M12 17h8\"/><circle cx=\"15.5\" cy=\"7\" r=\"2.3\"/><circle cx=\"9.5\" cy=\"17\" r=\"2.3\"/>",
+      "unit": "svg",
+      "file": "desktop.html",
+      "line": 465,
+      "snippet": "<path d=\"M4 7h9M18 7h2M4 17h3M12 17h8\"/><circle cx=\"15.5\" cy=\"7\" r=\"2.3\"/><circle cx=\"9.5\" cy=\"17\" r=\"2.3\"/>"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "The bar mark opens Kickoff (browsing: pinned tiles, recent files, power)",
+      "file": "desktop.html",
+      "line": 385,
+      "snippet": "Kickoff for browsing: pinned tiles, recent files, power."
+    },
+    {
+      "text": "KRunner (Meta or Alt+Space) is for searching and is centred on the active monitor",
+      "file": "desktop.html",
+      "line": 385,
+      "snippet": "KRunner (Meta or Alt+Space) for searching, centred on the active monitor."
+    },
+    {
+      "text": "KRunner uses the Center position and Plasma sets its width",
+      "file": "desktop.html",
+      "line": 669,
+      "snippet": "KRunner</b> · Meta, Center position, Plasma sets the width"
+    },
+    {
+      "text": "Kickoff opens from the mark and is 540 px wide",
+      "file": "desktop.html",
+      "line": 669,
+      "snippet": "Kickoff</b> · from the mark, 540 px"
+    },
+    {
+      "text": "The mark in the bar shows the hot highlight while the launcher mock is drawn",
+      "file": "desktop.html",
+      "line": 649,
+      "snippet": "top:0;height:30px\">${bar({hm:1})}</div>"
+    },
+    {
+      "text": "Pinned apps are shown as a 6-column grid of 12 tiles with label under each",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "const pinned=[['globe','Firefox']"
+    },
+    {
+      "text": "KRunner keys: Up/Down move, Enter opens, Tab jumps to the next result group",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span>↑↓ move</span><span>Enter open</span><span>Tab next group</span>"
+    },
+    {
+      "text": "KRunner results are grouped Applications, Files, Settings; the first result is highlighted with Enter hint",
+      "file": "desktop.html",
+      "line": 660,
+      "snippet": "<div class=\"sec\" style=\"margin:4px 10px 4px\">Applications</div>"
+    },
+    {
+      "text": "KRunner search field shows a typed query with an arterial caret",
+      "file": "desktop.html",
+      "line": 658,
+      "snippet": "<span>fir<span style=\"display:inline-block;width:1.5px"
+    },
+    {
+      "text": "Kickoff search is focused with the arterial focus ring",
+      "file": "desktop.html",
+      "line": 187,
+      "snippet": ".inp.f{border-color:var(--art);box-shadow:0 0 0 3px rgba(212,42,53,.22)"
+    },
+    {
+      "text": "Selection fill is clot, text ivory",
+      "file": "desktop.html",
+      "line": 349,
+      "snippet": "<td>Selection</td><td>Clot fill, ivory text</td>"
+    },
+    {
+      "text": "Kickoff footer has the user avatar and name on the left and lock, sleep, restart, power buttons on the right",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "text": "Glass popups (Kickoff and KRunner) are frosted at 80% tint; content windows stay solid",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Content windows, Herdr included, stay solid;"
+    }
+  ],
+  "unknowns": [
+    "KRunner width: the chart draws 620 px but says Plasma sets the width, so no value is pinned",
+    "Kickoff height and whether the pinned grid and recent list scroll or paginate",
+    "Whether the accent bead on a pinned tile marks running apps or the selected tile (chart draws it only on the highlighted Ghostty tile)",
+    "Kickoff footer power button actions (sleep vs suspend for the moon icon) and confirmation behaviour",
+    "Kickoff \"All apps\" view layout and the user avatar source",
+    "Recent list source, count limit and ordering rules",
+    "KRunner plugins enabled, result counts per group and history behaviour",
+    "Open/close animation duration and easing for Kickoff and KRunner",
+    "Hover and pressed states for pinned tiles (only the selected state is drawn)",
+    "How Kickoff and KRunner are dismissed (Escape or focus loss) and their stacking when both are triggered"
+  ],
+  "derived": [
+    {
+      "key": "launcher.kickoff.shortcut",
+      "value": "Mark click",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 384,
+      "snippet": "The mark opens Kickoff"
+    },
+    {
+      "key": "launcher.krunner.position",
+      "value": "Center, on the active monitor",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 669,
+      "snippet": "KRunner</b> · Meta, Center position, Plasma sets the width"
+    },
+    {
+      "key": "launcher.kickoff.search.state",
+      "value": "focused (.inp.f)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 651,
+      "snippet": "<div class=\"inp f\" style=\"height:38px;font-size:14px\">"
+    },
+    {
+      "key": "launcher.kickoff.pinned.count",
+      "value": 12,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 648,
+      "snippet": "['sliders','Settings']];"
+    },
+    {
+      "key": "launcher.kickoff.recent.count",
+      "value": 3,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "['doc','ichor.colors','~/dotfiles/kde · 2 min ago']"
+    },
+    {
+      "key": "launcher.kickoff.recent.sub.format",
+      "value": "path · relative time, in lab style",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 655,
+      "snippet": "'~/dotfiles/kde · 2 min ago'"
+    },
+    {
+      "key": "launcher.mi.kbd.font",
+      "value": "11px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "launcher.kickoff.footer.border-top",
+      "value": "1px solid gline",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "<div class=\"row\" style=\"border-top:1px solid var(--gline);margin-top:12px;padding-top:12px\">"
+    },
+    {
+      "key": "launcher.kickoff.user.avatar.ring",
+      "value": "0 0 0 1.5px var(--ox)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "box-shadow:0 0 0 1.5px var(--ox);display:flex;align-items:center;justify-content:center;color:var(--bone)\">"
+    },
+    {
+      "key": "launcher.kickoff.power.buttons",
+      "value": "lock, moon, restart, power",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.kickoff.power.count",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 656,
+      "snippet": "['lock','moon','restart','power']"
+    },
+    {
+      "key": "launcher.krunner.groups",
+      "value": "Applications, Files, Settings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 660,
+      "snippet": "<div class=\"sec\" style=\"margin:4px 10px 4px\">Applications</div>"
+    },
+    {
+      "key": "launcher.krunner.result.app.selected.tile.bead",
+      "value": "none",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 661,
+      "snippet": "${tile('globe',30,0)}<div><div>Firefox</div>"
+    },
+    {
+      "key": "launcher.krunner.result.file.trailing",
+      "value": "containing path in kbd style",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 664,
+      "snippet": "<kbd>~/notes</kbd></div>"
+    },
+    {
+      "key": "launcher.krunner.footer.hints",
+      "value": "↑↓ move, Enter open, Tab next group, KRunner label right",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 668,
+      "snippet": "<span>↑↓ move</span><span>Enter open</span><span>Tab next group</span><span style=\"margin-left:auto\">KRunner</span>"
+    }
+  ]
+}

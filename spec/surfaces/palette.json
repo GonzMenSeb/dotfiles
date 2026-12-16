@@ -1,0 +1,1415 @@
+{
+  "section": "palette",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "palette.token.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--abyss:#060506"
+    },
+    {
+      "key": "palette.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--void:#0b0a0c"
+    },
+    {
+      "key": "palette.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--crypt:#121014"
+    },
+    {
+      "key": "palette.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ash:#1a171b"
+    },
+    {
+      "key": "palette.token.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--smoke:#252126"
+    },
+    {
+      "key": "palette.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--seam:#2e292f"
+    },
+    {
+      "key": "palette.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--mute:#5c5459"
+    },
+    {
+      "key": "palette.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--fog:#8f8589"
+    },
+    {
+      "key": "palette.token.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--bone:#d9cfcf"
+    },
+    {
+      "key": "palette.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 14,
+      "snippet": "--ivory:#f2ebe9"
+    },
+    {
+      "key": "palette.token.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--clot:#3d0c12"
+    },
+    {
+      "key": "palette.token.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--ox:#6e0f17"
+    },
+    {
+      "key": "palette.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "palette.token.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--art:#d42a35"
+    },
+    {
+      "key": "palette.token.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--alarm:#ff4545"
+    },
+    {
+      "key": "palette.token.del",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--del:#d23f48"
+    },
+    {
+      "key": "palette.token.plum",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--plum:#b46b9e"
+    },
+    {
+      "key": "palette.token.dusk",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--dusk:#7b86a8"
+    },
+    {
+      "key": "palette.token.lichen",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--lichen:#7f9a6a"
+    },
+    {
+      "key": "palette.token.ember",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--ember:#c4876a"
+    },
+    {
+      "key": "palette.token.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--copper:#c46a3c"
+    },
+    {
+      "key": "palette.token.amber",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--amber:#c9a46b"
+    },
+    {
+      "key": "palette.token.teal",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--teal:#6f9a99"
+    },
+    {
+      "key": "palette.token.label",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 16,
+      "snippet": "--label:#6e6469"
+    },
+    {
+      "key": "palette.token.abyss.role",
+      "value": "Wallpaper floor, lock, login, Herdr canvas",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Wallpaper floor, lock, login, Herdr canvas"
+    },
+    {
+      "key": "palette.token.void.role",
+      "value": "Window, terminal and sheet background",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Window, terminal and sheet background"
+    },
+    {
+      "key": "palette.token.crypt.role",
+      "value": "Title bars, sidebars, headers, tab bars",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Title bars, sidebars, headers, tab bars"
+    },
+    {
+      "key": "palette.token.ash.role",
+      "value": "Inputs, cards, hover in terminals",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Inputs, cards, hover in terminals"
+    },
+    {
+      "key": "palette.token.smoke.role",
+      "value": "Hover on neutral things, Herdr selected row",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Hover on neutral things, Herdr selected row"
+    },
+    {
+      "key": "palette.token.seam.role",
+      "value": "1 px hairlines, borders, empty bar track",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "1 px hairlines, borders, empty bar track"
+    },
+    {
+      "key": "palette.token.mute.role",
+      "value": "Disabled, hints, timestamps; not for text people must read",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Disabled, hints, timestamps; not for text people must read"
+    },
+    {
+      "key": "palette.token.fog.role",
+      "value": "Secondary text, idle icons, inactive tabs",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Secondary text, idle icons, inactive tabs"
+    },
+    {
+      "key": "palette.token.bone.role",
+      "value": "Body text and icons",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Body text and icons"
+    },
+    {
+      "key": "palette.token.ivory.role",
+      "value": "Titles, selected text",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "Titles, selected text"
+    },
+    {
+      "key": "palette.token.clot.role",
+      "value": "Selection and current-place fills",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Selection and current-place fills"
+    },
+    {
+      "key": "palette.token.ox.role",
+      "value": "Bar fills, folder tiles, pressed",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Bar fills, folder tiles, pressed"
+    },
+    {
+      "key": "palette.token.blood.role",
+      "value": "The one primary action, KDE accent, close hover",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "The one primary action, KDE accent, close hover"
+    },
+    {
+      "key": "palette.token.art.role",
+      "value": "Live: cursor, spinner, focus rings, working agents",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Live: cursor, spinner, focus rings, working agents"
+    },
+    {
+      "key": "palette.token.alarm.role",
+      "value": "Needs you now: blocked agent, 90% and up, unread",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Needs you now: blocked agent, 90% and up, unread"
+    },
+    {
+      "key": "palette.token.del.role",
+      "value": "Removed lines, files, counts; ANSI 1. Outside the ladder; fog in the status line on purpose",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Removed lines, files, counts; ANSI 1. Outside the ladder; fog in the status line on purpose"
+    },
+    {
+      "key": "palette.token.plum.role",
+      "value": "Place on disk, keywords, merged",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Place on disk, keywords, merged"
+    },
+    {
+      "key": "palette.token.dusk.role",
+      "value": "Branch, PR, information. ANSI 4 is #6f7fa8",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Branch, PR, information. ANSI 4 is #6f7fa8"
+    },
+    {
+      "key": "palette.token.lichen.role",
+      "value": "Ahead, lines added, success, strings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Ahead, lines added, success, strings"
+    },
+    {
+      "key": "palette.token.ember.role",
+      "value": "Behind: work you do not have yet",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Behind: work you do not have yet"
+    },
+    {
+      "key": "palette.token.copper.role",
+      "value": "Load 50–85%, auto mode, Claude Code warnings",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Load 50–85%, auto mode, Claude Code warnings"
+    },
+    {
+      "key": "palette.token.amber.role",
+      "value": "Numbers, constants, renames",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Numbers, constants, renames"
+    },
+    {
+      "key": "palette.token.teal.role",
+      "value": "Types, properties, plan mode",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Types, properties, plan mode"
+    },
+    {
+      "key": "palette.token.label.role",
+      "value": "Separators and labels; ANSI 8, comments",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Separators and labels; ANSI 8, comments"
+    },
+    {
+      "key": "palette.count.total",
+      "value": 24,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 271,
+      "snippet": "24 tokens: 10 neutrals, 5 reds plus deletion, 7 supports and label"
+    },
+    {
+      "key": "palette.count.neutrals",
+      "value": 10,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 271,
+      "snippet": "10 neutrals, 5 reds plus deletion"
+    },
+    {
+      "key": "palette.count.reds",
+      "value": 5,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 271,
+      "snippet": "5 reds plus deletion"
+    },
+    {
+      "key": "palette.count.supports",
+      "value": 7,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 271,
+      "snippet": "7 supports and label"
+    },
+    {
+      "key": "palette.contrast.reference",
+      "value": "void",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 272,
+      "snippet": "Ratios are WCAG 2 against void"
+    },
+    {
+      "key": "palette.share.abyss",
+      "value": 30,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['abyss',30]"
+    },
+    {
+      "key": "palette.share.void",
+      "value": 34,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['void',34]"
+    },
+    {
+      "key": "palette.share.crypt",
+      "value": 18,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['crypt',18]"
+    },
+    {
+      "key": "palette.share.ash",
+      "value": 6,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['ash',6]"
+    },
+    {
+      "key": "palette.share.seam",
+      "value": 4,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['seam',4]"
+    },
+    {
+      "key": "palette.share.bone",
+      "value": 5,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['bone',5]"
+    },
+    {
+      "key": "palette.share.ivory",
+      "value": 1,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['ivory',1]"
+    },
+    {
+      "key": "palette.share.clot",
+      "value": 1,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['clot',1]"
+    },
+    {
+      "key": "palette.share.blood",
+      "value": 0.6,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['blood',.6]"
+    },
+    {
+      "key": "palette.share.art",
+      "value": 0.3,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['art',.3]"
+    },
+    {
+      "key": "palette.share.alarm",
+      "value": 0.1,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 836,
+      "snippet": "['alarm',.1]"
+    },
+    {
+      "key": "palette.share.neutrals_total",
+      "value": 92,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 282,
+      "snippet": "Neutrals about 92%"
+    },
+    {
+      "key": "palette.share.text_total",
+      "value": 6,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 282,
+      "snippet": "text about 6%"
+    },
+    {
+      "key": "palette.share.reds_total",
+      "value": "under 2",
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 282,
+      "snippet": "reds under 2%"
+    },
+    {
+      "key": "palette.pairs.fog_on_ash.fg",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Fog on ash','fog','ash','Hints inside inputs']"
+    },
+    {
+      "key": "palette.pairs.fog_on_ash.bg",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Fog on ash','fog','ash','Hints inside inputs']"
+    },
+    {
+      "key": "palette.pairs.fog_on_ash.use",
+      "value": "Hints inside inputs",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "Hints inside inputs"
+    },
+    {
+      "key": "palette.pairs.ivory_on_blood.fg",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Ivory on blood','ivory','blood','Primary button labels']"
+    },
+    {
+      "key": "palette.pairs.ivory_on_blood.bg",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Ivory on blood','ivory','blood','Primary button labels']"
+    },
+    {
+      "key": "palette.pairs.ivory_on_blood.use",
+      "value": "Primary button labels",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "Primary button labels"
+    },
+    {
+      "key": "palette.pairs.ivory_on_clot.fg",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Ivory on clot','ivory','clot','Selected rows']"
+    },
+    {
+      "key": "palette.pairs.ivory_on_clot.bg",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "['Ivory on clot','ivory','clot','Selected rows']"
+    },
+    {
+      "key": "palette.pairs.ivory_on_clot.use",
+      "value": "Selected rows",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 837,
+      "snippet": "Selected rows"
+    },
+    {
+      "key": "palette.pairs.threshold.aaa",
+      "value": 7,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "r>=7?['pass','AAA']"
+    },
+    {
+      "key": "palette.pairs.threshold.aa",
+      "value": 4.5,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "r>=4.5?['pass','AA']"
+    },
+    {
+      "key": "palette.pairs.threshold.large_text",
+      "value": 3,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "r>=3?[nt?'pass':'warn'"
+    },
+    {
+      "key": "palette.pairs.threshold.large_text_label",
+      "value": "Large text only",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "'Large text only'"
+    },
+    {
+      "key": "palette.pairs.threshold.ui_label",
+      "value": "UI 3:1",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "'UI 3:1'"
+    },
+    {
+      "key": "palette.pairs.threshold.fail_label",
+      "value": "Not for text",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "'Not for text'"
+    },
+    {
+      "key": "palette.pairs.dot.size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 76,
+      "snippet": ".dot{display:inline-block;width:12px;height:12px;border-radius:50%"
+    },
+    {
+      "key": "palette.pairs.dot.border",
+      "value": "1px solid rgba(255,255,255,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 76,
+      "snippet": "margin-right:8px;border:1px solid rgba(255,255,255,.08)}"
+    },
+    {
+      "key": "palette.pairs.dot.margin_right",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 76,
+      "snippet": "margin-right:8px;border:1px solid rgba(255,255,255,.08)}"
+    },
+    {
+      "key": "palette.pairs.pass_color",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 75,
+      "snippet": ".pass{color:var(--lichen)}"
+    },
+    {
+      "key": "palette.pairs.warn_color",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 75,
+      "snippet": ".warn{color:var(--copper)}"
+    },
+    {
+      "key": "palette.pairs.fail_color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 75,
+      "snippet": ".fail{color:var(--alarm)}"
+    },
+    {
+      "key": "palette.ramp.grid",
+      "value": "repeat(auto-fit,minmax(min(100%,108px),1fr))",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 62,
+      "snippet": "grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px"
+    },
+    {
+      "key": "palette.ramp.min_swatch_width",
+      "value": 108,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 62,
+      "snippet": "minmax(min(100%,108px),1fr));gap:8px"
+    },
+    {
+      "key": "palette.ramp.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 62,
+      "snippet": "minmax(min(100%,108px),1fr));gap:8px;margin-top:12px"
+    },
+    {
+      "key": "palette.ramp.margin_top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 62,
+      "snippet": "minmax(min(100%,108px),1fr));gap:8px;margin-top:12px"
+    },
+    {
+      "key": "palette.swatch.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 63,
+      "snippet": ".sw{border-radius:12px;overflow:hidden"
+    },
+    {
+      "key": "palette.swatch.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 63,
+      "snippet": ".sw{border-radius:12px;overflow:hidden;background:var(--void);border:1px solid #1d191e}"
+    },
+    {
+      "key": "palette.swatch.border",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 63,
+      "snippet": "background:var(--void);border:1px solid #1d191e}"
+    },
+    {
+      "key": "palette.swatch.chip.height",
+      "value": 56,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": ".sw .chip{height:56px"
+    },
+    {
+      "key": "palette.swatch.chip.padding",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": "align-items:flex-end;padding:10px;font:500 12px var(--mono)"
+    },
+    {
+      "key": "palette.swatch.chip.fg_dark",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 828,
+      "snippet": "fg=lum(h)>.2?'#0b0a0c':'#f2ebe9'"
+    },
+    {
+      "key": "palette.swatch.chip.fg_light",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 828,
+      "snippet": "fg=lum(h)>.2?'#0b0a0c':'#f2ebe9'"
+    },
+    {
+      "key": "palette.swatch.chip.fg_threshold",
+      "value": 0.2,
+      "unit": "luminance",
+      "file": "desktop.html",
+      "line": 828,
+      "snippet": "lum(h)>.2?"
+    },
+    {
+      "key": "palette.swatch.meta.padding",
+      "value": "8px 10px 10px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 65,
+      "snippet": ".sw .meta{padding:8px 10px 10px;font-size:12px;line-height:1.4}"
+    },
+    {
+      "key": "palette.swatch.meta.font_size",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 65,
+      "snippet": ".sw .meta{padding:8px 10px 10px;font-size:12px;line-height:1.4}"
+    },
+    {
+      "key": "palette.swatch.meta.line_height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 65,
+      "snippet": "font-size:12px;line-height:1.4}"
+    },
+    {
+      "key": "palette.swatch.name.font_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 66,
+      "snippet": ".sw .meta b{display:block;color:var(--ivory);font-weight:500;font-size:14px}"
+    },
+    {
+      "key": "palette.swatch.name.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 66,
+      "snippet": ".sw .meta b{display:block;color:var(--ivory);font-weight:500;font-size:14px}"
+    },
+    {
+      "key": "palette.swatch.name.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 66,
+      "snippet": ".sw .meta b{display:block;color:var(--ivory)"
+    },
+    {
+      "key": "palette.swatch.ratio.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 67,
+      "snippet": ".sw .meta span{color:var(--fog)"
+    },
+    {
+      "key": "palette.swatch.role.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 68,
+      "snippet": ".sw .meta em{font-style:normal;color:var(--bone);display:block;margin-top:4px}"
+    },
+    {
+      "key": "palette.swatch.role.margin_top",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 68,
+      "snippet": "display:block;margin-top:4px}"
+    },
+    {
+      "key": "palette.swatch.void.ratio_label",
+      "value": "base",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 828,
+      "snippet": "k==='void'?'base'"
+    },
+    {
+      "key": "palette.share.height",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 69,
+      "snippet": ".share{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:12px}"
+    },
+    {
+      "key": "palette.share.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 69,
+      "snippet": ".share{display:flex;height:22px;border-radius:6px"
+    },
+    {
+      "key": "palette.share.margin_top",
+      "value": 12,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 69,
+      "snippet": "border-radius:6px;overflow:hidden;margin-top:12px}"
+    },
+    {
+      "key": "palette.table.font_size",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 71,
+      "snippet": "table{border-collapse:collapse;width:100%;font-size:14px}"
+    },
+    {
+      "key": "palette.table.th.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 72,
+      "snippet": "th{text-align:left;color:var(--fog);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--seam)}"
+    },
+    {
+      "key": "palette.table.th.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 72,
+      "snippet": "font-weight:500;padding:10px 12px;border-bottom:1px solid var(--seam)}"
+    },
+    {
+      "key": "palette.table.th.padding",
+      "value": "10px 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 72,
+      "snippet": "font-weight:500;padding:10px 12px;border-bottom:1px solid var(--seam)}"
+    },
+    {
+      "key": "palette.table.th.border_bottom",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 72,
+      "snippet": "padding:10px 12px;border-bottom:1px solid var(--seam)}"
+    },
+    {
+      "key": "palette.table.td.padding",
+      "value": "10px 12px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c;vertical-align:top}"
+    },
+    {
+      "key": "palette.table.td.border_bottom",
+      "value": "1px solid #1b181c",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 73,
+      "snippet": "td{padding:10px 12px;border-bottom:1px solid #1b181c;vertical-align:top}"
+    },
+    {
+      "key": "palette.table.td.code_wrap",
+      "value": "nowrap",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 74,
+      "snippet": "td code{white-space:nowrap}"
+    },
+    {
+      "key": "palette.grid2.min_column_width",
+      "value": 460,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 37,
+      "snippet": ".grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px"
+    },
+    {
+      "key": "palette.grid2.gap",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 37,
+      "snippet": "minmax(min(100%,460px),1fr));gap:28px;align-items:start}"
+    },
+    {
+      "key": "palette.grid2.margin_top",
+      "value": 24,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 279,
+      "snippet": "<div class=\"grid2\" style=\"margin-top:24px\">"
+    },
+    {
+      "key": "palette.heading.h3.font_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 27,
+      "snippet": "h3{font-size:16px;line-height:1.3;margin-top:22px}"
+    },
+    {
+      "key": "palette.heading.h3.margin_top",
+      "value": 22,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 27,
+      "snippet": "h3{font-size:16px;line-height:1.3;margin-top:22px}"
+    },
+    {
+      "key": "palette.heading.h3.line_height",
+      "value": 1.3,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 27,
+      "snippet": "h3{font-size:16px;line-height:1.3;margin-top:22px}"
+    },
+    {
+      "key": "palette.ansi.0",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['0 black','#121014']"
+    },
+    {
+      "key": "palette.ansi.1",
+      "value": "#d23f48",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['1 red','#d23f48']"
+    },
+    {
+      "key": "palette.ansi.2",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['2 green','#7f9a6a']"
+    },
+    {
+      "key": "palette.ansi.3",
+      "value": "#c9a46b",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['3 yellow','#c9a46b']"
+    },
+    {
+      "key": "palette.ansi.4",
+      "value": "#6f7fa8",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['4 blue','#6f7fa8']"
+    },
+    {
+      "key": "palette.ansi.5",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['5 magenta','#b46b9e']"
+    },
+    {
+      "key": "palette.ansi.6",
+      "value": "#6f9a99",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['6 cyan','#6f9a99']"
+    },
+    {
+      "key": "palette.ansi.7",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['7 white','#c9bfbf']"
+    },
+    {
+      "key": "palette.ansi.8",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['8 br black','#6e6469']"
+    },
+    {
+      "key": "palette.ansi.9",
+      "value": "#ff5c63",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['9 br red','#ff5c63']"
+    },
+    {
+      "key": "palette.ansi.10",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['10 br green','#9fb889']"
+    },
+    {
+      "key": "palette.ansi.11",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['11 br yellow','#e0c08d']"
+    },
+    {
+      "key": "palette.ansi.12",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['12 br blue','#929fc6']"
+    },
+    {
+      "key": "palette.ansi.13",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['13 br magenta','#d08cbc']"
+    },
+    {
+      "key": "palette.ansi.14",
+      "value": "#8fbab8",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['14 br cyan','#8fbab8']"
+    },
+    {
+      "key": "palette.ansi.15",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 839,
+      "snippet": "['15 br white','#f2ebe9']"
+    },
+    {
+      "key": "palette.ansi.count",
+      "value": 16,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 286,
+      "snippet": "Terminal ANSI 16"
+    },
+    {
+      "key": "palette.ansi.grid.columns",
+      "value": 8,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 79,
+      "snippet": ".ansi{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:12px}"
+    },
+    {
+      "key": "palette.ansi.grid.columns_narrow",
+      "value": 4,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 81,
+      "snippet": "@media(max-width:600px){.ansi{grid-template-columns:repeat(4,minmax(0,1fr))}}"
+    },
+    {
+      "key": "palette.ansi.grid.narrow_breakpoint",
+      "value": 600,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 81,
+      "snippet": "@media(max-width:600px){.ansi{"
+    },
+    {
+      "key": "palette.ansi.grid.gap",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 79,
+      "snippet": "minmax(0,1fr));gap:4px;margin-top:12px}"
+    },
+    {
+      "key": "palette.ansi.cell.height",
+      "value": 58,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": ".ansi div{border-radius:6px;height:58px;padding:5px 6px;font:500 10px/1.3 var(--mono)"
+    },
+    {
+      "key": "palette.ansi.cell.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": ".ansi div{border-radius:6px;height:58px"
+    },
+    {
+      "key": "palette.ansi.cell.padding",
+      "value": "5px 6px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": "height:58px;padding:5px 6px;font:500 10px/1.3 var(--mono)"
+    },
+    {
+      "key": "palette.ansi.cell.fg_dark",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "lum(a[1])>.25?'#0b0a0c':'#f2ebe9'"
+    },
+    {
+      "key": "palette.ansi.cell.fg_light",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "lum(a[1])>.25?'#0b0a0c':'#f2ebe9'"
+    },
+    {
+      "key": "palette.ansi.cell.fg_threshold",
+      "value": 0.25,
+      "unit": "luminance",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "lum(a[1])>.25?"
+    },
+    {
+      "key": "palette.ansi.black.outline",
+      "value": "inset 0 0 0 1px #2e292f",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "box-shadow:inset 0 0 0 1px #2e292f"
+    },
+    {
+      "key": "palette.ansi.black.label",
+      "value": "bg tone",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "'bg tone'"
+    },
+    {
+      "key": "palette.ansi.ratio_reference",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 840,
+      "snippet": "cr(a[1],'#0b0a0c').toFixed(1)"
+    },
+    {
+      "key": "palette.terminal.background",
+      "value": "void",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "Background void, foreground bone, cursor arterial block, selection clot with ivory text."
+    },
+    {
+      "key": "palette.terminal.foreground",
+      "value": "bone",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "Background void, foreground bone, cursor arterial block"
+    },
+    {
+      "key": "palette.terminal.cursor",
+      "value": "arterial block",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "cursor arterial block"
+    },
+    {
+      "key": "palette.terminal.bright_black_contrast",
+      "value": 3.5,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "Bright black is held near 3.5:1 for comments."
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Palette ratios are WCAG 2 contrast against void, computed on page; void itself shows \"base\".",
+      "file": "desktop.html",
+      "line": 272,
+      "snippet": "Ratios are WCAG 2 against void, computed on this page."
+    },
+    {
+      "text": "Contrast result: >=7 AAA, >=4.5 AA, >=3 \"Large text only\" (art alone gets \"UI 3:1\"), below 3 \"Not for text\".",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "r>=7?['pass','AAA']"
+    },
+    {
+      "text": "Typical screen: neutrals ~92%, text ~6%, reds under 2%; a redder screenshot means something is decorating.",
+      "file": "desktop.html",
+      "line": 282,
+      "snippet": "A redder screenshot means something is decorating."
+    },
+    {
+      "text": "Deletion red is outside the ladder; fog is used instead in the status line on purpose.",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Outside the ladder; fog in the status line on purpose"
+    },
+    {
+      "text": "Alarm red is for needs-you-now: blocked agent, 90% and up, unread.",
+      "file": "desktop.html",
+      "line": 830,
+      "snippet": "Needs you now: blocked agent, 90% and up, unread"
+    },
+    {
+      "text": "Copper marks load 50-85%; alarm applies from 90%.",
+      "file": "desktop.html",
+      "line": 831,
+      "snippet": "Load 50–85%, auto mode, Claude Code warnings"
+    },
+    {
+      "text": "Terminal bright black (ANSI 8) is #6e6469, held near 3.5:1 for comments.",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "Bright black is held near 3.5:1 for comments."
+    },
+    {
+      "text": "Mute is for disabled/hints/timestamps and not for text people must read.",
+      "file": "desktop.html",
+      "line": 829,
+      "snippet": "not for text people must read"
+    }
+  ],
+  "unknowns": [
+    "Share-of-screen percentages (flex weights) sum to 100.0; the chart does not say which tokens make up the \"text about 6%\" beyond bone and ivory.",
+    "Contrast pairs table lists only three pairs; other required pairs not pinned.",
+    "Thresholds between copper (50-85%) and alarm (90%) are not specified for the 85-90% range."
+  ],
+  "derived": [
+    {
+      "key": "palette.red_ladder.order",
+      "value": "clot, ox, blood, art, alarm, then del",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 275,
+      "snippet": "Reds, dimmest to most urgent, then deletion"
+    },
+    {
+      "key": "palette.contrast.ratio_format",
+      "value": "2 decimals \":1 on void\"",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 828,
+      "snippet": "cr(h,P.void).toFixed(2)+':1 on void'"
+    },
+    {
+      "key": "palette.pairs.columns",
+      "value": "Pair, Ratio, Result, Allowed use",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 838,
+      "snippet": "<th>Pair</th><th>Ratio</th><th>Result</th><th>Allowed use</th>"
+    },
+    {
+      "key": "palette.swatch.chip.font",
+      "value": "500 12px Geist Mono",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": "font:500 12px var(--mono)}"
+    },
+    {
+      "key": "palette.swatch.chip.label",
+      "value": "hex value, bottom-left",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 64,
+      "snippet": "align-items:flex-end;padding:10px"
+    },
+    {
+      "key": "palette.swatch.ratio.font",
+      "value": "12px Geist Mono",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 67,
+      "snippet": ".sw .meta span{color:var(--fog);font-family:var(--mono);font-size:12px}"
+    },
+    {
+      "key": "palette.ansi.cell.font",
+      "value": "500 10px/1.3 Geist Mono",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 80,
+      "snippet": "font:500 10px/1.3 var(--mono);display:flex"
+    },
+    {
+      "key": "palette.terminal.selection",
+      "value": "clot background, ivory text",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 288,
+      "snippet": "selection clot with ivory text"
+    }
+  ]
+}

@@ -1,0 +1,2026 @@
+{
+  "section": "gr",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "gr.stage.latency.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1663,
+      "snippet": "style=\"width:1240px;height:744px\""
+    },
+    {
+      "key": "gr.stage.latency.height",
+      "value": 744,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1663,
+      "snippet": "style=\"width:1240px;height:744px\""
+    },
+    {
+      "key": "gr.stage.background.gradient",
+      "value": "radial-gradient(70% 80% at 38% 28%,#141216 0%,#0a090b 55%,#060506 100%)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1596,
+      "snippet": "radial-gradient(70% 80% at 38% 28%,#141216 0%,#0a090b 55%,#060506 100%)"
+    },
+    {
+      "key": "gr.stage.background.glow",
+      "value": "radial-gradient(40% 40% at 37% 46%,rgba(242,235,233,.025),transparent 70%)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1597,
+      "snippet": "radial-gradient(40% 40% at 37% 46%,rgba(242,235,233,.025),transparent 70%)"
+    },
+    {
+      "key": "gr.stage.grain.opacity",
+      "value": 0.07,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": ".grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07"
+    },
+    {
+      "key": "gr.stage.grain.noise.base-frequency",
+      "value": 0.9,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": "baseFrequency='.9' numOctaves='2'"
+    },
+    {
+      "key": "gr.stage.grain.noise.octaves",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": "baseFrequency='.9' numOctaves='2'"
+    },
+    {
+      "key": "gr.stage.grain.tile",
+      "value": 160,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": "width='160' height='160'%3E%3Cfilter id='n'"
+    },
+    {
+      "key": "gr.stage.frame.border-radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1594,
+      "snippet": ".gr-fit{position:relative;overflow:hidden;border-radius:14px"
+    },
+    {
+      "key": "gr.stage.frame.background",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1594,
+      "snippet": "border-radius:14px;background:var(--abyss);border:1px solid #1a171b"
+    },
+    {
+      "key": "gr.stage.frame.border",
+      "value": "1px solid #1a171b",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1594,
+      "snippet": "border:1px solid #1a171b;margin-top:24px"
+    },
+    {
+      "key": "gr.stage.frame.margin-top",
+      "value": 24,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1594,
+      "snippet": "border:1px solid #1a171b;margin-top:24px"
+    },
+    {
+      "key": "gr.stage.font-family",
+      "value": "Geist",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 1595,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "gr.stage.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1595,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "gr.stage.line-height",
+      "value": 1.4,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1595,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4"
+    },
+    {
+      "key": "gr.latency.window.left",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1665,
+      "snippet": "left:22px;top:22px;width:948px;height:700px"
+    },
+    {
+      "key": "gr.latency.window.top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1665,
+      "snippet": "left:22px;top:22px;width:948px;height:700px"
+    },
+    {
+      "key": "gr.latency.window.width",
+      "value": 948,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1665,
+      "snippet": "left:22px;top:22px;width:948px;height:700px"
+    },
+    {
+      "key": "gr.latency.window.height",
+      "value": 700,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1665,
+      "snippet": "left:22px;top:22px;width:948px;height:700px"
+    },
+    {
+      "key": "gr.latency.window.title",
+      "value": "latency.gp : gnuplot — Ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1666,
+      "snippet": "latency.gp : gnuplot — Ghostty"
+    },
+    {
+      "key": "gr.latency.window.controls.icon.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1666,
+      "snippet": "<i><svg class=\"ic\" width=\"9\" height=\"9\" viewBox=\"0 0 24 24\""
+    },
+    {
+      "key": "gr.latency.window.controls.icon.stroke-width",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1666,
+      "snippet": "width=\"9\" height=\"9\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\""
+    },
+    {
+      "key": "gr.latency.window.tab.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<svg class=\"ic\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\""
+    },
+    {
+      "key": "gr.latency.terminal.height",
+      "value": "calc(100% - 32px)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "height:calc(100% - 32px)"
+    },
+    {
+      "key": "gr.terminal.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": ".gr-term{background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "gr.terminal.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr.terminal.line-height",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr.terminal.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "color:#d9cfcf;padding:12px 14px"
+    },
+    {
+      "key": "gr.terminal.padding",
+      "value": "12px 14px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "color:#d9cfcf;padding:12px 14px"
+    },
+    {
+      "key": "gr.terminal.ansi7",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a7{color:#c9bfbf}"
+    },
+    {
+      "key": "gr.terminal.ansi8",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a8{color:#6e6469}"
+    },
+    {
+      "key": "gr.terminal.ansi11",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 164,
+      "snippet": ".a11{color:#e0c08d}"
+    },
+    {
+      "key": "gr.terminal.ansi5",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 163,
+      "snippet": ".a5{color:#b46b9e}"
+    },
+    {
+      "key": "gr.prompt.branch.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<span style=\"color:#8f8589\">main</span>"
+    },
+    {
+      "key": "gr.prompt.symbol.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<span style=\"color:#8f8589\">❯</span>"
+    },
+    {
+      "key": "gr.prompt.symbol",
+      "value": "❯",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<span style=\"color:#8f8589\">❯</span>"
+    },
+    {
+      "key": "gr.latency.command.script",
+      "value": "~/.config/gnuplot/ichor.gp",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "load '~/.config/gnuplot/ichor.gp'"
+    },
+    {
+      "key": "gr.latency.terminal.name",
+      "value": "kittycairo",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "gnuplot's <code>kittycairo</code> terminal sends a lit 3D surface"
+    },
+    {
+      "key": "gr.latency.terminal.min-gnuplot-version",
+      "value": "6.0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "kittycairo needs gnuplot 6.0 or newer"
+    },
+    {
+      "key": "gr.latency.image.width",
+      "value": 900,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1599,
+      "snippet": ".gr-six{display:block;width:900px;height:560px"
+    },
+    {
+      "key": "gr.latency.image.height",
+      "value": 560,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1599,
+      "snippet": ".gr-six{display:block;width:900px;height:560px"
+    },
+    {
+      "key": "gr.latency.image.margin",
+      "value": "6px 0 6px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1599,
+      "snippet": "height:560px;margin:6px 0 6px"
+    },
+    {
+      "key": "gr.latency.image.size-text",
+      "value": "900 × 560 px",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1683,
+      "snippet": "<span>image</span><span>900 × 560 px</span>"
+    },
+    {
+      "key": "gr.latency.image.protocol",
+      "value": "kitty graphics",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1684,
+      "snippet": "<span>sent as</span><span>kitty graphics</span>"
+    },
+    {
+      "key": "gr.latency.image.color-depth",
+      "value": "24-bit",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1685,
+      "snippet": "<span>colours</span><span>24-bit</span>"
+    },
+    {
+      "key": "gr.latency.image.red-threshold",
+      "value": 215,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1686,
+      "snippet": "<span>red</span><span>above 215 ms</span>"
+    },
+    {
+      "key": "gr.latency.image.red-start",
+      "value": 88,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "red starts at 88% of the range"
+    },
+    {
+      "key": "gr.latency.surface.range",
+      "value": "ash to bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "keeps the surface grey from ash to bone"
+    },
+    {
+      "key": "gr.latency.contours.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "Contours mute on the floor"
+    },
+    {
+      "key": "gr.latency.grid.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "grid seam, labels MonaspiceNe 9 pt in fog"
+    },
+    {
+      "key": "gr.latency.labels.font",
+      "value": "MonaspiceNe",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "labels MonaspiceNe 9 pt in fog"
+    },
+    {
+      "key": "gr.latency.labels.size",
+      "value": 9,
+      "unit": "pt",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "labels MonaspiceNe 9 pt in fog"
+    },
+    {
+      "key": "gr.latency.labels.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "labels MonaspiceNe 9 pt in fog"
+    },
+    {
+      "key": "gr.latency.palette.arterial.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1673,
+      "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
+    },
+    {
+      "key": "gr.latency.palette.arterial.position",
+      "value": 1.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1673,
+      "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
+    },
+    {
+      "key": "gr.latency.palette.blood.color",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1674,
+      "snippet": "<i style=\"background:#a3121f\"></i><code>0.88</code>"
+    },
+    {
+      "key": "gr.latency.palette.blood.position",
+      "value": 0.88,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1674,
+      "snippet": "<i style=\"background:#a3121f\"></i><code>0.88</code>"
+    },
+    {
+      "key": "gr.latency.palette.bone.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1675,
+      "snippet": "<i style=\"background:#d9cfcf\"></i><code>0.85</code>"
+    },
+    {
+      "key": "gr.latency.palette.bone.position",
+      "value": 0.85,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1675,
+      "snippet": "<i style=\"background:#d9cfcf\"></i><code>0.85</code>"
+    },
+    {
+      "key": "gr.latency.palette.fog.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1676,
+      "snippet": "<i style=\"background:#8f8589\"></i><code>0.66</code>"
+    },
+    {
+      "key": "gr.latency.palette.fog.position",
+      "value": 0.66,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1676,
+      "snippet": "<i style=\"background:#8f8589\"></i><code>0.66</code>"
+    },
+    {
+      "key": "gr.latency.palette.mute.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1677,
+      "snippet": "<i style=\"background:#5c5459\"></i><code>0.34</code>"
+    },
+    {
+      "key": "gr.latency.palette.mute.position",
+      "value": 0.34,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1677,
+      "snippet": "<i style=\"background:#5c5459\"></i><code>0.34</code>"
+    },
+    {
+      "key": "gr.latency.palette.ash.color",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1678,
+      "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
+    },
+    {
+      "key": "gr.latency.palette.ash.position",
+      "value": 0.0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1678,
+      "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
+    },
+    {
+      "key": "gr.note.left",
+      "value": 1002,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1670,
+      "snippet": "left:1002px;top:52px;width:212px"
+    },
+    {
+      "key": "gr.note.top",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1670,
+      "snippet": "left:1002px;top:52px;width:212px"
+    },
+    {
+      "key": "gr.note.width",
+      "value": 212,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1670,
+      "snippet": "left:1002px;top:52px;width:212px"
+    },
+    {
+      "key": "gr.note.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1604,
+      "snippet": ".gr-note{position:absolute;font:12.5px/1.5 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "gr.note.heading.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1605,
+      "snippet": ".gr-note b{display:block;color:var(--ivory);font-weight:500;font-size:13px"
+    },
+    {
+      "key": "gr.note.heading.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 1605,
+      "snippet": ".gr-note b{display:block;color:var(--ivory);font-weight:500;font-size:13px"
+    },
+    {
+      "key": "gr.note.heading.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1605,
+      "snippet": ".gr-note b{display:block;color:var(--ivory);font-weight:500;font-size:13px"
+    },
+    {
+      "key": "gr.note.heading.margin-bottom",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1605,
+      "snippet": "font-size:13px;margin-bottom:8px}"
+    },
+    {
+      "key": "gr.note.paragraph.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1689,
+      "snippet": "margin:0;font-size:12.5px;color:var(--fog)"
+    },
+    {
+      "key": "gr.note.palette.title",
+      "value": "Palette, floor to peak",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1671,
+      "snippet": "<b>Palette, floor to peak</b>"
+    },
+    {
+      "key": "gr.note.kv.title",
+      "value": "What Ghostty receives",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1681,
+      "snippet": "<b>What Ghostty receives</b>"
+    },
+    {
+      "key": "gr.note.palette.grid.columns",
+      "value": "14px 64px 1fr",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1606,
+      "snippet": ".gr-pal{display:grid;grid-template-columns:14px 64px 1fr"
+    },
+    {
+      "key": "gr.note.palette.grid.gap",
+      "value": "9px 10px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1606,
+      "snippet": "gap:9px 10px;align-items:center;font-size:12.5px"
+    },
+    {
+      "key": "gr.note.palette.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1606,
+      "snippet": "gap:9px 10px;align-items:center;font-size:12.5px"
+    },
+    {
+      "key": "gr.note.palette.swatch.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1607,
+      "snippet": ".gr-pal i{width:14px;height:14px;border-radius:4px"
+    },
+    {
+      "key": "gr.note.palette.swatch.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1607,
+      "snippet": ".gr-pal i{width:14px;height:14px;border-radius:4px"
+    },
+    {
+      "key": "gr.note.palette.swatch.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1607,
+      "snippet": "border:1px solid rgba(242,235,233,.08)}"
+    },
+    {
+      "key": "gr.note.palette.value.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1608,
+      "snippet": ".gr-pal code{background:none;padding:0;font:12px var(--term);color:var(--bone)}"
+    },
+    {
+      "key": "gr.note.palette.label.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1609,
+      "snippet": ".gr-pal span{color:var(--fog)}"
+    },
+    {
+      "key": "gr.note.rule.height",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1610,
+      "snippet": ".gr-rule{height:1px;background:#1d191e;margin:22px 0}"
+    },
+    {
+      "key": "gr.note.rule.color",
+      "value": "#1d191e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1610,
+      "snippet": ".gr-rule{height:1px;background:#1d191e;margin:22px 0}"
+    },
+    {
+      "key": "gr.note.rule.margin",
+      "value": "22px 0",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1610,
+      "snippet": ".gr-rule{height:1px;background:#1d191e;margin:22px 0}"
+    },
+    {
+      "key": "gr.note.kv.grid.columns",
+      "value": "auto 1fr",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1611,
+      "snippet": ".gr-kv{display:grid;grid-template-columns:auto 1fr"
+    },
+    {
+      "key": "gr.note.kv.gap",
+      "value": "6px 14px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1611,
+      "snippet": "gap:6px 14px;font-size:12.5px}"
+    },
+    {
+      "key": "gr.note.kv.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1611,
+      "snippet": "gap:6px 14px;font-size:12.5px}"
+    },
+    {
+      "key": "gr.note.kv.key.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1612,
+      "snippet": ".gr-kv span:nth-child(odd){color:var(--mute)}"
+    },
+    {
+      "key": "gr.note.kv.value.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1613,
+      "snippet": ".gr-kv span:nth-child(even){color:var(--bone)}"
+    },
+    {
+      "key": "gr.braille.stage.width",
+      "value": 1240,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1695,
+      "snippet": "style=\"width:1240px;height:640px\""
+    },
+    {
+      "key": "gr.braille.stage.height",
+      "value": 640,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1695,
+      "snippet": "style=\"width:1240px;height:640px\""
+    },
+    {
+      "key": "gr.braille.window.left",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1697,
+      "snippet": "left:22px;top:22px;width:1196px;height:596px"
+    },
+    {
+      "key": "gr.braille.window.top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1697,
+      "snippet": "left:22px;top:22px;width:1196px;height:596px"
+    },
+    {
+      "key": "gr.braille.window.width",
+      "value": 1196,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1697,
+      "snippet": "left:22px;top:22px;width:1196px;height:596px"
+    },
+    {
+      "key": "gr.braille.window.height",
+      "value": 596,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1697,
+      "snippet": "left:22px;top:22px;width:1196px;height:596px"
+    },
+    {
+      "key": "gr.braille.window.title",
+      "value": "bin : python3 — Ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1698,
+      "snippet": "bin : python3 — Ghostty"
+    },
+    {
+      "key": "gr.braille.pane.divider",
+      "value": "1px solid #1d191e",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1603,
+      "snippet": ".gr-split>div+div{border-left:1px solid #1d191e}"
+    },
+    {
+      "key": "gr.braille.torus.command",
+      "value": "python3 torus.py --fps 24",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1701,
+      "snippet": "python3 torus.py --fps 24"
+    },
+    {
+      "key": "gr.braille.torus.directory",
+      "value": "~/bin",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1701,
+      "snippet": "<span class=\"a7\">~/bin</span>"
+    },
+    {
+      "key": "gr.braille.torus.fps",
+      "value": 24,
+      "unit": "fps",
+      "file": "terminal.html",
+      "line": 1701,
+      "snippet": "python3 torus.py --fps 24"
+    },
+    {
+      "key": "gr.braille.torus.status.text",
+      "value": "torus  R 1.00  r 0.42   24 fps   146 × 120 dots   q quit",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1702,
+      "snippet": "torus  R 1.00  r 0.42   24 fps   146 × 120 dots   q quit"
+    },
+    {
+      "key": "gr.braille.torus.cols",
+      "value": 73,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1702,
+      "snippet": "id=\"gr-torus\" data-cols=\"73\" data-rows=\"30\""
+    },
+    {
+      "key": "gr.braille.torus.rows",
+      "value": 30,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1702,
+      "snippet": "id=\"gr-torus\" data-cols=\"73\" data-rows=\"30\""
+    },
+    {
+      "key": "gr.braille.mesh.command",
+      "value": "python3 ~/bin/mesh.py p95.dat --hidden",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1703,
+      "snippet": "python3 ~/bin/mesh.py p95.dat --hidden"
+    },
+    {
+      "key": "gr.braille.mesh.cols",
+      "value": 73,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1704,
+      "snippet": "id=\"gr-mesh\" data-cols=\"73\" data-rows=\"30\""
+    },
+    {
+      "key": "gr.braille.mesh.rows",
+      "value": 30,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1704,
+      "snippet": "id=\"gr-mesh\" data-cols=\"73\" data-rows=\"30\""
+    },
+    {
+      "key": "gr.braille.mesh.status.text",
+      "value": "p95.dat  24 × 7   hidden lines",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1704,
+      "snippet": "p95.dat  24 × 7   hidden lines"
+    },
+    {
+      "key": "gr.braille.mesh.peak-marker.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1704,
+      "snippet": "<span style=\"color:#d42a35\">●</span>"
+    },
+    {
+      "key": "gr.braille.mesh.peak-marker.glyph",
+      "value": "●",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1704,
+      "snippet": "<span style=\"color:#d42a35\">●</span>"
+    },
+    {
+      "key": "gr.braille.pane.columns.example",
+      "value": 73,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "so a 73-column pane gives 146 × 120 dots"
+    },
+    {
+      "key": "gr.braille.pane.dots.width",
+      "value": 146,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "so a 73-column pane gives 146 × 120 dots"
+    },
+    {
+      "key": "gr.braille.pane.dots.height",
+      "value": 120,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "so a 73-column pane gives 146 × 120 dots"
+    },
+    {
+      "key": "gr.braille.depth.near.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
+    {
+      "key": "gr.braille.depth.middle.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
+    {
+      "key": "gr.braille.depth.far.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "near bone, middle fog, far mute"
+    },
+    {
+      "key": "gr.braille.red.threshold",
+      "value": 215,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "the mesh peak above 215 ms are the only red"
+    },
+    {
+      "key": "gr.braille.gnuplot.terminal",
+      "value": "block braille",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "<code>block braille</code>, gnuplot 5.4 and newer"
+    },
+    {
+      "key": "gr.braille.gnuplot.min-version",
+      "value": "5.4",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "<code>block braille</code>, gnuplot 5.4 and newer"
+    },
+    {
+      "key": "gr.canvas.cell.width",
+      "value": 7.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1758,
+      "snippet": "const CW=7.8,CH=15.6,DPR=2;"
+    },
+    {
+      "key": "gr.canvas.cell.height",
+      "value": 15.6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1758,
+      "snippet": "const CW=7.8,CH=15.6,DPR=2;"
+    },
+    {
+      "key": "gr.canvas.device-pixel-ratio",
+      "value": 2,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1758,
+      "snippet": "const CW=7.8,CH=15.6,DPR=2;"
+    },
+    {
+      "key": "gr.canvas.dot.radius",
+      "value": 1.12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1776,
+      "snippet": "const dx=CW/2,dy=CH/4,r=1.12;"
+    },
+    {
+      "key": "gr.canvas.dot.grid.x",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1770,
+      "snippet": "return {cv,ctx,cols,rows,W:cols*2,H:rows*4};"
+    },
+    {
+      "key": "gr.canvas.dot.grid.y",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1770,
+      "snippet": "return {cv,ctx,cols,rows,W:cols*2,H:rows*4};"
+    },
+    {
+      "key": "gr.canvas.red.rgb",
+      "value": "212,42,53",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1763,
+      "snippet": "const RED=[212,42,53];"
+    },
+    {
+      "key": "gr.torus.depth.ramp.stops",
+      "value": "[50,44,49],[74,66,71],[110,101,106],[160,150,154],[222,213,213]",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1764,
+      "snippet": "const TG=[[50,44,49],[74,66,71],[110,101,106],[160,150,154],[222,213,213]];"
+    },
+    {
+      "key": "gr.torus.depth.exponent",
+      "value": 1.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1786,
+      "snippet": "ramp(TG,Math.pow(zn,1.5))"
+    },
+    {
+      "key": "gr.torus.major.radius",
+      "value": 1,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1782,
+      "snippet": "const R0=1,r0=0.44,M=18,P=9;"
+    },
+    {
+      "key": "gr.torus.minor.radius",
+      "value": 0.44,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1782,
+      "snippet": "const R0=1,r0=0.44,M=18,P=9;"
+    },
+    {
+      "key": "gr.torus.rings.count",
+      "value": 18,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1782,
+      "snippet": "const R0=1,r0=0.44,M=18,P=9;"
+    },
+    {
+      "key": "gr.torus.meridians.count",
+      "value": 9,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1782,
+      "snippet": "const R0=1,r0=0.44,M=18,P=9;"
+    },
+    {
+      "key": "gr.torus.red.ring.index",
+      "value": 0,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1787,
+      "snippet": "pt(u,s/300*6.2832,k===0)"
+    },
+    {
+      "key": "gr.torus.red.depth-threshold",
+      "value": 0.42,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1786,
+      "snippet": "const hot=red&&zn>0.42"
+    },
+    {
+      "key": "gr.torus.ring.samples",
+      "value": 300,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1787,
+      "snippet": "for(let s=0;s<300;s++)pt(u,s/300*6.2832,k===0)"
+    },
+    {
+      "key": "gr.torus.meridian.samples",
+      "value": 700,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1788,
+      "snippet": "for(let s=0;s<700;s++)pt(s/700*6.2832,v,false)"
+    },
+    {
+      "key": "gr.torus.spin.rate",
+      "value": 0.55,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1782,
+      "snippet": "const spin=t*0.55"
+    },
+    {
+      "key": "gr.torus.perspective.distance",
+      "value": 3.6,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1785,
+      "snippet": "const f=3.6/(3.6-z2)"
+    },
+    {
+      "key": "gr.torus.draw.scale",
+      "value": 0.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1783,
+      "snippet": "sc=T.H*0.35"
+    },
+    {
+      "key": "gr.torus.reduced-motion.t",
+      "value": 1.3,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 1937,
+      "snippet": "if(reduce){torus(1.3);mesh(0);}"
+    },
+    {
+      "key": "gr.mesh.red.threshold",
+      "value": 215,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1808,
+      "snippet": "const col=v=>v>=215?RED:ramp("
+    },
+    {
+      "key": "gr.mesh.depth.ramp.stops",
+      "value": "[104,95,100],[130,121,126],[166,156,160],[222,213,213]",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1808,
+      "snippet": "ramp([[104,95,100],[130,121,126],[166,156,160],[222,213,213]],(v-40)/165)"
+    },
+    {
+      "key": "gr.mesh.ramp.range.min",
+      "value": 40,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1808,
+      "snippet": "(v-40)/165"
+    },
+    {
+      "key": "gr.mesh.ramp.range.span",
+      "value": 165,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1808,
+      "snippet": "(v-40)/165"
+    },
+    {
+      "key": "gr.mesh.floor.color.rgb",
+      "value": "58,52,57",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1811,
+      "snippet": "put(B,buf,x,y,-50,[58,52,57])"
+    },
+    {
+      "key": "gr.mesh.grid.day-step",
+      "value": 0.5,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1816,
+      "snippet": "for(let d=0;d<=6;d+=0.5)seg(0,d,23,d,620,0);"
+    },
+    {
+      "key": "gr.mesh.rotation.z.base",
+      "value": 34,
+      "unit": "deg",
+      "file": "terminal.html",
+      "line": 1795,
+      "snippet": "const rz=(34+9*Math.sin(t*0.22))*Math.PI/180"
+    },
+    {
+      "key": "gr.mesh.rotation.z.swing",
+      "value": 9,
+      "unit": "deg",
+      "file": "terminal.html",
+      "line": 1795,
+      "snippet": "const rz=(34+9*Math.sin(t*0.22))*Math.PI/180"
+    },
+    {
+      "key": "gr.mesh.rotation.x",
+      "value": 60,
+      "unit": "deg",
+      "file": "terminal.html",
+      "line": 1795,
+      "snippet": "rx=60*Math.PI/180"
+    },
+    {
+      "key": "gr.mesh.surface.resolution.hours",
+      "value": 92,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1800,
+      "snippet": "const NH=92,ND=48;"
+    },
+    {
+      "key": "gr.mesh.surface.resolution.days",
+      "value": 48,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1800,
+      "snippet": "const NH=92,ND=48;"
+    },
+    {
+      "key": "gr.mesh.hidden-line.tolerance",
+      "value": 0.05,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1812,
+      "snippet": "if(p[2]<zb[y*B.W+x]-0.05)continue;"
+    },
+    {
+      "key": "gr.mesh.reduced-motion.t",
+      "value": 0,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 1937,
+      "snippet": "if(reduce){torus(1.3);mesh(0);}"
+    },
+    {
+      "key": "gr.anim.frame.interval",
+      "value": 40,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1942,
+      "snippet": "if(now-last>40){last=now;"
+    },
+    {
+      "key": "gr.anim.delta.max",
+      "value": 0.25,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 1940,
+      "snippet": "const dt=Math.min(0.25,(now-prev)/1000)"
+    },
+    {
+      "key": "gr.files.config",
+      "value": "ichor.gp",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "<code>ichor.gp</code>, <code>latency.gp</code>, <code>torus.py</code>"
+    },
+    {
+      "key": "gr.files.plot",
+      "value": "latency.gp",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "<code>ichor.gp</code>, <code>latency.gp</code>, <code>torus.py</code>"
+    },
+    {
+      "key": "gr.files.torus",
+      "value": "torus.py",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "<code>ichor.gp</code>, <code>latency.gp</code>, <code>torus.py</code>"
+    },
+    {
+      "key": "gr.files.mesh",
+      "value": "mesh.py",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "<code>torus.py</code>, <code>mesh.py</code> and sample data in <code>kit/graphs/</code>"
+    },
+    {
+      "key": "gr.files.directory",
+      "value": "kit/graphs/",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "sample data in <code>kit/graphs/</code>"
+    },
+    {
+      "key": "gr.caption.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 41,
+      "snippet": ".cap{font-size:13px;color:var(--fog);margin-top:10px"
+    },
+    {
+      "key": "gr.caption.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 41,
+      "snippet": ".cap{font-size:13px;color:var(--fog);margin-top:10px"
+    },
+    {
+      "key": "gr.how.border-left",
+      "value": "2px solid #2e292f",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1653,
+      "snippet": ".gr-how{margin-top:22px;padding:14px 18px;border-left:2px solid var(--seam)"
+    },
+    {
+      "key": "gr.how.padding",
+      "value": "14px 18px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1653,
+      "snippet": ".gr-how{margin-top:22px;padding:14px 18px;border-left:2px solid var(--seam)"
+    },
+    {
+      "key": "gr.how.margin-top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1653,
+      "snippet": ".gr-how{margin-top:22px;padding:14px 18px"
+    },
+    {
+      "key": "gr.how.background",
+      "value": "linear-gradient(90deg,#0e0d0f,transparent)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 1653,
+      "snippet": "background:linear-gradient(90deg,#0e0d0f,transparent);font-size:14px"
+    },
+    {
+      "key": "gr.how.font-size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1653,
+      "snippet": "background:linear-gradient(90deg,#0e0d0f,transparent);font-size:14px"
+    },
+    {
+      "key": "gr.chrome.window.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px"
+    },
+    {
+      "key": "gr.chrome.window.border-radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "background:var(--void);border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "gr.chrome.window.box-shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "gr.chrome.window.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px;flex:none"
+    },
+    {
+      "key": "gr.chrome.window.titlebar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gr.chrome.window.titlebar.padding",
+      "value": "0 12px 0 10px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "gr.chrome.window.title.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px"
+    },
+    {
+      "key": "gr.chrome.window.title.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px"
+    },
+    {
+      "key": "gr.chrome.window.title.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 132,
+      "snippet": "font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "gr.chrome.window.title.padding",
+      "value": "0 150px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 147,
+      "snippet": "padding:0 150px;text-align:center"
+    },
+    {
+      "key": "gr.chrome.window.controls.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 149,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "gr.chrome.window.controls.button.size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%"
+    },
+    {
+      "key": "gr.chrome.window.controls.button.border",
+      "value": "1.5px solid #8f8589",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 135,
+      "snippet": "border:1.5px solid var(--fog)"
+    },
+    {
+      "key": "gr.chrome.window.controls.button.radius",
+      "value": 50,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%"
+    },
+    {
+      "key": "gr.chrome.window.controls.hover.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke)"
+    },
+    {
+      "key": "gr.chrome.window.controls.close.hover.background",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood)"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.width",
+      "value": 44,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "content:\"\";flex:none;width:44px;height:22px;border-radius:6px"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.divider.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "linear-gradient(#2e292f,#2e292f) 27px 50%/1px 12px no-repeat"
+    },
+    {
+      "key": "gr.chrome.window.controls.overview-menu.width",
+      "value": 52,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gr.chrome.window.controls.overview-menu.height",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "content:\"\";flex:none;width:52px;height:22px;margin-right:3px"
+    },
+    {
+      "key": "gr.chrome.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px"
+    },
+    {
+      "key": "gr.chrome.tabbar.padding",
+      "value": "0 8px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "align-items:stretch;padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "gr.chrome.tabbar.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "padding:0 8px;background:var(--crypt)"
+    },
+    {
+      "key": "gr.chrome.tabbar.bottom-line",
+      "value": "inset 0 -1px 0 #1a171b",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": "box-shadow:inset 0 -1px 0 #1a171b"
+    },
+    {
+      "key": "gr.chrome.tab.min-width",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px"
+    },
+    {
+      "key": "gr.chrome.tab.max-width",
+      "value": 220,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": ".tabs>div{flex:none;min-width:120px;max-width:220px"
+    },
+    {
+      "key": "gr.chrome.tab.padding",
+      "value": "0 32px 0 14px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "padding:0 32px 0 14px;display:flex"
+    },
+    {
+      "key": "gr.chrome.tab.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "display:flex;align-items:center;gap:7px"
+    },
+    {
+      "key": "gr.chrome.tab.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr.chrome.tab.border-radius",
+      "value": "7px 7px 0 0",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "border-radius:7px 7px 0 0}"
+    },
+    {
+      "key": "gr.chrome.tab.separator.width",
+      "value": 1,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gr.chrome.tab.separator.height",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gr.chrome.tab.separator.top",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gr.chrome.tab.separator.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": "left:0;top:9px;width:1px;height:14px;background:var(--seam)"
+    },
+    {
+      "key": "gr.chrome.tab.active.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gr.chrome.tab.active.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gr.chrome.tab.active.font-weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 174,
+      "snippet": ".tabs>div.on{background:var(--void);color:var(--ivory);font-weight:500}"
+    },
+    {
+      "key": "gr.chrome.tab.active.indicator.inset",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gr.chrome.tab.active.indicator.height",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "left:10px;right:10px;top:0;height:2px"
+    },
+    {
+      "key": "gr.chrome.tab.active.indicator.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gr.chrome.tab.active.indicator.radius",
+      "value": "0 0 2px 2px",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "border-radius:0 0 2px 2px;background:var(--art)"
+    },
+    {
+      "key": "gr.chrome.tab.close.size",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "gr.chrome.tab.close.right",
+      "value": 8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "right:8px;top:50%;width:16px;height:16px;margin-top:-8px"
+    },
+    {
+      "key": "gr.chrome.tab.hover.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 173,
+      "snippet": ".tabs>div.hv{background:var(--ash);color:var(--bone)"
+    },
+    {
+      "key": "gr.chrome.tab.icon.hidden",
+      "value": "display:none",
+      "unit": "css",
+      "file": "terminal.html",
+      "line": 171,
+      "snippet": ".tabs>div>svg:first-child{display:none}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "gnuplot renders a lit 3D surface with the kittycairo terminal and sends it to Ghostty as a kitty graphics image inline in the scrollback",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "gnuplot's <code>kittycairo</code> terminal sends a lit 3D surface to Ghostty as a kitty graphics image"
+    },
+    {
+      "text": "Surface palette stays grey from ash to bone; red starts at 88% of the range so only the top of the bad hour turns blood then arterial",
+      "file": "terminal.html",
+      "line": 1662,
+      "snippet": "red starts at 88% of the range, so only the top of the one bad hour turns blood and arterial"
+    },
+    {
+      "text": "Red appears only above 215 ms",
+      "file": "terminal.html",
+      "line": 1686,
+      "snippet": "<span>red</span><span>above 215 ms</span>"
+    },
+    {
+      "text": "The image scrolls away with the text like any output; resize the plot with the gnuplot size setting, not the window",
+      "file": "terminal.html",
+      "line": 1689,
+      "snippet": "The image scrolls away with the text like any output. Resize the plot with <code>size</code>, not the window."
+    },
+    {
+      "text": "Braille output is for ssh, tmux and Herdr panes; it passes anywhere text does",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "and it passes anywhere text does"
+    },
+    {
+      "text": "Braille depth is shown per cell: near bone, middle fog, far mute",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "Terminals colour whole cells, so depth is shown per cell: near bone, middle fog, far mute"
+    },
+    {
+      "text": "In braille views only one torus ring and mesh cells above 215 ms are red",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "One torus ring and the mesh peak above 215 ms are the only red"
+    },
+    {
+      "text": "Braille dots are drawn on a 2 x 4 grid with one colour per cell; nearest dot decides the cell colour",
+      "file": "terminal.html",
+      "line": 1772,
+      "snippet": "/* braille canvas: bits per cell, colour per cell from the nearest dot */"
+    },
+    {
+      "text": "Motion stops when the system asks for reduced motion",
+      "file": "terminal.html",
+      "line": 1708,
+      "snippet": "Motion stops when your system asks for reduced motion."
+    },
+    {
+      "text": "torus.py quits on q",
+      "file": "terminal.html",
+      "line": 1702,
+      "snippet": "146 × 120 dots   q quit"
+    },
+    {
+      "text": "Mesh is drawn with hidden lines removed (--hidden); floor frame is drawn only where the surface does not cover it",
+      "file": "terminal.html",
+      "line": 1811,
+      "snippet": "if(base){if(zb[y*B.W+x]>-1e8)continue;put(B,buf,x,y,-50,[58,52,57]);continue;}"
+    },
+    {
+      "text": "Animation only runs for canvases currently visible (IntersectionObserver)",
+      "file": "terminal.html",
+      "line": 1938,
+      "snippet": "const io=new IntersectionObserver(es=>"
+    },
+    {
+      "text": "Sixel is not supported by Ghostty, so sixel tools are out",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "Ghostty has no sixel, so sixel tools are out"
+    },
+    {
+      "text": "gnuplot braille output (block braille) uses the same colours",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "gnuplot's own braille output (<code>block braille</code>, gnuplot 5.4 and newer) uses the same colours"
+    },
+    {
+      "text": "Close button shows only on the active and hovered tab",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": ".tabs>div.on::before,.tabs>div.hv::before{content:\"\""
+    },
+    {
+      "text": "Divider between adjacent tabs appears only when neither is active or hovered",
+      "file": "terminal.html",
+      "line": 172,
+      "snippet": ".tabs>div:not(.on):not(.hv)+div:not(.on):not(.hv)::before"
+    },
+    {
+      "text": "Tab bar is shown with two or more tabs (libadwaita tab bar restyled)",
+      "file": "terminal.html",
+      "line": 168,
+      "snippet": "/* tab bar: libadwaita tab bar restyled; shown with two or more tabs */"
+    }
+  ],
+  "unknowns": [
+    "gnuplot settings in ichor.gp (view angles, lighting, contour count and levels, facet and grid line widths) are not pinned beyond colours",
+    "size argument value for kittycairo output is not given beyond 900 x 560 px",
+    "Torus label reads r 0.42 while the drawing code uses minor radius 0.44",
+    "Braille mockup frame rate is 24 fps in the command but the page redraws every 40 ms (25 fps)",
+    "Exact window position/placement of the graph image in the terminal grid (cell rows used) is not given",
+    "torus.py and mesh.py command-line options other than --fps and --hidden are not given",
+    "Contour and floor line colours of the braille mesh are not stated as config values beyond rgb arrays in the drawing code",
+    "Palette stop for exact colour interpolation mode (linear, steps) in gnuplot is not stated"
+  ],
+  "derived": [
+    {
+      "key": "gr.latency.window.tabs.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "</svg> plots</div><div><svg"
+    },
+    {
+      "key": "gr.latency.window.tab.active",
+      "value": "plots",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<div class=\"on\"><svg class=\"ic\" width=\"13\" height=\"13\""
+    },
+    {
+      "key": "gr.terminal.font",
+      "value": "13px/20px Monaspace Neon",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 1598,
+      "snippet": "font:13px/20px var(--term)"
+    },
+    {
+      "key": "gr.prompt.directory.color",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<span class=\"a7\">~/plots</span>"
+    },
+    {
+      "key": "gr.latency.command.string.color",
+      "value": "#e0c08d",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "<span class=\"a11\">\"load '~/.config/gnuplot/ichor.gp'\"</span>"
+    },
+    {
+      "key": "gr.latency.command.line",
+      "value": "gnuplot -e \"load '~/.config/gnuplot/ichor.gp'\" latency.gp",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1667,
+      "snippet": "gnuplot -e <span class=\"a11\">"
+    },
+    {
+      "key": "gr.latency.image.sixel",
+      "value": "unsupported",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1709,
+      "snippet": "Ghostty has no sixel, so sixel tools are out"
+    },
+    {
+      "key": "gr.latency.palette.js.positions",
+      "value": "0,0.34,0.66,0.85,0.88,1",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1821,
+      "snippet": "const PAL3=[[0,'#1a171b'],[0.34,'#5c5459'],[0.66,'#8f8589'],[0.85,'#d9cfcf'],[0.88,'#a3121f'],[1,'#d42a35']];"
+    },
+    {
+      "key": "gr.note.font",
+      "value": "12.5px/1.5 Geist",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 1604,
+      "snippet": ".gr-note{position:absolute;font:12.5px/1.5 var(--ui);color:var(--fog)}"
+    },
+    {
+      "key": "gr.note.palette.value.font",
+      "value": "12px Monaspace Neon",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 1608,
+      "snippet": ".gr-pal code{background:none;padding:0;font:12px var(--term);color:var(--bone)}"
+    },
+    {
+      "key": "gr.braille.window.tabs.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1699,
+      "snippet": "</svg> bin</div><div><svg"
+    },
+    {
+      "key": "gr.braille.pane.split",
+      "value": "2 equal panes",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1602,
+      "snippet": ".gr-split>div{flex:1;position:relative}"
+    },
+    {
+      "key": "gr.braille.torus.status.color",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1702,
+      "snippet": "<span class=\"a8\">torus  R 1.00  r 0.42   24 fps   146 × 120 dots   q quit</span>"
+    },
+    {
+      "key": "gr.braille.cell.dots.grid",
+      "value": "2 x 4",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1694,
+      "snippet": "A braille cell is a 2 × 4 dot grid"
+    },
+    {
+      "key": "gr.canvas.red",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1763,
+      "snippet": "const RED=[212,42,53];"
+    },
+    {
+      "key": "gr.mesh.grid.hours",
+      "value": 24,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1815,
+      "snippet": "for(let h=0;h<=23;h+=1)seg(h,0,h,6,260,0);"
+    },
+    {
+      "key": "gr.mesh.grid.days",
+      "value": 7,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1816,
+      "snippet": "for(let d=0;d<=6;d+=0.5)seg(0,d,23,d,620,0);"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%238f8589' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'"
+    },
+    {
+      "key": "gr.chrome.window.controls.new-tab-button.chevron.stroke",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 156,
+      "snippet": "stroke='%235c5459' stroke-width='2.4'"
+    },
+    {
+      "key": "gr.chrome.window.controls.overview-menu.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 157,
+      "snippet": "stroke='%238f8589' stroke-width='1.8' stroke-linejoin='round'"
+    },
+    {
+      "key": "gr.chrome.tab.font",
+      "value": "400 12px Geist",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 170,
+      "snippet": "font:400 12px var(--ui);color:var(--fog)"
+    },
+    {
+      "key": "gr.chrome.tab.close.icon.stroke",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 176,
+      "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    }
+  ]
+}

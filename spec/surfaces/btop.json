@@ -1,0 +1,3655 @@
+{
+  "section": "btop",
+  "file": "terminal.html",
+  "entries": [
+    {
+      "key": "btop.title",
+      "value": "btop warms to ember, red only near saturation",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1332,
+      "snippet": "<h2>btop warms to ember, red only near saturation</h2>"
+    },
+    {
+      "key": "btop.gradient.stops",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Every graph and meter is a three-stop gradient"
+    },
+    {
+      "key": "btop.gradient.load.low",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Load runs bone, then ember at half height, then arterial at the top"
+    },
+    {
+      "key": "btop.box.outline.color",
+      "value": "seam",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "box outlines seam, titles bone, hotkey letters arterial, the selected process clot"
+    },
+    {
+      "key": "btop.title.color",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "box outlines seam, titles bone, hotkey letters arterial, the selected process clot"
+    },
+    {
+      "key": "btop.hotkey.color",
+      "value": "arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "box outlines seam, titles bone, hotkey letters arterial, the selected process clot"
+    },
+    {
+      "key": "btop.selected.color",
+      "value": "clot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "box outlines seam, titles bone, hotkey letters arterial, the selected process clot"
+    },
+    {
+      "key": "btop.download.color",
+      "value": "lichen",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Download lichen, upload plum, temperature fog to copper to alarm."
+    },
+    {
+      "key": "btop.upload.color",
+      "value": "plum",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Download lichen, upload plum, temperature fog to copper to alarm."
+    },
+    {
+      "key": "btop.temperature.color",
+      "value": "fog to copper to alarm",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Download lichen, upload plum, temperature fog to copper to alarm."
+    },
+    {
+      "key": "btop.screen.cols",
+      "value": 144,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "btop at 144 × 41 cells"
+    },
+    {
+      "key": "btop.screen.rows",
+      "value": 41,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "btop at 144 × 41 cells"
+    },
+    {
+      "key": "btop.screen.mkscr.cols",
+      "value": 144,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1438,
+      "snippet": "const S=mkScr(144,41)"
+    },
+    {
+      "key": "btop.screen.mkscr.rows",
+      "value": 41,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1438,
+      "snippet": "const S=mkScr(144,41)"
+    },
+    {
+      "key": "btop.screen.proc.fade",
+      "value": "rows fading from the selection",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "and proc with rows fading from the selection"
+    },
+    {
+      "key": "btop.stage.width",
+      "value": 1180,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1334,
+      "snippet": "data-w=\"1180\" data-h=\"796\""
+    },
+    {
+      "key": "btop.stage.height",
+      "value": 796,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1334,
+      "snippet": "data-w=\"1180\" data-h=\"796\""
+    },
+    {
+      "key": "btop.states.red_rule",
+      "value": "red appears only when the graph reaches the top",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1337,
+      "snippet": "Rows take their colour by height, so red appears only when the graph reaches the top."
+    },
+    {
+      "key": "btop.files.theme",
+      "value": "ichor.theme",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1342,
+      "snippet": "<code>ichor.theme</code> and a few lines of <code>btop.conf</code>"
+    },
+    {
+      "key": "btop.files.conf",
+      "value": "btop.conf",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1342,
+      "snippet": "<code>ichor.theme</code> and a few lines of <code>btop.conf</code>"
+    },
+    {
+      "key": "btop.files.conf.settings",
+      "value": "theme, transparent background, truecolor, braille graphs",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1342,
+      "snippet": "(theme, transparent background, truecolor, braille graphs)"
+    },
+    {
+      "key": "btop.files.dir",
+      "value": "kit/btop/",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1342,
+      "snippet": "braille graphs) in <code>kit/btop/</code>"
+    },
+    {
+      "key": "btop.sections.gradients.heading",
+      "value": "Gradients",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1338,
+      "snippet": "<h3>Gradients</h3>"
+    },
+    {
+      "key": "btop.sections.single.heading",
+      "value": "Single colours",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1340,
+      "snippet": "<h3>Single colours</h3>"
+    },
+    {
+      "key": "btop.token.ember",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "ember:'#c4876a'"
+    },
+    {
+      "key": "btop.token.abyss",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "abyss:'#060506'"
+    },
+    {
+      "key": "btop.token.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "void:'#0b0a0c'"
+    },
+    {
+      "key": "btop.token.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "crypt:'#121014'"
+    },
+    {
+      "key": "btop.token.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "ash:'#1a171b'"
+    },
+    {
+      "key": "btop.token.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "smoke:'#252126'"
+    },
+    {
+      "key": "btop.token.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "seam:'#2e292f'"
+    },
+    {
+      "key": "btop.token.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "mute:'#5c5459'"
+    },
+    {
+      "key": "btop.token.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "fog:'#8f8589'"
+    },
+    {
+      "key": "btop.token.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "bone:'#d9cfcf'"
+    },
+    {
+      "key": "btop.token.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "ivory:'#f2ebe9'"
+    },
+    {
+      "key": "btop.token.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "clot:'#3d0c12'"
+    },
+    {
+      "key": "btop.token.oxblood",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "oxblood:'#6e0f17'"
+    },
+    {
+      "key": "btop.token.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "blood:'#a3121f'"
+    },
+    {
+      "key": "btop.token.arterial",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "arterial:'#d42a35'"
+    },
+    {
+      "key": "btop.token.alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "alarm:'#ff4545'"
+    },
+    {
+      "key": "btop.token.plum",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "plum:'#b46b9e'"
+    },
+    {
+      "key": "btop.token.copper",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "copper:'#c46a3c'"
+    },
+    {
+      "key": "btop.token.lichen",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "lichen:'#7f9a6a'"
+    },
+    {
+      "key": "btop.token.dusk",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "dusk:'#7b86a8'"
+    },
+    {
+      "key": "btop.token.ansi_7",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "'ANSI 7':'#c9bfbf'"
+    },
+    {
+      "key": "btop.token.ansi_8",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "'ANSI 8':'#6e6469'"
+    },
+    {
+      "key": "btop.token.ansi_10",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "'ANSI 10':'#9fb889'"
+    },
+    {
+      "key": "btop.token.ansi_12",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "'ANSI 12':'#929fc6'"
+    },
+    {
+      "key": "btop.token.ansi_13",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1347,
+      "snippet": "'ANSI 13':'#d08cbc'"
+    },
+    {
+      "key": "btop.theme.main_fg",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "main_fg:TOK.bone",
+      "expression": "TOK.bone"
+    },
+    {
+      "key": "btop.theme.title",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "title:TOK.bone",
+      "expression": "TOK.bone"
+    },
+    {
+      "key": "btop.theme.hi_fg",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "hi_fg:TOK.arterial",
+      "expression": "TOK.arterial"
+    },
+    {
+      "key": "btop.theme.selected_bg",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "selected_bg:TOK.clot",
+      "expression": "TOK.clot"
+    },
+    {
+      "key": "btop.theme.selected_fg",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "selected_fg:TOK.ivory",
+      "expression": "TOK.ivory"
+    },
+    {
+      "key": "btop.theme.inactive_fg",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "inactive_fg:TOK.mute",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.theme.graph_text",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "graph_text:TOK.fog",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.theme.meter_bg",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "meter_bg:TOK.smoke",
+      "expression": "TOK.smoke"
+    },
+    {
+      "key": "btop.theme.proc_misc",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "proc_misc:TOK.fog",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.theme.cpu_box",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1350,
+      "snippet": "cpu_box:TOK.seam",
+      "expression": "TOK.seam"
+    },
+    {
+      "key": "btop.theme.mem_box",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1350,
+      "snippet": "mem_box:TOK.seam",
+      "expression": "TOK.seam"
+    },
+    {
+      "key": "btop.theme.net_box",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1350,
+      "snippet": "net_box:TOK.seam",
+      "expression": "TOK.seam"
+    },
+    {
+      "key": "btop.theme.proc_box",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1350,
+      "snippet": "proc_box:TOK.seam",
+      "expression": "TOK.seam"
+    },
+    {
+      "key": "btop.theme.div_line",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1350,
+      "snippet": "div_line:TOK.seam",
+      "expression": "TOK.seam"
+    },
+    {
+      "key": "btop.gradient.cpu.stop0",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cpu:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.bone"
+    },
+    {
+      "key": "btop.gradient.cpu.stop1",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cpu:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.ember"
+    },
+    {
+      "key": "btop.gradient.cpu.stop2",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cpu:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.arterial"
+    },
+    {
+      "key": "btop.gradient.temp.stop0",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "temp:[TOK.fog,TOK.copper,TOK.alarm]",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.gradient.temp.stop1",
+      "value": "#c46a3c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "temp:[TOK.fog,TOK.copper,TOK.alarm]",
+      "expression": "TOK.copper"
+    },
+    {
+      "key": "btop.gradient.temp.stop2",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "temp:[TOK.fog,TOK.copper,TOK.alarm]",
+      "expression": "TOK.alarm"
+    },
+    {
+      "key": "btop.gradient.used.stop0",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "used:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.bone"
+    },
+    {
+      "key": "btop.gradient.used.stop1",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "used:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.ember"
+    },
+    {
+      "key": "btop.gradient.used.stop2",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "used:[TOK.bone,TOK.ember,TOK.arterial]",
+      "expression": "TOK.arterial"
+    },
+    {
+      "key": "btop.gradient.available.stop0",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "available:[TOK.mute,TOK.fog,TOK.bone]",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.gradient.available.stop1",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "available:[TOK.mute,TOK.fog,TOK.bone]",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.gradient.available.stop2",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "available:[TOK.mute,TOK.fog,TOK.bone]",
+      "expression": "TOK.bone"
+    },
+    {
+      "key": "btop.gradient.cached.stop0",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.gradient.cached.stop1",
+      "value": "#7b86a8",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]",
+      "expression": "TOK.dusk"
+    },
+    {
+      "key": "btop.gradient.cached.stop2",
+      "value": "#929fc6",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]",
+      "expression": "TOK['ANSI 12']"
+    },
+    {
+      "key": "btop.gradient.free.stop0",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "free:[TOK.mute,TOK.fog,TOK['ANSI 7']]",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.gradient.free.stop1",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "free:[TOK.mute,TOK.fog,TOK['ANSI 7']]",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.gradient.free.stop2",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "free:[TOK.mute,TOK.fog,TOK['ANSI 7']]",
+      "expression": "TOK['ANSI 7']"
+    },
+    {
+      "key": "btop.gradient.download.stop0",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "download:[TOK.mute,TOK.lichen,TOK['ANSI 10']]",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.gradient.download.stop1",
+      "value": "#7f9a6a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "download:[TOK.mute,TOK.lichen,TOK['ANSI 10']]",
+      "expression": "TOK.lichen"
+    },
+    {
+      "key": "btop.gradient.download.stop2",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "download:[TOK.mute,TOK.lichen,TOK['ANSI 10']]",
+      "expression": "TOK['ANSI 10']"
+    },
+    {
+      "key": "btop.gradient.upload.stop0",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "upload:[TOK.mute,TOK.plum,TOK['ANSI 13']]",
+      "expression": "TOK.mute"
+    },
+    {
+      "key": "btop.gradient.upload.stop1",
+      "value": "#b46b9e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "upload:[TOK.mute,TOK.plum,TOK['ANSI 13']]",
+      "expression": "TOK.plum"
+    },
+    {
+      "key": "btop.gradient.upload.stop2",
+      "value": "#d08cbc",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "upload:[TOK.mute,TOK.plum,TOK['ANSI 13']]",
+      "expression": "TOK['ANSI 13']"
+    },
+    {
+      "key": "btop.gradient.process.stop0",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "process:[TOK.fog,TOK.ember,TOK.arterial]",
+      "expression": "TOK.fog"
+    },
+    {
+      "key": "btop.gradient.process.stop1",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "process:[TOK.fog,TOK.ember,TOK.arterial]",
+      "expression": "TOK.ember"
+    },
+    {
+      "key": "btop.gradient.process.stop2",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1351,
+      "snippet": "process:[TOK.fog,TOK.ember,TOK.arterial]",
+      "expression": "TOK.arterial"
+    },
+    {
+      "key": "btop.gradient.interp.steps",
+      "value": 100,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1365,
+      "snippet": "for(let i=0;i<=100;i++)g.push(i<=50?mix(s[0],s[1],i/50):mix(s[1],s[2],(i-50)/50))"
+    },
+    {
+      "key": "btop.gradient.interp.mid_pct",
+      "value": 50,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1365,
+      "snippet": "for(let i=0;i<=100;i++)g.push(i<=50?mix(s[0],s[1],i/50):mix(s[1],s[2],(i-50)/50))"
+    },
+    {
+      "key": "btop.cell.width",
+      "value": 7.75,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1371,
+      "snippet": "const CW=7.75,CH=16,FS=12.5,BASE=11.8;"
+    },
+    {
+      "key": "btop.cell.height",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1371,
+      "snippet": "const CW=7.75,CH=16,FS=12.5,BASE=11.8;"
+    },
+    {
+      "key": "btop.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1371,
+      "snippet": "const CW=7.75,CH=16,FS=12.5,BASE=11.8;"
+    },
+    {
+      "key": "btop.font.baseline",
+      "value": 11.8,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1371,
+      "snippet": "const CW=7.75,CH=16,FS=12.5,BASE=11.8;"
+    },
+    {
+      "key": "btop.font.family",
+      "value": "Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1422,
+      "snippet": "font-family:var(--term);font-size:${FS}px;font-variant-ligatures:none"
+    },
+    {
+      "key": "btop.font.ligatures",
+      "value": "none",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "font-variant-ligatures:none"
+    },
+    {
+      "key": "btop.font.bold.weight",
+      "value": 700,
+      "unit": "weight",
+      "file": "terminal.html",
+      "line": 1401,
+      "snippet": "font-weight=\"700\""
+    },
+    {
+      "key": "btop.box.stroke.width",
+      "value": 1.3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1419,
+      "snippet": "stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"square\""
+    },
+    {
+      "key": "btop.box.stroke.cap",
+      "value": "square",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1419,
+      "snippet": "stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"square\""
+    },
+    {
+      "key": "btop.box.corner.radius",
+      "value": "CW/2",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1394,
+      "snippet": "const R=CW/2,dr=1.12,f=n=>n.toFixed(2);",
+      "expression": "CW/2"
+    },
+    {
+      "key": "btop.box.corner.radius.px",
+      "value": 3.875,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1394,
+      "snippet": "const R=CW/2,dr=1.12,f=n=>n.toFixed(2);",
+      "expression": "CW/2"
+    },
+    {
+      "key": "btop.braille.dot.radius",
+      "value": 1.12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1394,
+      "snippet": "const R=CW/2,dr=1.12,f=n=>n.toFixed(2);",
+      "expression": "dr=1.12"
+    },
+    {
+      "key": "btop.braille.dot.x_left",
+      "value": 0.25,
+      "unit": "cell",
+      "file": "terminal.html",
+      "line": 1412,
+      "snippet": "px=x0+CW*(dx?0.75:0.25)",
+      "expression": "CW*(dx?0.75:0.25)"
+    },
+    {
+      "key": "btop.braille.dot.x_right",
+      "value": 0.75,
+      "unit": "cell",
+      "file": "terminal.html",
+      "line": 1412,
+      "snippet": "px=x0+CW*(dx?0.75:0.25)",
+      "expression": "CW*(dx?0.75:0.25)"
+    },
+    {
+      "key": "btop.braille.dot.y_first",
+      "value": 0.125,
+      "unit": "cell",
+      "file": "terminal.html",
+      "line": 1412,
+      "snippet": "py=y0+CH*(0.125+dy*0.25)",
+      "expression": "0.125"
+    },
+    {
+      "key": "btop.braille.dot.y_step",
+      "value": 0.25,
+      "unit": "cell",
+      "file": "terminal.html",
+      "line": 1412,
+      "snippet": "py=y0+CH*(0.125+dy*0.25)",
+      "expression": "dy*0.25"
+    },
+    {
+      "key": "btop.braille.samples_per_cell",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1382,
+      "snippet": "const pts=data.slice(-w*2);"
+    },
+    {
+      "key": "btop.braille.dots_per_column",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1385,
+      "snippet": "let n=Math.round(v/100*h*4);"
+    },
+    {
+      "key": "btop.braille.bits.left",
+      "value": "0x40,0x04,0x02,0x01",
+      "unit": "bitmask",
+      "file": "terminal.html",
+      "line": 1380,
+      "snippet": "const LB=[0x40,0x04,0x02,0x01],RB=[0x80,0x20,0x10,0x08];"
+    },
+    {
+      "key": "btop.braille.bits.right",
+      "value": "0x80,0x20,0x10,0x08",
+      "unit": "bitmask",
+      "file": "terminal.html",
+      "line": 1380,
+      "snippet": "const LB=[0x40,0x04,0x02,0x01],RB=[0x80,0x20,0x10,0x08];"
+    },
+    {
+      "key": "btop.graph.color.by_height",
+      "value": "gradient at 100*(row from base+1)/height",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1386,
+      "snippet": "const col=h===1?gat(gk,Math.max(a,b)):gat(gk,100*(fromBase+1)/h);",
+      "expression": "gat(gk,100*(fromBase+1)/h)"
+    },
+    {
+      "key": "btop.graph.single_row.color",
+      "value": "gradient at max of the two samples",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1386,
+      "snippet": "const col=h===1?gat(gk,Math.max(a,b)):gat(gk,100*(fromBase+1)/h);",
+      "expression": "gat(gk,Math.max(a,b))"
+    },
+    {
+      "key": "btop.meter.glyph",
+      "value": "■",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1414,
+      "snippet": "if(ch==='■'){flush();const s=CW*0.68;"
+    },
+    {
+      "key": "btop.meter.block.size",
+      "value": 0.68,
+      "unit": "cell",
+      "file": "terminal.html",
+      "line": 1414,
+      "snippet": "const s=CW*0.68;add(blocks",
+      "expression": "CW*0.68"
+    },
+    {
+      "key": "btop.meter.fill.color",
+      "value": "gradient at (i+1)*100/w",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1388,
+      "snippet": "put(S,x+i,y,'■',i<f?gat(gk,(i+1)*100/w):TH.meter_bg)",
+      "expression": "gat(gk,(i+1)*100/w)"
+    },
+    {
+      "key": "btop.meter.empty.color",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1388,
+      "snippet": "put(S,x+i,y,'■',i<f?gat(gk,(i+1)*100/w):TH.meter_bg)",
+      "expression": "TH.meter_bg"
+    },
+    {
+      "key": "btop.meter.fill.cells",
+      "value": "round(v*w/100)",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1388,
+      "snippet": "const f=Math.round(v*w/100);"
+    },
+    {
+      "key": "btop.cpu.title.number",
+      "value": "¹",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1441,
+      "snippet": "[['¹',hi],['cpu',tc,1]]"
+    },
+    {
+      "key": "btop.cpu.title.name",
+      "value": "cpu",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1441,
+      "snippet": "[['¹',hi],['cpu',tc,1]]"
+    },
+    {
+      "key": "btop.cpu.title.clock.x",
+      "value": 67,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1444,
+      "snippet": "ttl(S,67,0,[['22:40:12',tc,1]],TH.cpu_box)"
+    },
+    {
+      "key": "btop.cpu.title.interval.x",
+      "value": 131,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1445,
+      "snippet": "ttl(S,131,0,[['-',hi,1],[' 1500ms ',tc],['+',hi,1]],TH.cpu_box)"
+    },
+    {
+      "key": "btop.cpu.info.title.model.x_offset",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1448,
+      "snippet": "ttl(S,IX+2,1,[['Ryzen 7 7700X',tc,1]],TH.cpu_box)",
+      "expression": "IX+2"
+    },
+    {
+      "key": "btop.cpu.info.title.freq.x_offset",
+      "value": 33,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1449,
+      "snippet": "ttl(S,IX+33,1,[['4.98 GHz',tc]],TH.cpu_box)",
+      "expression": "IX+33"
+    },
+    {
+      "key": "btop.cpu.info.title.uptime.row",
+      "value": 12,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1450,
+      "snippet": "ttl(S,IX+2,12,[['up 14:28:03',tc]],TH.cpu_box,1)"
+    },
+    {
+      "key": "btop.cpu.meter.row",
+      "value": 2,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "meter(S,IX+7,2,25,34,'cpu')"
+    },
+    {
+      "key": "btop.cpu.meter.width",
+      "value": 25,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "meter(S,IX+7,2,25,34,'cpu')"
+    },
+    {
+      "key": "btop.cpu.meter.x_offset",
+      "value": 7,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "meter(S,IX+7,2,25,34,'cpu')",
+      "expression": "IX+7"
+    },
+    {
+      "key": "btop.cpu.meter.label",
+      "value": "CPU",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "put(S,IX+3,2,'CPU',fg,{b:1})"
+    },
+    {
+      "key": "btop.cpu.meter.percent.width",
+      "value": 4,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "put(S,IX+33,2,rpad('34%',4),gat('cpu',34))"
+    },
+    {
+      "key": "btop.cpu.meter.percent.x_offset",
+      "value": 33,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "put(S,IX+33,2,rpad('34%',4),gat('cpu',34))"
+    },
+    {
+      "key": "btop.cpu.temp.x_offset",
+      "value": 38,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "put(S,IX+38,2,'61°C',gat('temp',61/95*100))"
+    },
+    {
+      "key": "btop.cpu.temp.scale_max",
+      "value": 95,
+      "unit": "°C",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "gat('temp',61/95*100)",
+      "expression": "61/95*100"
+    },
+    {
+      "key": "btop.cpu.temp.gradient",
+      "value": "temp",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "gat('temp',61/95*100)"
+    },
+    {
+      "key": "btop.cpu.cores.rows",
+      "value": "3 + (i%8)",
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1453,
+      "snippet": "row=3+(i%8),bx=IX+3+col*21",
+      "expression": "3+(i%8)"
+    },
+    {
+      "key": "btop.cpu.cores.column.stride",
+      "value": 21,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1453,
+      "snippet": "bx=IX+3+col*21",
+      "expression": "col*21"
+    },
+    {
+      "key": "btop.cpu.cores.x_offset",
+      "value": 3,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1453,
+      "snippet": "bx=IX+3+col*21",
+      "expression": "IX+3"
+    },
+    {
+      "key": "btop.cpu.cores.graph.x",
+      "value": 4,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1456,
+      "snippet": "graph(S,bx+4,row,10,1,",
+      "expression": "bx+4"
+    },
+    {
+      "key": "btop.cpu.cores.graph.width",
+      "value": 10,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1456,
+      "snippet": "graph(S,bx+4,row,10,1,"
+    },
+    {
+      "key": "btop.cpu.cores.graph.height",
+      "value": 1,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 1456,
+      "snippet": "graph(S,bx+4,row,10,1,"
+    },
+    {
+      "key": "btop.cpu.cores.graph.gradient",
+      "value": "cpu",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1456,
+      "snippet": ".map(q=>clamp(q,1,100)),'cpu');"
+    },
+    {
+      "key": "btop.cpu.cores.percent.x",
+      "value": 14,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1457,
+      "snippet": "put(S,bx+14,row,rpad(v+'%',4),gat('cpu',v))",
+      "expression": "bx+14"
+    },
+    {
+      "key": "btop.cpu.cores.percent.width",
+      "value": 4,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1457,
+      "snippet": "put(S,bx+14,row,rpad(v+'%',4),gat('cpu',v))"
+    },
+    {
+      "key": "btop.cpu.cores.percent.color",
+      "value": "gradient cpu at the value",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1457,
+      "snippet": "put(S,bx+14,row,rpad(v+'%',4),gat('cpu',v))",
+      "expression": "gat('cpu',v)"
+    },
+    {
+      "key": "btop.cpu.load_avg.row",
+      "value": 11,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1458,
+      "snippet": "seq(S,IX+3,11,[['Load AVG:',fg,1],['  1.84  1.62  1.40',fg]])"
+    },
+    {
+      "key": "btop.cpu.load_avg.label",
+      "value": "Load AVG:",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1458,
+      "snippet": "seq(S,IX+3,11,[['Load AVG:',fg,1],['  1.84  1.62  1.40',fg]])"
+    },
+    {
+      "key": "btop.mem.title.number",
+      "value": "²",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1462,
+      "snippet": "ttl(S,2,14,[['²',hi],['mem',tc,1]],TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.title.name",
+      "value": "mem",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1462,
+      "snippet": "ttl(S,2,14,[['²',hi],['mem',tc,1]],TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.disks.title.x",
+      "value": 35,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1463,
+      "snippet": "X=ttl(S,35,14,[['disks',tc,1]],TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.divider.x",
+      "value": 33,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1464,
+      "snippet": "put(S,33,14,'┬',TH.mem_box);put(S,33,29,'┴',TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.total.label",
+      "value": "Total:",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1465,
+      "snippet": "put(S,2,15,'Total:',fg,{b:1})"
+    },
+    {
+      "key": "btop.mem.total.value.x",
+      "value": 24,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1465,
+      "snippet": "put(S,24,15,'31.2 GiB',fg)"
+    },
+    {
+      "key": "btop.mem.rows.stride",
+      "value": 3,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "const y=16+i*3;put(S,2,y,n,fg)",
+      "expression": "16+i*3"
+    },
+    {
+      "key": "btop.mem.rows.first",
+      "value": 16,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "const y=16+i*3;put(S,2,y,n,fg)",
+      "expression": "16+i*3"
+    },
+    {
+      "key": "btop.mem.rows.label.x",
+      "value": 2,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "const y=16+i*3;put(S,2,y,n,fg);"
+    },
+    {
+      "key": "btop.mem.rows.value.x",
+      "value": 24,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "put(S,24,y,v,fg);put(S,2,y+2,rpad(p+'%',4),gt);"
+    },
+    {
+      "key": "btop.mem.rows.percent.row_offset",
+      "value": 2,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "put(S,2,y+2,rpad(p+'%',4),gt)",
+      "expression": "y+2"
+    },
+    {
+      "key": "btop.mem.rows.percent.width",
+      "value": 4,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "put(S,2,y+2,rpad(p+'%',4),gt)"
+    },
+    {
+      "key": "btop.mem.rows.percent.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "put(S,2,y+2,rpad(p+'%',4),gt)",
+      "expression": "gt"
+    },
+    {
+      "key": "btop.disks.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1470,
+      "snippet": "const disks=[['root','931 GiB',56,'519 GiB','412 GiB']"
+    },
+    {
+      "key": "btop.disks.stride",
+      "value": 4,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "const y=15+i*4;put(S,35,y,n,fg,{b:1})",
+      "expression": "15+i*4"
+    },
+    {
+      "key": "btop.disks.first",
+      "value": 15,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "const y=15+i*4;put(S,35,y,n,fg,{b:1})",
+      "expression": "15+i*4"
+    },
+    {
+      "key": "btop.disks.name.x",
+      "value": 35,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "const y=15+i*4;put(S,35,y,n,fg,{b:1})"
+    },
+    {
+      "key": "btop.disks.total.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "put(S,64-t.length+1,y,t,gt);",
+      "expression": "gt"
+    },
+    {
+      "key": "btop.disks.used.label",
+      "value": "Used:",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "put(S,35,y+1,'Used:',fg)"
+    },
+    {
+      "key": "btop.disks.used.percent.x",
+      "value": 40,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "put(S,40,y+1,rpad(u+'%',4),gt)"
+    },
+    {
+      "key": "btop.disks.used.meter.x",
+      "value": 45,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "meter(S,45,y+1,11,u,'used')"
+    },
+    {
+      "key": "btop.disks.meter.width",
+      "value": 11,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "meter(S,45,y+1,11,u,'used')"
+    },
+    {
+      "key": "btop.disks.used.meter.gradient",
+      "value": "used",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "meter(S,45,y+1,11,u,'used')"
+    },
+    {
+      "key": "btop.disks.used.value.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1472,
+      "snippet": "put(S,64-uv.length+1,y+1,uv,fg)",
+      "expression": "fg"
+    },
+    {
+      "key": "btop.disks.free.label",
+      "value": "Free:",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1473,
+      "snippet": "put(S,35,y+2,'Free:',fg)"
+    },
+    {
+      "key": "btop.disks.free.meter.gradient",
+      "value": "free",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1473,
+      "snippet": "meter(S,45,y+2,11,100-u,'free')"
+    },
+    {
+      "key": "btop.disks.free.percent",
+      "value": "100 - used",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1473,
+      "snippet": "rpad((100-u)+'%',4)",
+      "expression": "(100-u)"
+    },
+    {
+      "key": "btop.net.title.number",
+      "value": "³",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1477,
+      "snippet": "ttl(S,2,30,[['³',hi],['net',tc,1]],TH.net_box)"
+    },
+    {
+      "key": "btop.net.title.name",
+      "value": "net",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1477,
+      "snippet": "ttl(S,2,30,[['³',hi],['net',tc,1]],TH.net_box)"
+    },
+    {
+      "key": "btop.net.title.sync.x",
+      "value": 33,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1478,
+      "snippet": "X=ttl(S,33,30,[['s',tc],['y',hi,1],['nc',tc]],TH.net_box)"
+    },
+    {
+      "key": "btop.net.title.sync.hotkey",
+      "value": "y",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1478,
+      "snippet": "[['s',tc],['y',hi,1],['nc',tc]]"
+    },
+    {
+      "key": "btop.net.title.auto.hotkey",
+      "value": "a",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1479,
+      "snippet": "[['a',hi,1],['uto',tc]]"
+    },
+    {
+      "key": "btop.net.title.zero.hotkey",
+      "value": "z",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1480,
+      "snippet": "[['z',hi,1],['ero',tc]]"
+    },
+    {
+      "key": "btop.net.download.gradient",
+      "value": "download",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,31,39,5,dl,'download')"
+    },
+    {
+      "key": "btop.net.upload.gradient",
+      "value": "upload",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,36,39,4,ul,'upload',{inv:1})"
+    },
+    {
+      "key": "btop.net.scale.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1486,
+      "snippet": "put(S,1,31,'32M',gt);put(S,1,39,'8M',gt);",
+      "expression": "gt"
+    },
+    {
+      "key": "btop.net.info.symbol.download",
+      "value": "▼",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1489,
+      "snippet": "nl(32,'▼',G.download[80]"
+    },
+    {
+      "key": "btop.net.info.symbol.upload",
+      "value": "▲",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1490,
+      "snippet": "nl(36,'▲',G.upload[70]"
+    },
+    {
+      "key": "btop.net.info.symbol.download.color",
+      "value": "download gradient at 80",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1489,
+      "snippet": "nl(32,'▼',G.download[80]",
+      "expression": "G.download[80]"
+    },
+    {
+      "key": "btop.net.info.symbol.upload.color",
+      "value": "upload gradient at 70",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1490,
+      "snippet": "nl(36,'▲',G.upload[70]",
+      "expression": "G.upload[70]"
+    },
+    {
+      "key": "btop.net.info.symbol.x",
+      "value": 42,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1488,
+      "snippet": "put(S,42,y,sym,sc,{b:1});put(S,44,y,l,fg);"
+    },
+    {
+      "key": "btop.net.info.label.x",
+      "value": 44,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1488,
+      "snippet": "put(S,42,y,sym,sc,{b:1});put(S,44,y,l,fg);"
+    },
+    {
+      "key": "btop.net.info.value.right_edge",
+      "value": 63,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1488,
+      "snippet": "put(S,63-r.length+1,y,r,l.endsWith(':')?fg:gt)",
+      "expression": "63-r.length+1"
+    },
+    {
+      "key": "btop.net.info.rate_suffix.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1488,
+      "snippet": "put(S,63-r.length+1,y,r,l.endsWith(':')?fg:gt)",
+      "expression": "gt"
+    },
+    {
+      "key": "btop.proc.title.number",
+      "value": "⁴",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1494,
+      "snippet": "X=ttl(S,68,14,[['⁴',hi],['proc',tc,1]],TH.proc_box)"
+    },
+    {
+      "key": "btop.proc.title.name",
+      "value": "proc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1494,
+      "snippet": "X=ttl(S,68,14,[['⁴',hi],['proc',tc,1]],TH.proc_box)"
+    },
+    {
+      "key": "btop.proc.title.percore.x",
+      "value": 104,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1496,
+      "snippet": "X=ttl(S,104,14,[['per-',tc],['c',hi,1],['ore',tc]],TH.proc_box)"
+    },
+    {
+      "key": "btop.proc.header.row",
+      "value": 15,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,col.pid,15,'Pid:',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.header.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,col.pid,15,'Pid:',tc,{b:1})",
+      "expression": "tc"
+    },
+    {
+      "key": "btop.proc.col.pid.x",
+      "value": 67,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1500,
+      "snippet": "const P0=67,PR=142;",
+      "expression": "P0"
+    },
+    {
+      "key": "btop.proc.col.right_edge",
+      "value": 142,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1500,
+      "snippet": "const P0=67,PR=142;",
+      "expression": "PR"
+    },
+    {
+      "key": "btop.proc.col.program.x",
+      "value": 74,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};",
+      "expression": "P0+7"
+    },
+    {
+      "key": "btop.proc.col.command.x",
+      "value": 88,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};",
+      "expression": "P0+21"
+    },
+    {
+      "key": "btop.proc.col.threads.end",
+      "value": 115,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};"
+    },
+    {
+      "key": "btop.proc.col.user.x",
+      "value": 118,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};"
+    },
+    {
+      "key": "btop.proc.col.mem.end",
+      "value": 130,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};"
+    },
+    {
+      "key": "btop.proc.col.graph.x",
+      "value": 132,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};"
+    },
+    {
+      "key": "btop.proc.col.cpu.end",
+      "value": 142,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1501,
+      "snippet": "const col={pid:P0,prog:P0+7,cmd:P0+21,thrEnd:115,user:118,memEnd:130,graph:132,cpuEnd:PR};",
+      "expression": "PR"
+    },
+    {
+      "key": "btop.proc.col.threads.label.x",
+      "value": 108,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,108,15,'Threads:',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.col.mem.label.x",
+      "value": 127,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,127,15,'MemB',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.col.cpu.label.x",
+      "value": 139,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,139,15,'Cpu%',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.rows.first",
+      "value": 16,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1529,
+      "snippet": "const y=16+i,sel=i===SEL,dist=Math.abs(i-SEL);",
+      "expression": "16+i"
+    },
+    {
+      "key": "btop.proc.pid.width",
+      "value": 6,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1534,
+      "snippet": "put(S,col.pid,y,rpad(p[0],6),gc,o)"
+    },
+    {
+      "key": "btop.proc.program.max",
+      "value": 13,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1534,
+      "snippet": "p[1].slice(0,13)"
+    },
+    {
+      "key": "btop.proc.command.max",
+      "value": 20,
+      "unit": "chars",
+      "file": "terminal.html",
+      "line": 1534,
+      "snippet": "p[2].slice(0,20)"
+    },
+    {
+      "key": "btop.proc.graph.width",
+      "value": 5,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1539,
+      "snippet": "graph(S,col.graph,y,5,1,gd,'process')"
+    },
+    {
+      "key": "btop.proc.graph.height",
+      "value": 1,
+      "unit": "rows",
+      "file": "terminal.html",
+      "line": 1539,
+      "snippet": "graph(S,col.graph,y,5,1,gd,'process')"
+    },
+    {
+      "key": "btop.proc.graph.gradient",
+      "value": "process",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1539,
+      "snippet": "graph(S,col.graph,y,5,1,gd,'process')"
+    },
+    {
+      "key": "btop.proc.selected.index",
+      "value": 2,
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1526,
+      "snippet": "const SEL=2,SMAX=procs.length;"
+    },
+    {
+      "key": "btop.proc.selected.background",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1533,
+      "snippet": "if(sel)for(let x=P0;x<=PR;x++)S.g[y][x].bg=TH.selected_bg;",
+      "expression": "TH.selected_bg"
+    },
+    {
+      "key": "btop.proc.selected.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1530,
+      "snippet": "const gc=sel?TH.selected_fg:mix(PROCF[0],PROCF[1],Math.min(1,dist/SMAX*1.15));",
+      "expression": "TH.selected_fg"
+    },
+    {
+      "key": "btop.proc.fade.from",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1368,
+      "snippet": "const PROCF=[TH.main_fg,TH.inactive_fg];",
+      "expression": "TH.main_fg"
+    },
+    {
+      "key": "btop.proc.fade.to",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1368,
+      "snippet": "const PROCF=[TH.main_fg,TH.inactive_fg];",
+      "expression": "TH.inactive_fg"
+    },
+    {
+      "key": "btop.proc.fade.factor",
+      "value": 1.15,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1530,
+      "snippet": "mix(PROCF[0],PROCF[1],Math.min(1,dist/SMAX*1.15))",
+      "expression": "dist/SMAX*1.15"
+    },
+    {
+      "key": "btop.proc.fade.command_mix",
+      "value": 0.35,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1531,
+      "snippet": "const cc=sel?TH.selected_fg:mix(gc,TH.inactive_fg,0.35);",
+      "expression": "mix(gc,TH.inactive_fg,0.35)"
+    },
+    {
+      "key": "btop.proc.figures.formula",
+      "value": "val = min(v,100)+100-dist*100/SMAX; <100 mixes mute to fog, >=100 uses process gradient at val-100",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1528,
+      "snippet": "const pv=(v,dist)=>{const val=Math.min(v,100)+100-dist*100/SMAX;return val<100?mix(TH.inactive_fg,GR.process[0],Math.max(0,val)/100):gat('process',val-100);};",
+      "expression": "Math.min(v,100)+100-dist*100/SMAX"
+    },
+    {
+      "key": "btop.proc.threads.scale",
+      "value": "threads/3",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1535,
+      "snippet": "pv(p[3]/3,dist)",
+      "expression": "p[3]/3"
+    },
+    {
+      "key": "btop.proc.mem.scale",
+      "value": "mem share of 31.2 GiB",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1527,
+      "snippet": "/(31.2*1024)*100",
+      "expression": "/(31.2*1024)*100"
+    },
+    {
+      "key": "btop.proc.mem.total",
+      "value": 31.2,
+      "unit": "GiB",
+      "file": "terminal.html",
+      "line": 1527,
+      "snippet": "/(31.2*1024)*100",
+      "expression": "31.2*1024"
+    },
+    {
+      "key": "btop.proc.mem.suffix.g_to_m",
+      "value": 1024,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1527,
+      "snippet": "(m.endsWith('G')?n*1024:n)"
+    },
+    {
+      "key": "btop.proc.bottom.counter.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1547,
+      "snippet": "[['3/412',TH.proc_misc]]",
+      "expression": "TH.proc_misc"
+    },
+    {
+      "key": "btop.proc.bottom.counter.align",
+      "value": "right edge at x=142",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1547,
+      "snippet": "ttl(S,142-tlen([['3/412',0]])+1,40",
+      "expression": "142-tlen"
+    },
+    {
+      "key": "btop.title.padding",
+      "value": "2 joint cells added to title length",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1378,
+      "snippet": "const tlen=segs=>segs.reduce((n,s)=>n+[...s[0]].length,0)+2;",
+      "expression": "+2"
+    },
+    {
+      "key": "btop.win.left",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "style=\"left:18px;top:22px;width:1144px;height:750px\""
+    },
+    {
+      "key": "btop.win.top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "style=\"left:18px;top:22px;width:1144px;height:750px\""
+    },
+    {
+      "key": "btop.win.width",
+      "value": 1144,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "style=\"left:18px;top:22px;width:1144px;height:750px\""
+    },
+    {
+      "key": "btop.win.height",
+      "value": 750,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "style=\"left:18px;top:22px;width:1144px;height:750px\""
+    },
+    {
+      "key": "btop.win.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1307,
+      "snippet": "#btop .bt-win{background:rgba(11,10,12,.94);backdrop-filter:blur(22px) saturate(115%)"
+    },
+    {
+      "key": "btop.win.opacity",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1307,
+      "snippet": "#btop .bt-win{background:rgba(11,10,12,.94);backdrop-filter:blur(22px) saturate(115%)",
+      "expression": "rgba(11,10,12,.94)"
+    },
+    {
+      "key": "btop.win.blur",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1307,
+      "snippet": "backdrop-filter:blur(22px) saturate(115%)"
+    },
+    {
+      "key": "btop.win.saturate",
+      "value": 115,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1307,
+      "snippet": "backdrop-filter:blur(22px) saturate(115%)"
+    },
+    {
+      "key": "btop.win.title",
+      "value": "btop — Ghostty",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "<span class=\"tt\">btop — Ghostty</span>"
+    },
+    {
+      "key": "btop.win.tab.icon.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "${ic('term',13)} btop"
+    },
+    {
+      "key": "btop.win.button.icon.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "${ic('min',9,2)}"
+    },
+    {
+      "key": "btop.win.button.icon.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "${ic('min',9,2)}"
+    },
+    {
+      "key": "btop.win.icon.stroke.default",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1551,
+      "snippet": "const ic=(n,s,w=1.5)=>`<svg class=\"ic\""
+    },
+    {
+      "key": "btop.win.screen.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1308,
+      "snippet": "#btop .bt-scr{padding:14px;height:calc(100% - 32px)}"
+    },
+    {
+      "key": "btop.win.screen.height_offset",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1308,
+      "snippet": "#btop .bt-scr{padding:14px;height:calc(100% - 32px)}"
+    },
+    {
+      "key": "btop.win.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden"
+    },
+    {
+      "key": "btop.win.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "btop.win.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 146,
+      "snippet": ".tb{height:34px;flex:none;display:flex"
+    },
+    {
+      "key": "btop.win.tabbar.height",
+      "value": 32,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 169,
+      "snippet": ".tabs{display:flex;height:32px;flex:none"
+    },
+    {
+      "key": "btop.win.tab.on.accent",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 175,
+      "snippet": "height:2px;border-radius:0 0 2px 2px;background:var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "btop.stage.fit.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 112,
+      "snippet": ".fit{position:relative;overflow:auto;border-radius:14px;background:var(--abyss);margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "btop.stage.fit.border",
+      "value": "1px solid #1a171b",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 112,
+      "snippet": ".fit{position:relative;overflow:auto;border-radius:14px;background:var(--abyss);margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "btop.stage.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 115,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "btop.stage.scale",
+      "value": "container width / 1180",
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1587,
+      "snippet": "s=f.clientWidth/w,stg=f.firstElementChild",
+      "expression": "f.clientWidth/w"
+    },
+    {
+      "key": "btop.wall.gradient.1",
+      "value": "radial-gradient(90% 70% at 78% 8%,#170a0d 0%,rgba(6,5,6,0) 60%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1305,
+      "snippet": "radial-gradient(90% 70% at 78% 8%,#170a0d 0%,rgba(6,5,6,0) 60%)"
+    },
+    {
+      "key": "btop.wall.gradient.2",
+      "value": "radial-gradient(70% 60% at 10% 100%,#141114 0%,rgba(6,5,6,0) 70%)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1305,
+      "snippet": "radial-gradient(70% 60% at 10% 100%,#141114 0%,rgba(6,5,6,0) 70%)"
+    },
+    {
+      "key": "btop.wall.base",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1305,
+      "snippet": "rgba(6,5,6,0) 70%),var(--abyss)}",
+      "expression": "var(--abyss)"
+    },
+    {
+      "key": "btop.wall.layer.1.fill",
+      "value": "#100e11",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "<path d=\"M0 520C220 470 420 560 640 500S1000 420 1180 470V796H0Z\" fill=\"#100e11\"/>"
+    },
+    {
+      "key": "btop.wall.layer.2.fill",
+      "value": "#141115",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "<path d=\"M0 610C260 560 470 650 700 600S1020 540 1180 580V796H0Z\" fill=\"#141115\"/>"
+    },
+    {
+      "key": "btop.wall.layer.3.fill",
+      "value": "#0d0b0e",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "<path d=\"M0 700C300 660 520 730 760 690S1040 650 1180 676V796H0Z\" fill=\"#0d0b0e\"/>"
+    },
+    {
+      "key": "btop.wall.ridge.stroke",
+      "value": "rgba(163,18,31,.35)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "stroke=\"rgba(163,18,31,.35)\" stroke-width=\"1.2\" fill=\"none\"/>"
+    },
+    {
+      "key": "btop.wall.ridge.width",
+      "value": 1.2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "stroke=\"rgba(163,18,31,.35)\" stroke-width=\"1.2\" fill=\"none\"/>"
+    },
+    {
+      "key": "btop.wall.grain.opacity",
+      "value": 0.07,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 124,
+      "snippet": "pointer-events:none;opacity:.07;background-image:url"
+    },
+    {
+      "key": "btop.states.mini.cols",
+      "value": 46,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1560,
+      "snippet": "const M=mkScr(46,10);box(M,0,0,46,10,TH.cpu_box);"
+    },
+    {
+      "key": "btop.states.mini.rows",
+      "value": 10,
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1560,
+      "snippet": "const M=mkScr(46,10);box(M,0,0,46,10,TH.cpu_box);"
+    },
+    {
+      "key": "btop.states.low.pct",
+      "value": 20,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1559,
+      "snippet": "[[20,'20%','Idle desk"
+    },
+    {
+      "key": "btop.states.mid.pct",
+      "value": 60,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1559,
+      "snippet": "[60,'60%','terraform plan"
+    },
+    {
+      "key": "btop.states.high.pct",
+      "value": 95,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1559,
+      "snippet": "[95,'95%','Everything pinned"
+    },
+    {
+      "key": "btop.states.high.scale",
+      "value": "values scaled by 0.5 above 90, 1.1 otherwise",
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1562,
+      "snippet": "clamp(p+v*(p>90?0.5:1.1),1,100)",
+      "expression": "p>90?0.5:1.1"
+    },
+    {
+      "key": "btop.states.grid.min_col",
+      "value": 320,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1310,
+      "snippet": "#btop .bt-states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}"
+    },
+    {
+      "key": "btop.states.grid.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1310,
+      "snippet": "gap:18px;margin-top:22px}"
+    },
+    {
+      "key": "btop.states.grid.margin_top",
+      "value": 22,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1310,
+      "snippet": "gap:18px;margin-top:22px}"
+    },
+    {
+      "key": "btop.states.card.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1311,
+      "snippet": "#btop .bt-mini{background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:12px;padding:12px 12px 10px}"
+    },
+    {
+      "key": "btop.states.card.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1311,
+      "snippet": "#btop .bt-mini{background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:12px;padding:12px 12px 10px}"
+    },
+    {
+      "key": "btop.states.card.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1311,
+      "snippet": "#btop .bt-mini{background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:12px;padding:12px 12px 10px}"
+    },
+    {
+      "key": "btop.states.card.padding",
+      "value": "12px 12px 10px",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1311,
+      "snippet": "#btop .bt-mini{background:rgba(11,10,12,.94);border:1px solid #1d191e;border-radius:12px;padding:12px 12px 10px}"
+    },
+    {
+      "key": "btop.states.caption.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1312,
+      "snippet": "#btop .bt-mini figcaption{font-size:13px;color:var(--fog);margin-top:10px;line-height:1.45}"
+    },
+    {
+      "key": "btop.states.caption.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1312,
+      "snippet": "#btop .bt-mini figcaption{font-size:13px;color:var(--fog);margin-top:10px;line-height:1.45}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "btop.states.caption.margin_top",
+      "value": 10,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1312,
+      "snippet": "#btop .bt-mini figcaption{font-size:13px;color:var(--fog);margin-top:10px;line-height:1.45}"
+    },
+    {
+      "key": "btop.states.caption.line_height",
+      "value": 1.45,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1312,
+      "snippet": "#btop .bt-mini figcaption{font-size:13px;color:var(--fog);margin-top:10px;line-height:1.45}"
+    },
+    {
+      "key": "btop.states.caption.strong.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1313,
+      "snippet": "#btop .bt-mini figcaption b{color:var(--ivory);font-weight:500}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "btop.ramps.gap",
+      "value": 18,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1316,
+      "snippet": "grid-template-columns:110px minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center;padding:11px 0"
+    },
+    {
+      "key": "btop.ramps.padding",
+      "value": "11px 0",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1316,
+      "snippet": "grid-template-columns:110px minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center;padding:11px 0"
+    },
+    {
+      "key": "btop.ramps.border",
+      "value": "1px solid #1b181c",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1316,
+      "snippet": "padding:11px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "btop.ramps.bar.height",
+      "value": 16,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1318,
+      "snippet": "#btop .bt-ramp .bt-bar{height:16px;border-radius:4px}"
+    },
+    {
+      "key": "btop.ramps.bar.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1318,
+      "snippet": "#btop .bt-ramp .bt-bar{height:16px;border-radius:4px}"
+    },
+    {
+      "key": "btop.ramps.stops.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1319,
+      "snippet": "#btop .bt-ramp .bt-stops{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--fog);margin-top:5px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "btop.ramps.desc.font_size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1320,
+      "snippet": "#btop .bt-ramp p{margin:0;font-size:13.5px;color:var(--bone)}"
+    },
+    {
+      "key": "btop.ramps.stack_below",
+      "value": 720,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1321,
+      "snippet": "@media(max-width:720px){#btop .bt-ramp{grid-template-columns:minmax(0,1fr);gap:6px}}"
+    },
+    {
+      "key": "btop.keys.grid.min_col",
+      "value": 340,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1322,
+      "snippet": "#btop .bt-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px;margin-top:16px}"
+    },
+    {
+      "key": "btop.keys.grid.gap",
+      "value": "0 28px",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1322,
+      "snippet": "#btop .bt-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px;margin-top:16px}"
+    },
+    {
+      "key": "btop.keys.item.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1323,
+      "snippet": "#btop .bt-li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "btop.keys.item.padding",
+      "value": "10px 0",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1323,
+      "snippet": "#btop .bt-li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "btop.keys.sw.height",
+      "value": 30,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "#btop .bt-sw{height:30px;background-image:none;border-radius:6px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "btop.keys.sw.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "#btop .bt-sw{height:30px;background-image:none;border-radius:6px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "btop.keys.sw.background",
+      "value": "rgba(11,10,12,.94)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "#btop .bt-sw{height:30px;background-image:none;border-radius:6px;background:rgba(11,10,12,.94)"
+    },
+    {
+      "key": "btop.keys.sw.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "border:1px solid #1d191e;display:flex;align-items:center;justify-content:center;font:12.5px var(--term)"
+    },
+    {
+      "key": "btop.keys.token.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1326,
+      "snippet": "#btop .bt-li small{display:flex;align-items:center;gap:6px;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:3px}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "btop.keys.token.chip.size",
+      "value": 9,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1327,
+      "snippet": "#btop .bt-li small i{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(242,235,233,.12)}"
+    },
+    {
+      "key": "btop.keys.token.chip.radius",
+      "value": 2,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1327,
+      "snippet": "#btop .bt-li small i{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(242,235,233,.12)}"
+    },
+    {
+      "key": "btop.keys.token.chip.outline",
+      "value": "0 0 0 1px rgba(242,235,233,.12)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1327,
+      "snippet": "#btop .bt-li small i{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(242,235,233,.12)}"
+    },
+    {
+      "key": "btop.keys.seam_swatch.stroke",
+      "value": 1.3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1571,
+      "snippet": "stroke=\"${TH.cpu_box}\" stroke-width=\"1.3\""
+    },
+    {
+      "key": "btop.keys.blocks.size",
+      "value": 6,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1572,
+      "snippet": "display:inline-block;width:6px;height:6px;margin:0 1.5px;background:"
+    },
+    {
+      "key": "btop.keys.blocks.margin",
+      "value": 1.5,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1572,
+      "snippet": "display:inline-block;width:6px;height:6px;margin:0 1.5px;background:"
+    },
+    {
+      "key": "btop.keys.blocks.count",
+      "value": 10,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1580,
+      "snippet": "[blocks(10,4),'Unfilled blocks of every meter','smoke',TH.meter_bg]"
+    },
+    {
+      "key": "btop.keys.blocks.filled",
+      "value": 4,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1580,
+      "snippet": "[blocks(10,4),'Unfilled blocks of every meter','smoke',TH.meter_bg]"
+    },
+    {
+      "key": "btop.keys.selected.padding",
+      "value": "3px 8px",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1577,
+      "snippet": "font-weight:700;padding:3px 8px;border-radius:3px\">48215 claude</span>"
+    },
+    {
+      "key": "btop.keys.selected.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1577,
+      "snippet": "font-weight:700;padding:3px 8px;border-radius:3px\">48215 claude</span>"
+    },
+    {
+      "key": "btop.keys.rows.main_fg.meaning",
+      "value": "Plain text: labels, figures, process names",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1574,
+      "snippet": "'Plain text: labels, figures, process names','bone',TH.main_fg"
+    },
+    {
+      "key": "btop.keys.rows.main_fg.token",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1574,
+      "snippet": "'Plain text: labels, figures, process names','bone',TH.main_fg",
+      "expression": "TH.main_fg"
+    },
+    {
+      "key": "btop.keys.rows.title.meaning",
+      "value": "Box titles, column headers and the clock",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1575,
+      "snippet": "'Box titles, column headers and the clock','bone',TH.title"
+    },
+    {
+      "key": "btop.keys.rows.title.token",
+      "value": "bone",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1575,
+      "snippet": "'Box titles, column headers and the clock','bone',TH.title",
+      "expression": "TH.title"
+    },
+    {
+      "key": "btop.keys.rows.hi.meaning",
+      "value": "Hotkey letters in the box titles: the one red on a quiet screen",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1576,
+      "snippet": "'Hotkey letters in the box titles: the one red on a quiet screen','arterial',TH.hi_fg"
+    },
+    {
+      "key": "btop.keys.rows.hi.token",
+      "value": "arterial",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1576,
+      "snippet": "'Hotkey letters in the box titles: the one red on a quiet screen','arterial',TH.hi_fg",
+      "expression": "TH.hi_fg"
+    },
+    {
+      "key": "btop.keys.rows.selected.meaning",
+      "value": "Selected process row: ivory text on clot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1577,
+      "snippet": "'Selected process row: ivory text on clot','clot',TH.selected_bg"
+    },
+    {
+      "key": "btop.keys.rows.selected.token",
+      "value": "clot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1577,
+      "snippet": "'Selected process row: ivory text on clot','clot',TH.selected_bg",
+      "expression": "TH.selected_bg"
+    },
+    {
+      "key": "btop.keys.rows.graph_text.meaning",
+      "value": "Graph scales, percentages, the process count",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1578,
+      "snippet": "'Graph scales, percentages, the process count','fog',TH.graph_text"
+    },
+    {
+      "key": "btop.keys.rows.graph_text.token",
+      "value": "fog",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1578,
+      "snippet": "'Graph scales, percentages, the process count','fog',TH.graph_text",
+      "expression": "TH.graph_text"
+    },
+    {
+      "key": "btop.keys.rows.inactive.meaning",
+      "value": "Disabled options, and the far end of the process fade",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1579,
+      "snippet": "'Disabled options, and the far end of the process fade','mute',TH.inactive_fg"
+    },
+    {
+      "key": "btop.keys.rows.inactive.token",
+      "value": "mute",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1579,
+      "snippet": "'Disabled options, and the far end of the process fade','mute',TH.inactive_fg",
+      "expression": "TH.inactive_fg"
+    },
+    {
+      "key": "btop.keys.rows.meter_bg.meaning",
+      "value": "Unfilled blocks of every meter",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1580,
+      "snippet": "'Unfilled blocks of every meter','smoke',TH.meter_bg"
+    },
+    {
+      "key": "btop.keys.rows.meter_bg.token",
+      "value": "smoke",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1580,
+      "snippet": "'Unfilled blocks of every meter','smoke',TH.meter_bg",
+      "expression": "TH.meter_bg"
+    },
+    {
+      "key": "btop.keys.rows.box.meaning",
+      "value": "Box outlines and the divider between mem and disks",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1581,
+      "snippet": "'Box outlines and the divider between mem and disks','seam',TH.cpu_box"
+    },
+    {
+      "key": "btop.keys.rows.box.token",
+      "value": "seam",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1581,
+      "snippet": "'Box outlines and the divider between mem and disks','seam',TH.cpu_box",
+      "expression": "TH.cpu_box"
+    },
+    {
+      "key": "btop.keys.rows.background.token",
+      "value": "transparent",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1582,
+      "snippet": "'transparent',''"
+    },
+    {
+      "key": "btop.keys.rows.background.glass",
+      "value": 94,
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1582,
+      "snippet": "94% glass shows through"
+    },
+    {
+      "key": "btop.how.margin_top",
+      "value": 28,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1328,
+      "snippet": "#btop .bt-how{margin-top:28px;font-size:14px;color:var(--bone);max-width:none}"
+    },
+    {
+      "key": "btop.how.font_size",
+      "value": 14,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1328,
+      "snippet": "#btop .bt-how{margin-top:28px;font-size:14px;color:var(--bone);max-width:none}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Gradient cpu applies to: CPU graph, per-core mini graphs and percentages, the total CPU meter. Bone at rest, ember from half load, red only near the top.",
+      "file": "terminal.html",
+      "line": 1352,
+      "snippet": "CPU graph, per-core mini graphs and percentages, the total CPU meter. Bone at rest, ember from half load, red only near the top."
+    },
+    {
+      "text": "Gradient temp applies to: CPU temperature, as a share of the sensor\\'s critical temperature. Copper when warm, alarm only near the limit.",
+      "file": "terminal.html",
+      "line": 1353,
+      "snippet": "CPU temperature, as a share of the sensor"
+    },
+    {
+      "text": "Gradient used applies to: Used memory and the Used meter of each disk. Same curve as the CPU, because full memory is a real problem.",
+      "file": "terminal.html",
+      "line": 1354,
+      "snippet": "Used memory and the Used meter of each disk. Same curve as the CPU, because full memory is a real problem."
+    },
+    {
+      "text": "Gradient available applies to: Available memory. Plain greys up to bone: a lot available is good news, so no colour.",
+      "file": "terminal.html",
+      "line": 1355,
+      "snippet": "Available memory. Plain greys up to bone: a lot available is good news, so no colour."
+    },
+    {
+      "text": "Gradient cached applies to: Cached memory. A cool dusk so it reads apart from used without being a warning.",
+      "file": "terminal.html",
+      "line": 1356,
+      "snippet": "Cached memory. A cool dusk so it reads apart from used without being a warning."
+    },
+    {
+      "text": "Gradient free applies to: Free memory and the Free meter of each disk. Greys only.",
+      "file": "terminal.html",
+      "line": 1357,
+      "snippet": "Free memory and the Free meter of each disk. Greys only."
+    },
+    {
+      "text": "Gradient download applies to: Download graph and figures. Lichen, so traffic is visible but never alarming.",
+      "file": "terminal.html",
+      "line": 1358,
+      "snippet": "Download graph and figures. Lichen, so traffic is visible but never alarming."
+    },
+    {
+      "text": "Gradient upload applies to: Upload graph and figures. Plum, the hue closest to red that still means nothing is wrong.",
+      "file": "terminal.html",
+      "line": 1359,
+      "snippet": "Upload graph and figures. Plum, the hue closest to red that still means nothing is wrong."
+    },
+    {
+      "text": "Gradient process applies to: Per-process mini graphs and the cpu, mem and thread figures in the process list.",
+      "file": "terminal.html",
+      "line": 1360,
+      "snippet": "Per-process mini graphs and the cpu, mem and thread figures in the process list."
+    },
+    {
+      "text": "Every graph and meter colours by a three-stop gradient: bone, ember at half height, arterial at the top",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Every graph and meter is a three-stop gradient"
+    },
+    {
+      "text": "Normal load shows warmth (ember); red needs the top rows",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "so a normal load shows warmth and red needs the top rows"
+    },
+    {
+      "text": "Graph rows take their colour by height, so red only appears when the graph reaches the top",
+      "file": "terminal.html",
+      "line": 1337,
+      "snippet": "Rows take their colour by height, so red appears only when the graph reaches the top."
+    },
+    {
+      "text": "Meter blocks are coloured along the gradient by position; unfilled blocks use smoke",
+      "file": "terminal.html",
+      "line": 1388,
+      "snippet": "put(S,x+i,y,'■',i<f?gat(gk,(i+1)*100/w):TH.meter_bg)"
+    },
+    {
+      "text": "Single-row graphs take one colour from the larger of the two samples in the cell",
+      "file": "terminal.html",
+      "line": 1386,
+      "snippet": "const col=h===1?gat(gk,Math.max(a,b)):gat(gk,100*(fromBase+1)/h);"
+    },
+    {
+      "text": "Selected process row: ivory bold text on clot background across the whole box width",
+      "file": "terminal.html",
+      "line": 1533,
+      "snippet": "if(sel)for(let x=P0;x<=PR;x++)S.g[y][x].bg=TH.selected_bg;"
+    },
+    {
+      "text": "Process rows fade from bone toward mute with distance from the selection",
+      "file": "terminal.html",
+      "line": 1530,
+      "snippet": "const gc=sel?TH.selected_fg:mix(PROCF[0],PROCF[1],Math.min(1,dist/SMAX*1.15));"
+    },
+    {
+      "text": "Process figures (threads, mem, cpu) mix from mute to fog with load and switch to the process gradient above full",
+      "file": "terminal.html",
+      "line": 1528,
+      "snippet": "const pv=(v,dist)=>{const val=Math.min(v,100)+100-dist*100/SMAX;"
+    },
+    {
+      "text": "Per-process mini graphs are only drawn for processes with cpu above 0",
+      "file": "terminal.html",
+      "line": 1539,
+      "snippet": "if(p[6]>0)graph(S,col.graph,y,5,1,gd,'process')"
+    },
+    {
+      "text": "Hotkey letters in titles are arterial and bold; the rest of the title is bone",
+      "file": "terminal.html",
+      "line": 1438,
+      "snippet": "const S=mkScr(144,41),hi=TH.hi_fg,tc=TH.title,gt=TH.graph_text,fg=TH.main_fg;"
+    },
+    {
+      "text": "Top-border titles use ┐ and ┌ joints; the bottom-border titles use ┘ and └",
+      "file": "terminal.html",
+      "line": 1377,
+      "snippet": "const ttl=(S,x,y,segs,col,down)=>{x=put(S,x,y,down?'┘':'┐',col);x=seq(S,x,y,segs);return put(S,x,y,down?'└':'┌',col);};"
+    },
+    {
+      "text": "CPU temperature is graded as a share of the sensor critical temperature (copper warm, alarm near the limit)",
+      "file": "terminal.html",
+      "line": 1353,
+      "snippet": "CPU temperature, as a share of the sensor"
+    },
+    {
+      "text": "One core pinned by terraform plan is the only red figure on the main screen",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "one core pinned by <code>terraform plan</code> is the only red figure"
+    },
+    {
+      "text": "Available memory uses plain greys up to bone because a lot available is good news",
+      "file": "terminal.html",
+      "line": 1355,
+      "snippet": "Available memory. Plain greys up to bone: a lot available is good news, so no colour."
+    },
+    {
+      "text": "Used memory and disk Used meters share the CPU curve because full memory is a real problem",
+      "file": "terminal.html",
+      "line": 1354,
+      "snippet": "Used memory and the Used meter of each disk. Same curve as the CPU, because full memory is a real problem."
+    },
+    {
+      "text": "Cached memory is cool dusk so it reads apart from used without being a warning",
+      "file": "terminal.html",
+      "line": 1356,
+      "snippet": "Cached memory. A cool dusk so it reads apart from used without being a warning."
+    },
+    {
+      "text": "Download is lichen so traffic is visible but never alarming; upload is plum, the hue nearest red that still means nothing is wrong",
+      "file": "terminal.html",
+      "line": 1359,
+      "snippet": "Upload graph and figures. Plum, the hue closest to red that still means nothing is wrong."
+    },
+    {
+      "text": "Graph scale: net upload graph is inverted (drawn from the top down) below the download graph",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,31,39,5,dl,'download');graph(S,1,36,39,4,ul,'upload',{inv:1});"
+    },
+    {
+      "text": "Ghostty glass (94% terminal background with blur) shows through because btop has no background colour of its own",
+      "file": "terminal.html",
+      "line": 1582,
+      "snippet": "No background: Ghostty\\'s 94% glass shows through"
+    },
+    {
+      "text": "Loads shown at 20, 60 and 95%: idle bone dots with warm tip, ember crest at 60 with no red, arterial top rows at 95",
+      "file": "terminal.html",
+      "line": 1559,
+      "snippet": "Idle desk: editor, browser, a few agents waiting. Bone dots with a faint warm tip."
+    },
+    {
+      "text": "The top rows turn arterial only when everything is pinned (95% load)",
+      "file": "terminal.html",
+      "line": 1559,
+      "snippet": "Everything pinned. The top rows turn arterial; this is the red that should make you look."
+    },
+    {
+      "text": "Title of the mini CPU graph colours the total percentage by the CPU gradient at that load",
+      "file": "terminal.html",
+      "line": 1561,
+      "snippet": "[['total ',tc],[lab,gat('cpu',p),1]]"
+    },
+    {
+      "text": "The proc box title row offers filter, per-core, reverse, tree, and sort selector (hotkeys f, c, r, e, < >)",
+      "file": "terminal.html",
+      "line": 1499,
+      "snippet": "[['<',hi,1],[' cpu lazy ',tc],['>',hi,1]]"
+    },
+    {
+      "text": "The bottom of proc lists navigation: arrows to select, enter for info, t terminate, k kill, s signals",
+      "file": "terminal.html",
+      "line": 1542,
+      "snippet": "[['↑',hi,1],[' select ',tc],['↓',hi,1]]"
+    },
+    {
+      "text": "Net box title offers sync, auto, zero, and interface cycling with < and >",
+      "file": "terminal.html",
+      "line": 1481,
+      "snippet": "[['<b',hi,1],[' enp6s0 ',tc],['n>',hi,1]]"
+    },
+    {
+      "text": "CPU box title offers menu and preset hotkeys and +/- to change the refresh interval",
+      "file": "terminal.html",
+      "line": 1445,
+      "snippet": "[['-',hi,1],[' 1500ms ',tc],['+',hi,1]]"
+    },
+    {
+      "text": "Mem box has the disks sub-panel with i/o toggle, divided from mem by a seam line",
+      "file": "terminal.html",
+      "line": 1463,
+      "snippet": "X=ttl(S,35,14,[['disks',tc,1]],TH.mem_box);ttl(S,X+1,14,[['i',hi,1],['o',tc]],TH.mem_box);"
+    }
+  ],
+  "unknowns": [
+    "btop.conf and ichor.theme exact key names for every colour (the chart shows TH names like main_fg, hi_fg, selected_bg, cpu_box; only the key names visible in the TH object are pinned)",
+    "Real btop settings beyond theme, transparent background, truecolor and braille graphs (update interval 1500ms appears only as sample text)",
+    "Which graph symbol and graph mode btop uses for each graph (the chart renders braille for all)",
+    "Which gradient stops are used for cpu_start/mid/end versus per-graph theme keys in ichor.theme and the key names that implement the nine gradients",
+    "How btop maps temperature to its gradient when no critical temperature is reported (the mockup scales by 95)",
+    "Box colour for individual boxes beyond all four being seam",
+    "Selected process colour for the process mini graph and for the fade when preset or sort changes",
+    "Network interface selection and download/upload scale",
+    "Whether the proc graph column and per-core display are enabled by default (the title shows per-core as an option, state not stated)"
+  ],
+  "derived": [
+    {
+      "key": "btop.gradient.load.mid",
+      "value": "ember (at half height)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Load runs bone, then ember at half height, then arterial at the top"
+    },
+    {
+      "key": "btop.gradient.load.high",
+      "value": "arterial (at the top)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "Load runs bone, then ember at half height, then arterial at the top"
+    },
+    {
+      "key": "btop.background",
+      "value": "none (Ghostty glass shows through)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1333,
+      "snippet": "No background, so Ghostty's glass shows through"
+    },
+    {
+      "key": "btop.screen.layout",
+      "value": "cpu box with one tall braille graph and per-core mini graphs, mem with disks, net, proc",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "cpu box with one tall braille graph and per-core mini graphs"
+    },
+    {
+      "key": "btop.screen.hot_core",
+      "value": "one core pinned by terraform plan is the only red figure",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1335,
+      "snippet": "(one core pinned by <code>terraform plan</code> is the only red figure)"
+    },
+    {
+      "key": "btop.states.loads",
+      "value": "20%, 60%, 95%",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1337,
+      "snippet": "The same CPU graph at 20, 60 and 95% load."
+    },
+    {
+      "key": "btop.theme.main_bg",
+      "value": "transparent (empty)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1349,
+      "snippet": "main_bg:''"
+    },
+    {
+      "key": "btop.gradient.sample.clamp",
+      "value": "0..100",
+      "unit": "%",
+      "file": "terminal.html",
+      "line": 1367,
+      "snippet": "const gat=(k,v)=>G[k][Math.max(0,Math.min(100,Math.round(v)))]"
+    },
+    {
+      "key": "btop.font.letter_spacing",
+      "value": "textLength per word, spacing",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1401,
+      "snippet": "textLength=\"${f(n*CW)}\" lengthAdjust=\"spacing\""
+    },
+    {
+      "key": "btop.box.chars",
+      "value": "╭╮╰╯ ─│ ┬┴├┤",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1389,
+      "snippet": "const BOX={'─':[1,1,0,0],'│':[0,0,1,1],'┐'"
+    },
+    {
+      "key": "btop.braille.min_dot",
+      "value": "1 dot when value > 0.5",
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1385,
+      "snippet": "if(v>0.5&&n<1)n=1;"
+    },
+    {
+      "key": "btop.graph.inverted.upload",
+      "value": "upload graph drawn from the top down",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,36,39,4,ul,'upload',{inv:1})"
+    },
+    {
+      "key": "btop.cpu.box",
+      "value": "0,0 144x14",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1440,
+      "snippet": "box(S,0,0,144,14,TH.cpu_box);"
+    },
+    {
+      "key": "btop.cpu.graph",
+      "value": "1,1 95x12",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1446,
+      "snippet": "graph(S,1,1,95,12,cpuData,'cpu');"
+    },
+    {
+      "key": "btop.cpu.info.box",
+      "value": "97,1 46x12",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1447,
+      "snippet": "const IX=97;box(S,IX,1,46,12,TH.cpu_box);"
+    },
+    {
+      "key": "btop.cpu.title.menu",
+      "value": "m enu (m hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1442,
+      "snippet": "[['m',hi,1],['enu',tc]]"
+    },
+    {
+      "key": "btop.cpu.title.preset",
+      "value": "p reset 0 (p hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1443,
+      "snippet": "[['p',hi,1],['reset 0',tc]]"
+    },
+    {
+      "key": "btop.cpu.title.interval.format",
+      "value": "- 1500ms +",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1445,
+      "snippet": "[['-',hi,1],[' 1500ms ',tc],['+',hi,1]]"
+    },
+    {
+      "key": "btop.cpu.info.title.uptime.format",
+      "value": "up HH:MM:SS (on bottom border)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1450,
+      "snippet": "[['up 14:28:03',tc]],TH.cpu_box,1)"
+    },
+    {
+      "key": "btop.cpu.meter.label.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1451,
+      "snippet": "put(S,IX+3,2,'CPU',fg,{b:1})"
+    },
+    {
+      "key": "btop.cpu.cores.count",
+      "value": 16,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1452,
+      "snippet": "const cores=[41,22,57,18,88,12,35,26,30,15,44,9,62,21,27,19];"
+    },
+    {
+      "key": "btop.cpu.cores.columns",
+      "value": 2,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1453,
+      "snippet": "const col=i<8?0:1,row=3+(i%8)"
+    },
+    {
+      "key": "btop.cpu.cores.label.format",
+      "value": "C<n>",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1454,
+      "snippet": "put(S,bx,row,'C'+i,fg)"
+    },
+    {
+      "key": "btop.cpu.load_avg.values.count",
+      "value": 3,
+      "unit": "count",
+      "file": "terminal.html",
+      "line": 1458,
+      "snippet": "['  1.84  1.62  1.40',fg]"
+    },
+    {
+      "key": "btop.mem.box",
+      "value": "0,14 66x16",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1461,
+      "snippet": "box(S,0,14,66,16,TH.mem_box);"
+    },
+    {
+      "key": "btop.mem.disks.title.io",
+      "value": "i o (i hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1463,
+      "snippet": "ttl(S,X+1,14,[['i',hi,1],['o',tc]],TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.divider.rows",
+      "value": "15..28",
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1464,
+      "snippet": "for(let y=15;y<29;y++)put(S,33,y,'│',TH.div_line)"
+    },
+    {
+      "key": "btop.mem.divider.joints",
+      "value": "┬ top, ┴ bottom in mem_box colour",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1464,
+      "snippet": "put(S,33,14,'┬',TH.mem_box);put(S,33,29,'┴',TH.mem_box)"
+    },
+    {
+      "key": "btop.mem.divider.color",
+      "value": "seam (div_line)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1464,
+      "snippet": "for(let y=15;y<29;y++)put(S,33,y,'│',TH.div_line)"
+    },
+    {
+      "key": "btop.mem.rows.names",
+      "value": "Used, Available, Cached, Free",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1466,
+      "snippet": "const memRows=[['Used:',36,'11.2 GiB','used',0.6],['Available:',64,'20.0 GiB','available',0.6]"
+    },
+    {
+      "key": "btop.mem.rows.gradients",
+      "value": "used, available, cached, free",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1466,
+      "snippet": "'11.2 GiB','used',0.6],['Available:',64,'20.0 GiB','available',0.6],['Cached:',19,' 6.1 GiB','cached',0.4],['Free:',45,'13.9 GiB','free',1.2]"
+    },
+    {
+      "key": "btop.mem.rows.graph",
+      "value": "7,y+1 25x2",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1469,
+      "snippet": "d[59]=p;graph(S,7,y+1,25,2,d,gk);"
+    },
+    {
+      "key": "btop.mem.rows.label.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1468,
+      "snippet": "put(S,2,y,n,fg);"
+    },
+    {
+      "key": "btop.disks.names",
+      "value": "root, data, boot",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1470,
+      "snippet": "const disks=[['root','931 GiB',56,'519 GiB','412 GiB'],['data','1.8 TiB',31,'571 GiB','1.3 TiB'],['boot','1.0 GiB',34,'352 MiB','672 MiB']];"
+    },
+    {
+      "key": "btop.disks.name.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "const y=15+i*4;put(S,35,y,n,fg,{b:1})"
+    },
+    {
+      "key": "btop.disks.total.align",
+      "value": "right edge at column 64",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1471,
+      "snippet": "put(S,64-t.length+1,y,t,gt);"
+    },
+    {
+      "key": "btop.net.box",
+      "value": "0,30 66x11",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1476,
+      "snippet": "box(S,0,30,66,11,TH.net_box);"
+    },
+    {
+      "key": "btop.net.title.interface.prev_next",
+      "value": "< b ... n >",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1481,
+      "snippet": "[['<b',hi,1],[' enp6s0 ',tc],['n>',hi,1]]"
+    },
+    {
+      "key": "btop.net.download.graph",
+      "value": "1,31 39x5",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,31,39,5,dl,'download');"
+    },
+    {
+      "key": "btop.net.upload.graph",
+      "value": "1,36 39x4 inverted",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1485,
+      "snippet": "graph(S,1,36,39,4,ul,'upload',{inv:1});"
+    },
+    {
+      "key": "btop.net.info.box",
+      "value": "41,31 24x9",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1487,
+      "snippet": "box(S,41,31,24,9,TH.net_box);"
+    },
+    {
+      "key": "btop.net.info.rows.download",
+      "value": "rate (bits), Top, Total at rows 32-34",
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1489,
+      "snippet": "nl(32,'▼',G.download[80],'2.41 MiB/s','(20 Mbps)');nl(33,'▼',G.download[80],'Top:','28.6 MiB/s');nl(34,'▼',G.download[80],'Total:','48.1 GiB');"
+    },
+    {
+      "key": "btop.net.info.rows.upload",
+      "value": "rate (bits), Top, Total at rows 36-38",
+      "unit": "row",
+      "file": "terminal.html",
+      "line": 1490,
+      "snippet": "nl(36,'▲',G.upload[70],'184 KiB/s','(1.5 Mbps)');nl(37,'▲',G.upload[70],'Top:','6.2 MiB/s');nl(38,'▲',G.upload[70],'Total:','3.7 GiB');"
+    },
+    {
+      "key": "btop.net.info.label.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1488,
+      "snippet": "put(S,44,y,l,fg);"
+    },
+    {
+      "key": "btop.proc.box",
+      "value": "66,14 78x27",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1493,
+      "snippet": "box(S,66,14,78,27,TH.proc_box);"
+    },
+    {
+      "key": "btop.proc.title.filter",
+      "value": "f ilter (f hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1495,
+      "snippet": "ttl(S,X+1,14,[['f',hi,1],['ilter',tc]],TH.proc_box)"
+    },
+    {
+      "key": "btop.proc.title.percore",
+      "value": "per-core (c hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1496,
+      "snippet": "[['per-',tc],['c',hi,1],['ore',tc]]"
+    },
+    {
+      "key": "btop.proc.title.reverse",
+      "value": "reverse (r hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1497,
+      "snippet": "[['r',hi,1],['everse',tc]]"
+    },
+    {
+      "key": "btop.proc.title.tree",
+      "value": "tree (e hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1498,
+      "snippet": "[['tr',tc],['e',hi,1],['e',tc]]"
+    },
+    {
+      "key": "btop.proc.title.sort",
+      "value": "< cpu lazy >",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1499,
+      "snippet": "[['<',hi,1],[' cpu lazy ',tc],['>',hi,1]]"
+    },
+    {
+      "key": "btop.proc.header.labels",
+      "value": "Pid:, Program:, Command:, Threads:, User:, MemB, Cpu%",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,col.pid,15,'Pid:',tc,{b:1});put(S,col.prog,15,'Program:',tc,{b:1});put(S,col.cmd,15,'Command:',tc,{b:1});put(S,108,15,'Threads:',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.header.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1502,
+      "snippet": "put(S,col.pid,15,'Pid:',tc,{b:1})"
+    },
+    {
+      "key": "btop.proc.graph.shown_when",
+      "value": "cpu > 0",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1539,
+      "snippet": "if(p[6]>0)graph(S,col.graph,y,5,1,gd,'process')"
+    },
+    {
+      "key": "btop.proc.selected.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1532,
+      "snippet": "const o={b:sel?1:0};"
+    },
+    {
+      "key": "btop.proc.selected.span",
+      "value": "x 67 to 142",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1533,
+      "snippet": "for(let x=P0;x<=PR;x++)S.g[y][x].bg=TH.selected_bg"
+    },
+    {
+      "key": "btop.proc.cpu.figure.gradient",
+      "value": "process",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1540,
+      "snippet": "sel?TH.selected_fg:pv(p[6],dist),o);});"
+    },
+    {
+      "key": "btop.proc.cpu.format",
+      "value": "1 decimal, right aligned",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1540,
+      "snippet": "const cs=p[6].toFixed(1);put(S,col.cpuEnd-cs.length+1,y,cs"
+    },
+    {
+      "key": "btop.proc.bottom.corner",
+      "value": "╰ at x=66,y=40",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1541,
+      "snippet": "put(S,66,40,'╰',TH.proc_box)"
+    },
+    {
+      "key": "btop.proc.bottom.select",
+      "value": "↑ select ↓",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1542,
+      "snippet": "[['↑',hi,1],[' select ',tc],['↓',hi,1]]"
+    },
+    {
+      "key": "btop.proc.bottom.info",
+      "value": "info ↵",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1543,
+      "snippet": "[['info ',tc],['↵',hi,1]]"
+    },
+    {
+      "key": "btop.proc.bottom.terminate",
+      "value": "t erminate (t hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1544,
+      "snippet": "[['t',hi,1],['erminate',tc]]"
+    },
+    {
+      "key": "btop.proc.bottom.kill",
+      "value": "k ill (k hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1545,
+      "snippet": "[['k',hi,1],['ill',tc]]"
+    },
+    {
+      "key": "btop.proc.bottom.signals",
+      "value": "s ignals (s hotkey)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1546,
+      "snippet": "[['s',hi,1],['ignals',tc]]"
+    },
+    {
+      "key": "btop.title.up.joints",
+      "value": "┐ before and ┌ after top-border titles",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1377,
+      "snippet": "x=put(S,x,y,down?'┘':'┐',col)"
+    },
+    {
+      "key": "btop.title.down.joints",
+      "value": "┘ before and └ after bottom-border titles",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1377,
+      "snippet": "x=put(S,x,y,down?'┘':'┐',col)"
+    },
+    {
+      "key": "btop.title.hotkey.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1442,
+      "snippet": "[['m',hi,1],['enu',tc]]"
+    },
+    {
+      "key": "btop.title.name.bold",
+      "value": "true",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1441,
+      "snippet": "[['¹',hi],['cpu',tc,1]]"
+    },
+    {
+      "key": "btop.title.superscript.bold",
+      "value": "false",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1441,
+      "snippet": "[['¹',hi],['cpu',tc,1]]"
+    },
+    {
+      "key": "btop.win.geometry",
+      "value": "left 18, top 22, 1144x750",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "style=\"left:18px;top:22px;width:1144px;height:750px\""
+    },
+    {
+      "key": "btop.win.tabs",
+      "value": "btop (active), dotfiles, ssh w1",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1554,
+      "snippet": "<div class=\"tabs\"><div class=\"on\">${ic('term',13)} btop</div><div>${ic('term',13)} dotfiles</div><div>${ic('term',13)} ssh w1</div></div>"
+    },
+    {
+      "key": "btop.wall.viewbox",
+      "value": "1180 x 796",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1552,
+      "snippet": "<svg viewBox=\"0 0 1180 796\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 520C220"
+    },
+    {
+      "key": "btop.states.mini.graph",
+      "value": "1,1 44x8",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1562,
+      "snippet": "graph(M,1,1,44,8,d,'cpu');"
+    },
+    {
+      "key": "btop.states.mini.title.total",
+      "value": "total <label>% (value in cpu gradient colour, bold)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1561,
+      "snippet": "[['total ',tc],[lab,gat('cpu',p),1]]"
+    },
+    {
+      "key": "btop.states.mini.title.right_align",
+      "value": "right-aligned 2 cells in",
+      "unit": "cells",
+      "file": "terminal.html",
+      "line": 1561,
+      "snippet": "ttl(M,46-2-tlen([['total '+lab,0]])+1,0"
+    },
+    {
+      "key": "btop.ramps.columns",
+      "value": "110px 1fr 1.25fr",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1316,
+      "snippet": "grid-template-columns:110px minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center;padding:11px 0"
+    },
+    {
+      "key": "btop.ramps.name.font",
+      "value": "500 13px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1317,
+      "snippet": "#btop .bt-ramp b{font:500 13px var(--mono);color:var(--ivory)}"
+    },
+    {
+      "key": "btop.ramps.bar.gradient",
+      "value": "linear-gradient(90deg, stop0, stop1, stop2)",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1567,
+      "snippet": "background:linear-gradient(90deg,${g[0]},${g[1]},${g[2]})"
+    },
+    {
+      "key": "btop.ramps.stops.font",
+      "value": "11.5px Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1319,
+      "snippet": "#btop .bt-ramp .bt-stops{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--fog);margin-top:5px}"
+    },
+    {
+      "key": "btop.ramps.stop.label",
+      "value": "<token name> <hex>",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1567,
+      "snippet": "<span>${tokName(h)} ${h}</span>"
+    },
+    {
+      "key": "btop.keys.item.columns",
+      "value": "150px 1fr",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1323,
+      "snippet": "#btop .bt-li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #1b181c}"
+    },
+    {
+      "key": "btop.keys.sw.font",
+      "value": "12.5px Monaspace Neon",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1324,
+      "snippet": "border:1px solid #1d191e;display:flex;align-items:center;justify-content:center;font:12.5px var(--term)"
+    },
+    {
+      "key": "btop.keys.label.font",
+      "value": "400 13.5px/1.35 Geist",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1325,
+      "snippet": "#btop .bt-li b{display:block;font-weight:400;color:var(--bone);font-size:13.5px;line-height:1.35}"
+    },
+    {
+      "key": "btop.keys.token.font",
+      "value": "11.5px/1.4 Geist Mono",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1326,
+      "snippet": "#btop .bt-li small{display:flex;align-items:center;gap:6px;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:3px}"
+    },
+    {
+      "key": "btop.keys.seam_swatch.size",
+      "value": "64x20",
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 1571,
+      "snippet": "<svg width=\"64\" height=\"20\" viewBox=\"0 0 64 20\" aria-hidden=\"true\">"
+    },
+    {
+      "key": "btop.keys.rows.background.meaning",
+      "value": "No background: Ghostty's 94% glass shows through",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1582,
+      "snippet": "No background: Ghostty\\'s 94% glass shows through"
+    }
+  ]
+}

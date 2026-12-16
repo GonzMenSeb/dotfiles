@@ -1,0 +1,4193 @@
+{
+  "section": "sp",
+  "file": "apps.html",
+  "entries": [
+    {
+      "key": "sp.corner.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "crypt panels on an abyss frame, void for the page, Geist, 10 px corners"
+    },
+    {
+      "key": "sp.font.family",
+      "value": "Geist",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "crypt panels on an abyss frame, void for the page, Geist, 10 px corners"
+    },
+    {
+      "key": "sp.frame.surface",
+      "value": "abyss",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "crypt panels on an abyss frame"
+    },
+    {
+      "key": "sp.panel.surface",
+      "value": "crypt",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "crypt panels on an abyss frame"
+    },
+    {
+      "key": "sp.page.surface",
+      "value": "void",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "void for the page, Geist"
+    },
+    {
+      "key": "sp.play.button.colour",
+      "value": "blood",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "the play button is blood (the one primary action)"
+    },
+    {
+      "key": "sp.playing.colour",
+      "value": "arterial",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "the playing track and its equaliser are arterial (live)"
+    },
+    {
+      "key": "sp.selected.row.colour",
+      "value": "clot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "the selected row is clot"
+    },
+    {
+      "key": "sp.header.gradient.from",
+      "value": "smoke",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "a flat smoke-to-void gradient"
+    },
+    {
+      "key": "sp.header.gradient.to",
+      "value": "void",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "a flat smoke-to-void gradient"
+    },
+    {
+      "key": "sp.card.focus.ring.gap",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "keyboard focus gets the arterial ring with a 2 px gap"
+    },
+    {
+      "key": "sp.card.hover.fill",
+      "value": "ash",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "hover lifts to ash, keyboard focus gets the arterial ring"
+    },
+    {
+      "key": "sp.card.focus.ring.colour",
+      "value": "arterial",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "keyboard focus gets the arterial ring"
+    },
+    {
+      "key": "sp.progress.fill.rest",
+      "value": "bone",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "Off the progress bar the knob hides and the fill stays bone"
+    },
+    {
+      "key": "sp.key.view1.count",
+      "value": 6,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1298,
+      "snippet": "<i>6</i>Progress bar on hover: bone fill, arterial knob"
+    },
+    {
+      "key": "sp.key.play.button",
+      "value": "blood",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1293,
+      "snippet": "<i>1</i>Play button, blood: the one primary action"
+    },
+    {
+      "key": "sp.key.playing.track",
+      "value": "arterial",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1294,
+      "snippet": "<i>2</i>Playing track: arterial title and equaliser"
+    },
+    {
+      "key": "sp.key.hover.row",
+      "value": "ash",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1295,
+      "snippet": "<i>3</i>Hovered row: ash"
+    },
+    {
+      "key": "sp.key.selected.row",
+      "value": "clot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1296,
+      "snippet": "<i>4</i>Selected row: clot, ivory title"
+    },
+    {
+      "key": "sp.key.selected.row.title",
+      "value": "ivory",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1296,
+      "snippet": "<i>4</i>Selected row: clot, ivory title"
+    },
+    {
+      "key": "sp.key.header",
+      "value": "grey gradient, no cover colour",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1297,
+      "snippet": "<i>5</i>Header: grey gradient, no cover colour"
+    },
+    {
+      "key": "sp.key.progress.hover.fill",
+      "value": "bone",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1298,
+      "snippet": "<i>6</i>Progress bar on hover: bone fill, arterial knob"
+    },
+    {
+      "key": "sp.key.progress.hover.knob",
+      "value": "arterial",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1298,
+      "snippet": "<i>6</i>Progress bar on hover: bone fill, arterial knob"
+    },
+    {
+      "key": "sp.key.view2.count",
+      "value": 5,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1310,
+      "snippet": "<i>5</i>Card with keyboard focus: arterial ring"
+    },
+    {
+      "key": "sp.key.chip.active",
+      "value": "seam",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1306,
+      "snippet": "<i>1</i>Active filter chip: seam, ivory text"
+    },
+    {
+      "key": "sp.key.chip.active.text",
+      "value": "ivory",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1306,
+      "snippet": "<i>1</i>Active filter chip: seam, ivory text"
+    },
+    {
+      "key": "sp.key.shortcut.playing",
+      "value": "arterial equaliser only",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1307,
+      "snippet": "<i>2</i>Playing shortcut: arterial equaliser only"
+    },
+    {
+      "key": "sp.key.card.rest",
+      "value": "no fill",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1308,
+      "snippet": "<i>3</i>Card at rest: no fill"
+    },
+    {
+      "key": "sp.key.card.hover",
+      "value": "ash fill, blood play button rises in",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1309,
+      "snippet": "<i>4</i>Card on hover: ash fill, blood play button rises in"
+    },
+    {
+      "key": "sp.key.card.focus",
+      "value": "arterial ring",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1310,
+      "snippet": "<i>5</i>Card with keyboard focus: arterial ring"
+    },
+    {
+      "key": "sp.mockup.view1.title",
+      "value": "Playlist view, with the Now playing panel open",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1290,
+      "snippet": "<h3>Playlist view, with the Now playing panel open</h3>"
+    },
+    {
+      "key": "sp.mockup.view2.title",
+      "value": "Home, with the library collapsed to a rail",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1303,
+      "snippet": "<h3>Home, with the library collapsed to a rail</h3>"
+    },
+    {
+      "key": "sp.mockup.view1.stage.width",
+      "value": 1360,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1291,
+      "snippet": "data-w=\"1360\" data-h=\"880\""
+    },
+    {
+      "key": "sp.mockup.view1.stage.height",
+      "value": 880,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1291,
+      "snippet": "data-w=\"1360\" data-h=\"880\""
+    },
+    {
+      "key": "sp.mockup.view2.stage.width",
+      "value": 1360,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1304,
+      "snippet": "data-w=\"1360\" data-h=\"760\""
+    },
+    {
+      "key": "sp.mockup.view2.stage.height",
+      "value": 760,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1304,
+      "snippet": "data-w=\"1360\" data-h=\"760\""
+    },
+    {
+      "key": "sp.window.view1.x",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1530,
+      "snippet": "win('Hollow Coast - Low Signal',app1,{x:40,y:40,w:W1,h:H1})"
+    },
+    {
+      "key": "sp.window.view1.y",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1530,
+      "snippet": "win('Hollow Coast - Low Signal',app1,{x:40,y:40,w:W1,h:H1})"
+    },
+    {
+      "key": "sp.window.view1.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1528,
+      "snippet": "const W1=1280,H1=800;"
+    },
+    {
+      "key": "sp.window.view1.height",
+      "value": 800,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1528,
+      "snippet": "const W1=1280,H1=800;"
+    },
+    {
+      "key": "sp.window.view2.x",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1555,
+      "snippet": "app2,{x:40,y:40,w:1280,h:680})"
+    },
+    {
+      "key": "sp.window.view2.y",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1555,
+      "snippet": "app2,{x:40,y:40,w:1280,h:680})"
+    },
+    {
+      "key": "sp.window.view2.width",
+      "value": 1280,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1555,
+      "snippet": "app2,{x:40,y:40,w:1280,h:680})"
+    },
+    {
+      "key": "sp.window.view2.height",
+      "value": 680,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1555,
+      "snippet": "app2,{x:40,y:40,w:1280,h:680})"
+    },
+    {
+      "key": "sp.stage.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 115,
+      "snippet": ".stage{position:relative;overflow:hidden;font-family:var(--ui);color:var(--bone);font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "sp.stage.line.height",
+      "value": 1.4,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 115,
+      "snippet": "font-size:13px;line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "sp.stage.letter.spacing",
+      "value": 0,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 115,
+      "snippet": "line-height:1.4;letter-spacing:0}"
+    },
+    {
+      "key": "sp.stage.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 115,
+      "snippet": "font-family:var(--ui);color:var(--bone);font-size:13px",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.stage.bone.hex",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 14,
+      "snippet": "--bone:#d9cfcf;--ivory:#f2ebe9"
+    },
+    {
+      "key": "sp.stage.fit.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 112,
+      "snippet": ".fit{position:relative;overflow:auto;border-radius:14px;background:var(--abyss);margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "sp.stage.fit.border",
+      "value": "1px solid #1a171b",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 112,
+      "snippet": "margin-top:24px;border:1px solid #1a171b}"
+    },
+    {
+      "key": "sp.window.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px;overflow:hidden;"
+    },
+    {
+      "key": "sp.window.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 143,
+      "snippet": ".win{position:absolute;background:var(--void);border-radius:10px",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "sp.window.shadow",
+      "value": "0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 143,
+      "snippet": "box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 1px rgba(242,235,233,.05) inset,0 28px 70px -14px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "sp.window.titlebar.height",
+      "value": 34,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 146,
+      "snippet": ".tb{height:34px;flex:none;display:flex;align-items:center;padding:0 12px 0 10px;background:var(--crypt);position:relative}"
+    },
+    {
+      "key": "sp.window.titlebar.padding",
+      "value": "0 12px 0 10px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 146,
+      "snippet": "align-items:center;padding:0 12px 0 10px;background:var(--crypt)"
+    },
+    {
+      "key": "sp.window.titlebar.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 146,
+      "snippet": "padding:0 12px 0 10px;background:var(--crypt);position:relative}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "sp.window.title.font.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "sp.window.title.font.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 147,
+      "snippet": "text-align:center;font-weight:500;font-size:12.5px;color:var(--bone)"
+    },
+    {
+      "key": "sp.window.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 147,
+      "snippet": "font-weight:500;font-size:12.5px;color:var(--bone);pointer-events:none",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.window.title.padding",
+      "value": "0 150px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 147,
+      "snippet": ".tb .tt{position:absolute;left:0;right:0;padding:0 150px;"
+    },
+    {
+      "key": "sp.window.title.text",
+      "value": "Hollow Coast - Low Signal",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1530,
+      "snippet": "win('Hollow Coast - Low Signal',app1"
+    },
+    {
+      "key": "sp.window.buttons.gap",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 149,
+      "snippet": ".tb .wb{margin-left:auto;display:flex;align-items:center;gap:9px"
+    },
+    {
+      "key": "sp.window.button.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 150,
+      "snippet": ".wb i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fog);"
+    },
+    {
+      "key": "sp.window.button.glyph.size",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1457,
+      "snippet": "ic('min',9,'currentColor',2)"
+    },
+    {
+      "key": "sp.window.button.glyph.stroke",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1457,
+      "snippet": "ic('min',9,'currentColor',2)"
+    },
+    {
+      "key": "sp.window.button.hover.fill.smoke",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 152,
+      "snippet": ".wb i.hv{background:var(--smoke);border-color:var(--smoke);color:var(--ivory)}",
+      "expression": "var(--smoke)"
+    },
+    {
+      "key": "sp.window.button.close.hover.fill.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 153,
+      "snippet": ".wb i.x.hv{background:var(--blood);border-color:var(--blood)}",
+      "expression": "var(--blood)"
+    },
+    {
+      "key": "sp.window.button.pressed.fill.ox",
+      "value": "#6e0f17",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 154,
+      "snippet": ".wb i.pr{background:var(--ox);border-color:var(--ox);color:var(--ivory)}",
+      "expression": "var(--ox)"
+    },
+    {
+      "key": "sp.window.titlebar.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1457,
+      "snippet": "align-items:center;gap:8px;color:var(--fog);position:relative;z-index:1\">${ic('np',15)}"
+    },
+    {
+      "key": "sp.window.titlebar.icon.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1457,
+      "snippet": "align-items:center;gap:8px;color:var(--fog);position:relative;z-index:1"
+    },
+    {
+      "key": "sp.window.titlebar.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1457,
+      "snippet": "align-items:center;gap:8px;color:var(--fog);position:relative;z-index:1",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.backdrop.gradient.cx",
+      "value": 0.85,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1454,
+      "snippet": "<radialGradient id=\"spbg${uid}\" cx=\".85\" cy=\"1\" r=\".75\">"
+    },
+    {
+      "key": "sp.backdrop.gradient.cy",
+      "value": 1,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1454,
+      "snippet": "<radialGradient id=\"spbg${uid}\" cx=\".85\" cy=\"1\" r=\".75\">"
+    },
+    {
+      "key": "sp.backdrop.gradient.r",
+      "value": 0.75,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1454,
+      "snippet": "<radialGradient id=\"spbg${uid}\" cx=\".85\" cy=\"1\" r=\".75\">"
+    },
+    {
+      "key": "sp.backdrop.gradient.from",
+      "value": "#1a0a0e",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1454,
+      "snippet": "<stop offset=\"0\" stop-color=\"#1a0a0e\"/><stop offset=\"1\" stop-color=\"#060506\"/>"
+    },
+    {
+      "key": "sp.backdrop.gradient.to",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1454,
+      "snippet": "<stop offset=\"0\" stop-color=\"#1a0a0e\"/><stop offset=\"1\" stop-color=\"#060506\"/>"
+    },
+    {
+      "key": "sp.backdrop.lines.count",
+      "value": 14,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1455,
+      "snippet": "for(let i=0;i<14;i++){const y=40+i*(h/12);"
+    },
+    {
+      "key": "sp.backdrop.line.stroke",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1455,
+      "snippet": "stroke=\"${i===9?'#3d0c12':'#1a171b'}\" stroke-width=\"1\""
+    },
+    {
+      "key": "sp.backdrop.line.accent",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1455,
+      "snippet": "stroke=\"${i===9?'#3d0c12':'#1a171b'}\" stroke-width=\"1\""
+    },
+    {
+      "key": "sp.backdrop.line.accent.index",
+      "value": 9,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1455,
+      "snippet": "${i===9?'#3d0c12':'#1a171b'}"
+    },
+    {
+      "key": "sp.backdrop.line.width",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1455,
+      "snippet": "'#1a171b'}\" stroke-width=\"1\""
+    },
+    {
+      "key": "sp.app.background",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1210,
+      "snippet": ".sp-app{position:absolute;inset:0;background:#060506;display:flex;flex-direction:column;color:var(--bone);font-family:var(--ui)}"
+    },
+    {
+      "key": "sp.app.text.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1210,
+      "snippet": "background:#060506;display:flex;flex-direction:column;color:var(--bone);font-family:var(--ui)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.topbar.height",
+      "value": 56,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1211,
+      "snippet": ".sp-top{height:56px;flex:none;display:flex;align-items:center;padding:0 12px;gap:8px;position:relative}"
+    },
+    {
+      "key": "sp.topbar.padding",
+      "value": "0 12px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1211,
+      "snippet": "display:flex;align-items:center;padding:0 12px;gap:8px;position:relative}"
+    },
+    {
+      "key": "sp.topbar.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1211,
+      "snippet": "align-items:center;padding:0 12px;gap:8px;position:relative}"
+    },
+    {
+      "key": "sp.topbar.menu.button.size",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1460,
+      "snippet": "<span class=\"sp-ib\" style=\"width:32px;height:32px\">${ic('more',20)}</span>"
+    },
+    {
+      "key": "sp.topbar.menu.icon.size",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1460,
+      "snippet": "style=\"width:32px;height:32px\">${ic('more',20)}</span>"
+    },
+    {
+      "key": "sp.topbar.nav.button.size",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1212,
+      "snippet": ".sp-cb{width:32px;height:32px;border-radius:50%;background:#121014;"
+    },
+    {
+      "key": "sp.topbar.nav.button.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1212,
+      "snippet": "border-radius:50%;background:#121014;display:flex;align-items:center;justify-content:center;color:var(--fog);flex:none}"
+    },
+    {
+      "key": "sp.topbar.nav.button.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 269,
+      "snippet": "justify-content:center;color:var(--fog);flex:none}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.topbar.nav.button.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1460,
+      "snippet": "<span class=\"sp-cb\">${ic('back',18)}</span>"
+    },
+    {
+      "key": "sp.topbar.nav.forward.opacity",
+      "value": 0.45,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1213,
+      "snippet": ".sp-cb.x{opacity:.45}"
+    },
+    {
+      "key": "sp.topbar.home.size",
+      "value": 46,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1214,
+      "snippet": ".sp-home{width:46px;height:46px;border-radius:50%;background:var(--ash);"
+    },
+    {
+      "key": "sp.topbar.home.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1214,
+      "snippet": "height:46px;border-radius:50%;background:var(--ash);display:flex;align-items:center;justify-content:center;color:var(--ivory)",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.topbar.home.icon.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1214,
+      "snippet": "justify-content:center;color:var(--ivory);flex:none}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.topbar.home.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "<span class=\"sp-home\">${ic('homef',22)}</span>"
+    },
+    {
+      "key": "sp.topbar.centre.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "transform:translateX(-50%);display:flex;gap:8px;align-items:center"
+    },
+    {
+      "key": "sp.topbar.search.height",
+      "value": 46,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": ".sp-search{height:46px;border-radius:23px;background:var(--ash);"
+    },
+    {
+      "key": "sp.topbar.search.radius",
+      "value": 23,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "height:46px;border-radius:23px;background:var(--ash);display:flex"
+    },
+    {
+      "key": "sp.topbar.search.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "border-radius:23px;background:var(--ash);display:flex;align-items:center;gap:12px",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.topbar.search.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "background:var(--ash);display:flex;align-items:center;gap:12px;padding:0 14px 0 14px"
+    },
+    {
+      "key": "sp.topbar.search.padding",
+      "value": "0 14px 0 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "align-items:center;gap:12px;padding:0 14px 0 14px;color:var(--fog)"
+    },
+    {
+      "key": "sp.topbar.search.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "padding:0 14px 0 14px;color:var(--fog);font-size:14.5px;width:420px",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.topbar.search.font.size",
+      "value": 14.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "color:var(--fog);font-size:14.5px;width:420px"
+    },
+    {
+      "key": "sp.topbar.search.width",
+      "value": 420,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "font-size:14.5px;width:420px;box-shadow"
+    },
+    {
+      "key": "sp.topbar.search.shadow",
+      "value": "inset 0 0 0 1px rgba(242,235,233,.04)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1215,
+      "snippet": "box-shadow:inset 0 0 0 1px rgba(242,235,233,.04)}"
+    },
+    {
+      "key": "sp.topbar.search.placeholder",
+      "value": "What do you want to play?",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "<span>What do you want to play?</span>"
+    },
+    {
+      "key": "sp.topbar.search.icon.size",
+      "value": 21,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "${ic('search',21,'var(--bone)')}"
+    },
+    {
+      "key": "sp.topbar.search.icon.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "${ic('search',21,'var(--bone)')}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.topbar.search.browse.icon.size",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('browse',20)}</span>"
+    },
+    {
+      "key": "sp.topbar.search.divider.width",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1216,
+      "snippet": ".sp-search .sp-div{width:1px;height:24px;background:var(--seam);margin-left:auto}"
+    },
+    {
+      "key": "sp.topbar.search.divider.height",
+      "value": 24,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1216,
+      "snippet": ".sp-search .sp-div{width:1px;height:24px;background:var(--seam);margin-left:auto}"
+    },
+    {
+      "key": "sp.topbar.search.divider.colour.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1216,
+      "snippet": "height:24px;background:var(--seam);margin-left:auto}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "sp.topbar.right.gap",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1462,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:20px\"><span class=\"sp-ib\">${ic('bell',19)}"
+    },
+    {
+      "key": "sp.topbar.right.icon.size",
+      "value": 19,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1462,
+      "snippet": "<span class=\"sp-ib\">${ic('bell',19)}</span><span class=\"sp-ib\">${ic('users',19)}</span>"
+    },
+    {
+      "key": "sp.topbar.avatar.size",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": ".sp-av{width:32px;height:32px;border-radius:50%;background:var(--seam);border:4px solid var(--ash);"
+    },
+    {
+      "key": "sp.topbar.avatar.background.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "border-radius:50%;background:var(--seam);border:4px solid var(--ash);color:var(--ivory)",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "sp.topbar.avatar.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "border:4px solid var(--ash);color:var(--ivory);display:flex",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.topbar.avatar.font.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "justify-content:center;font-size:12px;font-weight:600;box-sizing:content-box}"
+    },
+    {
+      "key": "sp.topbar.avatar.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "justify-content:center;font-size:12px;font-weight:600;box-sizing:content-box}"
+    },
+    {
+      "key": "sp.topbar.avatar.box.sizing",
+      "value": "content-box",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "font-weight:600;box-sizing:content-box}"
+    },
+    {
+      "key": "sp.mid.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1218,
+      "snippet": ".sp-mid{flex:1;display:flex;gap:8px;padding:0 8px;min-height:0}"
+    },
+    {
+      "key": "sp.mid.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1218,
+      "snippet": ".sp-mid{flex:1;display:flex;gap:8px;padding:0 8px;min-height:0}"
+    },
+    {
+      "key": "sp.panel.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1219,
+      "snippet": ".sp-pan{border-radius:10px;overflow:hidden;position:relative;flex:none}"
+    },
+    {
+      "key": "sp.library.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1220,
+      "snippet": ".sp-lib{background:var(--crypt)}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "sp.main.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1221,
+      "snippet": ".sp-main{background:var(--void);flex:1}",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "sp.nowplaying.background.crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1222,
+      "snippet": ".sp-np{background:var(--crypt)}",
+      "expression": "var(--crypt)"
+    },
+    {
+      "key": "sp.playerbar.height",
+      "value": 72,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1223,
+      "snippet": ".sp-pb{height:72px;flex:none;display:flex;align-items:center;padding:0 16px;gap:16px}"
+    },
+    {
+      "key": "sp.playerbar.padding",
+      "value": "0 16px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1223,
+      "snippet": "display:flex;align-items:center;padding:0 16px;gap:16px}"
+    },
+    {
+      "key": "sp.playerbar.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1223,
+      "snippet": "align-items:center;padding:0 16px;gap:16px}"
+    },
+    {
+      "key": "sp.library.width.expanded",
+      "value": 280,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1529,
+      "snippet": "${lib(280)}${main1()}${np(300)}"
+    },
+    {
+      "key": "sp.library.width.rail",
+      "value": 72,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1534,
+      "snippet": "<div class=\"sp-pan sp-lib\" style=\"width:72px;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:8px\">"
+    },
+    {
+      "key": "sp.library.rail.padding.top",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1534,
+      "snippet": "width:72px;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:8px"
+    },
+    {
+      "key": "sp.library.rail.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1534,
+      "snippet": "align-items:center;padding-top:14px;gap:8px\">"
+    },
+    {
+      "key": "sp.library.rail.cover.size",
+      "value": 46,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "${cov(m,46,r?23:4)}"
+    },
+    {
+      "key": "sp.library.rail.cover.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "${cov(m,46,r?23:4)}"
+    },
+    {
+      "key": "sp.library.rail.cover.radius.artist",
+      "value": 23,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "${cov(m,46,r?23:4)}"
+    },
+    {
+      "key": "sp.library.rail.item.padding",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "<div style=\"padding:6px;border-radius:8px;${on?'background:var(--ash)':''}\">"
+    },
+    {
+      "key": "sp.library.rail.item.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "<div style=\"padding:6px;border-radius:8px;${on?'background:var(--ash)':''}\">"
+    },
+    {
+      "key": "sp.library.rail.item.active.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1536,
+      "snippet": "border-radius:8px;${on?'background:var(--ash)':''}\">",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.library.rail.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1535,
+      "snippet": "height:36px;display:flex;align-items:center\">${ic('lib',22)}</span>"
+    },
+    {
+      "key": "sp.library.rail.icon.height",
+      "value": 36,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1535,
+      "snippet": "color:var(--fog);height:36px;display:flex;align-items:center"
+    },
+    {
+      "key": "sp.library.rail.icon.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1535,
+      "snippet": "<span style=\"color:var(--fog);height:36px;display:flex;align-items:center\">",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.library.rail.add.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1535,
+      "snippet": "<span class=\"sp-cb\" style=\"background:var(--ash);margin-bottom:6px\">",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.library.rail.add.margin.bottom",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1535,
+      "snippet": "style=\"background:var(--ash);margin-bottom:6px\">"
+    },
+    {
+      "key": "sp.library.header.height",
+      "value": 58,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "display:flex;align-items:center;height:58px;padding:0 16px 0 20px;gap:10px\"><span style=\"color:var(--bone)\">${ic('lib',22)}"
+    },
+    {
+      "key": "sp.library.header.padding",
+      "value": "0 16px 0 20px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "height:58px;padding:0 16px 0 20px;gap:10px"
+    },
+    {
+      "key": "sp.library.header.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "padding:0 16px 0 20px;gap:10px"
+    },
+    {
+      "key": "sp.library.header.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('lib',22)}</span>"
+    },
+    {
+      "key": "sp.library.header.icon.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('lib',22)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.library.header.title.size",
+      "value": 15.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Your Library</span>"
+    },
+    {
+      "key": "sp.library.header.title.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Your Library</span>"
+    },
+    {
+      "key": "sp.library.header.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Your Library</span>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.library.header.title.text",
+      "value": "Your Library",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "color:var(--ivory)\">Your Library</span>"
+    },
+    {
+      "key": "sp.library.header.action.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span class=\"sp-cb\" style=\"background:transparent\">${ic('plus',18)}</span>"
+    },
+    {
+      "key": "sp.library.header.action.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span style=\"margin-left:auto;display:flex;gap:6px\"><span class=\"sp-cb\" style=\"background:transparent\">${ic('plus'"
+    },
+    {
+      "key": "sp.library.header.action.background",
+      "value": "transparent",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1486,
+      "snippet": "<span class=\"sp-cb\" style=\"background:transparent\">${ic('plus',18)}</span>"
+    },
+    {
+      "key": "sp.library.chips.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1487,
+      "snippet": "<div style=\"display:flex;gap:8px;padding:0 16px\"><span class=\"sp-chip on\">Playlists</span>"
+    },
+    {
+      "key": "sp.library.chips.padding",
+      "value": "0 16px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1487,
+      "snippet": "<div style=\"display:flex;gap:8px;padding:0 16px\"><span class=\"sp-chip on\">Playlists</span>"
+    },
+    {
+      "key": "sp.library.sort.row.padding",
+      "value": "12px 18px 6px 20px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "display:flex;align-items:center;padding:12px 18px 6px 20px;color:var(--fog);font-size:13.5px"
+    },
+    {
+      "key": "sp.library.sort.row.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "padding:12px 18px 6px 20px;color:var(--fog);font-size:13.5px",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.library.sort.row.font.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "padding:12px 18px 6px 20px;color:var(--fog);font-size:13.5px"
+    },
+    {
+      "key": "sp.library.sort.row.icon.size",
+      "value": 17,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "<span>${ic('search',17)}</span>"
+    },
+    {
+      "key": "sp.library.sort.label",
+      "value": "Recents",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "gap:8px\">Recents ${ic('list',16)}</span>"
+    },
+    {
+      "key": "sp.library.sort.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "gap:8px\">Recents ${ic('list',16)}</span>"
+    },
+    {
+      "key": "sp.library.sort.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1488,
+      "snippet": "margin-left:auto;display:flex;align-items:center;gap:8px\">Recents"
+    },
+    {
+      "key": "sp.library.list.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<div style=\"padding:0 8px\">${libItems.map("
+    },
+    {
+      "key": "sp.library.item.height",
+      "value": 62,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1226,
+      "snippet": ".sp-li{display:flex;align-items:center;gap:12px;height:62px;padding:0 8px;border-radius:6px}"
+    },
+    {
+      "key": "sp.library.item.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1226,
+      "snippet": ".sp-li{display:flex;align-items:center;gap:12px;height:62px"
+    },
+    {
+      "key": "sp.library.item.padding",
+      "value": "0 8px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1226,
+      "snippet": "gap:12px;height:62px;padding:0 8px;border-radius:6px}"
+    },
+    {
+      "key": "sp.library.item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1226,
+      "snippet": "height:62px;padding:0 8px;border-radius:6px}"
+    },
+    {
+      "key": "sp.library.item.cover.size",
+      "value": 48,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "${cov(m,48,f.round?24:4)}"
+    },
+    {
+      "key": "sp.library.item.cover.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "${cov(m,48,f.round?24:4)}"
+    },
+    {
+      "key": "sp.library.item.cover.radius.artist",
+      "value": 24,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "${cov(m,48,f.round?24:4)}"
+    },
+    {
+      "key": "sp.library.item.title.size",
+      "value": 14.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1227,
+      "snippet": ".sp-li b{display:block;font-weight:400;font-size:14.5px;color:var(--bone);"
+    },
+    {
+      "key": "sp.library.item.title.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1227,
+      "snippet": ".sp-li b{display:block;font-weight:400;font-size:14.5px;color:var(--bone);"
+    },
+    {
+      "key": "sp.library.item.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1227,
+      "snippet": "font-weight:400;font-size:14.5px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.library.item.subtitle.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1228,
+      "snippet": ".sp-li .sp-ls{display:block;font-size:13px;color:var(--fog);margin-top:2px;white-space:nowrap}"
+    },
+    {
+      "key": "sp.library.item.subtitle.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1228,
+      "snippet": ".sp-li .sp-ls{display:block;font-size:13px;color:var(--fog);margin-top:2px",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.library.item.subtitle.margin.top",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1228,
+      "snippet": "font-size:13px;color:var(--fog);margin-top:2px;white-space:nowrap}"
+    },
+    {
+      "key": "sp.library.item.active.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<div class=\"sp-li\" style=\"${f.on?'background:var(--ash)':''}\">",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.library.item.active.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<b style=\"${f.on?'color:var(--ivory)':''}\">${t}</b>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.library.item.active.speaker.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<span style=\"color:var(--art);margin-right:6px\">${ic('spk',15)}</span>",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "sp.library.item.active.speaker.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<span style=\"color:var(--art);margin-right:6px\">${ic('spk',15)}</span>"
+    },
+    {
+      "key": "sp.library.item.active.speaker.margin.right",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "<span style=\"color:var(--art);margin-right:6px\">${ic('spk',15)}</span>"
+    },
+    {
+      "key": "sp.library.item.pin.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "margin-right:6px;color:var(--bone)\">${ic('pin',13)}</span>"
+    },
+    {
+      "key": "sp.library.item.pin.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "margin-right:6px;color:var(--bone)\">${ic('pin',13)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.library.item.pin.margin.right",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "margin-right:6px;color:var(--bone)\">${ic('pin',13)}</span>"
+    },
+    {
+      "key": "sp.header.height",
+      "value": 240,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "<div style=\"height:240px;position:relative;background:linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%);"
+    },
+    {
+      "key": "sp.header.gradient",
+      "value": "linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "background:linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%);display:flex;align-items:flex-end;gap:24px;padding:0 24px 24px"
+    },
+    {
+      "key": "sp.header.gradient.stop.0",
+      "value": "#2a252b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%)"
+    },
+    {
+      "key": "sp.header.gradient.stop.55",
+      "value": "#1d1a1e",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%)"
+    },
+    {
+      "key": "sp.header.gradient.stop.100",
+      "value": "#141216",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "linear-gradient(180deg,#2a252b 0%,#1d1a1e 55%,#141216 100%)"
+    },
+    {
+      "key": "sp.header.gap",
+      "value": 24,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "align-items:flex-end;gap:24px;padding:0 24px 24px\">"
+    },
+    {
+      "key": "sp.header.padding",
+      "value": "0 24px 24px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1505,
+      "snippet": "align-items:flex-end;gap:24px;padding:0 24px 24px\">"
+    },
+    {
+      "key": "sp.header.cover.size",
+      "value": 180,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1506,
+      "snippet": "${cov('deploys',180,8,0,'box-shadow:0 16px 40px -8px rgba(0,0,0,.8)')}"
+    },
+    {
+      "key": "sp.header.cover.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1506,
+      "snippet": "${cov('deploys',180,8,0,'box-shadow:0 16px 40px -8px rgba(0,0,0,.8)')}"
+    },
+    {
+      "key": "sp.header.cover.shadow",
+      "value": "0 16px 40px -8px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1506,
+      "snippet": "${cov('deploys',180,8,0,'box-shadow:0 16px 40px -8px rgba(0,0,0,.8)')}"
+    },
+    {
+      "key": "sp.header.type.label.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--bone)\">Public Playlist</div>"
+    },
+    {
+      "key": "sp.header.type.label.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--bone)\">Public Playlist</div>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.header.title.size",
+      "value": 64,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "font-size:64px;line-height:1;font-weight:600;letter-spacing:-.045em;color:var(--ivory);margin:6px 0 14px;white-space:nowrap"
+    },
+    {
+      "key": "sp.header.title.line.height",
+      "value": 1,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "font-size:64px;line-height:1;font-weight:600;letter-spacing:-.045em"
+    },
+    {
+      "key": "sp.header.title.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "font-size:64px;line-height:1;font-weight:600;letter-spacing:-.045em"
+    },
+    {
+      "key": "sp.header.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "letter-spacing:-.045em;color:var(--ivory);margin:6px 0 14px;white-space:nowrap",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.header.title.margin",
+      "value": "6px 0 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "color:var(--ivory);margin:6px 0 14px;white-space:nowrap"
+    },
+    {
+      "key": "sp.header.description.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--fog);margin-bottom:8px\">Slow, dark"
+    },
+    {
+      "key": "sp.header.description.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--fog);margin-bottom:8px\">Slow, dark",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.header.description.margin.bottom",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--fog);margin-bottom:8px\">Slow, dark"
+    },
+    {
+      "key": "sp.header.meta.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--fog);display:flex;align-items:center;gap:6px\">"
+    },
+    {
+      "key": "sp.header.meta.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"font-size:13.5px;color:var(--fog);display:flex;align-items:center;gap:6px\">"
+    },
+    {
+      "key": "sp.header.meta.avatar.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<span style=\"width:22px;height:22px;border-radius:50%;background:var(--seam);color:var(--ivory);font-size:10.5px;font-weight:600;"
+    },
+    {
+      "key": "sp.header.meta.avatar.background.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "border-radius:50%;background:var(--seam);color:var(--ivory);font-size:10.5px;font-weight:600;",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "sp.header.meta.avatar.font.size",
+      "value": 10.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "color:var(--ivory);font-size:10.5px;font-weight:600;display:inline-flex"
+    },
+    {
+      "key": "sp.header.meta.avatar.font.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "color:var(--ivory);font-size:10.5px;font-weight:600;display:inline-flex"
+    },
+    {
+      "key": "sp.header.meta.owner.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<b style=\"color:var(--ivory);font-weight:500\">Mendo</b>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.header.meta.owner.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<b style=\"color:var(--ivory);font-weight:500\">Mendo</b>"
+    },
+    {
+      "key": "sp.header.padding.bottom.text",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "<div style=\"padding-bottom:4px;min-width:0\"><div style=\"font-size:13.5px"
+    },
+    {
+      "key": "sp.actionbar.height",
+      "value": 84,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1509,
+      "snippet": "<div style=\"height:84px;display:flex;align-items:center;gap:26px;padding:0 24px;background:linear-gradient(180deg,#121014 0%,var(--void) 100%)\">"
+    },
+    {
+      "key": "sp.actionbar.gap",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1509,
+      "snippet": "height:84px;display:flex;align-items:center;gap:26px;padding:0 24px;"
+    },
+    {
+      "key": "sp.actionbar.padding",
+      "value": "0 24px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1509,
+      "snippet": "gap:26px;padding:0 24px;background:linear-gradient(180deg,#121014 0%,var(--void) 100%)"
+    },
+    {
+      "key": "sp.actionbar.play.size",
+      "value": 56,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1510,
+      "snippet": "<span class=\"sp-play\" style=\"width:56px;height:56px\">${ic('play',24)}</span>"
+    },
+    {
+      "key": "sp.actionbar.play.icon.size",
+      "value": 24,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1510,
+      "snippet": "<span class=\"sp-play\" style=\"width:56px;height:56px\">${ic('play',24)}</span>"
+    },
+    {
+      "key": "sp.actionbar.icon.size",
+      "value": 30,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1510,
+      "snippet": "<span class=\"sp-ib\">${ic('shuffle',30)}</span><span class=\"sp-ib\">${ic('dl',30)}</span><span class=\"sp-ib\">${ic('more',30)}</span>"
+    },
+    {
+      "key": "sp.actionbar.right.gap",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1511,
+      "snippet": "<span style=\"margin-left:auto;display:flex;align-items:center;gap:22px;color:var(--fog);font-size:13.5px\">"
+    },
+    {
+      "key": "sp.actionbar.right.font.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1511,
+      "snippet": "gap:22px;color:var(--fog);font-size:13.5px\"><span>${ic('search',18)}</span>"
+    },
+    {
+      "key": "sp.actionbar.right.search.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1511,
+      "snippet": "<span>${ic('search',18)}</span><span style=\"display:flex;align-items:center;gap:8px\">Custom order"
+    },
+    {
+      "key": "sp.actionbar.right.sort.label",
+      "value": "Custom order",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1511,
+      "snippet": "gap:8px\">Custom order ${ic('list',16)}</span>"
+    },
+    {
+      "key": "sp.actionbar.right.sort.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1511,
+      "snippet": "gap:8px\">Custom order ${ic('list',16)}</span>"
+    },
+    {
+      "key": "sp.tracklist.header.columns",
+      "value": "34px minmax(0,1fr) 170px 74px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": ".sp-th{display:grid;grid-template-columns:34px minmax(0,1fr) 170px 74px;"
+    },
+    {
+      "key": "sp.tracklist.header.height",
+      "value": 36,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "align-items:center;height:36px;padding:0 14px;column-gap:14px;color:var(--fog);font-size:13px;"
+    },
+    {
+      "key": "sp.tracklist.header.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "height:36px;padding:0 14px;column-gap:14px;color:var(--fog);font-size:13px;"
+    },
+    {
+      "key": "sp.tracklist.header.column.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "padding:0 14px;column-gap:14px;color:var(--fog);font-size:13px;"
+    },
+    {
+      "key": "sp.tracklist.header.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "column-gap:14px;color:var(--fog);font-size:13px;border-bottom:1px solid var(--seam)",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.tracklist.header.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "color:var(--fog);font-size:13px;border-bottom:1px solid var(--seam);margin:0 18px 8px}"
+    },
+    {
+      "key": "sp.tracklist.header.margin",
+      "value": "0 18px 8px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "border-bottom:1px solid var(--seam);margin:0 18px 8px}"
+    },
+    {
+      "key": "sp.tracklist.header.clock.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1513,
+      "snippet": "justify-content:flex-end\">${ic('clock',16)}</span></div>"
+    },
+    {
+      "key": "sp.tracklist.rows.padding",
+      "value": "0 18px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1514,
+      "snippet": "<div style=\"padding:0 18px\">${tracks.map(trow).join('')}</div>"
+    },
+    {
+      "key": "sp.tracklist.row.columns",
+      "value": "34px minmax(0,1fr) 170px 74px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": ".sp-tr{display:grid;grid-template-columns:34px minmax(0,1fr) 170px 74px;"
+    },
+    {
+      "key": "sp.tracklist.row.height",
+      "value": 54,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "align-items:center;height:54px;padding:0 14px;border-radius:6px;color:var(--fog);font-size:13.5px;column-gap:14px}"
+    },
+    {
+      "key": "sp.tracklist.row.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "height:54px;padding:0 14px;border-radius:6px;color:var(--fog)"
+    },
+    {
+      "key": "sp.tracklist.row.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "height:54px;padding:0 14px;border-radius:6px;color:var(--fog)"
+    },
+    {
+      "key": "sp.tracklist.row.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "border-radius:6px;color:var(--fog);font-size:13.5px;column-gap:14px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.tracklist.row.font.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "border-radius:6px;color:var(--fog);font-size:13.5px;column-gap:14px}"
+    },
+    {
+      "key": "sp.tracklist.row.column.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1229,
+      "snippet": "color:var(--fog);font-size:13.5px;column-gap:14px}"
+    },
+    {
+      "key": "sp.tracklist.row.number.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1230,
+      "snippet": ".sp-tr .n{text-align:right;font-size:15px;font-variant-numeric:tabular-nums;"
+    },
+    {
+      "key": "sp.tracklist.row.number.align",
+      "value": "right",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1230,
+      "snippet": ".sp-tr .n{text-align:right;font-size:15px"
+    },
+    {
+      "key": "sp.tracklist.row.number.numeric",
+      "value": "tabular-nums",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1230,
+      "snippet": "font-size:15px;font-variant-numeric:tabular-nums;display:flex;justify-content:flex-end"
+    },
+    {
+      "key": "sp.tracklist.row.title.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1231,
+      "snippet": ".sp-tr .t{display:flex;align-items:center;gap:12px;min-width:0}"
+    },
+    {
+      "key": "sp.tracklist.row.cover.size",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "${cov(t[4],40,4)}"
+    },
+    {
+      "key": "sp.tracklist.row.cover.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "${cov(t[4],40,4)}"
+    },
+    {
+      "key": "sp.tracklist.row.title.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1232,
+      "snippet": ".sp-tr .t b{display:block;font-weight:400;font-size:15px;color:var(--bone);"
+    },
+    {
+      "key": "sp.tracklist.row.title.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1232,
+      "snippet": ".sp-tr .t b{display:block;font-weight:400;font-size:15px;color:var(--bone);"
+    },
+    {
+      "key": "sp.tracklist.row.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1232,
+      "snippet": ".sp-tr .t b{display:block;font-weight:400;font-size:15px;color:var(--bone);",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.tracklist.row.artist.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1233,
+      "snippet": ".sp-tr .t span{display:block;font-size:13.5px;color:var(--fog);margin-top:1px}"
+    },
+    {
+      "key": "sp.tracklist.row.artist.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1233,
+      "snippet": ".sp-tr .t span{display:block;font-size:13.5px;color:var(--fog);margin-top:1px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.tracklist.row.artist.margin.top",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1233,
+      "snippet": "font-size:13.5px;color:var(--fog);margin-top:1px}"
+    },
+    {
+      "key": "sp.tracklist.row.duration.gap",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1234,
+      "snippet": ".sp-tr .d{display:flex;align-items:center;justify-content:flex-end;gap:14px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "key": "sp.tracklist.row.duration.numeric",
+      "value": "tabular-nums",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1234,
+      "snippet": "justify-content:flex-end;gap:14px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "key": "sp.tracklist.row.hover.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1501,
+      "snippet": "<span style=\"color:var(--ivory)\">${ic('play',15)}</span>"
+    },
+    {
+      "key": "sp.tracklist.row.hover.number.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1501,
+      "snippet": "<span style=\"color:var(--ivory)\">${ic('play',15)}</span>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.tracklist.row.hover.add.size",
+      "value": 17,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('addc',17)}</span>"
+    },
+    {
+      "key": "sp.tracklist.row.hover.add.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('addc',17)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.tracklist.row.saved.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('checkc',16)}</span>"
+    },
+    {
+      "key": "sp.tracklist.row.saved.icon.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "<span style=\"color:var(--bone)\">${ic('checkc',16)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.tracklist.row.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1235,
+      "snippet": ".sp-tr.hv{background:var(--ash)}",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.tracklist.row.hover.artist.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1236,
+      "snippet": ".sp-tr.hv .t span,.sp-tr.hv .a{color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.tracklist.row.selected.background.clot",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1237,
+      "snippet": ".sp-tr.sel{background:var(--clot)}",
+      "expression": "var(--clot)"
+    },
+    {
+      "key": "sp.tracklist.row.selected.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1238,
+      "snippet": ".sp-tr.sel .t b{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.tracklist.row.selected.secondary.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1239,
+      "snippet": ".sp-tr.sel .t span,.sp-tr.sel .a,.sp-tr.sel .n,.sp-tr.sel .d{color:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.tracklist.row.playing.title.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1240,
+      "snippet": ".sp-tr.pl .t b{color:var(--art)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "sp.tracklist.visible.rows",
+      "value": 7,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1499,
+      "snippet": "['Rollback','Vessel Nine','Ember Static','2:57','bars'],"
+    },
+    {
+      "key": "sp.equaliser.height",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1242,
+      "snippet": ".sp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:13px;width:14px}"
+    },
+    {
+      "key": "sp.equaliser.width",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1242,
+      "snippet": ".sp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:13px;width:14px}"
+    },
+    {
+      "key": "sp.equaliser.gap",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1242,
+      "snippet": ".sp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:13px;width:14px}"
+    },
+    {
+      "key": "sp.equaliser.bar.width",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1243,
+      "snippet": ".sp-eq i{display:block;width:3px;background:var(--art);border-radius:1px}"
+    },
+    {
+      "key": "sp.equaliser.bar.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1243,
+      "snippet": ".sp-eq i{display:block;width:3px;background:var(--art);border-radius:1px}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "sp.equaliser.bar.radius",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1243,
+      "snippet": "background:var(--art);border-radius:1px}"
+    },
+    {
+      "key": "sp.equaliser.bar1.height",
+      "value": 55,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 1244,
+      "snippet": ".sp-eq i:nth-child(1){height:55%}"
+    },
+    {
+      "key": "sp.equaliser.bar2.height",
+      "value": 100,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 1244,
+      "snippet": ".sp-eq i:nth-child(2){height:100%}"
+    },
+    {
+      "key": "sp.equaliser.bar3.height",
+      "value": 35,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 1244,
+      "snippet": ".sp-eq i:nth-child(3){height:35%}"
+    },
+    {
+      "key": "sp.equaliser.bar4.height",
+      "value": 75,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 1244,
+      "snippet": ".sp-eq i:nth-child(4){height:75%}"
+    },
+    {
+      "key": "sp.equaliser.animation.duration",
+      "value": 1.2,
+      "unit": "s",
+      "file": "apps.html",
+      "line": 1246,
+      "snippet": ".sp-eq i{animation:sp-eq 1.2s ease-in-out infinite alternate}"
+    },
+    {
+      "key": "sp.equaliser.animation.easing",
+      "value": "ease-in-out",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1246,
+      "snippet": "animation:sp-eq 1.2s ease-in-out infinite alternate}"
+    },
+    {
+      "key": "sp.equaliser.animation.direction",
+      "value": "infinite alternate",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1246,
+      "snippet": "animation:sp-eq 1.2s ease-in-out infinite alternate}"
+    },
+    {
+      "key": "sp.equaliser.bar2.duration",
+      "value": 0.9,
+      "unit": "s",
+      "file": "apps.html",
+      "line": 1247,
+      "snippet": ".sp-eq i:nth-child(2){animation-duration:.9s}"
+    },
+    {
+      "key": "sp.equaliser.bar3.duration",
+      "value": 1.4,
+      "unit": "s",
+      "file": "apps.html",
+      "line": 1247,
+      "snippet": ".sp-eq i:nth-child(3){animation-duration:1.4s}"
+    },
+    {
+      "key": "sp.equaliser.bar4.duration",
+      "value": 1.05,
+      "unit": "s",
+      "file": "apps.html",
+      "line": 1247,
+      "snippet": ".sp-eq i:nth-child(4){animation-duration:1.05s}"
+    },
+    {
+      "key": "sp.equaliser.keyframes.from",
+      "value": 0.35,
+      "unit": "scaleY",
+      "file": "apps.html",
+      "line": 1249,
+      "snippet": "@keyframes sp-eq{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}"
+    },
+    {
+      "key": "sp.equaliser.keyframes.to",
+      "value": 1,
+      "unit": "scaleY",
+      "file": "apps.html",
+      "line": 1249,
+      "snippet": "@keyframes sp-eq{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}"
+    },
+    {
+      "key": "sp.equaliser.transform.origin",
+      "value": "bottom",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1250,
+      "snippet": ".sp-eq i{transform-origin:bottom}"
+    },
+    {
+      "key": "sp.play.button.background.blood",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1251,
+      "snippet": ".sp-play{border-radius:50%;background:var(--blood);display:flex;",
+      "expression": "var(--blood)"
+    },
+    {
+      "key": "sp.play.button.glyph.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1251,
+      "snippet": "justify-content:center;color:var(--ivory);flex:none;box-shadow:0 8px 22px -6px rgba(0,0,0,.75)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.play.button.shadow",
+      "value": "0 8px 22px -6px rgba(0,0,0,.75)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1251,
+      "snippet": "box-shadow:0 8px 22px -6px rgba(0,0,0,.75)}"
+    },
+    {
+      "key": "sp.icon.button.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1252,
+      "snippet": ".sp-ib{color:var(--fog);display:flex;align-items:center;justify-content:center;flex:none;position:relative}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.icon.button.active.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1253,
+      "snippet": ".sp-ib.on{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.icon.button.active.dot.size",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1254,
+      "snippet": ".sp-ib.on::after{content:\"\";position:absolute;bottom:-7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--bone)}"
+    },
+    {
+      "key": "sp.icon.button.active.dot.offset",
+      "value": -7,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1254,
+      "snippet": "position:absolute;bottom:-7px;left:50%;width:4px;height:4px"
+    },
+    {
+      "key": "sp.icon.button.active.dot.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1254,
+      "snippet": "margin-left:-2px;border-radius:50%;background:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.progress.height",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1255,
+      "snippet": ".sp-bar{height:3px;border-radius:2px;background:var(--seam);position:relative;flex:1}"
+    },
+    {
+      "key": "sp.progress.radius",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1255,
+      "snippet": ".sp-bar{height:3px;border-radius:2px;background:var(--seam);position:relative;flex:1}"
+    },
+    {
+      "key": "sp.progress.track.colour.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1255,
+      "snippet": "border-radius:2px;background:var(--seam);position:relative;flex:1}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "sp.progress.fill.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1256,
+      "snippet": ".sp-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--bone)}",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.progress.knob.size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1257,
+      "snippet": ".sp-bar i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--art);box-shadow:0 1px 4px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "sp.progress.knob.colour.art",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1257,
+      "snippet": "margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--art);box-shadow:0 1px 4px rgba(0,0,0,.7)}",
+      "expression": "var(--art)"
+    },
+    {
+      "key": "sp.progress.knob.shadow",
+      "value": "0 1px 4px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1257,
+      "snippet": "background:var(--art);box-shadow:0 1px 4px rgba(0,0,0,.7)}"
+    },
+    {
+      "key": "sp.progress.knob.offset",
+      "value": "-5.5px 0 0 -5.5px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1257,
+      "snippet": "height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%"
+    },
+    {
+      "key": "sp.progress.hover.height",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1468,
+      "snippet": "<div class=\"sp-bar\" style=\"${hover?'height:3px':''}\">"
+    },
+    {
+      "key": "sp.progress.time.size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1258,
+      "snippet": ".sp-time{font-size:11.5px;color:var(--fog);font-variant-numeric:tabular-nums;width:34px;flex:none}"
+    },
+    {
+      "key": "sp.progress.time.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1258,
+      "snippet": ".sp-time{font-size:11.5px;color:var(--fog);font-variant-numeric:tabular-nums;width:34px;flex:none}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.progress.time.width",
+      "value": 34,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1258,
+      "snippet": "font-variant-numeric:tabular-nums;width:34px;flex:none}"
+    },
+    {
+      "key": "sp.progress.time.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1468,
+      "snippet": "<div style=\"display:flex;align-items:center;gap:10px;width:100%\"><span class=\"sp-time\""
+    },
+    {
+      "key": "sp.playerbar.left.width",
+      "value": 300,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"width:300px;display:flex;align-items:center;gap:13px;flex:none\">${cov('signal',56,6)}"
+    },
+    {
+      "key": "sp.playerbar.left.gap",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"width:300px;display:flex;align-items:center;gap:13px;flex:none\">${cov('signal',56,6)}"
+    },
+    {
+      "key": "sp.playerbar.cover.size",
+      "value": 56,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "${cov('signal',56,6)}"
+    },
+    {
+      "key": "sp.playerbar.cover.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "${cov('signal',56,6)}"
+    },
+    {
+      "key": "sp.playerbar.title.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"font-size:14px;color:var(--ivory)\">Low Signal</div>"
+    },
+    {
+      "key": "sp.playerbar.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"font-size:14px;color:var(--ivory)\">Low Signal</div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.playerbar.artist.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"font-size:12.5px;color:var(--fog);margin-top:2px\">Hollow Coast</div>"
+    },
+    {
+      "key": "sp.playerbar.artist.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"font-size:12.5px;color:var(--fog);margin-top:2px\">Hollow Coast</div>",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.playerbar.artist.margin.top",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<div style=\"font-size:12.5px;color:var(--fog);margin-top:2px\">Hollow Coast</div>"
+    },
+    {
+      "key": "sp.playerbar.saved.icon.size",
+      "value": 17,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<span style=\"color:var(--bone);margin-left:8px\">${ic('checkc',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.saved.icon.margin.left",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1465,
+      "snippet": "<span style=\"color:var(--bone);margin-left:8px\">${ic('checkc',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.centre.max.width",
+      "value": 640,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1466,
+      "snippet": "align-items:center;gap:8px;max-width:640px;margin:0 auto\">"
+    },
+    {
+      "key": "sp.playerbar.centre.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1466,
+      "snippet": "align-items:center;gap:8px;max-width:640px;margin:0 auto\">"
+    },
+    {
+      "key": "sp.playerbar.controls.gap",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<div style=\"display:flex;align-items:center;gap:22px;margin-top:4px\"><span class=\"sp-ib on\">${ic('shuffle',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.controls.margin.top",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "gap:22px;margin-top:4px\"><span class=\"sp-ib on\">${ic('shuffle',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.controls.icon.size",
+      "value": 17,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<span class=\"sp-ib on\">${ic('shuffle',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.controls.prev.next.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<span class=\"sp-ib\" style=\"color:var(--bone)\">${ic('prev',17)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.playerbar.playpause.size",
+      "value": 34,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<span style=\"width:34px;height:34px;border-radius:50%;background:var(--bone);color:var(--void);"
+    },
+    {
+      "key": "sp.playerbar.playpause.background.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "border-radius:50%;background:var(--bone);color:var(--void);display:flex",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.playerbar.playpause.glyph.colour.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "background:var(--bone);color:var(--void);display:flex;align-items:center;justify-content:center\">${ic('pause',17)}",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "sp.playerbar.right.width",
+      "value": 300,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<div style=\"width:300px;display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:none\">"
+    },
+    {
+      "key": "sp.playerbar.right.gap",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<div style=\"width:300px;display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:none\">"
+    },
+    {
+      "key": "sp.playerbar.right.icon.size",
+      "value": 17,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<span class=\"sp-ib on\">${ic('np',17)}</span><span class=\"sp-ib\">${ic('mic',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.right.fullscreen.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<span class=\"sp-ib\">${ic('full',16)}</span>"
+    },
+    {
+      "key": "sp.playerbar.right.nowplaying.active",
+      "value": "on",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<span class=\"sp-ib on\">${ic('np',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.volume.icon.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<span class=\"sp-ib\" style=\"color:var(--bone)\">${ic('vol',17)}</span>",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.playerbar.volume.width",
+      "value": 92,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<div class=\"sp-bar\" style=\"flex:none;width:92px\"><b style=\"width:64%\"></b></div>"
+    },
+    {
+      "key": "sp.playerbar.progress.max.width",
+      "value": 640,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1466,
+      "snippet": "max-width:640px;margin:0 auto\">"
+    },
+    {
+      "key": "sp.scrollbar.right",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 233,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "sp.scrollbar.top",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 233,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "sp.scrollbar.bottom",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 233,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "sp.scrollbar.width",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 233,
+      "snippet": ".sb{position:absolute;right:3px;top:6px;bottom:6px;width:6px}"
+    },
+    {
+      "key": "sp.scrollbar.thumb.inset",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 234,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "sp.scrollbar.thumb.radius",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 234,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "sp.scrollbar.thumb.colour",
+      "value": "rgba(242,235,233,.18)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 234,
+      "snippet": ".sb b{position:absolute;left:1px;right:1px;border-radius:3px;background:rgba(242,235,233,.18)}"
+    },
+    {
+      "key": "sp.scrollbar.thumb.hover.colour",
+      "value": "rgba(242,235,233,.38)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 235,
+      "snippet": ".sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}"
+    },
+    {
+      "key": "sp.scrollbar.thumb.hover.inset",
+      "value": 0,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 235,
+      "snippet": ".sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}"
+    },
+    {
+      "key": "sp.nowplaying.width",
+      "value": 300,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1529,
+      "snippet": "${lib(280)}${main1()}${np(300)}"
+    },
+    {
+      "key": "sp.nowplaying.padding",
+      "value": "0 16px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1518,
+      "snippet": "<div class=\"sp-pan sp-np\" style=\"width:${w}px;padding:0 16px\">"
+    },
+    {
+      "key": "sp.nowplaying.header.height",
+      "value": 58,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<div style=\"display:flex;align-items:center;height:58px;gap:8px\"><span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Late Deploys</span>"
+    },
+    {
+      "key": "sp.nowplaying.header.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<div style=\"display:flex;align-items:center;height:58px;gap:8px\">"
+    },
+    {
+      "key": "sp.nowplaying.header.title.size",
+      "value": 15.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Late Deploys</span>"
+    },
+    {
+      "key": "sp.nowplaying.header.title.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Late Deploys</span>"
+    },
+    {
+      "key": "sp.nowplaying.header.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span style=\"font-weight:500;font-size:15.5px;color:var(--ivory)\">Late Deploys</span>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.nowplaying.header.actions.gap",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span style=\"margin-left:auto;display:flex;gap:4px\"><span class=\"sp-cb\" style=\"background:transparent\">${ic('more',18)}"
+    },
+    {
+      "key": "sp.nowplaying.header.icon.size",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span class=\"sp-cb\" style=\"background:transparent\">${ic('more',18)}</span>"
+    },
+    {
+      "key": "sp.nowplaying.header.close.icon.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1519,
+      "snippet": "<span class=\"sp-cb\" style=\"background:transparent\">${ic('close',16)}</span>"
+    },
+    {
+      "key": "sp.nowplaying.cover.size",
+      "value": "panel width minus 32",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1520,
+      "snippet": "${cov('signal',w-32,10,0,'box-shadow:0 14px 34px -10px rgba(0,0,0,.8)')}",
+      "expression": "w-32"
+    },
+    {
+      "key": "sp.nowplaying.cover.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1520,
+      "snippet": "${cov('signal',w-32,10,0,'box-shadow:0 14px 34px -10px rgba(0,0,0,.8)')}"
+    },
+    {
+      "key": "sp.nowplaying.cover.shadow",
+      "value": "0 14px 34px -10px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1520,
+      "snippet": "${cov('signal',w-32,10,0,'box-shadow:0 14px 34px -10px rgba(0,0,0,.8)')}"
+    },
+    {
+      "key": "sp.nowplaying.title.margin",
+      "value": "16px 0 18px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"display:flex;align-items:center;margin:16px 0 18px\"><div><div style=\"font-size:23px"
+    },
+    {
+      "key": "sp.nowplaying.title.size",
+      "value": 23,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ivory)\">Low Signal</div>"
+    },
+    {
+      "key": "sp.nowplaying.title.weight",
+      "value": 600,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ivory)\">Low Signal</div>"
+    },
+    {
+      "key": "sp.nowplaying.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ivory)\">Low Signal</div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.nowplaying.artist.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:14px;color:var(--fog);margin-top:2px\">Hollow Coast</div></div><span style=\"margin-left:auto;color:var(--bone)\">${ic('checkc',22)}"
+    },
+    {
+      "key": "sp.nowplaying.artist.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:14px;color:var(--fog);margin-top:2px\">Hollow Coast</div></div>",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.nowplaying.saved.icon.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<span style=\"margin-left:auto;color:var(--bone)\">${ic('checkc',22)}</span>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1522,
+      "snippet": "<div style=\"background:var(--ash);border-radius:10px;overflow:hidden\">",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1522,
+      "snippet": "<div style=\"background:var(--ash);border-radius:10px;overflow:hidden\">"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.image.height",
+      "value": 150,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1523,
+      "snippet": "${cov('bust',w-32,0,150)}"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.image.radius",
+      "value": 0,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1523,
+      "snippet": "${cov('bust',w-32,0,150)}"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.label.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1523,
+      "snippet": "position:absolute;left:14px;top:12px;font-size:14px;font-weight:500;color:var(--ivory)\">About the artist</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.label.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1523,
+      "snippet": "position:absolute;left:14px;top:12px;font-size:14px;font-weight:500;color:var(--ivory)\">About the artist</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.body.padding",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<div style=\"padding:14px\"><div style=\"font-size:15px;font-weight:500;color:var(--ivory)\">Hollow Coast</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.name.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<div style=\"padding:14px\"><div style=\"font-size:15px;font-weight:500;color:var(--ivory)\">Hollow Coast</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.name.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<div style=\"padding:14px\"><div style=\"font-size:15px;font-weight:500;color:var(--ivory)\">Hollow Coast</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.listeners.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<span style=\"font-size:13.5px;color:var(--fog)\">412,908 monthly listeners</span>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.listeners.margin.top",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<div style=\"display:flex;align-items:center;margin-top:6px\"><span style=\"font-size:13.5px"
+    },
+    {
+      "key": "sp.nowplaying.follow.height",
+      "value": 30,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "<span style=\"margin-left:auto;height:30px;padding:0 14px;border-radius:15px;border:1px solid var(--mute);color:var(--bone);font-size:13px;"
+    },
+    {
+      "key": "sp.nowplaying.follow.padding",
+      "value": "0 14px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "height:30px;padding:0 14px;border-radius:15px;border:1px solid var(--mute);color:var(--bone)"
+    },
+    {
+      "key": "sp.nowplaying.follow.radius",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "height:30px;padding:0 14px;border-radius:15px;border:1px solid var(--mute);color:var(--bone)"
+    },
+    {
+      "key": "sp.nowplaying.follow.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "border:1px solid var(--mute);color:var(--bone);font-size:13px;display:inline-flex",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.nowplaying.follow.font.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "border:1px solid var(--mute);color:var(--bone);font-size:13px;display:inline-flex"
+    },
+    {
+      "key": "sp.home.main.gradient.from",
+      "value": "#1d1a1e",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1548,
+      "snippet": "linear-gradient(180deg,#1d1a1e 0px,var(--void) 260px)"
+    },
+    {
+      "key": "sp.home.main.gradient.length",
+      "value": 260,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1548,
+      "snippet": "linear-gradient(180deg,#1d1a1e 0px,var(--void) 260px)"
+    },
+    {
+      "key": "sp.home.main.padding",
+      "value": "16px 24px 0",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1548,
+      "snippet": "var(--void) 260px);padding:16px 24px 0\">"
+    },
+    {
+      "key": "sp.home.filter.chips.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1549,
+      "snippet": "<div style=\"display:flex;gap:8px\"><span class=\"sp-chip on\">All</span>"
+    },
+    {
+      "key": "sp.home.shortcuts.columns",
+      "value": 4,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px"
+    },
+    {
+      "key": "sp.home.shortcuts.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px"
+    },
+    {
+      "key": "sp.home.shortcuts.margin.top",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px"
+    },
+    {
+      "key": "sp.shortcut.gap",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1265,
+      "snippet": ".sp-sc{display:flex;align-items:center;gap:12px;height:56px;border-radius:6px;"
+    },
+    {
+      "key": "sp.shortcut.height",
+      "value": 56,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1265,
+      "snippet": ".sp-sc{display:flex;align-items:center;gap:12px;height:56px;border-radius:6px;"
+    },
+    {
+      "key": "sp.shortcut.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1265,
+      "snippet": "gap:12px;height:56px;border-radius:6px;background:rgba(242,235,233,.06)"
+    },
+    {
+      "key": "sp.shortcut.background",
+      "value": "rgba(242,235,233,.06)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1265,
+      "snippet": "border-radius:6px;background:rgba(242,235,233,.06);overflow:hidden;padding-right:12px}"
+    },
+    {
+      "key": "sp.shortcut.padding.right",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1265,
+      "snippet": "background:rgba(242,235,233,.06);overflow:hidden;padding-right:12px}"
+    },
+    {
+      "key": "sp.shortcut.cover.size",
+      "value": 56,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "${cov(m,56,0)}"
+    },
+    {
+      "key": "sp.shortcut.cover.radius",
+      "value": 0,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "${cov(m,56,0)}"
+    },
+    {
+      "key": "sp.shortcut.title.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1266,
+      "snippet": ".sp-sc b{font-weight:500;font-size:14px;color:var(--bone);flex:1;"
+    },
+    {
+      "key": "sp.shortcut.title.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1266,
+      "snippet": ".sp-sc b{font-weight:500;font-size:14px;color:var(--bone);flex:1;"
+    },
+    {
+      "key": "sp.shortcut.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1266,
+      "snippet": ".sp-sc b{font-weight:500;font-size:14px;color:var(--bone);flex:1;",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.shortcut.playing.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "<b style=\"${p?'color:var(--ivory)':''}\">${t}</b>${p?eq:''}</div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.home.section.heading.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1267,
+      "snippet": ".sp-h{font-size:22px;font-weight:500;color:var(--ivory);letter-spacing:-.015em}"
+    },
+    {
+      "key": "sp.home.section.heading.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1267,
+      "snippet": ".sp-h{font-size:22px;font-weight:500;color:var(--ivory);letter-spacing:-.015em}"
+    },
+    {
+      "key": "sp.home.section.heading.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1267,
+      "snippet": ".sp-h{font-size:22px;font-weight:500;color:var(--ivory);letter-spacing:-.015em}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.home.section.margin",
+      "value": "30px 0 8px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1551,
+      "snippet": "<div style=\"display:flex;align-items:baseline;margin:30px 0 8px\"><span class=\"sp-h\">"
+    },
+    {
+      "key": "sp.home.section.show.all.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1551,
+      "snippet": "<span style=\"margin-left:auto;font-size:13.5px;color:var(--fog);font-weight:500\">Show all</span>"
+    },
+    {
+      "key": "sp.home.section.show.all.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1551,
+      "snippet": "<span style=\"margin-left:auto;font-size:13.5px;color:var(--fog);font-weight:500\">Show all</span>"
+    },
+    {
+      "key": "sp.home.section.show.all.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1551,
+      "snippet": "<span style=\"margin-left:auto;font-size:13.5px;color:var(--fog);font-weight:500\">Show all</span>",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.home.cards.columns",
+      "value": 7,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 -10px"
+    },
+    {
+      "key": "sp.home.cards.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 -10px"
+    },
+    {
+      "key": "sp.home.cards.margin",
+      "value": "0 -10px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "repeat(7,minmax(0,1fr));gap:6px;margin:0 -10px"
+    },
+    {
+      "key": "sp.card.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1259,
+      "snippet": ".sp-card{border-radius:10px;padding:10px 10px 12px;position:relative}"
+    },
+    {
+      "key": "sp.card.padding",
+      "value": "10px 10px 12px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1259,
+      "snippet": ".sp-card{border-radius:10px;padding:10px 10px 12px;position:relative}"
+    },
+    {
+      "key": "sp.card.cover.size",
+      "value": 141,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "${cov(m,141,8,0,st==='hv'?'box-shadow:0 10px 24px -8px rgba(0,0,0,.8)':'')}"
+    },
+    {
+      "key": "sp.card.cover.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "${cov(m,141,8,0,st==='hv'?'box-shadow:0 10px 24px -8px rgba(0,0,0,.8)':'')}"
+    },
+    {
+      "key": "sp.card.hover.cover.shadow",
+      "value": "0 10px 24px -8px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "${cov(m,141,8,0,st==='hv'?'box-shadow:0 10px 24px -8px rgba(0,0,0,.8)':'')}"
+    },
+    {
+      "key": "sp.card.title.size",
+      "value": 14.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1260,
+      "snippet": ".sp-card b{display:block;font-weight:400;font-size:14.5px;color:var(--bone);margin-top:10px;"
+    },
+    {
+      "key": "sp.card.title.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 1260,
+      "snippet": ".sp-card b{display:block;font-weight:400;font-size:14.5px;color:var(--bone);margin-top:10px;"
+    },
+    {
+      "key": "sp.card.title.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1260,
+      "snippet": ".sp-card b{display:block;font-weight:400;font-size:14.5px;color:var(--bone);margin-top:10px;",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.card.title.margin.top",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1260,
+      "snippet": "font-size:14.5px;color:var(--bone);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    },
+    {
+      "key": "sp.card.subtitle.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": ".sp-card .sp-cs{display:block;font-size:13px;color:var(--fog);margin-top:3px;line-height:1.35;height:35px;overflow:hidden}"
+    },
+    {
+      "key": "sp.card.subtitle.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": ".sp-card .sp-cs{display:block;font-size:13px;color:var(--fog);margin-top:3px;line-height:1.35;height:35px;overflow:hidden}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "sp.card.subtitle.margin.top",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": "font-size:13px;color:var(--fog);margin-top:3px;line-height:1.35;height:35px;overflow:hidden}"
+    },
+    {
+      "key": "sp.card.subtitle.line.height",
+      "value": 1.35,
+      "unit": "unitless",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": "margin-top:3px;line-height:1.35;height:35px;overflow:hidden}"
+    },
+    {
+      "key": "sp.card.subtitle.height",
+      "value": 35,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": "line-height:1.35;height:35px;overflow:hidden}"
+    },
+    {
+      "key": "sp.card.hover.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1262,
+      "snippet": ".sp-card.hv{background:var(--ash);box-shadow:0 10px 26px -12px rgba(0,0,0,.8)}",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.card.hover.shadow",
+      "value": "0 10px 26px -12px rgba(0,0,0,.8)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1262,
+      "snippet": ".sp-card.hv{background:var(--ash);box-shadow:0 10px 26px -12px rgba(0,0,0,.8)}"
+    },
+    {
+      "key": "sp.card.hover.title.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1263,
+      "snippet": ".sp-card.hv b{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.card.focus.ring.inner.width",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1264,
+      "snippet": ".sp-card.fc{box-shadow:0 0 0 2px var(--void),0 0 0 4px var(--art)}"
+    },
+    {
+      "key": "sp.card.focus.ring.outer.width",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1264,
+      "snippet": ".sp-card.fc{box-shadow:0 0 0 2px var(--void),0 0 0 4px var(--art)}"
+    },
+    {
+      "key": "sp.card.hover.play.size",
+      "value": 46,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "<span class=\"sp-play\" style=\"width:46px;height:46px;position:absolute;right:8px;bottom:8px;box-shadow:0 8px 18px -4px rgba(0,0,0,.85)\">${ic('play',20)}</span>"
+    },
+    {
+      "key": "sp.card.hover.play.icon.size",
+      "value": 20,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "box-shadow:0 8px 18px -4px rgba(0,0,0,.85)\">${ic('play',20)}</span>"
+    },
+    {
+      "key": "sp.card.hover.play.right",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "position:absolute;right:8px;bottom:8px;box-shadow:0 8px 18px -4px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "sp.card.hover.play.bottom",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "position:absolute;right:8px;bottom:8px;box-shadow:0 8px 18px -4px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "sp.card.hover.play.shadow",
+      "value": "0 8px 18px -4px rgba(0,0,0,.85)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1552,
+      "snippet": "position:absolute;right:8px;bottom:8px;box-shadow:0 8px 18px -4px rgba(0,0,0,.85)"
+    },
+    {
+      "key": "sp.chip.height",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": ".sp-chip{height:32px;padding:0 13px;border-radius:16px;background:var(--ash);color:var(--bone);font-size:13.5px;"
+    },
+    {
+      "key": "sp.chip.padding",
+      "value": "0 13px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": ".sp-chip{height:32px;padding:0 13px;border-radius:16px;"
+    },
+    {
+      "key": "sp.chip.radius",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": ".sp-chip{height:32px;padding:0 13px;border-radius:16px;background:var(--ash)"
+    },
+    {
+      "key": "sp.chip.background.ash",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": "border-radius:16px;background:var(--ash);color:var(--bone);font-size:13.5px;",
+      "expression": "var(--ash)"
+    },
+    {
+      "key": "sp.chip.colour.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": "background:var(--ash);color:var(--bone);font-size:13.5px;display:inline-flex",
+      "expression": "var(--bone)"
+    },
+    {
+      "key": "sp.chip.font.size",
+      "value": 13.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1224,
+      "snippet": "background:var(--ash);color:var(--bone);font-size:13.5px;display:inline-flex"
+    },
+    {
+      "key": "sp.chip.active.background.seam",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1225,
+      "snippet": ".sp-chip.on{background:var(--seam);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(242,235,233,.06)}",
+      "expression": "var(--seam)"
+    },
+    {
+      "key": "sp.chip.active.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1225,
+      "snippet": ".sp-chip.on{background:var(--seam);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(242,235,233,.06)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "sp.chip.active.shadow",
+      "value": "inset 0 0 0 1px rgba(242,235,233,.06)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1225,
+      "snippet": ".sp-chip.on{background:var(--seam);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(242,235,233,.06)}"
+    },
+    {
+      "key": "sp.icon.default.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.6)=>"
+    },
+    {
+      "key": "sp.icon.default.colour",
+      "value": "currentColor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.6)=>"
+    },
+    {
+      "key": "sp.icon.default.stroke.width",
+      "value": 1.6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.6)=>"
+    },
+    {
+      "key": "sp.icon.viewbox",
+      "value": "0 0 24 24",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"${w}\""
+    },
+    {
+      "key": "sp.icon.stroke.linecap",
+      "value": "round",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">${I[n]||''}</svg>`;"
+    },
+    {
+      "key": "sp.icon.stroke.linejoin",
+      "value": "round",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1428,
+      "snippet": "stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">${I[n]||''}</svg>`;"
+    },
+    {
+      "key": "sp.icon.check.circle.tick.colour",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1412,
+      "snippet": "stroke=\"#060506\" stroke-width=\"2\"/>`"
+    },
+    {
+      "key": "sp.cover.mark.colour",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1434,
+      "snippet": "<circle cx=\"64\" cy=\"62\" r=\"5.5\" fill=\"#a3121f\"/>`,"
+    },
+    {
+      "key": "sp.cover.viewbox",
+      "value": "0 0 100 100",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1449,
+      "snippet": "viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\""
+    },
+    {
+      "key": "sp.cover.fit",
+      "value": "xMidYMid slice",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1449,
+      "snippet": "preserveAspectRatio=\"xMidYMid slice\""
+    },
+    {
+      "key": "sp.cover.default.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1449,
+      "snippet": "const cov=(m,s,r=4,h,extra='')=>"
+    },
+    {
+      "key": "sp.cover.liked.gradient.from",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1443,
+      "snippet": "<stop offset=\"0\" stop-color=\"#2e292f\"/><stop offset=\"1\" stop-color=\"#0b0a0c\"/>"
+    },
+    {
+      "key": "sp.cover.liked.gradient.to",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1443,
+      "snippet": "<stop offset=\"0\" stop-color=\"#2e292f\"/><stop offset=\"1\" stop-color=\"#0b0a0c\"/>"
+    },
+    {
+      "key": "sp.cover.liked.heart.fill",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1443,
+      "snippet": "c0 13.5-19 25-19 25z\" fill=\"#a3121f\"/>"
+    },
+    {
+      "key": "sp.annotation.marker.size",
+      "value": 22,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1268,
+      "snippet": ".sp-n{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(6,5,6,.92);border:1px solid var(--fog);"
+    },
+    {
+      "key": "sp.annotation.marker.background",
+      "value": "rgba(6,5,6,.92)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1268,
+      "snippet": "border-radius:50%;background:rgba(6,5,6,.92);border:1px solid var(--fog);color:var(--ivory)"
+    },
+    {
+      "key": "sp.annotation.marker.shadow",
+      "value": "0 0 0 3px rgba(6,5,6,.55)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1268,
+      "snippet": "z-index:9;box-shadow:0 0 0 3px rgba(6,5,6,.55)}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Spicetify swaps Spotify's colour variables and injects a stylesheet",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "Spicetify swaps Spotify's colour variables and injects a stylesheet"
+    },
+    {
+      "text": "Red has exactly three jobs: blood for the play button, arterial for the playing track and its equaliser, clot for the selected row",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "Red has three jobs: the play button is blood (the one primary action)"
+    },
+    {
+      "text": "Album headers lose the cover-colour wash for a flat grey gradient",
+      "file": "apps.html",
+      "line": 1288,
+      "snippet": "Album headers lose the cover-colour wash for a flat smoke-to-void gradient"
+    },
+    {
+      "text": "Hover over a track row paints it ash and replaces its number with a play glyph",
+      "file": "apps.html",
+      "line": 1501,
+      "snippet": "const num=st==='pl'?eq:st==='hv'?"
+    },
+    {
+      "text": "Playing track shows an animated equaliser in place of its number and an arterial title",
+      "file": "apps.html",
+      "line": 1501,
+      "snippet": "const num=st==='pl'?eq:st==='hv'"
+    },
+    {
+      "text": "Selected row is solid clot with ivory title",
+      "file": "apps.html",
+      "line": 1296,
+      "snippet": "<i>4</i>Selected row: clot, ivory title"
+    },
+    {
+      "text": "Progress bar knob appears only on hover; off the bar the knob hides and the fill stays bone",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "Off the progress bar the knob hides and the fill stays bone"
+    },
+    {
+      "text": "Card on hover gets an ash fill and a blood play button rises in at its bottom right",
+      "file": "apps.html",
+      "line": 1309,
+      "snippet": "<i>4</i>Card on hover: ash fill, blood play button rises in"
+    },
+    {
+      "text": "Card with keyboard focus gets an arterial ring with a 2 px gap",
+      "file": "apps.html",
+      "line": 1312,
+      "snippet": "keyboard focus gets the arterial ring with a 2 px gap"
+    },
+    {
+      "text": "Library can collapse to a 72 px rail of covers",
+      "file": "apps.html",
+      "line": 1529,
+      "snippet": "${lib(280)}${main1()}${np(300)}"
+    },
+    {
+      "text": "Equaliser animates only when prefers-reduced-motion is no-preference",
+      "file": "apps.html",
+      "line": 236,
+      "snippet": "@media (prefers-reduced-motion:no-preference){"
+    },
+    {
+      "text": "Equaliser bars scale between .35 and 1 from the bottom, alternating forever",
+      "file": "apps.html",
+      "line": 1249,
+      "snippet": "@keyframes sp-eq{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}"
+    },
+    {
+      "text": "Active player toggles (shuffle, now playing) are ivory with a small bone dot beneath",
+      "file": "apps.html",
+      "line": 1254,
+      "snippet": "position:absolute;bottom:-7px;left:50%;width:4px;height:4px"
+    },
+    {
+      "text": "Hover over a track row shows an add-to-playlist circle; selected and playing rows show the saved check circle",
+      "file": "apps.html",
+      "line": 1502,
+      "snippet": "${st==='hv'?`<span style=\"color:var(--bone)\">${ic('addc',17)}</span>`:st==='sel'||st==='pl'?"
+    },
+    {
+      "text": "Only the main view has a scrollbar thumb in the mockup; on hover it is wider and brighter",
+      "file": "apps.html",
+      "line": 235,
+      "snippet": ".sb.h b{left:0;right:0;background:rgba(242,235,233,.38)}"
+    },
+    {
+      "text": "Card details are limited to a 35 px two-line block",
+      "file": "apps.html",
+      "line": 1261,
+      "snippet": "line-height:1.35;height:35px;overflow:hidden}"
+    },
+    {
+      "text": "Layout, sizes, icons and behaviour stay Spotify's own",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "Layout, sizes, icons and behaviour stay Spotify's."
+    }
+  ],
+  "unknowns": [
+    "Exact easing/duration of the play button rising on card hover (chart only shows the final state)",
+    "Hover transition durations for rows, cards, chips and the progress bar knob",
+    "Fill colour of the progress bar when hovered other than bone (stated bone), and the knob transition",
+    "Pressed/active states of the play button other than the button-active token",
+    "Sizes of Spotify's real layout at window sizes other than 1280 x 800",
+    "Disabled-control and unavailable-track appearance beyond the button-disabled token",
+    "Toast and error-toast appearance (only the notification colours are pinned in the token table)",
+    "Context-menu appearance (only colours via main-elevated and highlight-elevated)",
+    "Light theme: chart does not define one for Spotify",
+    "Focus ring on elements other than cards in the mockups (user.css states outline 2px solid arterial, offset 2px globally)"
+  ],
+  "derived": [
+    {
+      "key": "sp.mockup.view1.window.size",
+      "value": "1280x800",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1300,
+      "snippet": "Drawn at 1280 x 800 in Spotify's own layout, in the Klassy window frame"
+    },
+    {
+      "key": "sp.window.button.border",
+      "value": "1.5px solid var(--fog)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 150,
+      "snippet": "border-radius:50%;border:1.5px solid var(--fog);display:flex"
+    },
+    {
+      "key": "sp.app.font.family",
+      "value": "var(--ui)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1210,
+      "snippet": "flex-direction:column;color:var(--bone);font-family:var(--ui)}"
+    },
+    {
+      "key": "sp.topbar.centre.position",
+      "value": "left:50%, translateX(-50%)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1461,
+      "snippet": "position:absolute;left:50%;transform:translateX(-50%)"
+    },
+    {
+      "key": "sp.topbar.avatar.border",
+      "value": "4px solid var(--ash)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1217,
+      "snippet": "background:var(--seam);border:4px solid var(--ash);color:var(--ivory)"
+    },
+    {
+      "key": "sp.library.chips.labels",
+      "value": "Playlists, Artists, Albums",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1487,
+      "snippet": "<span class=\"sp-chip on\">Playlists</span><span class=\"sp-chip\">Artists</span><span class=\"sp-chip\">Albums</span>"
+    },
+    {
+      "key": "sp.library.item.artist.cover.shape",
+      "value": "circle (radius 24 on 48 px)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1489,
+      "snippet": "${cov(m,48,f.round?24:4)}"
+    },
+    {
+      "key": "sp.header.title.letter.spacing",
+      "value": -0.045,
+      "unit": "em",
+      "file": "apps.html",
+      "line": 1507,
+      "snippet": "font-size:64px;line-height:1;font-weight:600;letter-spacing:-.045em"
+    },
+    {
+      "key": "sp.actionbar.gradient",
+      "value": "linear-gradient(180deg,#121014 0%,var(--void) 100%)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1509,
+      "snippet": "background:linear-gradient(180deg,#121014 0%,var(--void) 100%)"
+    },
+    {
+      "key": "sp.tracklist.header.border",
+      "value": "1px solid var(--seam)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1241,
+      "snippet": "font-size:13px;border-bottom:1px solid var(--seam);margin:0 18px 8px}"
+    },
+    {
+      "key": "sp.tracklist.header.labels",
+      "value": "# / Title / Album / clock icon",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1513,
+      "snippet": "<span style=\"text-align:right\">#</span><span>Title</span><span>Album</span>"
+    },
+    {
+      "key": "sp.tracklist.row.playing.number.glyph",
+      "value": "equaliser",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1501,
+      "snippet": "const num=st==='pl'?eq:st==='hv'"
+    },
+    {
+      "key": "sp.equaliser.bars",
+      "value": 4,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1450,
+      "snippet": "<span class=\"sp-eq\"><i></i><i></i><i></i><i></i></span>"
+    },
+    {
+      "key": "sp.play.button.shape",
+      "value": "circle",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1251,
+      "snippet": ".sp-play{border-radius:50%;background:var(--blood)"
+    },
+    {
+      "key": "sp.progress.knob.visibility",
+      "value": "only while hovering the bar",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1468,
+      "snippet": "${hover?'<i style=\"left:42%\"></i>':''}"
+    },
+    {
+      "key": "sp.progress.time.format",
+      "value": "m:ss",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1468,
+      "snippet": "<span class=\"sp-time\" style=\"text-align:right\">1:47</span>"
+    },
+    {
+      "key": "sp.playerbar.playpause.shape",
+      "value": "circle",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<span style=\"width:34px;height:34px;border-radius:50%;background:var(--bone)"
+    },
+    {
+      "key": "sp.playerbar.controls.active.items",
+      "value": "shuffle active (dot under icon)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1467,
+      "snippet": "<span class=\"sp-ib on\">${ic('shuffle',17)}</span>"
+    },
+    {
+      "key": "sp.playerbar.right.order",
+      "value": "now playing, lyrics, queue, devices, volume, mini player, fullscreen",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1470,
+      "snippet": "<span class=\"sp-ib\">${ic('queue',17)}</span><span class=\"sp-ib\">${ic('dev',17)}</span>"
+    },
+    {
+      "key": "sp.nowplaying.title.letter.spacing",
+      "value": -0.02,
+      "unit": "em",
+      "file": "apps.html",
+      "line": 1521,
+      "snippet": "<div style=\"font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ivory)\">Low Signal</div>"
+    },
+    {
+      "key": "sp.nowplaying.artist.card.label.position",
+      "value": "left 14, top 12",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1523,
+      "snippet": "position:absolute;left:14px;top:12px;font-size:14px;font-weight:500;color:var(--ivory)\">About the artist</div>"
+    },
+    {
+      "key": "sp.nowplaying.follow.border",
+      "value": "1px solid var(--mute)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1524,
+      "snippet": "border-radius:15px;border:1px solid var(--mute);color:var(--bone);font-size:13px;"
+    },
+    {
+      "key": "sp.home.main.background",
+      "value": "linear-gradient(180deg,#1d1a1e 0px,var(--void) 260px)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1548,
+      "snippet": "background:linear-gradient(180deg,#1d1a1e 0px,var(--void) 260px);padding:16px 24px 0\">"
+    },
+    {
+      "key": "sp.home.filter.chips.labels",
+      "value": "All, Music, Podcasts, Audiobooks",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1549,
+      "snippet": "<span class=\"sp-chip on\">All</span><span class=\"sp-chip\">Music</span><span class=\"sp-chip\">Podcasts</span><span class=\"sp-chip\">Audiobooks</span>"
+    },
+    {
+      "key": "sp.home.shortcuts.count",
+      "value": 8,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1538,
+      "snippet": "['arch','Sunday Reset'],['stripes','On Call Stories']];"
+    },
+    {
+      "key": "sp.shortcut.playing.indicator",
+      "value": "equaliser at right",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1550,
+      "snippet": "<b style=\"${p?'color:var(--ivory)':''}\">${t}</b>${p?eq:''}</div>"
+    },
+    {
+      "key": "sp.home.section.heading.letter.spacing",
+      "value": -0.015,
+      "unit": "em",
+      "file": "apps.html",
+      "line": 1267,
+      "snippet": "color:var(--ivory);letter-spacing:-.015em}"
+    },
+    {
+      "key": "sp.card.focus.ring",
+      "value": "0 0 0 2px var(--void),0 0 0 4px var(--art)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1264,
+      "snippet": ".sp-card.fc{box-shadow:0 0 0 2px var(--void),0 0 0 4px var(--art)}"
+    },
+    {
+      "key": "sp.card.count",
+      "value": 7,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1546,
+      "snippet": "['stripes','Focus Flow','Steady, low and wordless'],"
+    },
+    {
+      "key": "sp.icon.names",
+      "value": "more, back, fwd, home, homef, search, browse, bell, users, lib, plus, arr, list, shuffle, prev, next, repeat, play, pause, heart, checkc, addc, clock, dl, np, mic, queue, dev, vol, mini, full, close, min, max, spk, pin",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 878,
+      "snippet": "const I={"
+    },
+    {
+      "key": "sp.cover.palette",
+      "value": "#060506 #0b0a0c #121014 #1a171b #252126 #2e292f #5c5459 #8f8589 #d9cfcf #a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1434,
+      "snippet": "deploys:()=>`<rect width=\"100\" height=\"100\" fill=\"#1a171b\"/>"
+    },
+    {
+      "key": "sp.cover.placeholder.rule",
+      "value": "grey with one red mark",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1430,
+      "snippet": "/* ---------- abstract covers: grey, one red mark ---------- */"
+    },
+    {
+      "key": "sp.cover.names",
+      "value": "deploys, signal, orb, dots, slash, contour, bars, arch, square, liked, horizon, stripes, bust, tide",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1433,
+      "snippet": "const MO={"
+    },
+    {
+      "key": "sp.annotation.marker.font",
+      "value": "500 11.5px/20px var(--ui)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 254,
+      "snippet": "color:var(--ivory);font:500 11.5px/20px var(--ui);text-align:center;z-index:9;"
+    }
+  ]
+}

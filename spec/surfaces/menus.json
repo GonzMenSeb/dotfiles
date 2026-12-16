@@ -1,0 +1,706 @@
+{
+  "section": "menus",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "menus.menu.background",
+      "value": "rgba(18,16,20,.90)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gmenu:rgba(18,16,20,.90)"
+    },
+    {
+      "key": "menus.menu.tint",
+      "value": 90,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "popups and launcher 80%, menus 90%"
+    },
+    {
+      "key": "menus.menu.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 125,
+      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}"
+    },
+    {
+      "key": "menus.menu.padding",
+      "value": 5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 671,
+      "snippet": "width:${w}px;padding:5px\">"
+    },
+    {
+      "key": "menus.menu.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 98,
+      "snippet": "border:1px solid var(--gline)"
+    },
+    {
+      "key": "menus.menu.highlight_inset",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "inset 0 1px 0 rgba(255,255,255,.04)"
+    },
+    {
+      "key": "menus.menu.shadow",
+      "value": "0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "menus.menu.shadow_chart_table",
+      "value": "0 18 44 −8 #000 70%",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 339,
+      "snippet": "<td>Popup, menu</td><td><code>0 18 44 −8 #000 70%</code>"
+    },
+    {
+      "key": "menus.menu.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "menus.menu.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "blur(18px) saturate(125%)"
+    },
+    {
+      "key": "menus.menu.blur_strength",
+      "value": 4,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "menus.menu.blur_noise",
+      "value": 3,
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "menus.menu.engine_note",
+      "value": "Darkly draws the rows, Better Blur DX the frost",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "Darkly draws the rows, Better Blur DX the frost."
+    },
+    {
+      "key": "menus.row.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "28 px rows, 6 px radius, shortcuts in mute."
+    },
+    {
+      "key": "menus.row.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "28 px rows, 6 px radius, shortcuts in mute."
+    },
+    {
+      "key": "menus.row.shortcut_color",
+      "value": "mute",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "shortcuts in mute."
+    },
+    {
+      "key": "menus.row_item.height",
+      "value": 28,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px"
+    },
+    {
+      "key": "menus.row_item.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": ".mi{display:flex;align-items:center;gap:10px;height:28px"
+    },
+    {
+      "key": "menus.row_item.padding",
+      "value": "0 10px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "height:28px;padding:0 10px;border-radius:6px;font-size:12.5px"
+    },
+    {
+      "key": "menus.row_item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "padding:0 10px;border-radius:6px;font-size:12.5px"
+    },
+    {
+      "key": "menus.row_item.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "border-radius:6px;font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "menus.row_item.color_bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 206,
+      "snippet": "font-size:12.5px;color:var(--bone)}"
+    },
+    {
+      "key": "menus.row_item.right_text.color_mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": "font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "menus.row_item.icon_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 211,
+      "snippet": ".mi .ic{color:var(--fog)}"
+    },
+    {
+      "key": "menus.row_hover.background",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "menus.row_hover.color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "key": "menus.row_hover.shortcut_color_fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 209,
+      "snippet": ".mi.h kbd{color:var(--fog)}"
+    },
+    {
+      "key": "menus.row_hover.icon_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 212,
+      "snippet": ".mi.h .ic{color:var(--ivory)}"
+    },
+    {
+      "key": "menus.row_hover.blood_base",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 15,
+      "snippet": "--blood:#a3121f"
+    },
+    {
+      "key": "menus.row_destructive.color_alarm",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 210,
+      "snippet": ".mi.dz{color:var(--alarm)}"
+    },
+    {
+      "key": "menus.separator.height",
+      "value": 1,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 213,
+      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}"
+    },
+    {
+      "key": "menus.separator.margin",
+      "value": "5px 4px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 213,
+      "snippet": "background:var(--gline);margin:5px 4px}"
+    },
+    {
+      "key": "menus.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 671,
+      "snippet": "${r[0]?ic(r[0],15):"
+    },
+    {
+      "key": "menus.icon.spacer_width",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 671,
+      "snippet": "<span style=\"width:15px\"></span>"
+    },
+    {
+      "key": "menus.stroke.width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 541,
+      "snippet": "const ic=(n,s=16,c='currentColor',w=1.5)"
+    },
+    {
+      "key": "menus.desktop_context.width",
+      "value": 270,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['logout','Leave…','']],270,60,60)"
+    },
+    {
+      "key": "menus.app_menu.width",
+      "value": 250,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "'Ctrl+Shift+A']],250,450,104)"
+    },
+    {
+      "key": "menus.file_context.width",
+      "value": 270,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['info','Properties','Alt+Enter']],270,880,150)"
+    },
+    {
+      "key": "menus.desktop_context.lock_screen.shortcut",
+      "value": "Meta+L",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "'Lock screen','Meta+L'"
+    },
+    {
+      "key": "menus.menubar.height",
+      "value": 30,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "background:var(--crypt);height:30px;display:flex;align-items:center;gap:2px;padding:0 6px;font-size:12.5px"
+    },
+    {
+      "key": "menus.menubar.background_crypt",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "background:var(--crypt);height:30px"
+    },
+    {
+      "key": "menus.menubar.gap",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "height:30px;display:flex;align-items:center;gap:2px;padding:0 6px"
+    },
+    {
+      "key": "menus.menubar.padding",
+      "value": "0 6px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "gap:2px;padding:0 6px;font-size:12.5px"
+    },
+    {
+      "key": "menus.menubar.font_size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "padding:0 6px;font-size:12.5px"
+    },
+    {
+      "key": "menus.menubar.item.padding",
+      "value": "4px 10px",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "<span style=\"padding:4px 10px;border-radius:6px;"
+    },
+    {
+      "key": "menus.menubar.item.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "padding:4px 10px;border-radius:6px;"
+    },
+    {
+      "key": "menus.menubar.item.active_background",
+      "value": "rgba(163,18,31,.32)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "background:rgba(163,18,31,.32);color:var(--ivory)'"
+    },
+    {
+      "key": "menus.menubar.item.active_color_ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "rgba(163,18,31,.32);color:var(--ivory)'"
+    },
+    {
+      "key": "menus.menubar.content_background_void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "<div style=\"background:var(--void);height:100%\">"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Darkly draws menu rows; Better Blur DX draws the frost behind them",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "Darkly draws the rows, Better Blur DX the frost."
+    },
+    {
+      "text": "Qt cannot mark a destructive item, so Move to Trash is rendered as a plain row (no red)",
+      "file": "desktop.html",
+      "line": 391,
+      "snippet": "Qt cannot mark a destructive item, so Move to Trash is a plain row."
+    },
+    {
+      "text": "Hovered or keyboard-hovered row gets a translucent blood fill with ivory text and ivory icon",
+      "file": "desktop.html",
+      "line": 208,
+      "snippet": ".mi.h{background:rgba(163,18,31,.32);color:var(--ivory)}"
+    },
+    {
+      "text": "App menubar: the open menu title (Edit) takes the same translucent blood fill; the open dropdown shows a keyboard-hovered row (Copy)",
+      "file": "desktop.html",
+      "line": 677,
+      "snippet": "<b>App menu</b> (Edit), keyboard-hovered row"
+    },
+    {
+      "text": "Desktop context menu opens from the desktop; file context menu is a separate menu on a file",
+      "file": "desktop.html",
+      "line": 677,
+      "snippet": "<b>File</b> context menu, destructive item"
+    },
+    {
+      "text": "Rows with no icon keep a 15 px blank slot so labels stay aligned with icon rows",
+      "file": "desktop.html",
+      "line": 671,
+      "snippet": "<span style=\"width:15px\"></span>"
+    },
+    {
+      "text": "Shortcut text is right-aligned in the row and hover lightens it from mute to fog",
+      "file": "desktop.html",
+      "line": 209,
+      "snippet": ".mi.h kbd{color:var(--fog)}"
+    },
+    {
+      "text": "Menu is the most opaque glass (90% tint) with a 10 px radius, versus 14 px and 80% for popups",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "popups and launcher 80%, menus 90%"
+    },
+    {
+      "text": "Lock screen has a global shortcut Meta+L shown in the menu",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "Meta+L"
+    }
+  ],
+  "unknowns": [
+    "Row heights for items with sub-menu arrow (Open with) and its flyout are not drawn",
+    "Disabled-row style is not specified",
+    "Checkable / radio menu items are not drawn",
+    "Menu position and minimum width: widths shown (270/250/270) are mockup sizes; Plasma and Qt size menus to content",
+    "Hover-delay and open/close animation timings are not given",
+    ".mi.dz destructive colour exists in CSS but the chart says Qt cannot use it; unused",
+    "Focus ring for keyboard navigation inside menus beyond hovered-row fill is not specified",
+    "Separator treatment between menu groups in Darkly (inset 4 px each side per CSS) vs real Qt style not confirmed"
+  ],
+  "derived": [
+    {
+      "key": "menus.menu.background_token",
+      "value": "var(--gmenu)",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 125,
+      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}"
+    },
+    {
+      "key": "menus.menu.blur_engine",
+      "value": "Better Blur DX strength 4 of 15, noise 3",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 343,
+      "snippet": "Better Blur DX, strength 4 of 15, noise 3"
+    },
+    {
+      "key": "menus.row_item.right_text.font",
+      "value": "11px Geist",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 207,
+      "snippet": ".mi kbd{margin-left:auto;font:11px var(--ui);color:var(--mute)}"
+    },
+    {
+      "key": "menus.separator.color",
+      "value": "var(--gline)=rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 213,
+      "snippet": ".msep{height:1px;background:var(--gline);margin:5px 4px}"
+    },
+    {
+      "key": "menus.text.font_family",
+      "value": "Geist, system-ui, -apple-system, Segoe UI, sans-serif",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 18,
+      "snippet": "--ui:\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+    },
+    {
+      "key": "menus.desktop_context.item.open_ghostty_here",
+      "value": "icon term | Open Ghostty here",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['term','Open Ghostty here','']"
+    },
+    {
+      "key": "menus.desktop_context.item.add_widgets",
+      "value": "icon plus | Add widgets…",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['plus','Add widgets…','']"
+    },
+    {
+      "key": "menus.desktop_context.item.configure_desktop",
+      "value": "icon image | Configure desktop and wallpaper…",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['image','Configure desktop and wallpaper…','']"
+    },
+    {
+      "key": "menus.desktop_context.item.display_configuration",
+      "value": "icon display | Display configuration",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['display','Display configuration','']"
+    },
+    {
+      "key": "menus.desktop_context.item.appearance",
+      "value": "icon palette | Appearance… | hovered row",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['palette','Appearance…','','h']"
+    },
+    {
+      "key": "menus.desktop_context.item.lock_screen",
+      "value": "icon lock | Lock screen | Meta+L",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['lock','Lock screen','Meta+L']"
+    },
+    {
+      "key": "menus.desktop_context.item.leave",
+      "value": "icon logout | Leave…",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "['logout','Leave…','']"
+    },
+    {
+      "key": "menus.app_menu.item.undo",
+      "value": "icon back | Undo | Ctrl+Z",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['back','Undo','Ctrl+Z']"
+    },
+    {
+      "key": "menus.app_menu.item.redo",
+      "value": "icon restart | Redo | Ctrl+Shift+Z",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['restart','Redo','Ctrl+Shift+Z']"
+    },
+    {
+      "key": "menus.app_menu.item.cut",
+      "value": "icon scissors | Cut | Ctrl+X",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['scissors','Cut','Ctrl+X']"
+    },
+    {
+      "key": "menus.app_menu.item.copy",
+      "value": "icon copy | Copy | Ctrl+C | hovered row",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['copy','Copy','Ctrl+C','h']"
+    },
+    {
+      "key": "menus.app_menu.item.paste",
+      "value": "no icon | Paste | Ctrl+V",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['','Paste','Ctrl+V']"
+    },
+    {
+      "key": "menus.app_menu.item.select_all",
+      "value": "no icon | Select all | Ctrl+A",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['','Select all','Ctrl+A']"
+    },
+    {
+      "key": "menus.app_menu.item.invert_selection",
+      "value": "no icon | Invert selection | Ctrl+Shift+A",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['','Invert selection','Ctrl+Shift+A']"
+    },
+    {
+      "key": "menus.file_context.item.open_with_kate",
+      "value": "icon ext | Open with Kate",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['ext','Open with Kate','']"
+    },
+    {
+      "key": "menus.file_context.item.open_with",
+      "value": "no icon | Open with",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['','Open with','']"
+    },
+    {
+      "key": "menus.file_context.item.copy_location",
+      "value": "icon copy | Copy location | Ctrl+Alt+C",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['copy','Copy location','Ctrl+Alt+C']"
+    },
+    {
+      "key": "menus.file_context.item.rename",
+      "value": "icon pen | Rename… | F2",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['pen','Rename…','F2']"
+    },
+    {
+      "key": "menus.file_context.item.add_to_places",
+      "value": "icon star | Add to Places",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['star','Add to Places','']"
+    },
+    {
+      "key": "menus.file_context.item.move_to_trash",
+      "value": "icon trash | Move to Trash | Del | plain row, no destructive style",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['trash','Move to Trash','Del']"
+    },
+    {
+      "key": "menus.file_context.item.properties",
+      "value": "icon info | Properties | Alt+Enter",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['info','Properties','Alt+Enter']"
+    },
+    {
+      "key": "menus.desktop_context.separators",
+      "value": "after Configure desktop, after Appearance",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 673,
+      "snippet": "'Configure desktop and wallpaper…',''],'-',"
+    },
+    {
+      "key": "menus.app_menu.separators",
+      "value": "after Redo, after Paste",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 675,
+      "snippet": "['restart','Redo','Ctrl+Shift+Z'],'-',"
+    },
+    {
+      "key": "menus.file_context.separators",
+      "value": "after Open with, after Add to Places, after Move to Trash",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 676,
+      "snippet": "['','Open with',''],'-',"
+    },
+    {
+      "key": "menus.menubar.items",
+      "value": "File, Edit, View, Go, Tools, Settings, Help",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 674,
+      "snippet": "['File','Edit','View','Go','Tools','Settings','Help']"
+    }
+  ]
+}

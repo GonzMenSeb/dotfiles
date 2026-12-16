@@ -1,0 +1,2030 @@
+{
+  "section": "herdr-sidebar",
+  "file": "apps.html",
+  "entries": [
+    {
+      "key": "herdr-sidebar.column.width",
+      "value": 255,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "255 px of crypt with a 1 px ash line at its right",
+      "expression": "255 px"
+    },
+    {
+      "key": "herdr-sidebar.column.background",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 263,
+      "snippet": ".hd-side{background:#121014"
+    },
+    {
+      "key": "herdr-sidebar.column.background.token",
+      "value": "crypt",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "255 px of crypt with a 1 px ash line",
+      "expression": "crypt"
+    },
+    {
+      "key": "herdr-sidebar.column.border-right",
+      "value": "1px solid #1a171b",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 263,
+      "snippet": "border-right:1px solid #1a171b;min-height:0;overflow:hidden"
+    },
+    {
+      "key": "herdr-sidebar.column.border-right.width",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "1 px ash line at its right",
+      "expression": "1 px"
+    },
+    {
+      "key": "herdr-sidebar.column.layout.rule",
+      "value": "Spaces and Agents share the height equally",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "Spaces and Agents share the height equally"
+    },
+    {
+      "key": "herdr-sidebar.column.spacer.flex",
+      "value": 1,
+      "unit": "int",
+      "file": "apps.html",
+      "line": 961,
+      "snippet": "<div style=\"flex:1\"></div>"
+    },
+    {
+      "key": "herdr-sidebar.top-row.height.caption",
+      "value": 43,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "Top row 43 px",
+      "expression": "43 px"
+    },
+    {
+      "key": "herdr-sidebar.top-row.height",
+      "value": 44,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 266,
+      "snippet": ".hd-stitle{height:44px"
+    },
+    {
+      "key": "herdr-sidebar.top-row.padding",
+      "value": "0 10px 0 12px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<div class=\"hd-stitle\" style=\"padding:0 10px 0 12px;gap:8px\">",
+      "expression": "padding:0 10px 0 12px"
+    },
+    {
+      "key": "herdr-sidebar.top-row.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<div class=\"hd-stitle\" style=\"padding:0 10px 0 12px;gap:8px\">",
+      "expression": "gap:8px"
+    },
+    {
+      "key": "herdr-sidebar.top-row.border-bottom",
+      "value": "1px solid #1a171b",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 266,
+      "snippet": "padding:0 12px 0 16px;border-bottom:1px solid #1a171b}"
+    },
+    {
+      "key": "herdr-sidebar.search.label",
+      "value": "Search or run",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "\"Search or run\" field",
+      "expression": "Search or run"
+    },
+    {
+      "key": "herdr-sidebar.search.height",
+      "value": 30,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<span style=\"flex:1;height:30px;border-radius:8px;background:#1a171b",
+      "expression": "height:30px"
+    },
+    {
+      "key": "herdr-sidebar.search.radius.caption",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "(ash, 8 px corners)",
+      "expression": "8 px"
+    },
+    {
+      "key": "herdr-sidebar.search.radius",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<span style=\"flex:1;height:30px;border-radius:8px;background:#1a171b",
+      "expression": "border-radius:8px"
+    },
+    {
+      "key": "herdr-sidebar.search.background",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<span style=\"flex:1;height:30px;border-radius:8px;background:#1a171b",
+      "expression": "background:#1a171b"
+    },
+    {
+      "key": "herdr-sidebar.search.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12.5px",
+      "expression": "gap:8px"
+    },
+    {
+      "key": "herdr-sidebar.search.padding",
+      "value": "0 10px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12.5px",
+      "expression": "padding:0 10px"
+    },
+    {
+      "key": "herdr-sidebar.search.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12.5px",
+      "expression": "font-size:12.5px"
+    },
+    {
+      "key": "herdr-sidebar.search.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "font-size:12.5px;color:${MUTE}\">${ic('search',15)}Search or run",
+      "expression": "color:${MUTE}"
+    },
+    {
+      "key": "herdr-sidebar.search.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "${ic('search',15)}Search or run",
+      "expression": "ic('search',15)"
+    },
+    {
+      "key": "herdr-sidebar.fold-button.glyph",
+      "value": "split",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<span class=\"hd-ib\">${ic('split',15)}</span>",
+      "expression": "ic('split',15)"
+    },
+    {
+      "key": "herdr-sidebar.fold-button.icon.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 957,
+      "snippet": "<span class=\"hd-ib\">${ic('split',15)}</span>",
+      "expression": "ic('split',15)"
+    },
+    {
+      "key": "herdr-sidebar.fold-button.size",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 269,
+      "snippet": ".hd-ib{width:26px;height:26px;border-radius:6px",
+      "expression": "width:26px;height:26px"
+    },
+    {
+      "key": "herdr-sidebar.fold-button.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 269,
+      "snippet": ".hd-ib{width:26px;height:26px;border-radius:6px",
+      "expression": "border-radius:6px"
+    },
+    {
+      "key": "herdr-sidebar.fold-button.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 269,
+      "snippet": "align-items:center;justify-content:center;color:var(--fog);flex:none}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.headings.case",
+      "value": "sentence case",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 796,
+      "snippet": "sentence case, 12.5 px in #6e6469",
+      "expression": "sentence case"
+    },
+    {
+      "key": "herdr-sidebar.headings.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 796,
+      "snippet": "sentence case, 12.5 px in #6e6469",
+      "expression": "12.5 px"
+    },
+    {
+      "key": "herdr-sidebar.headings.color",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 796,
+      "snippet": "sentence case, 12.5 px in #6e6469",
+      "expression": "#6e6469"
+    },
+    {
+      "key": "herdr-sidebar.headings.font",
+      "value": "400 12.5px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 598,
+      "snippet": ".hd-h0{display:flex;align-items:center;gap:8px;padding:16px 14px 8px 16px;font:400 12.5px var(--ui);color:#6e6469}",
+      "expression": "font:400 12.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.padding",
+      "value": "16px 14px 8px 16px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 598,
+      "snippet": "padding:16px 14px 8px 16px;font:400 12.5px var(--ui)",
+      "expression": "padding:16px 14px 8px 16px"
+    },
+    {
+      "key": "herdr-sidebar.headings.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 598,
+      "snippet": ".hd-h0{display:flex;align-items:center;gap:8px;",
+      "expression": "gap:8px"
+    },
+    {
+      "key": "herdr-sidebar.headings.count.font",
+      "value": "400 11.5px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 599,
+      "snippet": ".hd-h0 small{font:400 11.5px var(--ui);color:#4d464b}",
+      "expression": "font:400 11.5px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.headings.count.color",
+      "value": "#4d464b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 599,
+      "snippet": ".hd-h0 small{font:400 11.5px var(--ui);color:#4d464b}",
+      "expression": "color:#4d464b"
+    },
+    {
+      "key": "herdr-sidebar.headings.hairline.height",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 600,
+      "snippet": ".hd-h0 .hd-rule{flex:1;height:1px;background:#1f1b20}",
+      "expression": "height:1px"
+    },
+    {
+      "key": "herdr-sidebar.headings.hairline.color",
+      "value": "#1f1b20",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 600,
+      "snippet": ".hd-h0 .hd-rule{flex:1;height:1px;background:#1f1b20}",
+      "expression": "background:#1f1b20"
+    },
+    {
+      "key": "herdr-sidebar.headings.button.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 601,
+      "snippet": ".hd-h0 .hd-chv{display:flex;color:#5c5459}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.headings.spaces.button",
+      "value": "plus",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 958,
+      "snippet": "h0('Spaces',6,ic('plus',14))",
+      "expression": "ic('plus',14)"
+    },
+    {
+      "key": "herdr-sidebar.headings.spaces.button.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 958,
+      "snippet": "h0('Spaces',6,ic('plus',14))",
+      "expression": "ic('plus',14)"
+    },
+    {
+      "key": "herdr-sidebar.headings.agents.button",
+      "value": "clock (sort)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 962,
+      "snippet": "h0('Agents',6,gl('clock',14,MUTE))",
+      "expression": "gl('clock',14,MUTE)"
+    },
+    {
+      "key": "herdr-sidebar.headings.agents.button.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 962,
+      "snippet": "h0('Agents',6,gl('clock',14,MUTE))",
+      "expression": "gl('clock',14,MUTE)"
+    },
+    {
+      "key": "herdr-sidebar.headings.button.caption",
+      "value": "the + or sort button",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 796,
+      "snippet": "a hairline to the + or sort button"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.radius.caption",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "9 px corners, a fill a shade above crypt",
+      "expression": "9 px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.radius",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 602,
+      "snippet": ".hd-mc{margin:0 8px 8px;border:1px solid #241f25;border-radius:9px",
+      "expression": "border-radius:9px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.background",
+      "value": "#161317",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 602,
+      "snippet": "border-radius:9px;background:#161317;padding-bottom:5px}",
+      "expression": "background:#161317"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.border",
+      "value": "1px solid #241f25",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 602,
+      "snippet": ".hd-mc{margin:0 8px 8px;border:1px solid #241f25",
+      "expression": "border:1px solid #241f25"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.margin",
+      "value": "0 8px 8px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 602,
+      "snippet": ".hd-mc{margin:0 8px 8px;border:1px solid #241f25",
+      "expression": "margin:0 8px 8px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.padding-bottom",
+      "value": 5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 602,
+      "snippet": "border-radius:9px;background:#161317;padding-bottom:5px}",
+      "expression": "padding-bottom:5px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.height.caption",
+      "value": 34,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "Header 34 px",
+      "expression": "34 px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.height",
+      "value": 34,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": ".hd-mh{display:flex;align-items:center;gap:8px;height:34px",
+      "expression": "height:34px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": ".hd-mh{display:flex;align-items:center;gap:8px;height:34px",
+      "expression": "gap:8px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.padding",
+      "value": "0 10px 0 11px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
+      "expression": "padding:0 10px 0 11px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.header.font",
+      "value": "500 12px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
+      "expression": "font:500 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.name.size.caption",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "name 12 px medium bone",
+      "expression": "12 px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.name.color",
+      "value": "var(--bone)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 603,
+      "snippet": "padding:0 10px 0 11px;font:500 12px var(--ui);color:var(--bone)",
+      "expression": "color:var(--bone)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.glyph.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 604,
+      "snippet": ".hd-mh>.ic{color:var(--fog)}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.glyph.size",
+      "value": 15,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 953,
+      "snippet": "mcard=(icon,name,ssh,on,n,rows)=>`<div class=\"hd-mc\"><div class=\"hd-mh\">${ic(icon,15)}",
+      "expression": "ic(icon,15)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.glyph.this-computer",
+      "value": "split",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 959,
+      "snippet": "mcard('split','This computer'",
+      "expression": "'split'"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.glyph.ssh",
+      "value": "server",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 960,
+      "snippet": "mcard('server','mendoza-1',true,true,2",
+      "expression": "'server'"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.text",
+      "value": "SSH",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 953,
+      "snippet": "<span class=\"hd-ssh\">SSH</span>",
+      "expression": "SSH"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.font",
+      "value": "600 9px/14px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
+      "expression": "font:600 9px/14px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.letter-spacing",
+      "value": 0.07,
+      "unit": "em",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": ".hd-mh .hd-ssh{font:600 9px/14px var(--ui);letter-spacing:.07em",
+      "expression": "letter-spacing:.07em"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": "letter-spacing:.07em;color:var(--fog);border:1px solid #2e292f",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.border",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": "letter-spacing:.07em;color:var(--fog);border:1px solid #2e292f;border-radius:4px;padding:0 4px}",
+      "expression": "border:1px solid #2e292f"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.radius",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": "border:1px solid #2e292f;border-radius:4px;padding:0 4px}",
+      "expression": "border-radius:4px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.padding",
+      "value": "0 4px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 605,
+      "snippet": "border:1px solid #2e292f;border-radius:4px;padding:0 4px}",
+      "expression": "padding:0 4px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 606,
+      "snippet": ".hd-mh .hd-mr{margin-left:auto;display:flex;align-items:center;gap:7px",
+      "expression": "gap:7px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.font",
+      "value": "400 11px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 606,
+      "snippet": "gap:7px;font:400 11px var(--ui);color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "font:400 11px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 606,
+      "snippet": "gap:7px;font:400 11px var(--ui);color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.plus.rule",
+      "value": "new space on that machine",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "+ (new space on that machine)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.plus.size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 953,
+      "snippet": "ic('plus',11)",
+      "expression": "ic('plus',11)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.plus.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 747,
+      "snippet": ".hd-mplus{display:flex;color:#5c5459}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.size",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 607,
+      "snippet": ".hd-mh .hd-cdot{padding:0;border:0;gap:0;width:6px;height:6px;border-radius:50%",
+      "expression": "width:6px;height:6px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.color",
+      "value": "#9fb889",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 607,
+      "snippet": "border-radius:50%;background:#9fb889;box-shadow:0 0 0 3px rgba(159,184,137,.12)}",
+      "expression": "background:#9fb889"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.halo",
+      "value": "0 0 0 3px rgba(159,184,137,.12)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 607,
+      "snippet": "box-shadow:0 0 0 3px rgba(159,184,137,.12)}",
+      "expression": "box-shadow:0 0 0 3px rgba(159,184,137,.12)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.offline",
+      "value": "mute ring: inset 0 0 0 1.2px #5c5459",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 608,
+      "snippet": ".hd-mh .hd-cdot.off{background:none;box-shadow:inset 0 0 0 1.2px #5c5459}",
+      "expression": "box-shadow:inset 0 0 0 1.2px #5c5459"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.dot.offline.caption",
+      "value": "a mute ring when offline",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "(a mute ring when offline)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.chevron.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 953,
+      "snippet": "ic('chevd',12)",
+      "expression": "ic('chevd',12)"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.separator.height",
+      "value": 1,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 609,
+      "snippet": ".hd-mc .hd-msep{height:1px;background:#1f1b20;margin:0 10px 5px}",
+      "expression": "height:1px"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.separator.color",
+      "value": "#1f1b20",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 609,
+      "snippet": ".hd-mc .hd-msep{height:1px;background:#1f1b20;margin:0 10px 5px}",
+      "expression": "background:#1f1b20"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.separator.margin",
+      "value": "0 10px 5px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 609,
+      "snippet": ".hd-mc .hd-msep{height:1px;background:#1f1b20;margin:0 10px 5px}",
+      "expression": "margin:0 10px 5px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.height",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": ".hd-sr{position:relative;display:flex;align-items:center;gap:10px;height:32px",
+      "expression": "height:32px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.height.caption",
+      "value": 32,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "space row</dt><dd>32 px, 6 px corners",
+      "expression": "32 px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.radius.caption",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "space row</dt><dd>32 px, 6 px corners",
+      "expression": "6 px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": "margin:0 5px;padding:0 10px 0 8px;border-radius:6px;font-size:13px",
+      "expression": "border-radius:6px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.gap",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": ".hd-sr{position:relative;display:flex;align-items:center;gap:10px;height:32px",
+      "expression": "gap:10px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.margin",
+      "value": "0 5px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": "margin:0 5px;padding:0 10px 0 8px;border-radius:6px;font-size:13px",
+      "expression": "margin:0 5px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.padding",
+      "value": "0 10px 0 8px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": "margin:0 5px;padding:0 10px 0 8px;border-radius:6px;font-size:13px",
+      "expression": "padding:0 10px 0 8px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.name.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": "margin:0 5px;padding:0 10px 0 8px;border-radius:6px;font-size:13px;color:var(--bone)",
+      "expression": "font-size:13px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.name.color",
+      "value": "var(--bone)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 610,
+      "snippet": "border-radius:6px;font-size:13px;color:var(--bone);white-space:nowrap}",
+      "expression": "color:var(--bone)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.name.caption",
+      "value": "name 13 px bone",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "name 13 px bone"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.size",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": ".hd-sr>i{width:18px;height:18px;border-radius:5px",
+      "expression": "width:18px;height:18px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.size.caption",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "An 18 px letter tile",
+      "expression": "18 px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": ".hd-sr>i{width:18px;height:18px;border-radius:5px",
+      "expression": "border-radius:5px"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.font",
+      "value": "600 10.5px/18px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "font:600 10.5px/18px var(--ui);font-style:normal;text-align:center}",
+      "expression": "font:600 10.5px/18px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.background",
+      "value": "var(--st)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "flex:none;background:var(--st);color:var(--sl);font:600 10.5px/18px var(--ui)",
+      "expression": "background:var(--st)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.letter-color",
+      "value": "var(--sl)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 611,
+      "snippet": "flex:none;background:var(--st);color:var(--sl);font:600 10.5px/18px var(--ui)",
+      "expression": "color:var(--sl)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.tile.letter",
+      "value": "first letter of the space name, uppercased",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 949,
+      "snippet": "const L1=n=>n[0].toUpperCase()",
+      "expression": "n[0].toUpperCase()"
+    },
+    {
+      "key": "herdr-sidebar.space-row.selected.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 615,
+      "snippet": ".hd-sr.sel{background:#252126;color:var(--ivory)}",
+      "expression": "background:#252126"
+    },
+    {
+      "key": "herdr-sidebar.space-row.selected.color",
+      "value": "var(--ivory)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 615,
+      "snippet": ".hd-sr.sel{background:#252126;color:var(--ivory)}",
+      "expression": "color:var(--ivory)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.selected.tile-ring",
+      "value": "0 0 0 1px rgba(242,235,233,.35)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 612,
+      "snippet": ".hd-sr.sel>i{box-shadow:0 0 0 1px rgba(242,235,233,.35)}",
+      "expression": "box-shadow:0 0 0 1px rgba(242,235,233,.35)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.selected.caption",
+      "value": "smoke row, ivory name, a faint ivory ring on the tile",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Selected: smoke row, ivory name, a faint ivory ring on the tile"
+    },
+    {
+      "key": "herdr-sidebar.space-row.ahead.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 614,
+      "snippet": ".hd-sr .hd-m.up{color:var(--fog)}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.space-row.ahead.caption",
+      "value": "Ahead ↑N in fog",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
+      "expression": "Ahead ↑2 in fog"
+    },
+    {
+      "key": "herdr-sidebar.space-row.behind.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 613,
+      "snippet": ".hd-sr .hd-m{margin-left:auto;font-size:11px;color:#5c5459",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.space-row.behind.caption",
+      "value": "behind ↓N in mute",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute",
+      "expression": "behind ↓1 in mute"
+    },
+    {
+      "key": "herdr-sidebar.space-row.counter.font-size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 613,
+      "snippet": ".hd-sr .hd-m{margin-left:auto;font-size:11px;color:#5c5459",
+      "expression": "font-size:11px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.height",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 616,
+      "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px;font-size:12.5px;color:var(--fog)}",
+      "expression": "height:26px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.height.caption",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 800,
+      "snippet": "worktree</dt><dd>26 px, indented to 36 px",
+      "expression": "26 px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.indent",
+      "value": 36,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 616,
+      "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px",
+      "expression": "padding-left:36px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.indent.caption",
+      "value": 36,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 800,
+      "snippet": "indented to 36 px and hung off",
+      "expression": "36 px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 616,
+      "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px;font-size:12.5px;color:var(--fog)}",
+      "expression": "gap:7px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.name.font-size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 616,
+      "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px;font-size:12.5px;color:var(--fog)}",
+      "expression": "font-size:12.5px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.name.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 616,
+      "snippet": ".hd-sr.wt{height:26px;padding-left:36px;gap:7px;font-size:12.5px;color:var(--fog)}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.worktree.glyph.color",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 618,
+      "snippet": ".hd-sr.wt .ic{color:#6e6469}",
+      "expression": "color:#6e6469"
+    },
+    {
+      "key": "herdr-sidebar.worktree.glyph.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 952,
+      "snippet": "${gl('worktree',13)}<span>${name}</span><span class=\"hd-wb2\">${br}</span>",
+      "expression": "gl('worktree',13)"
+    },
+    {
+      "key": "herdr-sidebar.worktree.branch.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 619,
+      "snippet": ".hd-sr.wt .hd-wb2{color:#5c5459;font-size:12px;overflow:hidden;text-overflow:ellipsis}",
+      "expression": "font-size:12px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.branch.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 619,
+      "snippet": ".hd-sr.wt .hd-wb2{color:#5c5459;font-size:12px;overflow:hidden;text-overflow:ellipsis}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.left",
+      "value": 16.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": ".hd-sr.wt::after{content:\"\";position:absolute;left:16.5px;top:-6px;width:12px;height:19px",
+      "expression": "left:16.5px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.top",
+      "value": -6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": ".hd-sr.wt::after{content:\"\";position:absolute;left:16.5px;top:-6px;width:12px;height:19px",
+      "expression": "top:-6px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.width",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": ".hd-sr.wt::after{content:\"\";position:absolute;left:16.5px;top:-6px;width:12px;height:19px",
+      "expression": "width:12px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.height",
+      "value": 19,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": ".hd-sr.wt::after{content:\"\";position:absolute;left:16.5px;top:-6px;width:12px;height:19px",
+      "expression": "height:19px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.border",
+      "value": "1px solid #2e292f",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": "border-left:1px solid #2e292f;border-bottom:1px solid #2e292f;border-bottom-left-radius:5px}",
+      "expression": "border-left:1px solid #2e292f;border-bottom:1px solid #2e292f"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 617,
+      "snippet": "border-left:1px solid #2e292f;border-bottom:1px solid #2e292f;border-bottom-left-radius:5px}",
+      "expression": "border-bottom-left-radius:5px"
+    },
+    {
+      "key": "herdr-sidebar.worktree.elbow.caption",
+      "value": "seam elbow with 5 px rounding",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 800,
+      "snippet": "hung off its repo's tile by a seam elbow with 5 px rounding",
+      "expression": "seam elbow with 5 px rounding"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.radius",
+      "value": 9,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 623,
+      "snippet": ".hd-nyc{margin:0 8px 8px;border:1px solid rgba(255,69,69,.15);background:rgba(255,69,69,.025);border-radius:9px",
+      "expression": "border-radius:9px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.margin",
+      "value": "0 8px 8px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 623,
+      "snippet": ".hd-nyc{margin:0 8px 8px;border:1px solid rgba(255,69,69,.15)",
+      "expression": "margin:0 8px 8px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.padding-bottom",
+      "value": 4,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 623,
+      "snippet": "background:rgba(255,69,69,.025);border-radius:9px;padding-bottom:4px}",
+      "expression": "padding-bottom:4px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.border",
+      "value": "1px solid rgba(255,69,69,.15)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 623,
+      "snippet": ".hd-nyc{margin:0 8px 8px;border:1px solid rgba(255,69,69,.15)",
+      "expression": "border:1px solid rgba(255,69,69,.15)"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.border.alpha",
+      "value": 15,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 801,
+      "snippet": "2.5 % alarm fill, 15 % alarm border",
+      "expression": "15 % alarm border"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.background",
+      "value": "rgba(255,69,69,.025)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 623,
+      "snippet": "background:rgba(255,69,69,.025);border-radius:9px;padding-bottom:4px}",
+      "expression": "background:rgba(255,69,69,.025)"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.card.fill.alpha",
+      "value": 2.5,
+      "unit": "%",
+      "file": "apps.html",
+      "line": 801,
+      "snippet": "2.5 % alarm fill, 15 % alarm border",
+      "expression": "2.5 % alarm fill"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 624,
+      "snippet": ".hd-nyc .hd-ah{margin-top:0;color:#ff4545;font-weight:500;height:30px;padding-left:11px}",
+      "expression": "color:#ff4545"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 624,
+      "snippet": ".hd-nyc .hd-ah{margin-top:0;color:#ff4545;font-weight:500;height:30px;padding-left:11px}",
+      "expression": "font-weight:500"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.height",
+      "value": 30,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 624,
+      "snippet": ".hd-nyc .hd-ah{margin-top:0;color:#ff4545;font-weight:500;height:30px;padding-left:11px}",
+      "expression": "height:30px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.padding-left",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 624,
+      "snippet": ".hd-nyc .hd-ah{margin-top:0;color:#ff4545;font-weight:500;height:30px;padding-left:11px}",
+      "expression": "padding-left:11px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.count.color",
+      "value": "rgba(255,69,69,.7)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 625,
+      "snippet": ".hd-nyc .hd-ah small{color:rgba(255,69,69,.7)}",
+      "expression": "color:rgba(255,69,69,.7)"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.row.margin",
+      "value": "0 5px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 626,
+      "snippet": ".hd-nyc .hd-ar2{margin-left:5px;margin-right:5px}",
+      "expression": "margin-left:5px;margin-right:5px"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.heading.caption",
+      "value": "heading in alarm",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 801,
+      "snippet": "heading in alarm"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.height",
+      "value": 26,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": ".hd-ah{display:flex;align-items:center;gap:7px;height:26px;margin-top:6px",
+      "expression": "height:26px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.gap",
+      "value": 7,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": ".hd-ah{display:flex;align-items:center;gap:7px;height:26px;margin-top:6px",
+      "expression": "gap:7px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.margin-top",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": ".hd-ah{display:flex;align-items:center;gap:7px;height:26px;margin-top:6px",
+      "expression": "margin-top:6px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.padding",
+      "value": "0 14px 0 18px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
+      "expression": "padding:0 14px 0 18px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.font",
+      "value": "400 12px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
+      "expression": "font:400 12px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.color",
+      "value": "#6e6469",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 620,
+      "snippet": "margin-top:6px;padding:0 14px 0 18px;font:400 12px var(--ui);color:#6e6469}",
+      "expression": "color:#6e6469"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.count.font-size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 621,
+      "snippet": ".hd-ah small{font-size:11px;color:#4d464b}",
+      "expression": "font-size:11px"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.count.color",
+      "value": "#4d464b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 621,
+      "snippet": ".hd-ah small{font-size:11px;color:#4d464b}",
+      "expression": "color:#4d464b"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.chevron.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 622,
+      "snippet": ".hd-ah .hd-chv{margin-left:auto;display:flex;color:#5c5459}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.order",
+      "value": "Needs you, Done, Working, Idle",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 964,
+      "snippet": "ah('Done',1)",
+      "expression": "ah('Done',1)"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.idle.folded",
+      "value": "true",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 970,
+      "snippet": "${ah('Idle',1,true)}",
+      "expression": "ah('Idle',1,true)"
+    },
+    {
+      "key": "herdr-sidebar.group-heading.idle.rule",
+      "value": "Idle folded",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "under Done, Working and Idle (Idle folded)",
+      "expression": "Idle folded"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.height",
+      "value": 42,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": ".hd-ar2{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-rows:18px 16px;align-items:center;column-gap:10px;height:42px",
+      "expression": "height:42px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.height.caption",
+      "value": 42,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "agent row</dt><dd>42 px on two lines",
+      "expression": "42 px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.grid.columns",
+      "value": "18px minmax(0,1fr) auto",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": ".hd-ar2{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-rows:18px 16px",
+      "expression": "grid-template-columns:18px minmax(0,1fr) auto"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.grid.rows",
+      "value": "18px 16px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": "grid-template-rows:18px 16px;align-items:center;column-gap:10px;height:42px",
+      "expression": "grid-template-rows:18px 16px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.column-gap",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": "grid-template-rows:18px 16px;align-items:center;column-gap:10px;height:42px",
+      "expression": "column-gap:10px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.margin",
+      "value": "0 8px 0 18px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": "align-content:center;margin:0 8px 0 18px;padding:0 10px 0 8px;border-radius:6px;white-space:nowrap}",
+      "expression": "margin:0 8px 0 18px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.padding",
+      "value": "0 10px 0 8px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": "align-content:center;margin:0 8px 0 18px;padding:0 10px 0 8px;border-radius:6px;white-space:nowrap}",
+      "expression": "padding:0 10px 0 8px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.radius",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 627,
+      "snippet": "align-content:center;margin:0 8px 0 18px;padding:0 10px 0 8px;border-radius:6px;white-space:nowrap}",
+      "expression": "border-radius:6px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.logo.size",
+      "value": 16,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 955,
+      "snippet": "${lg(ag,16,st,18)}<span class=\"hd-atk\">${task}</span>",
+      "expression": "lg(ag,16,st,18)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.logo.slot",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 955,
+      "snippet": "${lg(ag,16,st,18)}<span class=\"hd-atk\">${task}</span>",
+      "expression": "lg(ag,16,st,18)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.logo.caption",
+      "value": "logo 16 px in an 18 px slot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "logo 16 px in an 18 px slot"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.task.font-size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 629,
+      "snippet": ".hd-ar2 .hd-atk{font-size:13px;color:var(--bone);overflow:hidden;text-overflow:ellipsis}",
+      "expression": "font-size:13px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.task.color",
+      "value": "var(--bone)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 629,
+      "snippet": ".hd-ar2 .hd-atk{font-size:13px;color:var(--bone);overflow:hidden;text-overflow:ellipsis}",
+      "expression": "color:var(--bone)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.time.font-size",
+      "value": 11,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 630,
+      "snippet": ".hd-ar2 .hd-ar-r{font-size:11px;color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "font-size:11px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.time.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 630,
+      "snippet": ".hd-ar2 .hd-ar-r{font-size:11px;color:#5c5459;font-variant-numeric:tabular-nums}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.needs-you.time.color",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 631,
+      "snippet": ".hd-ar2 .hd-ar-r.nd{color:#ff4545;font-weight:500}",
+      "expression": "color:#ff4545"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.needs-you.time.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "apps.html",
+      "line": 631,
+      "snippet": ".hd-ar2 .hd-ar-r.nd{color:#ff4545;font-weight:500}",
+      "expression": "font-weight:500"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.needs-you.time.text",
+      "value": "needs you",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 955,
+      "snippet": "r==='needs you'?' nd':''",
+      "expression": "'needs you'"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.grid",
+      "value": "2/4 on row 2",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 632,
+      "snippet": ".hd-ar2 .hd-asp{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:6px;font-size:11.5px",
+      "expression": "grid-column:2/4;grid-row:2"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.gap",
+      "value": 6,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 632,
+      "snippet": ".hd-ar2 .hd-asp{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:6px;font-size:11.5px",
+      "expression": "gap:6px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.font-size",
+      "value": 11.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 632,
+      "snippet": ".hd-ar2 .hd-asp{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:6px;font-size:11.5px",
+      "expression": "font-size:11.5px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 632,
+      "snippet": "gap:6px;font-size:11.5px;color:var(--fog);overflow:hidden;text-overflow:ellipsis}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": ".hd-ar2 .hd-asp>i{width:13px;height:13px;border-radius:3.5px",
+      "expression": "width:13px;height:13px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.size.caption",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "the space's 13 px tile and name in fog",
+      "expression": "13 px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.radius",
+      "value": 3.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": ".hd-ar2 .hd-asp>i{width:13px;height:13px;border-radius:3.5px",
+      "expression": "border-radius:3.5px"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.space.tile.font",
+      "value": "600 8px/13px var(--ui)",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 633,
+      "snippet": "color:var(--sl);font:600 8px/13px var(--ui);font-style:normal;text-align:center;flex:none}",
+      "expression": "font:600 8px/13px var(--ui)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.selected.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 634,
+      "snippet": ".hd-ar2.sel{background:#252126}",
+      "expression": "background:#252126"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.selected.task.color",
+      "value": "var(--ivory)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 635,
+      "snippet": ".hd-ar2.sel .hd-atk{color:var(--ivory)}",
+      "expression": "color:var(--ivory)"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.idle.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 636,
+      "snippet": ".hd-ar2.idle .hd-asp,.hd-ar2.idle .hd-atk{color:#5c5459}",
+      "expression": "color:#5c5459"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.time.color.caption",
+      "value": "the time in mute",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "task 13 px bone and the time in mute"
+    },
+    {
+      "key": "herdr-sidebar.footer.height.caption",
+      "value": 39,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 803,
+      "snippet": "footer</dt><dd>39 px",
+      "expression": "39 px"
+    },
+    {
+      "key": "herdr-sidebar.footer.height",
+      "value": 40,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": ".hd-sfoot{margin-top:auto;height:40px;flex:none",
+      "expression": "height:40px"
+    },
+    {
+      "key": "herdr-sidebar.footer.padding",
+      "value": "0 12px 0 16px",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": "gap:8px;padding:0 12px 0 16px;border-top:1px solid #1a171b;font-size:12px;color:var(--fog)}",
+      "expression": "padding:0 12px 0 16px"
+    },
+    {
+      "key": "herdr-sidebar.footer.gap",
+      "value": 8,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": ".hd-sfoot{margin-top:auto;height:40px;flex:none;display:flex;align-items:center;gap:8px",
+      "expression": "gap:8px"
+    },
+    {
+      "key": "herdr-sidebar.footer.border-top",
+      "value": "1px solid #1a171b",
+      "unit": "css",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": "border-top:1px solid #1a171b;font-size:12px;color:var(--fog)}",
+      "expression": "border-top:1px solid #1a171b"
+    },
+    {
+      "key": "herdr-sidebar.footer.font-size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": "border-top:1px solid #1a171b;font-size:12px;color:var(--fog)}",
+      "expression": "font-size:12px"
+    },
+    {
+      "key": "herdr-sidebar.footer.color",
+      "value": "var(--fog)",
+      "unit": "token",
+      "file": "apps.html",
+      "line": 303,
+      "snippet": "border-top:1px solid #1a171b;font-size:12px;color:var(--fog)}",
+      "expression": "color:var(--fog)"
+    },
+    {
+      "key": "herdr-sidebar.footer.contents",
+      "value": "machine picker (\"This computer\") and the settings gear, both in fog",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 803,
+      "snippet": "machine picker (\"This computer\") and the settings gear, both in fog"
+    },
+    {
+      "key": "herdr-sidebar.footer.picker.glyph.size",
+      "value": 14,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 972,
+      "snippet": "<div class=\"hd-sfoot\">${ic('split',14)}<span>This computer</span>${ic('chevd',12)}",
+      "expression": "ic('split',14)"
+    },
+    {
+      "key": "herdr-sidebar.footer.picker.chevron.size",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 972,
+      "snippet": "<div class=\"hd-sfoot\">${ic('split',14)}<span>This computer</span>${ic('chevd',12)}",
+      "expression": "ic('chevd',12)"
+    },
+    {
+      "key": "herdr-sidebar.footer.gear.size",
+      "value": 13,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 972,
+      "snippet": "<span style=\"margin-left:auto;display:flex\">${ic('gear',13)}</span>",
+      "expression": "ic('gear',13)"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi1.oxblood.background",
+      "value": "#4a0d14",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi1:['#4a0d14','#e8a0a5']",
+      "expression": "'#4a0d14'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi1.oxblood.letter",
+      "value": "#e8a0a5",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi1:['#4a0d14','#e8a0a5']",
+      "expression": "'#e8a0a5'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi2.moss.background",
+      "value": "#22301b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi2:['#22301b','#a9c494']",
+      "expression": "'#22301b'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi2.moss.letter",
+      "value": "#a9c494",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi2:['#22301b','#a9c494']",
+      "expression": "'#a9c494'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi3.umber.background",
+      "value": "#3d2a10",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi3:['#3d2a10','#e2b878']",
+      "expression": "'#3d2a10'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi3.umber.letter",
+      "value": "#e2b878",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi3:['#3d2a10','#e2b878']",
+      "expression": "'#e2b878'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi4.ink.background",
+      "value": "#1f2747",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi4:['#1f2747','#a7b4e6']",
+      "expression": "'#1f2747'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi4.ink.letter",
+      "value": "#a7b4e6",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi4:['#1f2747','#a7b4e6']",
+      "expression": "'#a7b4e6'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi5.wine.background",
+      "value": "#3d1835",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi5:['#3d1835','#e0a1cf']",
+      "expression": "'#3d1835'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi5.wine.letter",
+      "value": "#e0a1cf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi5:['#3d1835','#e0a1cf']",
+      "expression": "'#e0a1cf'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi6.teal.background",
+      "value": "#14302f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi6:['#14302f','#95cbc8']",
+      "expression": "'#14302f'"
+    },
+    {
+      "key": "herdr-sidebar.tile.ansi6.teal.letter",
+      "value": "#95cbc8",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 946,
+      "snippet": "ansi6:['#14302f','#95cbc8']",
+      "expression": "'#95cbc8'"
+    },
+    {
+      "key": "herdr-sidebar.tile.default.background",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 949,
+      "snippet": "||['#252126','#8f8589']",
+      "expression": "'#252126'"
+    },
+    {
+      "key": "herdr-sidebar.tile.default.letter",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 949,
+      "snippet": "||['#252126','#8f8589']",
+      "expression": "'#8f8589'"
+    },
+    {
+      "key": "herdr-sidebar.tile.rule",
+      "value": "ansi1 is oxblood, never a signal red",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 945,
+      "snippet": "ansi1 is oxblood, never a signal red"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Sidebar has four levels: a quiet section heading, a card per machine, a tile per space, worktrees hung under their repo; agents follow, needs-you first in its own card",
+      "file": "apps.html",
+      "line": 793,
+      "snippet": "four levels you can tell apart without reading"
+    },
+    {
+      "text": "One machine card for this computer and one per SSH machine; SSH machines get an SSH pill",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "One for this computer and one per SSH machine"
+    },
+    {
+      "text": "+ in a machine header creates a new space on that machine",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "+ (new space on that machine)"
+    },
+    {
+      "text": "Connection dot is lichen when online and a mute ring when offline",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "a lichen connection dot (a mute ring when offline)"
+    },
+    {
+      "text": "Selected space: smoke row, ivory name, faint ivory ring on its tile",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Selected: smoke row, ivory name, a faint ivory ring on the tile"
+    },
+    {
+      "text": "Worktrees hang under their repo's tile by a seam elbow",
+      "file": "apps.html",
+      "line": 800,
+      "snippet": "hung off its repo's tile by a seam elbow"
+    },
+    {
+      "text": "Agents waiting on you share one alarm-tinted card; their logos beat",
+      "file": "apps.html",
+      "line": 801,
+      "snippet": "Agents waiting on you share one card"
+    },
+    {
+      "text": "Agent rows sit under Done, Working and Idle headings; Idle is folded",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "under Done, Working and Idle (Idle folded)"
+    },
+    {
+      "text": "Agent rows carry no status dot; state is the logo",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "No status dot."
+    },
+    {
+      "text": "Spaces and Agents lists share the sidebar height equally",
+      "file": "apps.html",
+      "line": 795,
+      "snippet": "Spaces and Agents share the height equally"
+    },
+    {
+      "text": "Sort/history button on the Agents heading, + on the Spaces heading",
+      "file": "apps.html",
+      "line": 796,
+      "snippet": "a hairline to the + or sort button"
+    },
+    {
+      "text": "Needs-you row time text reads \"needs you\" and is alarm red weight 500",
+      "file": "apps.html",
+      "line": 955,
+      "snippet": "r==='needs you'?' nd':''"
+    },
+    {
+      "text": "Selected agent row gets a smoke background and ivory task text",
+      "file": "apps.html",
+      "line": 635,
+      "snippet": ".hd-ar2.sel .hd-atk{color:var(--ivory)}"
+    },
+    {
+      "text": "Idle agent rows dim task and space to mute",
+      "file": "apps.html",
+      "line": 636,
+      "snippet": ".hd-ar2.idle .hd-asp,.hd-ar2.idle .hd-atk{color:#5c5459}"
+    },
+    {
+      "text": "Ahead count in fog, behind count in mute on a space row",
+      "file": "apps.html",
+      "line": 798,
+      "snippet": "Ahead ↑2 in fog, behind ↓1 in mute"
+    }
+  ],
+  "unknowns": [
+    "Sidebar fold button behaviour and its collapsed width",
+    "Behaviour/key of the \"Search or run\" field (palette shortcut) in this section",
+    "Sort options behind the clock/sort button on the Agents heading",
+    "Hover state of space, worktree and agent rows",
+    "Width at which sidebar text truncates (ellipsis rules are CSS only)",
+    "Font weight/size of the machine-picker label in the footer beyond 12px fog",
+    "Order of machines and spaces (user order vs sorted)",
+    "Machine card fold/collapse state visuals (chevron rotation)"
+  ],
+  "derived": [
+    {
+      "key": "herdr-sidebar.headings.names",
+      "value": "Spaces, Agents",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 958,
+      "snippet": "h0('Spaces',6,ic('plus',14))"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.rule",
+      "value": "one for this computer and one per SSH machine",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "One for this computer and one per SSH machine"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.ssh-pill.rule",
+      "value": "shown on every SSH machine",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "an SSH pill on every SSH machine"
+    },
+    {
+      "key": "herdr-sidebar.machine-card.right.order",
+      "value": "+, space count, connection dot, fold chevron",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 797,
+      "snippet": "then + (new space on that machine), the space count, a lichen connection dot"
+    },
+    {
+      "key": "herdr-sidebar.needs-you.rule",
+      "value": "agents waiting on you share one card and sit first; their logos beat",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 801,
+      "snippet": "Agents waiting on you share one card"
+    },
+    {
+      "key": "herdr-sidebar.agent-row.status-dot",
+      "value": "none",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 802,
+      "snippet": "No status dot."
+    },
+    {
+      "key": "herdr-sidebar.tile.palette.names",
+      "value": "Oxblood, Ink, Moss, Wine, Umber, Teal",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1031,
+      "snippet": "[['ansi1','Oxblood'],['ansi4','Ink'],['ansi2','Moss'],['ansi5','Wine'],['ansi3','Umber'],['ansi6','Teal']]"
+    },
+    {
+      "key": "herdr-sidebar.tile.source",
+      "value": "one tile per Herdr space token (ansi1 to ansi6)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 945,
+      "snippet": "deep tiles: [tile, letter] per Herdr space token"
+    }
+  ]
+}

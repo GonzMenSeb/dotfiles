@@ -1,0 +1,1206 @@
+{
+  "section": "spbuild",
+  "file": "apps.html",
+  "entries": [
+    {
+      "key": "spbuild.colorini.section",
+      "value": "[Ichor]",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "<code>[Ichor]</code> in <code>color.ini</code>"
+    },
+    {
+      "key": "spbuild.colorini.file",
+      "value": "color.ini",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "<code>[Ichor]</code> in <code>color.ini</code>"
+    },
+    {
+      "key": "spbuild.colorini.key.count",
+      "value": 18,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "Spotify reads every surface and accent from the 18 keys under"
+    },
+    {
+      "key": "spbuild.colorini.grey.count",
+      "value": 14,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "Fourteen values are greys."
+    },
+    {
+      "key": "spbuild.colorini.text.where",
+      "value": "Track titles, headings, icons in the player, the progress and volume fill (via user.css)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1560,
+      "snippet": "Track titles, headings, icons in the player, the progress and volume fill (via user.css)"
+    },
+    {
+      "key": "spbuild.colorini.text.token",
+      "value": "bone",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "d9cfcf:'bone'"
+    },
+    {
+      "key": "spbuild.colorini.subtext.where",
+      "value": "Artists, albums, durations, column headers, inactive icons",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1561,
+      "snippet": "Artists, albums, durations, column headers, inactive icons"
+    },
+    {
+      "key": "spbuild.colorini.subtext.token",
+      "value": "fog",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'8f8589':'fog'"
+    },
+    {
+      "key": "spbuild.colorini.main.where",
+      "value": "The main view behind the page you are reading",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1562,
+      "snippet": "The main view behind the page you are reading"
+    },
+    {
+      "key": "spbuild.colorini.main.token",
+      "value": "void",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'0b0a0c':'void'"
+    },
+    {
+      "key": "spbuild.colorini.main-elevated.where",
+      "value": "Search field, home button, context menus, chips at rest",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1563,
+      "snippet": "Search field, home button, context menus, chips at rest"
+    },
+    {
+      "key": "spbuild.colorini.main-elevated.token",
+      "value": "ash",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'1a171b':'ash'"
+    },
+    {
+      "key": "spbuild.colorini.highlight.where",
+      "value": "Hovered track row and library item",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1564,
+      "snippet": "Hovered track row and library item"
+    },
+    {
+      "key": "spbuild.colorini.highlight.token",
+      "value": "ash",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'1a171b':'ash'"
+    },
+    {
+      "key": "spbuild.colorini.highlight-elevated.where",
+      "value": "Hover inside menus and on elevated surfaces",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1565,
+      "snippet": "Hover inside menus and on elevated surfaces"
+    },
+    {
+      "key": "spbuild.colorini.highlight-elevated.token",
+      "value": "smoke",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'252126':'smoke'"
+    },
+    {
+      "key": "spbuild.colorini.sidebar.where",
+      "value": "Your Library and the Now playing panel",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1566,
+      "snippet": "Your Library and the Now playing panel"
+    },
+    {
+      "key": "spbuild.colorini.sidebar.token",
+      "value": "crypt",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'121014':'crypt'"
+    },
+    {
+      "key": "spbuild.colorini.player.where",
+      "value": "Player bar, top bar and the frame between panels (frame via user.css)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1567,
+      "snippet": "Player bar, top bar and the frame between panels (frame via user.css)"
+    },
+    {
+      "key": "spbuild.colorini.player.token",
+      "value": "abyss",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'060506':'abyss'"
+    },
+    {
+      "key": "spbuild.colorini.card.where",
+      "value": "Cards at rest; hovered cards use highlight (approximate)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1568,
+      "snippet": "Cards at rest; hovered cards use highlight (approximate)"
+    },
+    {
+      "key": "spbuild.colorini.card.token",
+      "value": "crypt",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'121014':'crypt'"
+    },
+    {
+      "key": "spbuild.colorini.shadow.where",
+      "value": "Shadows under covers, menus and the play button",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1569,
+      "snippet": "Shadows under covers, menus and the play button"
+    },
+    {
+      "key": "spbuild.colorini.shadow.token",
+      "value": "black",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'000000':'black'"
+    },
+    {
+      "key": "spbuild.colorini.selected-row.where",
+      "value": "Selected track row; Spotify blends it at partial opacity, user.css paints it solid",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1570,
+      "snippet": "Selected track row; Spotify blends it at partial opacity, user.css paints it solid"
+    },
+    {
+      "key": "spbuild.colorini.selected-row.token",
+      "value": "clot",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'3d0c12':'clot'"
+    },
+    {
+      "key": "spbuild.colorini.button.where",
+      "value": "The big play button, including the one that rises on card hover",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1571,
+      "snippet": "The big play button, including the one that rises on card hover"
+    },
+    {
+      "key": "spbuild.colorini.button.token",
+      "value": "blood",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "a3121f:'blood'"
+    },
+    {
+      "key": "spbuild.colorini.button-active.where",
+      "value": "Play button pressed, playing track title and equaliser, scrubber knob, focus rings (last three via user.css)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1572,
+      "snippet": "Play button pressed, playing track title and equaliser, scrubber knob, focus rings (last three via user.css)"
+    },
+    {
+      "key": "spbuild.colorini.button-active.token",
+      "value": "arterial",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "d42a35:'arterial'"
+    },
+    {
+      "key": "spbuild.colorini.button-disabled.where",
+      "value": "Disabled controls and unavailable tracks",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1573,
+      "snippet": "Disabled controls and unavailable tracks"
+    },
+    {
+      "key": "spbuild.colorini.button-disabled.token",
+      "value": "mute",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'5c5459':'mute'"
+    },
+    {
+      "key": "spbuild.colorini.tab-active.where",
+      "value": "Active filter chip and tab (approximate)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1574,
+      "snippet": "Active filter chip and tab (approximate)"
+    },
+    {
+      "key": "spbuild.colorini.tab-active.token",
+      "value": "seam",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'2e292f':'seam'"
+    },
+    {
+      "key": "spbuild.colorini.notification.where",
+      "value": "Toasts such as \"Added to Liked Songs\"",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1575,
+      "snippet": "Toasts such as \"Added to Liked Songs\""
+    },
+    {
+      "key": "spbuild.colorini.notification.token",
+      "value": "smoke",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'252126':'smoke'"
+    },
+    {
+      "key": "spbuild.colorini.notification-error.where",
+      "value": "Error toasts, such as playback failed",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1576,
+      "snippet": "Error toasts, such as playback failed"
+    },
+    {
+      "key": "spbuild.colorini.notification-error.token",
+      "value": "alarm",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "ff4545:'alarm'"
+    },
+    {
+      "key": "spbuild.colorini.misc.where",
+      "value": "Minor fills and dividers Spotify uses rarely (approximate)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1577,
+      "snippet": "Minor fills and dividers Spotify uses rarely (approximate)"
+    },
+    {
+      "key": "spbuild.colorini.misc.token",
+      "value": "mute",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1579,
+      "snippet": "'5c5459':'mute'"
+    },
+    {
+      "key": "spbuild.colorini.view.swatch.width",
+      "value": 42,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1276,
+      "snippet": ".sp-sw{display:inline-block;width:42px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:10px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "spbuild.colorini.view.swatch.height",
+      "value": 18,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1276,
+      "snippet": ".sp-sw{display:inline-block;width:42px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:10px;"
+    },
+    {
+      "key": "spbuild.colorini.view.swatch.radius",
+      "value": 5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1276,
+      "snippet": "height:18px;border-radius:5px;vertical-align:-4px;margin-right:10px;"
+    },
+    {
+      "key": "spbuild.colorini.view.swatch.border",
+      "value": "1px solid rgba(242,235,233,.1)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1276,
+      "snippet": "margin-right:10px;border:1px solid rgba(242,235,233,.1)}"
+    },
+    {
+      "key": "spbuild.colorini.view.key.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1275,
+      "snippet": ".sp-tok td:first-child code{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "spbuild.colorini.view.via.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1278,
+      "snippet": ".sp-tok .via{color:var(--fog);font-size:12.5px}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "spbuild.colorini.view.via.size",
+      "value": 12.5,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1278,
+      "snippet": ".sp-tok .via{color:var(--fog);font-size:12.5px}"
+    },
+    {
+      "key": "spbuild.usercss.path",
+      "value": "~/.config/spicetify/Themes/Ichor/user.css",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1326,
+      "snippet": "/* ~/.config/spicetify/Themes/Ichor/user.css */"
+    },
+    {
+      "key": "spbuild.usercss.font.family",
+      "value": "\"Geist\", system-ui, sans-serif",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1330,
+      "snippet": "<span class=\"k\">--font-family</span>: <span class=\"s\">\"Geist\", system-ui, sans-serif</span>;"
+    },
+    {
+      "key": "spbuild.usercss.font.root.var",
+      "value": "--font-family",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1330,
+      "snippet": "<span class=\"k\">--font-family</span>: <span class=\"s\">\"Geist\""
+    },
+    {
+      "key": "spbuild.usercss.font.title.stack",
+      "value": "var(--font-family)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1331,
+      "snippet": "<span class=\"k\">--encore-title-font-stack</span>: <span class=\"s\">var(--font-family)</span>;"
+    },
+    {
+      "key": "spbuild.usercss.font.body.stack",
+      "value": "var(--font-family)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1332,
+      "snippet": "<span class=\"k\">--encore-body-font-stack</span>: <span class=\"s\">var(--font-family)</span>;"
+    },
+    {
+      "key": "spbuild.usercss.font.selectors",
+      "value": "body, button, input, .encore-text",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1334,
+      "snippet": "<span class=\"v\">body, button, input, .encore-text</span> {"
+    },
+    {
+      "key": "spbuild.usercss.font.important",
+      "value": "var(--font-family) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1335,
+      "snippet": "<span class=\"s\">var(--font-family) !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.font.location",
+      "value": "~/.local/share/fonts",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1328,
+      "snippet": "/* 1. Geist everywhere (font in ~/.local/share/fonts) */"
+    },
+    {
+      "key": "spbuild.usercss.frame.selector",
+      "value": ".Root__top-container",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1338,
+      "snippet": "<span class=\"v\">.Root__top-container</span>"
+    },
+    {
+      "key": "spbuild.usercss.frame.background",
+      "value": "var(--spice-player)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1338,
+      "snippet": "<span class=\"k\">background</span>: <span class=\"s\">var(--spice-player)</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.corner.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1341,
+      "snippet": "<span class=\"k\">border-radius</span>: <span class=\"s\">10px</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.header.selector",
+      "value": ".main-entityHeader-backgroundColor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1344,
+      "snippet": "<span class=\"v\">.main-entityHeader-backgroundColor</span>"
+    },
+    {
+      "key": "spbuild.usercss.header.gradient",
+      "value": "linear-gradient(#252126, #121014) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1345,
+      "snippet": "<span class=\"s\">linear-gradient(#252126, #121014) !important</span>"
+    },
+    {
+      "key": "spbuild.usercss.header.gradient.from",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1345,
+      "snippet": "linear-gradient(#252126, #121014)"
+    },
+    {
+      "key": "spbuild.usercss.header.gradient.to",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1345,
+      "snippet": "linear-gradient(#252126, #121014)"
+    },
+    {
+      "key": "spbuild.usercss.header.overlay.selector",
+      "value": ".main-entityHeader-overlay",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1346,
+      "snippet": "<span class=\"v\">.main-entityHeader-overlay</span>"
+    },
+    {
+      "key": "spbuild.usercss.header.overlay.background",
+      "value": "none !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1346,
+      "snippet": "<span class=\"k\">background</span>: <span class=\"s\">none !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.actionbar.selector",
+      "value": ".main-actionBarBackground-background",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1347,
+      "snippet": "<span class=\"v\">.main-actionBarBackground-background</span>"
+    },
+    {
+      "key": "spbuild.usercss.actionbar.gradient.from",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1348,
+      "snippet": "<span class=\"s\">linear-gradient(#121014,"
+    },
+    {
+      "key": "spbuild.usercss.actionbar.gradient.length",
+      "value": 240,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1349,
+      "snippet": "transparent 240px) !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.home.header.selector",
+      "value": ".main-home-homeHeader",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1350,
+      "snippet": "<span class=\"v\">.main-home-homeHeader</span>"
+    },
+    {
+      "key": "spbuild.usercss.home.header.background",
+      "value": "none !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1350,
+      "snippet": "<span class=\"v\">.main-home-homeHeader</span> { <span class=\"k\">background</span>: <span class=\"s\">none !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.selected.row.selector",
+      "value": ".main-trackList-trackListRow[aria-selected=\"true\"]",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1353,
+      "snippet": "<span class=\"v\">.main-trackList-trackListRow[aria-selected=\"true\"]</span>"
+    },
+    {
+      "key": "spbuild.usercss.selected.row.background",
+      "value": "var(--spice-selected-row) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1354,
+      "snippet": "<span class=\"s\">var(--spice-selected-row) !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.playing.colour",
+      "value": "var(--spice-button-active) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1357,
+      "snippet": "<span class=\"k\">color</span>: <span class=\"s\">var(--spice-button-active) !important</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.progress.selector",
+      "value": ".playback-bar .progress-bar",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1360,
+      "snippet": "<span class=\"v\">.playback-bar .progress-bar</span> {"
+    },
+    {
+      "key": "spbuild.usercss.progress.height",
+      "value": 3,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1361,
+      "snippet": "<span class=\"k\">--progress-bar-height</span>: <span class=\"s\">3px</span>;"
+    },
+    {
+      "key": "spbuild.usercss.progress.fill",
+      "value": "var(--spice-text) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1362,
+      "snippet": "<span class=\"k\">--fg-color</span>: <span class=\"s\">var(--spice-text) !important</span>;"
+    },
+    {
+      "key": "spbuild.usercss.progress.track",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1363,
+      "snippet": "<span class=\"k\">--bg-color</span>: <span class=\"s\">#2e292f</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.progress.knob.selector",
+      "value": ".playback-bar .progress-bar__slider",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1364,
+      "snippet": "<span class=\"v\">.playback-bar .progress-bar__slider</span> {"
+    },
+    {
+      "key": "spbuild.usercss.progress.knob.background",
+      "value": "var(--spice-button-active)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1365,
+      "snippet": "<span class=\"k\">background</span>: <span class=\"s\">var(--spice-button-active)</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.focus.selector",
+      "value": ":focus-visible",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1368,
+      "snippet": "<span class=\"v\">:focus-visible</span> {"
+    },
+    {
+      "key": "spbuild.usercss.focus.outline",
+      "value": "2px solid var(--spice-button-active)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1369,
+      "snippet": "<span class=\"k\">outline</span>: <span class=\"s\">2px solid var(--spice-button-active)</span>;"
+    },
+    {
+      "key": "spbuild.usercss.focus.outline.width",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1369,
+      "snippet": "<span class=\"s\">2px solid var(--spice-button-active)</span>;"
+    },
+    {
+      "key": "spbuild.usercss.focus.outline.offset",
+      "value": 2,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1370,
+      "snippet": "<span class=\"k\">outline-offset</span>: <span class=\"s\">2px</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.play.glyph.selector",
+      "value": "[data-testid=\"play-button\"] svg",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1371,
+      "snippet": "<span class=\"v\">[data-testid=\"play-button\"] svg</span>"
+    },
+    {
+      "key": "spbuild.usercss.play.glyph.fill",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1371,
+      "snippet": "<span class=\"k\">fill</span>: <span class=\"s\">#f2ebe9</span>; }"
+    },
+    {
+      "key": "spbuild.usercss.section.count",
+      "value": 6,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1367,
+      "snippet": "/* 6. Focus rings and the play glyph */"
+    },
+    {
+      "key": "spbuild.usercss.devtools.command",
+      "value": "spicetify enable-devtools",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1372,
+      "snippet": "<code>spicetify enable-devtools</code>"
+    },
+    {
+      "key": "spbuild.install.fonts.dir",
+      "value": "~/.local/share/fonts",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1375,
+      "snippet": "# Geist in ~/.local/share/fonts; open Spotify once so it writes prefs"
+    },
+    {
+      "key": "spbuild.install.first.run",
+      "value": "open Spotify once so it writes prefs",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1375,
+      "snippet": "open Spotify once so it writes prefs"
+    },
+    {
+      "key": "spbuild.install.spotify.path",
+      "value": "/var/lib/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1376,
+      "snippet": "=/var/lib/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify"
+    },
+    {
+      "key": "spbuild.install.config.prefs_path",
+      "value": "~/.var/app/com.spotify.Client/config/spotify/prefs",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1379,
+      "snippet": "~/.var/app/com.spotify.Client/config/spotify/prefs"
+    },
+    {
+      "key": "spbuild.install.theme.dir",
+      "value": "~/.config/spicetify/Themes/Ichor/",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1380,
+      "snippet": "# color.ini and user.css in ~/.config/spicetify/Themes/Ichor/"
+    },
+    {
+      "key": "spbuild.install.config.current_theme",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1381,
+      "snippet": "spicetify config current_theme <span class=\"v\">Ichor</span>"
+    },
+    {
+      "key": "spbuild.install.config.color_scheme",
+      "value": "Ichor",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1381,
+      "snippet": "color_scheme <span class=\"v\">Ichor</span>"
+    },
+    {
+      "key": "spbuild.install.apply.command",
+      "value": "spicetify backup apply",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1382,
+      "snippet": "spicetify backup apply</pre>"
+    },
+    {
+      "key": "spbuild.install.flatpak.app.id",
+      "value": "com.spotify.Client",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "<code>flatpak mask com.spotify.Client</code>"
+    },
+    {
+      "key": "spbuild.install.flatpak.mask.command",
+      "value": "flatpak mask com.spotify.Client",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "<code>flatpak mask com.spotify.Client</code>"
+    },
+    {
+      "key": "spbuild.install.restore.command",
+      "value": "spicetify restore",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "<code>spicetify restore</code> puts stock Spotify back"
+    },
+    {
+      "key": "spbuild.install.source",
+      "value": "Flathub",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1374,
+      "snippet": "Install on Fedora (Spotify from Flathub)"
+    },
+    {
+      "key": "spbuild.install.os",
+      "value": "Fedora",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1374,
+      "snippet": "Install on Fedora (Spotify from Flathub)"
+    },
+    {
+      "key": "spbuild.view.pre.background.void",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": ".sp-pre{background:var(--void);border:1px solid #1d191e;border-radius:12px;padding:16px 18px;",
+      "expression": "var(--void)"
+    },
+    {
+      "key": "spbuild.view.pre.border",
+      "value": "1px solid #1d191e",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": ".sp-pre{background:var(--void);border:1px solid #1d191e;border-radius:12px;"
+    },
+    {
+      "key": "spbuild.view.pre.radius",
+      "value": 12,
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": "border:1px solid #1d191e;border-radius:12px;padding:16px 18px;"
+    },
+    {
+      "key": "spbuild.view.pre.padding",
+      "value": "16px 18px",
+      "unit": "px",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": "border-radius:12px;padding:16px 18px;margin:10px 0 0;"
+    },
+    {
+      "key": "spbuild.view.pre.comment.colour.mute",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1274,
+      "snippet": ".sp-pre .c{color:var(--mute)}",
+      "expression": "var(--mute)"
+    },
+    {
+      "key": "spbuild.view.pre.key.colour.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1274,
+      "snippet": ".sp-pre .k{color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
+      "key": "spbuild.view.pre.value.colour.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1274,
+      "snippet": ".sp-pre .v{color:var(--ivory)}",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "spbuild.view.pre.string.colour",
+      "value": "#c9bfbf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1274,
+      "snippet": ".sp-pre .s{color:#c9bfbf}"
+    },
+    {
+      "key": "spbuild.view.pre.red.colour",
+      "value": "#e0868c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1274,
+      "snippet": ".sp-pre .r{color:#e0868c}"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "color.ini keys are exposed to CSS as --spice-<key>",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "exposes each as <code style=\"white-space:nowrap\">--spice-&lt;key&gt;</code>"
+    },
+    {
+      "text": "user.css handles what keys cannot: font, corners, grey header, progress bar, solid selection, arterial for live things",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "<code>user.css</code> does what the keys cannot: the font, the corners, the grey header, the progress bar, solid selection and arterial for live things."
+    },
+    {
+      "text": "Rows marked user.css in the table are finished in the stylesheet; approximate rows depend on the Spotify version",
+      "file": "apps.html",
+      "line": 1323,
+      "snippet": "Approximate rows depend on the Spotify version; rows marked user.css are finished in the stylesheet."
+    },
+    {
+      "text": "Spotify blends selected-row at partial opacity; user.css paints it solid",
+      "file": "apps.html",
+      "line": 1570,
+      "snippet": "Selected track row; Spotify blends it at partial opacity, user.css paints it solid"
+    },
+    {
+      "text": "Class names follow Spotify's current markup and are checked with spicetify enable-devtools",
+      "file": "apps.html",
+      "line": 1372,
+      "snippet": "Class names follow Spotify's current markup; check them with <code>spicetify enable-devtools</code>."
+    },
+    {
+      "text": "A Flathub update removes the theme; rerun the two chmod lines and spicetify backup apply",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "a Flathub update removes the theme; run the two <code>chmod</code> lines and <code>spicetify backup apply</code> again."
+    },
+    {
+      "text": "flatpak mask holds Spotify at a version Spicetify supports",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "<code>flatpak mask com.spotify.Client</code> holds Spotify at a version Spicetify supports"
+    },
+    {
+      "text": "spicetify restore puts stock Spotify back",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "<code>spicetify restore</code> puts stock Spotify back"
+    },
+    {
+      "text": "Spicetify patches Spotify's own files",
+      "file": "apps.html",
+      "line": 1383,
+      "snippet": "Spicetify patches Spotify's own files"
+    },
+    {
+      "text": "Spotify must be opened once so it writes prefs before configuring",
+      "file": "apps.html",
+      "line": 1375,
+      "snippet": "open Spotify once so it writes prefs"
+    },
+    {
+      "text": "Geist must be installed in ~/.local/share/fonts before the theme applies",
+      "file": "apps.html",
+      "line": 1375,
+      "snippet": "Geist in ~/.local/share/fonts; open Spotify once"
+    },
+    {
+      "text": "Playing track and equaliser use the button-active token via user.css",
+      "file": "apps.html",
+      "line": 1572,
+      "snippet": "Play button pressed, playing track title and equaliser, scrubber knob, focus rings (last three via user.css)"
+    },
+    {
+      "text": "Progress and volume fill use the text token via user.css",
+      "file": "apps.html",
+      "line": 1560,
+      "snippet": "the progress and volume fill (via user.css)"
+    },
+    {
+      "text": "Player frame between panels uses the player token via user.css",
+      "file": "apps.html",
+      "line": 1567,
+      "snippet": "the frame between panels (frame via user.css)"
+    }
+  ],
+  "unknowns": [
+    "Exact theme folder layout beyond color.ini and user.css (no app.js or extensions listed)",
+    "Complete color.ini text: chart gives key/value rows but not file formatting or the [Ichor] header line placement",
+    "Whether color.ini values are written with or without leading # (chart shows bare hex digits in the table)",
+    "Spicetify config keys beyond spotify_path, prefs_path, current_theme and color_scheme (e.g. inject_css, replace_colors, overwrite_assets)",
+    "Spicetify and Spotify versions supported",
+    "Whether Spicetify is installed via its own script or a package, and how its binary reaches PATH on Fedora",
+    "How the patch is reapplied automatically after a Flathub update (chart says to rerun by hand)",
+    "Any rules in user.css beyond the six numbered key parts (chart says 'key parts')"
+  ],
+  "derived": [
+    {
+      "key": "spbuild.colorini.css.variable.pattern",
+      "value": "--spice-<key>",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1318,
+      "snippet": "exposes each as <code style=\"white-space:nowrap\">--spice-&lt;key&gt;</code>"
+    },
+    {
+      "key": "spbuild.colorini.rows.total",
+      "value": 18,
+      "unit": "count",
+      "file": "apps.html",
+      "line": 1577,
+      "snippet": "['misc','5c5459','Minor fills and dividers Spotify uses rarely (approximate)'],"
+    },
+    {
+      "key": "spbuild.colorini.text.value",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1560,
+      "snippet": "['text','d9cfcf'"
+    },
+    {
+      "key": "spbuild.colorini.subtext.value",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1561,
+      "snippet": "['subtext','8f8589'"
+    },
+    {
+      "key": "spbuild.colorini.main.value",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1562,
+      "snippet": "['main','0b0a0c'"
+    },
+    {
+      "key": "spbuild.colorini.main-elevated.value",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1563,
+      "snippet": "['main-elevated','1a171b'"
+    },
+    {
+      "key": "spbuild.colorini.highlight.value",
+      "value": "#1a171b",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1564,
+      "snippet": "['highlight','1a171b'"
+    },
+    {
+      "key": "spbuild.colorini.highlight-elevated.value",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1565,
+      "snippet": "['highlight-elevated','252126'"
+    },
+    {
+      "key": "spbuild.colorini.sidebar.value",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1566,
+      "snippet": "['sidebar','121014'"
+    },
+    {
+      "key": "spbuild.colorini.player.value",
+      "value": "#060506",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1567,
+      "snippet": "['player','060506'"
+    },
+    {
+      "key": "spbuild.colorini.card.value",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1568,
+      "snippet": "['card','121014'"
+    },
+    {
+      "key": "spbuild.colorini.shadow.value",
+      "value": "#000000",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1569,
+      "snippet": "['shadow','000000'"
+    },
+    {
+      "key": "spbuild.colorini.selected-row.value",
+      "value": "#3d0c12",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1570,
+      "snippet": "['selected-row','3d0c12'"
+    },
+    {
+      "key": "spbuild.colorini.button.value",
+      "value": "#a3121f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1571,
+      "snippet": "['button','a3121f'"
+    },
+    {
+      "key": "spbuild.colorini.button-active.value",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1572,
+      "snippet": "['button-active','d42a35'"
+    },
+    {
+      "key": "spbuild.colorini.button-disabled.value",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1573,
+      "snippet": "['button-disabled','5c5459'"
+    },
+    {
+      "key": "spbuild.colorini.tab-active.value",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1574,
+      "snippet": "['tab-active','2e292f'"
+    },
+    {
+      "key": "spbuild.colorini.notification.value",
+      "value": "#252126",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1575,
+      "snippet": "['notification','252126'"
+    },
+    {
+      "key": "spbuild.colorini.notification-error.value",
+      "value": "#ff4545",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1576,
+      "snippet": "['notification-error','ff4545'"
+    },
+    {
+      "key": "spbuild.colorini.misc.value",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "apps.html",
+      "line": 1577,
+      "snippet": "['misc','5c5459'"
+    },
+    {
+      "key": "spbuild.colorini.view.value.font",
+      "value": "12.5px var(--mono)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1277,
+      "snippet": ".sp-tok td:nth-child(2){white-space:nowrap;font:12.5px var(--mono);color:var(--bone)}"
+    },
+    {
+      "key": "spbuild.colorini.view.header.row",
+      "value": "color.ini key / Value / Where it shows",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1320,
+      "snippet": "<thead><tr><th>color.ini key</th><th>Value</th><th>Where it shows</th></tr></thead>"
+    },
+    {
+      "key": "spbuild.usercss.corner.selectors",
+      "value": ".Root__nav-bar, .Root__main-view, .Root__right-sidebar, .main-card-card, .main-card-imageContainer img",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1339,
+      "snippet": "<span class=\"v\">.Root__nav-bar, .Root__main-view,"
+    },
+    {
+      "key": "spbuild.usercss.actionbar.gradient",
+      "value": "linear-gradient(#121014, transparent 240px) !important",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1348,
+      "snippet": "<span class=\"s\">linear-gradient(#121014,"
+    },
+    {
+      "key": "spbuild.usercss.playing.selectors",
+      "value": ".main-trackList-active .main-trackList-rowTitle, .main-trackList-playingIcon",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1355,
+      "snippet": "<span class=\"v\">.main-trackList-active .main-trackList-rowTitle,"
+    },
+    {
+      "key": "spbuild.install.chmod.root",
+      "value": "sudo chmod a+wr \"$SP\"",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1377,
+      "snippet": "sudo chmod a+wr <span class=\"k\">\"$SP\"</span>"
+    },
+    {
+      "key": "spbuild.install.chmod.apps",
+      "value": "sudo chmod a+wr -R \"$SP/Apps\"",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1377,
+      "snippet": "sudo chmod a+wr -R <span class=\"k\">\"$SP/Apps\"</span>"
+    },
+    {
+      "key": "spbuild.install.config.spotify_path",
+      "value": "spicetify config spotify_path \"$SP\"",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1378,
+      "snippet": "spicetify config spotify_path <span class=\"k\">\"$SP\"</span>"
+    },
+    {
+      "key": "spbuild.view.pre.font",
+      "value": "12.5px/1.65 var(--mono)",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1273,
+      "snippet": "overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--bone);white-space:pre}"
+    }
+  ]
+}

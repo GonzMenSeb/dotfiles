@@ -1,0 +1,454 @@
+{
+  "section": "concept",
+  "file": "desktop.html",
+  "entries": [
+    {
+      "key": "concept.heading.text",
+      "value": "Greys carry everything at rest; red marks state",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 258,
+      "snippet": "Greys carry everything at rest; red marks state"
+    },
+    {
+      "key": "concept.heading.font_size",
+      "value": "clamp(24px,2.6vw,32px)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 26,
+      "snippet": "h2{font-size:clamp(24px,2.6vw,32px)"
+    },
+    {
+      "key": "concept.heading.line_height",
+      "value": 1.15,
+      "unit": "ratio",
+      "file": "desktop.html",
+      "line": 26,
+      "snippet": "line-height:1.15;font-weight:400;max-width:56ch"
+    },
+    {
+      "key": "concept.heading.weight",
+      "value": 400,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 26,
+      "snippet": "line-height:1.15;font-weight:400;max-width:56ch"
+    },
+    {
+      "key": "concept.heading.max_width",
+      "value": 56,
+      "unit": "ch",
+      "file": "desktop.html",
+      "line": 26,
+      "snippet": "max-width:56ch"
+    },
+    {
+      "key": "concept.heading.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 24,
+      "snippet": "h1,h2,h3{color:var(--ivory);font-weight:500;letter-spacing:-.02em"
+    },
+    {
+      "key": "concept.band.padding_block",
+      "value": "clamp(28px,3.5vw,52px)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 31,
+      "snippet": ".band{padding-block:clamp(28px,3.5vw,52px)"
+    },
+    {
+      "key": "concept.band.padding_inline",
+      "value": "max(5vw,16px)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 31,
+      "snippet": "padding-left:max(5vw,16px);padding-right:max(5vw,16px)"
+    },
+    {
+      "key": "concept.band.border_top",
+      "value": "1px solid #151216",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 31,
+      "snippet": "border-top:1px solid #151216}"
+    },
+    {
+      "key": "concept.content.max_width",
+      "value": 1240,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 32,
+      "snippet": ".in{max-width:1240px"
+    },
+    {
+      "key": "concept.intro.font_size",
+      "value": 13,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 35,
+      "snippet": ".small{font-size:13px;color:var(--fog)}"
+    },
+    {
+      "key": "concept.intro.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 35,
+      "snippet": ".small{font-size:13px;color:var(--fog)}"
+    },
+    {
+      "key": "concept.principles.grid_columns",
+      "value": "repeat(auto-fit,minmax(min(100%,340px),1fr))",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 56,
+      "snippet": ".prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"
+    },
+    {
+      "key": "concept.principles.min_column_width",
+      "value": 340,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 56,
+      "snippet": "minmax(min(100%,340px),1fr));gap:2px"
+    },
+    {
+      "key": "concept.principles.gap",
+      "value": 2,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 56,
+      "snippet": "gap:2px;margin-top:18px;border-radius:14px;overflow:hidden"
+    },
+    {
+      "key": "concept.principles.margin_top",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 56,
+      "snippet": "gap:2px;margin-top:18px;border-radius:14px;overflow:hidden"
+    },
+    {
+      "key": "concept.principles.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 56,
+      "snippet": "gap:2px;margin-top:18px;border-radius:14px;overflow:hidden"
+    },
+    {
+      "key": "concept.principles.item.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 57,
+      "snippet": ".prin div{background:var(--void);padding:14px 18px}"
+    },
+    {
+      "key": "concept.principles.item.padding",
+      "value": "14px 18px",
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 57,
+      "snippet": ".prin div{background:var(--void);padding:14px 18px}"
+    },
+    {
+      "key": "concept.principles.title.font_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 58,
+      "snippet": ".prin b{display:block;color:var(--ivory);font-weight:500;font-size:15px;margin-bottom:4px}"
+    },
+    {
+      "key": "concept.principles.title.weight",
+      "value": 500,
+      "unit": "weight",
+      "file": "desktop.html",
+      "line": 58,
+      "snippet": ".prin b{display:block;color:var(--ivory);font-weight:500;font-size:15px;margin-bottom:4px}"
+    },
+    {
+      "key": "concept.principles.title.color",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 58,
+      "snippet": ".prin b{display:block;color:var(--ivory)"
+    },
+    {
+      "key": "concept.principles.title.margin_bottom",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 58,
+      "snippet": "font-size:15px;margin-bottom:4px}"
+    },
+    {
+      "key": "concept.principles.body.font_size",
+      "value": 15,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 59,
+      "snippet": ".prin p{margin:0;font-size:15px;color:var(--bone)}"
+    },
+    {
+      "key": "concept.principles.body.color",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 59,
+      "snippet": ".prin p{margin:0;font-size:15px;color:var(--bone)}"
+    },
+    {
+      "key": "concept.rule.void_first.neutral_share",
+      "value": 90,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 261,
+      "snippet": "About 90% of a screen is the five darkest neutrals"
+    },
+    {
+      "key": "concept.rule.void_first.neutral_count",
+      "value": 5,
+      "unit": "count",
+      "file": "desktop.html",
+      "line": 261,
+      "snippet": "is the five darkest neutrals"
+    },
+    {
+      "key": "concept.rule.void_first.tint_hue",
+      "value": "300 to 350",
+      "unit": "deg",
+      "file": "desktop.html",
+      "line": 261,
+      "snippet": "tinted faintly red (hue 300 to 350)"
+    },
+    {
+      "key": "concept.rule.stroke_width",
+      "value": 1.5,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 266,
+      "snippet": "1.5 px strokes, one radius ladder, a 4 px grid"
+    },
+    {
+      "key": "concept.rule.grid_unit",
+      "value": 4,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 266,
+      "snippet": "one radius ladder, a 4 px grid"
+    },
+    {
+      "key": "concept.rule.alarm.meaning",
+      "value": "the only red that means act now",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 263,
+      "snippet": "Alarm is the only red that means act now"
+    },
+    {
+      "key": "concept.rule.values_neutral.levels",
+      "value": "volume, bar length, counts",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 262,
+      "snippet": "Greys show levels: volume, bar length, counts"
+    },
+    {
+      "key": "concept.rule.states_red.meanings",
+      "value": "selected, live, needs you, deleted",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 262,
+      "snippet": "Red shows selected, live, needs you, deleted"
+    },
+    {
+      "key": "concept.glass.bar.tint",
+      "value": "rgba(11,10,12,.55)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gbar:rgba(11,10,12,.55)"
+    },
+    {
+      "key": "concept.glass.popup.tint",
+      "value": "rgba(18,16,20,.80)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gpop:rgba(18,16,20,.80)"
+    },
+    {
+      "key": "concept.glass.menu.tint",
+      "value": "rgba(18,16,20,.90)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gmenu:rgba(18,16,20,.90)"
+    },
+    {
+      "key": "concept.glass.hairline",
+      "value": "rgba(242,235,233,.08)",
+      "unit": "rgba",
+      "file": "desktop.html",
+      "line": 17,
+      "snippet": "--gline:rgba(242,235,233,.08)"
+    },
+    {
+      "key": "concept.glass.popup.blur",
+      "value": 18,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "concept.glass.popup.saturate",
+      "value": 125,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "backdrop-filter:blur(18px) saturate(125%)"
+    },
+    {
+      "key": "concept.glass.popup.radius",
+      "value": 14,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "saturate(125%);border-radius:14px"
+    },
+    {
+      "key": "concept.glass.popup.shadow",
+      "value": "inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px -8px rgba(0,0,0,.7)"
+    },
+    {
+      "key": "concept.glass.popup.border",
+      "value": "1px solid rgba(242,235,233,.08)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 124,
+      "snippet": "border:1px solid var(--gline);box-shadow:inset"
+    },
+    {
+      "key": "concept.glass.menu.radius",
+      "value": 10,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 125,
+      "snippet": ".menu.glass{background:var(--gmenu);border-radius:10px}"
+    },
+    {
+      "key": "concept.glass.bar.blur",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    },
+    {
+      "key": "concept.glass.bar.saturate",
+      "value": 120,
+      "unit": "%",
+      "file": "desktop.html",
+      "line": 127,
+      "snippet": "backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);z-index:5"
+    }
+  ],
+  "behaviours": [
+    {
+      "text": "Red is reserved for state (selected, live, needs you, deleted); resting UI is grey.",
+      "file": "desktop.html",
+      "line": 262,
+      "snippet": "Red shows selected, live, needs you, deleted"
+    },
+    {
+      "text": "Greys, not red, express magnitude: volume, bar length, counts.",
+      "file": "desktop.html",
+      "line": 262,
+      "snippet": "Greys show levels: volume, bar length, counts"
+    },
+    {
+      "text": "One red per meaning; brighter as urgency grows; alarm red alone means act now.",
+      "file": "desktop.html",
+      "line": 263,
+      "snippet": "Brighter as the need gets more urgent. Alarm is the only red that means act now."
+    },
+    {
+      "text": "Support colours colour values and categories only, never warn, and none is brighter than arterial.",
+      "file": "desktop.html",
+      "line": 264,
+      "snippet": "They colour values and categories, and none is brighter than arterial."
+    },
+    {
+      "text": "Only the bar, popups, menus, launcher and OSD use frosted glass; content surfaces are solid.",
+      "file": "desktop.html",
+      "line": 265,
+      "snippet": "Glass only at the edges"
+    },
+    {
+      "text": "Content stays solid (no blur behind content).",
+      "file": "desktop.html",
+      "line": 265,
+      "snippet": "Content stays solid."
+    },
+    {
+      "text": "Only live or waiting things animate.",
+      "file": "desktop.html",
+      "line": 266,
+      "snippet": "Only live or waiting things move."
+    },
+    {
+      "text": "About 90% of any screen is the five darkest neutrals tinted faintly red.",
+      "file": "desktop.html",
+      "line": 261,
+      "snippet": "About 90% of a screen is the five darkest neutrals"
+    }
+  ],
+  "unknowns": [
+    "Radius ladder values are named but not listed in this section (see geometry section).",
+    "Motion durations and easings not given in this section."
+  ],
+  "derived": [
+    {
+      "key": "concept.heading.letter_spacing",
+      "value": -0.02,
+      "unit": "em",
+      "file": "desktop.html",
+      "line": 24,
+      "snippet": "letter-spacing:-.02em;margin:0"
+    },
+    {
+      "key": "concept.intro.text",
+      "value": "This tab holds the shared tokens, type, shape, motion and icon rules for every Ichor surface: the desktop, Ghostty, Herdr and Claude Code.",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 259,
+      "snippet": "shared tokens, type, shape, motion and icon rules for every Ichor surface"
+    },
+    {
+      "key": "concept.rule.glass.surfaces",
+      "value": "bar, popups, menus, launcher, OSD",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 265,
+      "snippet": "Bar, popups, menus, launcher and OSD frost"
+    },
+    {
+      "key": "concept.rule.motion.scope",
+      "value": "only live or waiting things move",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 266,
+      "snippet": "Only live or waiting things move"
+    }
+  ]
+}
