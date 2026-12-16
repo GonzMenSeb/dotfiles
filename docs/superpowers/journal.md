@@ -23,7 +23,7 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 - [ ] **01 Test bench and install skeleton**
   - Tasks 1–6 are done.
   - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
-  - Final review is done and its fixes are committed: dotfiles 9818232, pc-setup 8ccda97 (pc-setup NOT pushed yet). The `.pyc` files are purged from history.
+  - Final review is done and its fixes are committed: dotfiles 9818232 and fce38ba, pc-setup 8ccda97 and 3795233 (the unlock probe now matches only the field border; pc-setup NOT pushed yet). The `.pyc` files are purged from history.
   - VM suite re-run in progress (log: scratchpad `vm-suite.log`). When it passes:
     - push pc-setup
     - delete `.superpowers/sdd/2026-12-15-ichor-01-*`
