@@ -40,9 +40,12 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - The ledger is `.superpowers/sdd/2026-12-16-ichor-04a-plasma-style/progress.md`. Lines reading `Task N: complete` mark finished tasks.
     - If it stops early, resume with Workflow resumeFromRunId, or start the next task the ledger lacks.
     - After task 6: run review-package, then the Opus final reviewer, then one fix pass, then copy the rulings and minors here.
-- [ ] 05 Lock, login, splash
-- [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
-- [ ] 07 Apps: `herdr-ichor`, `claude-code-ichor`, Spotify/Spicetify
+- [ ] 05–07: workflow wf_7900ac4c-15e (background) is drafting these plans. Review each before executing; they run after Plan 04.
+  - `2026-12-17-ichor-05-lock-login-splash.md`
+  - `…06a-ghostty-shell.md`
+  - `…06b-monitors-graphs.md`
+  - `…06c-neovim-claude.md`
+  - `…07-apps.md`
 - [ ] 08 Guard, upgrade, performance, look gate, Ansible handoff
 
 ## State
@@ -127,6 +130,15 @@ Plan 04 decisions (made on the user's behalf, under the exactness rule; approach
 - D6: Overview is forked: KWin 6.8.4's overview becomes an out-of-tree effect, the same model as Better Blur DX. The stock overview is disabled.
 - D7: Alt+Tab uses an Ichor tabbox switcher package.
 - D8: the chart's radius ladder (desktop.html:327) wins over the OSD pill mock, so the OSD is one 14 px glass.
+
+Plans 05–07 decisions (made on the user's behalf):
+- D9: login uses SDDM with an Ichor theme. Plasma Login Manager's greeter is compiled in. plasmalogin.service is disabled, sddm.service is enabled, and an /etc/sddm.conf.d drop-in selects the theme. The greeter gets system copies of the cursor and style.
+- D10: the lock QML ships as a Plasma/Shell package. The plan prefers the mechanism that keeps plasmashell's shell id.
+- D11: desktop.html's lock section (Strata) wins over wallpapers.html. This goes into spec/conflicts.json.
+- D12: Herdr is pinned at herdr-ichor b00501b, the commit the chart draws.
+- D13: the private claude-code-ichor repo is vendored at f489d63, because the VM holds no secrets. ASK THE USER before the first dotfiles push: it would publish this private content.
+- D14: Neovim uses cmdheight=0.
+- D15: the gnuplot rebuild stays for the braille block terminal. Where the chart's code and its labels disagree, the code wins (torus 0.44).
 
 Plan 03 decisions:
 - Better Blur DX and Rounded Corners come from pinned RPM files (url and sha256) in the local repo, not from enabled COPRs.
