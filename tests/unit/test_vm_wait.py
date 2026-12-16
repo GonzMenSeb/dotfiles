@@ -50,7 +50,7 @@ class FedoraVmErrors(unittest.TestCase):
 FAKE_FEDORA_VM = """#!/bin/bash
 case $1 in
   push) rm -rf "$FAKE_GUEST/$3" && mkdir -p "$FAKE_GUEST/$3" && tar -C "$2" -cf - . | tar -C "$FAKE_GUEST/$3" -xf - ;;
-  ssh) HOME=$FAKE_GUEST bash -c "$2" ;;
+  ssh) HOME=$FAKE_GUEST bash -c "sudo() { \"\\$@\"; }; $2" ;;
 esac
 """
 
@@ -64,6 +64,7 @@ class CacheSync(unittest.TestCase):
         fake.write_text(FAKE_FEDORA_VM)
         fake.chmod(0o755)
         self.patches = [mock.patch.object(vm, "FEDORA_VM", fake), mock.patch.object(vm, "HOST_CACHE", self.host),
+                        mock.patch.object(vm, "DNF_CACHE", str(self.guest / "var/cache/libdnf5")),
                         mock.patch.dict(os.environ, {"FAKE_GUEST": str(self.guest)})]
         for patch in self.patches:
             patch.start()
@@ -76,6 +77,18 @@ class CacheSync(unittest.TestCase):
         vm.push_cache()
         for relative in ("downloads/font-v1/font.zip", "rpms/klassy-0123/klassy.rpm"):
             self.assertEqual((self.guest / ".cache/ichor" / relative).read_text(), relative)
+
+    def test_dnf_packages_survive_a_reset(self):
+        kept = self.host / "dnf/fedora-1234/packages/papirus-icon-theme.rpm"
+        kept.parent.mkdir(parents=True)
+        kept.write_text("from an earlier run")
+        vm.push_cache()
+        self.assertEqual((self.guest / "var/cache/libdnf5/fedora-1234/packages/papirus-icon-theme.rpm").read_text(), "from an earlier run")
+        fetched = self.guest / "var/cache/libdnf5/updates-5678/packages/rpm-build.rpm"
+        fetched.parent.mkdir(parents=True)
+        fetched.write_text("fetched by this run")
+        vm.pull_cache()
+        self.assertEqual((self.host / "dnf/updates-5678/packages/rpm-build.rpm").read_text(), "fetched by this run")
 
     def test_pull_cache_brings_back_what_the_guest_built(self):
         vm.push_cache()

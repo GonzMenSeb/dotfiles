@@ -12,6 +12,7 @@ HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
                                  Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ichor-vm"))
 GUEST_CACHE = ".cache/ichor"
 CACHED = ("downloads", "rpms")
+DNF_CACHE = "/var/cache/libdnf5"
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -75,6 +76,10 @@ def push_cache():
     for part in CACHED:
         (HOST_CACHE / part).mkdir(parents=True, exist_ok=True)
         push(HOST_CACHE / part, f"{GUEST_CACHE}/{part}")
+    packages = HOST_CACHE / "dnf"
+    packages.mkdir(parents=True, exist_ok=True)
+    archive = subprocess.run(["tar", "-C", str(packages), "-cf", "-", "."], check=True, capture_output=True).stdout
+    subprocess.run([str(FEDORA_VM), "ssh", f"sudo mkdir -p {DNF_CACHE} && sudo tar -C {DNF_CACHE} -xf -"], input=archive, check=True)
 
 
 def pull_cache():
@@ -84,6 +89,11 @@ def pull_cache():
         archive = subprocess.run([str(FEDORA_VM), "ssh", f"mkdir -p ~/{GUEST_CACHE}/{part} && tar -C ~/{GUEST_CACHE}/{part} -cf - ."],
                                  check=True, capture_output=True).stdout
         subprocess.run(["tar", "-C", str(target), "-xf", "-"], input=archive, check=True)
+    packages = HOST_CACHE / "dnf"
+    packages.mkdir(parents=True, exist_ok=True)
+    archive = subprocess.run([str(FEDORA_VM), "ssh", f"sudo mkdir -p {DNF_CACHE} && sudo tar -C {DNF_CACHE} -cf - ."],
+                             check=True, capture_output=True).stdout
+    subprocess.run(["tar", "-C", str(packages), "-xf", "-"], input=archive, check=True)
 
 
 def reboot():

@@ -1,4 +1,5 @@
 import atexit
+import os
 import re
 
 from tests.vm import vm
@@ -17,6 +18,11 @@ def exit_code(output):
 
 def first_install():
     global _first
+    if _first is None and os.environ.get("ICHOR_VM_REUSE") and vm.running():
+        atexit.register(vm.pull_cache)
+        vm.push(vm.REPO, "dotfiles")
+        vm.push_cache()
+        _first = run_install()
     if _first is None:
         vm.reset()
         atexit.register(_release)
