@@ -1,13 +1,20 @@
 import inspect
 import json
+import os
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from generate import overview
 from generate.chart import load_surface
 from generate.look import Setting
 from generate.qmlmetrics import singleton
-from tests.unit.helpers import REPO
+from tests.unit.helpers import REPO, run_install
+from tests.unit.test_kconfig import FAKE as KCONFIG_FAKE
+from tests.unit.test_launcher_steps import calls, fake_tools
 
 SURFACES = {"overview": load_surface("overview"), "windows": load_surface("windows"), "geometry": load_surface("geometry")}
 ALL = {key: value for surface in SURFACES.values() for key, value in surface.items()}
@@ -60,6 +67,106 @@ class Metrics(unittest.TestCase):
         self.assertIn("readonly property real b: 0.8", text)
         self.assertIn('readonly property color c: "#a3121f"', text)
         self.assertIn("readonly property color d: Qt.rgba(6/255, 5/255, 6/255, 0.55)", text)
+
+
+SYSTEM_STEP = 'source "$ICHOR_REPO/steps/system/40-overview.sh"'
+NEVRA = "ichor-overview-6.8.4-1.ichor1.fc45.x86_64\n"
+EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects"
+FAKE_RPM = '#!/bin/sh\ncat "$FAKES/nevra"\n'
+FAKE_BUSCTL = '#!/bin/sh\necho "busctl $*" >>"$FAKES/calls"\ncase "$*" in *isEffectLoaded*) cat "$FAKES/loaded" ;; esac\n'
+
+
+def fake_kde_tools():
+    fakes = fake_tools(["rpm", "busctl"], {"rpm": FAKE_RPM, "busctl": FAKE_BUSCTL})
+    for tool in ("kreadconfig6", "kwriteconfig6"):
+        (fakes / tool).write_text(KCONFIG_FAKE.format(python=sys.executable))
+        (fakes / tool).chmod(0o755)
+    (fakes / "nevra").write_text(NEVRA)
+    (fakes / "loaded").write_text("b true\n")
+    return fakes
+
+
+class SystemStep(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.fakes = fake_kde_tools()
+        self.wanted = self.home / ".local/state/ichor/overview.wanted"
+
+    def install(self):
+        env = {"HOME": str(self.home), "XDG_STATE_HOME": str(self.home / ".local/state"), "FAKES": str(self.fakes),
+               "PATH": f"{self.fakes}:{os.environ['PATH']}"}
+        result = run_install("--system", steps={"system/40-overview.sh": SYSTEM_STEP}, env=env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def writes(self):
+        log = self.fakes / "writes"
+        return log.read_text().splitlines() if log.exists() else []
+
+    def test_first_install_writes_every_setting_and_the_stamp(self):
+        self.install()
+        self.assertEqual(sorted(self.writes()), sorted(f"{s.file}|{s.group}|{s.key}" for s in overview.settings()))
+        self.assertRegex(self.wanted.read_text(), r"^[0-9a-f]{64}\n$")
+
+    def test_second_install_changes_nothing(self):
+        self.install()
+        stamp, writes = self.wanted.read_text(), self.writes()
+        self.assertIn("ichor: system changed=0", self.install())
+        self.assertEqual((self.wanted.read_text(), self.writes()), (stamp, writes))
+
+    def test_a_rebuilt_package_changes_the_stamp(self):
+        self.install()
+        stamp = self.wanted.read_text()
+        (self.fakes / "nevra").write_text(NEVRA.replace("ichor1", "ichor2"))
+        self.assertIn("changed  ~/.local/state/ichor/overview.wanted", self.install())
+        self.assertNotEqual(self.wanted.read_text(), stamp)
+
+
+class SessionStep(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.state = self.home / ".local/state/ichor"
+        self.state.mkdir(parents=True)
+        self.fakes = fake_kde_tools()
+
+    def run_step(self):
+        script = (f'source "{REPO}/lib/common.sh"; source "{REPO}/steps/session/40-overview.sh"; set -eu; '
+                  'ICHOR_TALLY=$(mktemp); step_main')
+        env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes), "ICHOR_REPO": str(REPO),
+               "HOME": str(self.home), "XDG_STATE_HOME": str(self.home / ".local/state")}
+        return subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=60)
+
+    def effect_calls(self):
+        return [line.removeprefix(EFFECTS + " ") for line in calls(self.fakes) if line.startswith(EFFECTS)]
+
+    def test_the_stock_effect_is_unloaded_before_the_fork_is_loaded(self):
+        (self.state / "overview.wanted").write_text("new\n")
+        result = self.run_step()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.effect_calls(), ["unloadEffect s overview", "loadEffect s ichor_overview",
+                                               "isEffectLoaded s ichor_overview", "reconfigureEffect s ichor_overview"])
+        self.assertEqual(calls(self.fakes)[-1], "busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure")
+        self.assertIn("changed  overview applied to this session", result.stdout)
+        self.assertEqual((self.state / "overview.applied").read_text(), "new\n")
+
+    def test_an_applied_stamp_does_nothing(self):
+        (self.state / "overview.wanted").write_text("new\n")
+        self.run_step()
+        before = len(calls(self.fakes))
+        self.assertIn("ok       overview already applied", self.run_step().stdout)
+        self.assertEqual(len(calls(self.fakes)), before)
+
+    def test_nothing_wanted_does_nothing(self):
+        self.assertIn("ok       overview already applied", self.run_step().stdout)
+        self.assertEqual(calls(self.fakes), [])
+
+    def test_a_fork_that_did_not_load_is_not_stamped(self):
+        (self.state / "overview.wanted").write_text("new\n")
+        (self.fakes / "loaded").write_text("b false\n")
+        result = self.run_step()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("did not load", result.stderr)
+        self.assertFalse((self.state / "overview.applied").exists())
 
 
 if __name__ == "__main__":
