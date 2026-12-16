@@ -4,6 +4,7 @@ import os
 import shutil
 from pathlib import Path
 
+from generate import symbolic
 from generate.chart import CHART
 
 APP_TILES = {
@@ -28,6 +29,7 @@ FOLDERS = ["folder", "inode-directory", "folder-open", "user-home", "user-deskto
            "folder-publicshare", "folder-temp", "folder-remote", "folder-network", "folder-cloud", "stock_folder"]
 EXTENSIONS = (".svg", ".png", ".xpm")
 SCALABLE = {"Size": "48", "MinSize": "8", "MaxSize": "512", "Type": "Scalable"}
+SYMBOLIC = "symbolic"
 
 
 class IndexTheme(configparser.ConfigParser):
@@ -74,6 +76,9 @@ def inherited_icons(chain):
 
 
 def captured(name, shipped):
+    base = name.removesuffix("-symbolic")
+    if base != name and base in shipped and shipped[base][0] == SYMBOLIC:
+        return False
     parts = name.split("-")
     return name not in shipped and any("-".join(parts[:i]) in shipped for i in range(1, len(parts)))
 
@@ -83,13 +88,17 @@ def build(target, icons, base, roots):
         shutil.rmtree(target)
     shipped = {}
     for glyph, names in APP_TILES.items():
-        shipped |= {name: ("apps/scalable", icons / "apps" / f"{glyph}.svg") for name in names}
-    shipped |= {name: ("places/scalable", icons / "places" / "folder.svg") for name in FOLDERS}
-    for name, (directory, source) in sorted(shipped.items()):
+        shipped |= {name: ("apps/scalable", (icons / "apps" / f"{glyph}.svg").read_text()) for name in names}
+    shipped |= {name: ("places/scalable", (icons / "places" / "folder.svg").read_text()) for name in FOLDERS}
+    for glyph, (inner, colour) in symbolic.glyphs().items():
+        svg = symbolic.themed(inner, colour)
+        shipped |= {name: (SYMBOLIC, svg) for name in (glyph, *symbolic.NAMES.get(glyph, ()))}
+    for name, (directory, svg) in sorted(shipped.items()):
         (target / directory).mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target / directory / f"{name}.svg")
+        (target / directory / f"{name}.svg").write_text(svg)
 
-    sections = {"apps/scalable": {"Context": "Applications", **SCALABLE}, "places/scalable": {"Context": "Places", **SCALABLE}}
+    sections = {"apps/scalable": {"Context": "Applications", **SCALABLE}, "places/scalable": {"Context": "Places", **SCALABLE},
+                SYMBOLIC: {"Size": "16", "MinSize": "8", "MaxSize": "512", "Type": "Scalable"}}
     for name, (theme, files, index) in sorted(inherited_icons(theme_chain(base, roots)).items()):
         if not captured(name, shipped):
             continue
@@ -99,8 +108,8 @@ def build(target, icons, base, roots):
             os.symlink(file, target / mirror / file.name)
             sections[mirror] = dict(index[directory]) if index.has_section(directory) else {}
 
-    lines = ["[Icon Theme]", "Name=Ichor", "Comment=Ichor app tiles over Papirus-Dark", f"Inherits={base},hicolor",
-             "Directories=" + ",".join(sections)]
+    lines = ["[Icon Theme]", "Name=Ichor", "Comment=Ichor app tiles and chart glyphs over Papirus-Dark",
+             f"Inherits={base},hicolor", "FollowsColorScheme=true", "Directories=" + ",".join(sections)]
     for directory, keys in sections.items():
         lines += ["", f"[{directory}]", *(f"{key}={value}" for key, value in keys.items())]
     (target / "index.theme").write_text("\n".join(lines) + "\n")
