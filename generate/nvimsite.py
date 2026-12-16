@@ -1,7 +1,10 @@
+import argparse
+import hashlib
 import json
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
@@ -40,6 +43,13 @@ DIFF_WASHES = {
 }
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 QUERY_PRIORITY = 130
+KEY_INPUTS = (
+    TOKENS,
+    CHART_DATA,
+    ROOT / "generate" / "nvimsite.py",
+    ROOT / "spec" / "surfaces" / "nv.json",
+    ROOT / "spec" / "surfaces" / "nv-review.json",
+)
 
 
 def source_names():
@@ -48,6 +58,19 @@ def source_names():
         if lock not in names:
             names.append(lock)
     return names
+
+
+def fingerprint():
+    digest = hashlib.sha256()
+    for file in sorted(SITE.rglob("*")):
+        if file.is_file():
+            digest.update(f"{file.relative_to(SITE)}\0".encode() + file.read_bytes())
+    for file in KEY_INPUTS:
+        digest.update(file.read_bytes())
+    names = set(source_names())
+    digest.update("".join(line for line in (ROOT / "lock" / "downloads.tsv").read_text().splitlines(True)
+                          if line.split("\t")[0] in names).encode())
+    return digest.hexdigest()[:16]
 
 
 def palette_lua():
@@ -114,3 +137,31 @@ def build(target, sources, compiler="gcc"):
             if lock not in grammars:
                 grammars[lock] = unpack(sources[lock], scratch / f"grammar-{lock}")
             compile_parser(compiler, grammars[lock], subdirectory, target / "parser" / f"{language}.so")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--sources", action="store_true")
+    choice.add_argument("--key", action="store_true")
+    choice.add_argument("--palette", action="store_true")
+    choice.add_argument("--go-queries", action="store_true")
+    choice.add_argument("--build", type=Path, metavar="DIR")
+    parser.add_argument("pairs", nargs="*", metavar="NAME=PATH")
+    args = parser.parse_args()
+    if args.build:
+        build(args.build, {name: Path(path) for name, _, path in (pair.partition("=") for pair in args.pairs)})
+    elif args.pairs:
+        parser.error("NAME=PATH pairs belong to --build")
+    elif args.sources:
+        sys.stdout.write("".join(f"{name}\n" for name in source_names()))
+    elif args.key:
+        print(fingerprint())
+    elif args.palette:
+        sys.stdout.write(palette_lua())
+    else:
+        sys.stdout.write(go_queries())
+
+
+if __name__ == "__main__":
+    main()
