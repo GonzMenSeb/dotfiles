@@ -57,6 +57,7 @@ USER_ACCENT = "0,170,255"
 
 def seed_user_state():
     vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
+    vm.ssh("rpm -q python3-pyte >/dev/null || sudo dnf install -y -q python3-pyte")
     vm.ssh(f"mkdir -p ~/.config/fontconfig && printf '%s' '{USER_FONTCONFIG}' > ~/.config/fontconfig/fonts.conf")
     vm.ssh(f"kwriteconfig6 --file kdeglobals --group General --key AccentColor {USER_ACCENT}")
     vm.in_session("(nohup python3 ~/dotfiles/tests/vm/probe.py >/tmp/probe.log 2>&1 &)")
