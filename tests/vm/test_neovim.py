@@ -13,6 +13,7 @@ from tests.render.nvimui import Grid
 from tests.render.scenes import PALETTE as P
 from tests.vm import vm
 from tests.vm.bench import exit_code, first_install, run_install
+from tests.vm.sections import section
 
 ROOT = Path("/tmp/ichor-render")
 USER_INIT = "vim.o.tabstop = 8\nvim.cmd.colorscheme('habamax')\n"
@@ -22,13 +23,6 @@ GUEST_GIT = " ".join(f"{name}={value}" for name, value in scenes.GIT_ENV.items()
 def installed_version():
     banner = vm.ssh("nvim --version | head -n1").stdout
     return tuple(int(part) for part in re.search(r"v(\d+)\.(\d+)", banner).groups())
-
-
-def section(output, step):
-    lines = output.splitlines()
-    start = lines.index(step) + 1
-    end = next((index for index in range(start, len(lines)) if not lines[index].startswith("  ")), len(lines))
-    return lines[start:end]
 
 
 class Neovim(SyntaxChecks, ChromeChecks, ReviewChecks, unittest.TestCase):

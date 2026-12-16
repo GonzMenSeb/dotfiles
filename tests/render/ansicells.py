@@ -37,3 +37,20 @@ def parse(text):
         cells.extend(Cell(ch, fg, bold) for ch in line[at:])
         rows.append(cells)
     return rows
+
+
+def differences(expected, text):
+    printed = parse(text)
+    if len(printed) != len(expected):
+        return [f"{len(printed)} rows, the chart has {len(expected)}"]
+    found = []
+    for number, (wanted_row, cells) in enumerate(zip(expected, printed)):
+        if len(cells) != len(wanted_row):
+            found.append(f"row {number}: {len(cells)} cells, the chart has {len(wanted_row)}")
+            continue
+        for column, ((char, fg, bold), cell) in enumerate(zip(wanted_row, cells)):
+            shown = (cell.ch,) if char == " " else (cell.ch, cell.fg, cell.bold)
+            wanted = (char,) if char == " " else (char, fg, bold)
+            if shown != wanted:
+                found.append(f"row {number} column {column}: {shown} instead of {wanted}")
+    return found

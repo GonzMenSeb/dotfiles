@@ -79,21 +79,8 @@ class Pinned(unittest.TestCase):
     def test_every_chart_strip_is_what_the_script_prints(self):
         self.assertEqual(self.run_status, 0, self.run_output[-600:])
         self.assertEqual(len(self.chart["strips"]), 14)
-        differences = []
-        for name, rows in self.chart["strips"].items():
-            printed = ansicells.parse((self.fixtures / f"{name}.ansi").read_text())
-            if len(printed) != len(rows):
-                differences.append(f"{name}: {len(printed)} rows, the chart has {len(rows)}")
-                continue
-            for number, (expected, cells) in enumerate(zip(rows, printed)):
-                if len(cells) != len(expected):
-                    differences.append(f"{name} row {number}: {len(cells)} cells, the chart has {len(expected)}")
-                    continue
-                for column, ((char, fg, bold), cell) in enumerate(zip(expected, cells)):
-                    shown = (cell.ch,) if char == " " else (cell.ch, cell.fg, cell.bold)
-                    wanted = (char,) if char == " " else (char, fg, bold)
-                    if shown != wanted:
-                        differences.append(f"{name} row {number} column {column}: {shown} instead of {wanted}")
+        differences = [f"{name} {line}" for name, rows in self.chart["strips"].items()
+                       for line in ansicells.differences(rows, (self.fixtures / f"{name}.ansi").read_text())]
         self.assertEqual(differences[:10], [])
 
 
