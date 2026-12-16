@@ -1,3 +1,4 @@
+import math
 import re
 import unittest
 import xml.etree.ElementTree as ElementTree
@@ -157,6 +158,35 @@ class Metrics(unittest.TestCase):
         self.assertEqual(greeter.padding_of("0 6px 0 18px"), (0, 6, 0, 18))
         self.assertEqual(greeter.padding_of("0 10px"), (0, 10, 0, 10))
         self.assertEqual(greeter.padding_of("5px"), (5, 5, 5, 5))
+
+
+class LoginMetrics(unittest.TestCase):
+    def test_login_metrics_are_the_charts(self):
+        metrics = greeter.login_metrics()
+        self.assertEqual((metrics["fieldRing"], metrics["fieldRingWidth"]), ("rgba(212,42,53,.18)", 3))
+        self.assertEqual((metrics["columnTop"], metrics["avatarRingOuterWidth"], metrics["avatarRingInnerWidth"]), (180, 7, 2))
+        self.assertEqual((metrics["fieldPaddingLeft"], metrics["fieldPaddingRight"]), (18, 6))
+        self.assertEqual(metrics["dateFormat"], greeter.QT_DATE_FORMATS["login"])
+
+    def test_the_avatar_gradient_is_the_css_radial_gradient(self):
+        metrics = greeter.login_metrics()
+        size = LOCK["lock.login.avatar.size"]
+        self.assertAlmostEqual(metrics["avatarCentreX"], 0.35 * size)
+        self.assertAlmostEqual(metrics["avatarCentreY"], 0.30 * size)
+        farthest = math.hypot(size - 0.35 * size, size - 0.30 * size)
+        self.assertAlmostEqual(metrics["avatarGradientRadius"], 0.70 * farthest, places=2)
+
+    def test_the_avatar_shadow_follows_the_css_outside_the_disc_and_is_clear_inside(self):
+        data, margins = greeter.avatar_shadow()
+        width, height, _ = png.decode(data)
+        size = LOCK["lock.login.avatar.size"]
+        self.assertEqual((width, height), (margins.left + size + margins.right, margins.top + size + margins.bottom))
+        self.assertEqual((margins.left, margins.top), (greeter.login_metrics()["avatarShadowLeft"], greeter.login_metrics()["avatarShadowTop"]))
+        box = (margins.left, margins.top, margins.left + size, margins.top + size)
+        layer = greeter.layers(LOCK["lock.login.avatar.shadow"])[0]
+        self.assertEqual(alpha_at(data, margins.left + size // 2, margins.top + size // 2), 0)
+        for x, y in ((margins.left + size // 2, margins.top + size + 10), (margins.left + 5, margins.top + size + 25)):
+            self.assertAlmostEqual(alpha_at(data, x, y), round(255 * shadow.alpha(layer, box, size / 2, x + 0.5, y + 0.5)), delta=1, msg=(x, y))
 
 
 class CommonQml(unittest.TestCase):

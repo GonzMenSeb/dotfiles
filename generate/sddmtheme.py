@@ -23,12 +23,19 @@ def theme_conf() -> str:
 
 def glyphs() -> dict[str, str]:
     lock = greeter.lock()
-    return {"chev": greeter.glyph("chev", lock["lock.login.field.submit.color.ivory"])}
+    fog, bone = lock["lock.login.session_item.color.fog"], lock["lock.login.corner_right.button.color.bone"]
+    return {
+        "chev": greeter.glyph("chev", lock["lock.login.field.submit.color.ivory"]),
+        "mark": greeter.glyph("mark", lock["lock.login.corner_left.color.fog"]),
+        **{name: greeter.glyph(name, fog) for name in ("user", "grid", "chevd")},
+        **{name: greeter.glyph(name, bone) for name in ("moon", "restart", "power")},
+        "avatar": face(),
+    }
 
 
 def face() -> str:
     lock = greeter.lock()
-    return greeter.glyph("user", lock["lock.login.avatar.icon_color.bone"], lock["lock.login.avatar.icon_stroke"])
+    return greeter.glyph(lock["lock.login.avatar.icon"], lock["lock.login.avatar.icon_color.bone"], lock["lock.login.avatar.icon_stroke"])
 
 
 def qml_types(directory) -> list[str]:
@@ -55,10 +62,11 @@ def build(target: Path, facts: str = FACTS) -> None:
     types = sorted({*qml_types(GREETERS / "common"), *qml_types(GREETERS / "sddm")})
     files = {"metadata.desktop": metadata(), "theme.conf": theme_conf(), "qmldir": qmldir(types),
              "Metrics.qml": qmlmetrics.singleton("Metrics", greeter.login_metrics()), FACE: face(),
-             "images/grain.svg": greeter.grain_svg(), **{f"glyphs/{name}.svg": svg for name, svg in glyphs().items()}}
-    for relative, text in files.items():
+             "images/grain.svg": greeter.grain_svg(), "images/avatar-shadow.png": greeter.avatar_shadow()[0],
+             **{f"glyphs/{name}.svg": svg for name, svg in glyphs().items()}}
+    for relative, content in files.items():
         (target / relative).parent.mkdir(parents=True, exist_ok=True)
-        (target / relative).write_text(text)
+        (target / relative).write_bytes(content if isinstance(content, bytes) else content.encode())
     for source in (*(GREETERS / "common").glob("*.qml"), *(GREETERS / "sddm").glob("*.qml"), panorama.PANORAMA):
         shutil.copyfile(source, target / source.name)
     os.symlink(facts, target / "theme.conf.user")

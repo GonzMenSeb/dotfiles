@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate import greeter, look, panorama, sddmtheme
+from generate import greeter, look, panorama, png, sddmtheme
 from generate.chart import load_surface
 from tests.unit.helpers import REPO
 
@@ -81,6 +81,19 @@ class Theme(unittest.TestCase):
 
     def test_the_login_glyph_is_baked_in_the_chart_colour(self):
         self.assertIn(f'stroke="{LOCK["lock.login.field.submit.color.ivory"]}"', (self.theme / "glyphs" / "chev.svg").read_text())
+
+    def test_the_login_glyphs_are_baked_in_the_colour_of_their_place(self):
+        fog, bone = LOCK["lock.login.session_item.color.fog"], LOCK["lock.login.corner_right.button.color.bone"]
+        for name, colour in {"user": fog, "grid": fog, "chevd": fog, "mark": LOCK["lock.login.corner_left.color.fog"],
+                             "moon": bone, "restart": bone, "power": bone}.items():
+            self.assertIn(f'stroke="{colour}"', (self.theme / "glyphs" / f"{name}.svg").read_text(), name)
+
+    def test_the_avatar_shadow_ships_as_a_png_the_qml_can_place(self):
+        width, height, _ = png.decode((self.theme / "images" / "avatar-shadow.png").read_bytes())
+        metrics = greeter.login_metrics()
+        size = metrics["avatarSize"]
+        self.assertGreater(width, size + 2 * metrics["avatarShadowLeft"] - 1)
+        self.assertGreater(height, size + metrics["avatarShadowTop"])
 
     def test_the_default_face_is_the_user_glyph_at_the_chart_stroke(self):
         face = (self.theme / "faces" / ".face.icon").read_text()

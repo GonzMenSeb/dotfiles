@@ -7,7 +7,7 @@ from operator import mul
 
 from generate import panorama, png, shadow, symbolic
 from generate.chart import load_surface
-from generate.look import byte, channels
+from generate.look import byte, channels, palette
 from generate.panorama import PANORAMA, Screen, canvas_rect, slice_svg
 from generate.shadow import BoxShadow, Margins
 
@@ -22,17 +22,34 @@ SLAB_PER_RADIUS = 1 / 32
 LOGIN_ENTRIES = {
     "wallpaperOpacity": "lock.login.wallpaper.opacity",
     "overlay": "lock.login.overlay.background",
+    "dateTop": "lock.login.date.top",
+    "dateSize": "lock.login.date.font_size",
+    "dateWeight": "lock.login.date.font_weight",
+    "dateColour": "lock.login.date.color.fog",
     "columnTop": "lock.login.column.top",
     "columnWidth": "lock.login.column.width",
+    "avatarSize": "lock.login.avatar.size",
+    "avatarHighlight": "lock.login.avatar.background_highlight",
+    "avatarBase": "lock.login.avatar.background_base",
+    "avatarRingInner": "lock.login.avatar.ring_inner.ox",
+    "avatarRingInnerWidth": "lock.login.avatar.ring_inner_width",
+    "avatarRingOuter": "lock.login.avatar.ring_outer",
+    "avatarRingOuterWidth": "lock.login.avatar.ring_outer_width",
+    "avatarIconSize": "lock.login.avatar.icon_size",
+    "nameSize": "lock.login.name.font_size",
+    "nameWeight": "lock.login.name.font_weight",
+    "nameColour": "lock.login.name.color.ivory",
+    "nameMarginTop": "lock.login.name.margin_top",
+    "fieldMarginTop": "lock.login.field.margin_top",
     "fieldHeight": "lock.login.field.height",
     "fieldRadius": "lock.login.field.radius",
     "fieldGap": "lock.login.field.gap",
     "fieldFill": "lock.login.field.background",
     "fieldBorder": "lock.login.field.border_color",
-    "focusRingWidth": "lock.login.field.focus_ring_width",
+    "fieldRingWidth": "lock.login.field.focus_ring_width",
+    "placeholder": "lock.login.field.placeholder.text",
     "placeholderColour": "lock.login.field.placeholder.color.mute",
     "placeholderSize": "lock.login.field.placeholder.font_size",
-    "placeholderText": "lock.login.field.placeholder.text",
     "submitSize": "lock.login.field.submit.size",
     "submitFill": "lock.login.field.submit.background.blood",
     "submitIconSize": "lock.login.field.submit.icon_size",
@@ -40,7 +57,29 @@ LOGIN_ENTRIES = {
     "maskGlyph": "lock.password.text.mask_glyph",
     "maskSize": "lock.password.text.font_size",
     "maskSpacing": "lock.password.text.letter_spacing",
+    "hintSize": "lock.password.hint.font_size",
+    "hintMarginTop": "lock.password.hint.margin_top",
+    "sessionRowMarginTop": "lock.login.session_row.margin_top",
+    "sessionGap": "lock.login.session_row.gap",
+    "otherUser": "lock.login.session_row.other_user",
+    "sessionItemGap": "lock.login.session_item.gap",
+    "sessionItemSize": "lock.login.session_item.font_size",
+    "sessionItemIconSize": "lock.login.session_item.icon_size",
+    "sessionChevronSize": "lock.login.session_item.chevron_size",
+    "sessionColour": "lock.login.session_item.color.fog",
+    "cornerRight": "lock.login.corner_right.right",
+    "cornerRightBottom": "lock.login.corner_right.bottom",
+    "cornerRightGap": "lock.login.corner_right.gap",
+    "cornerButtonIconSize": "lock.login.corner_right.button.icon_size",
+    "cornerLeft": "lock.login.corner_left.left",
+    "cornerLeftBottom": "lock.login.corner_left.bottom",
+    "cornerGap": "lock.login.corner_left.gap",
+    "cornerSize": "lock.login.corner_left.font_size",
+    "cornerIconSize": "lock.login.corner_left.icon_size",
+    "cornerColour": "lock.login.corner_left.color.fog",
+    "separator": "lock.login.corner_left.separator",
 }
+GRADIENT = re.compile(r"circle at ([\d.]+)% ([\d.]+)%,\s*#\w+,\s*#\w+ ([\d.]+)%")
 
 COMMON_ENTRIES = {
     "floor": ("lock", "lock.wallpaper.floor_fill"),
@@ -281,13 +320,33 @@ def common_metrics() -> dict:
     }
 
 
+def avatar_shadow() -> tuple[bytes, Margins]:
+    size = lock()["lock.login.avatar.size"]
+    return box_shadow_png(size, size, size / 2, lock()["lock.login.avatar.shadow"])
+
+
+def avatar_gradient() -> dict:
+    spec = lock()
+    size = spec["lock.login.avatar.size"]
+    across, down, stop = (float(part) / 100 for part in GRADIENT.search(spec["lock.login.avatar.background"]).groups())
+    centre = (across * size, down * size)
+    farthest = math.hypot(max(centre[0], size - centre[0]), max(centre[1], size - centre[1]))
+    return {"avatarCentreX": round(centre[0], 3), "avatarCentreY": round(centre[1], 3),
+            "avatarGradientRadius": round(stop * farthest, 3)}
+
+
 def login_metrics() -> dict:
     spec = lock()
     field = padding_of(spec["lock.login.field.padding"])
-    return common_metrics() | {key: spec[entry] for key, entry in LOGIN_ENTRIES.items()} | {
+    avatar = shadow_margins(spec["lock.login.avatar.shadow"])
+    return common_metrics() | {key: spec[entry] for key, entry in LOGIN_ENTRIES.items()} | avatar_gradient() | {
         "fieldPaddingLeft": field.left,
         "fieldPaddingRight": field.right,
-        "focusRing": COLOUR.search(spec["lock.login.field.focus_ring"]).group(),
+        "fieldRing": COLOUR.search(spec["lock.login.field.focus_ring"]).group(),
+        "avatarShadowLeft": avatar.left,
+        "avatarShadowTop": avatar.top,
+        "dateFormat": QT_DATE_FORMATS["login"],
+        "alarm": palette()["alarm"],
     }
 
 
