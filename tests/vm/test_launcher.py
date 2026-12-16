@@ -72,7 +72,7 @@ class Kickoff(unittest.TestCase):
         first_install()
 
     def test_plasmoid_is_in_the_bar(self):
-        count = vm.plasma_eval('String(panels().reduce((n, p) => n + p.widgets("org.ichor.launcher").length, 0))')
+        count = vm.plasma_eval('print(panels().reduce((n, p) => n + p.widgets("org.ichor.launcher").length, 0))')
         self.assertGreaterEqual(int(count), 1)
 
     def test_opens_from_activate_launcher_menu(self):

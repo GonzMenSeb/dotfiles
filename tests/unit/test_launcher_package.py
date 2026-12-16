@@ -2,7 +2,9 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from generate import launcher
 from tests.unit.helpers import REPO
@@ -42,11 +44,11 @@ class Package(unittest.TestCase):
     def test_qml_has_no_hand_typed_values(self):
         self.assertTrue(SOURCES)
         for path in SOURCES:
-            raw = path.read_text()
-            self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", re.sub(r'"[^"\n]*"|//[^\n]*', "", raw)), path.name)
+            raw = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
+            self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", raw), path.name)
             if path.name in ALLOWED_NUMBER_FILES:
                 continue
-            numbers = set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?", code(path)))
+            numbers = set(re.findall(r"(?<![\w])\d*\.?\d+", code(path)))
             self.assertEqual(numbers - ALLOWED_NUMBERS, set(), path.name)
 
     def test_every_chart_property_used_exists(self):
@@ -63,6 +65,17 @@ class Package(unittest.TestCase):
                 name, token = (re.search(rf'{key}: "([^"]+)"', block) for key in ("name", "token"))
                 if name and token:
                     self.assertIn(f"glyph-{name.group(1)}-{token.group(1)}.svg", images, path.name)
+
+    def test_staging_starts_from_nothing_and_adds_the_generated_files(self):
+        target = Path(tempfile.mkdtemp()) / "build" / "org.ichor.launcher"
+        launcher.stage_kickoff(target)
+        (target / "stale.qml").write_text("x")
+        launcher.stage_kickoff(target)
+        self.assertFalse((target / "stale.qml").exists())
+        self.assertTrue((target / "metadata.json").is_file())
+        self.assertTrue((target / "contents/ui/main.qml").is_file())
+        self.assertEqual((target / "contents/ui/Chart.qml").read_text(), launcher.chart_qml(launcher.kickoff_values()))
+        self.assertEqual({path.name for path in (target / "contents/images").iterdir()}, set(launcher.images("kickoff")))
 
     def test_every_component_is_registered(self):
         registered = {line.split()[-1] for line in (PACKAGE / "contents/ui/qmldir").read_text().splitlines()}

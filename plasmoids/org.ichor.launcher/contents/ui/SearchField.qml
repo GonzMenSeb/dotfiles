@@ -59,7 +59,7 @@ FocusScope {
                 clip: true
                 selectByMouse: true
                 color: Chart.focusText
-                font.pixelSize: Chart.searchFontSize
+                font.pointSize: Chart.searchPointSize
                 Keys.onPressed: event => root.keyPressed(event)
             }
 
@@ -68,7 +68,7 @@ FocusScope {
                 visible: input.text.length === 0
                 text: Chart.placeholder
                 color: Chart.placeholderColor
-                font.pixelSize: Chart.searchFontSize
+                font.pointSize: Chart.searchPointSize
             }
         }
     }

@@ -68,7 +68,7 @@ ListView {
                 elide: Text.ElideRight
                 text: entry.group
                 color: Chart.sectionColor
-                font.pixelSize: Chart.sectionFontSize
+                font.pointSize: Chart.sectionPointSize
                 font.weight: Chart.sectionWeight
             }
         }
