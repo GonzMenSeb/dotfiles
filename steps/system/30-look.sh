@@ -3,16 +3,6 @@ source "$ICHOR_REPO/lib/kconfig.sh"
 
 LOOK_STATE=${XDG_STATE_HOME:-$HOME/.local/state}/ichor
 
-place_file() {
-  local source=$1 target=$2
-  if cmp -s "$source" "$target"; then
-    ok "${target/#$HOME/\~}"
-    return 0
-  fi
-  install -D -m 644 "$source" "$target"
-  changed "${target/#$HOME/\~}"
-}
-
 step_main() {
   ensure_rpms papirus-icon-theme papirus-icon-theme-dark
 
@@ -36,7 +26,8 @@ step_main() {
   mkdir -p "$LOOK_STATE"
   {
     cat "$LOOK_WORK/settings.tsv" "$LOOK_WORK/Ichor.colors" "$LOOK_WORK/fonts.conf"
-    (cd "$LOOK_WORK" && find Ichor cursor -printf '%P %l %s\n' | LC_ALL=C sort)
+    content_hash "$LOOK_WORK/Ichor"
+    content_hash "$LOOK_WORK/cursor"
   } | sha256sum | cut -d' ' -f1 >"$LOOK_WORK/look.wanted"
   place_file "$LOOK_WORK/look.wanted" "$LOOK_STATE/look.wanted"
   rm -rf "$LOOK_WORK"

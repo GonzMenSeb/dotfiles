@@ -87,3 +87,21 @@ sync_dir_with() {
 
 sync_dir() { sync_dir_with "" "$@"; }
 sync_dir_as_root() { sync_dir_with as_root "$@"; }
+
+place_file() {
+  local source=$1 target=$2
+  if cmp -s "$source" "$target"; then
+    ok "${target/#$HOME/\~}"
+    return 0
+  fi
+  install -D -m 644 "$source" "$target"
+  changed "${target/#$HOME/\~}"
+}
+
+content_hash() {
+  (
+    cd "$1"
+    find . -type f -exec sha256sum {} +
+    find . -type l -printf '%p -> %l\n'
+  ) | LC_ALL=C sort | sha256sum | cut -d' ' -f1
+}

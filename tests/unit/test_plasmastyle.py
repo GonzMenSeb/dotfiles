@@ -5,6 +5,8 @@ import functools
 import json
 import math
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -218,11 +220,50 @@ class Theme(unittest.TestCase):
         self.assertEqual(written(target), sorted(set(files()) | {"metadata.json", "plasmarc"}))
         self.assertTrue({"dialogs/background.svg", "solid/dialogs/background.svg"} <= set(files()))
 
+    def test_cli_builds_the_theme(self):
+        directory = tempfile.TemporaryDirectory(prefix="ichor-style-cli-")
+        self.addCleanup(directory.cleanup)
+        target = Path(directory.name) / plasmastyle.THEME
+        subprocess.run([sys.executable, "-m", "generate.plasmastyle", "--build", str(target)], cwd=REPO, check=True)
+        reference = built(self)
+        self.assertEqual(written(target), written(reference))
+        _, mismatch, errors = filecmp.cmpfiles(target, reference, written(target), shallow=False)
+        self.assertEqual((mismatch, errors), ([], []))
+
     def test_build_is_deterministic(self):
         first, second = built(self), built(self)
         self.assertEqual(written(first), written(second))
         _, mismatch, errors = filecmp.cmpfiles(first, second, written(first), shallow=False)
         self.assertEqual((mismatch, errors), ([], []))
+
+
+def rows(settings):
+    return [(s.file, s.group, s.key, s.value) for s in settings]
+
+
+class Settings(unittest.TestCase):
+    def test_style_settings_follow_the_chart(self):
+        self.assertEqual(rows(plasmastyle.settings()), [
+            ("plasmarc", "Theme", "name", "ichor"),
+            ("plasmarc", "OSD", "Enabled", "true"),
+            ("plasmarc", "OSD", "kbdLayoutChangedEnabled", "true"),
+            ("plasmanotifyrc", "Notifications", "PopupPosition", "TopRight"),
+            ("plasmanotifyrc", "Notifications", "PopupTimeout", "6000"),
+            ("plasmanotifyrc", "Notifications", "ShowPopupTimeout", "false"),
+        ])
+
+    def test_night_color_follows_the_power_popup(self):
+        self.assertEqual(rows(plasmastyle.night_color()), [
+            ("kwinrc", "NightColor", "Active", "true"),
+            ("kwinrc", "NightColor", "Mode", "DarkLight"),
+            ("kwinrc", "NightColor", "NightTemperature", "3400"),
+        ])
+
+    def test_cli_writes_each_table(self):
+        for flag, settings in (("--settings", plasmastyle.settings()), ("--night-color", plasmastyle.night_color())):
+            printed = subprocess.run([sys.executable, "-m", "generate.plasmastyle", flag], cwd=REPO, capture_output=True,
+                                     text=True, check=True).stdout
+            self.assertEqual(printed, "".join("\t".join(row) + "\n" for row in rows(settings)), flag)
 
 
 class Spec(unittest.TestCase):

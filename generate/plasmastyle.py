@@ -1,8 +1,10 @@
+import argparse
 import configparser
 import json
 import math
 import re
 import shutil
+import sys
 import xml.etree.ElementTree as ET
 from base64 import b64encode
 from functools import cache
@@ -11,7 +13,7 @@ from typing import NamedTuple
 
 from generate import png, shadow
 from generate.chart import js_object, load_surface
-from generate.look import byte, channels, colors, palette, px
+from generate.look import Setting, byte, channels, colors, palette, px
 
 THEME = "ichor"
 KIRIGAMI_ICON_SIZE_MEDIUM = 32
@@ -32,6 +34,7 @@ METADATA = {
     "X-Plasma-API": "5.0",
 }
 PLASMARC = "[BlurBehindEffect]\nenabled=true\n"
+NIGHT_COLOR_MODES = {"after sunset": "DarkLight"}
 SVG = "http://www.w3.org/2000/svg"
 XLINK = "http://www.w3.org/1999/xlink"
 
@@ -575,3 +578,49 @@ def build(target):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
+
+
+def popup_position():
+    toast = load_surface("notify")
+    vertical = next(side for side in ("top", "bottom") if f"notify.toast.first_{side}" in toast)
+    horizontal = next(side for side in ("left", "right") if f"notify.toast.{side}_margin" in toast)
+    return vertical.capitalize() + horizontal.capitalize()
+
+
+def settings():
+    toast = keys("notify")
+    return [
+        Setting("plasmarc", "Theme", "name", THEME),
+        Setting("plasmarc", "OSD", "Enabled", "true"),
+        Setting("plasmarc", "OSD", "kbdLayoutChangedEnabled", "true"),
+        Setting("plasmanotifyrc", "Notifications", "PopupPosition", popup_position()),
+        Setting("plasmanotifyrc", "Notifications", "PopupTimeout", str(toast("toast.timeout") * 1000)),
+        Setting("plasmanotifyrc", "Notifications", "ShowPopupTimeout", "false"),
+    ]
+
+
+def night_color():
+    light = keys("tray")
+    return [
+        Setting("kwinrc", "NightColor", "Active", str(light("power.night_light.state_default") == "on").lower()),
+        Setting("kwinrc", "NightColor", "Mode", NIGHT_COLOR_MODES[light("power.night_light.schedule")]),
+        Setting("kwinrc", "NightColor", "NightTemperature", str(light("power.night_light.temperature"))),
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--build", metavar="DIR")
+    choice.add_argument("--settings", action="store_true")
+    choice.add_argument("--night-color", action="store_true")
+    args = parser.parse_args()
+    if args.build:
+        build(args.build)
+        return
+    rows = settings() if args.settings else night_color()
+    sys.stdout.write("".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in rows))
+
+
+if __name__ == "__main__":
+    main()

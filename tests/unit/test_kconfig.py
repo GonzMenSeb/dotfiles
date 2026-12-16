@@ -32,7 +32,7 @@ if sys.argv[0].endswith("kwriteconfig6"):
     else:
         data[slot] = value
     json.dump(data, open(store, "w"))
-    open(os.path.join(os.environ["FAKES"], "writes"), "a").write(slot + "\\n")
+    open(os.path.join(os.environ["FAKES"], "writes"), "a").write(slot + (" notify" if "--notify" in sys.argv else "") + "\\n")
 else:
     print(data.get(slot, default))
 """
@@ -46,7 +46,7 @@ class KConfig(unittest.TestCase):
             (self.fakes / tool).chmod(0o755)
 
     def run_bash(self, command):
-        script = f'source "{REPO}/lib/common.sh"; source "{REPO}/lib/kconfig.sh"; set -e; ICHOR_TALLY=$(mktemp); {command}'
+        script = f'source "{REPO}/lib/common.sh"; source "{REPO}/lib/kconfig.sh"; set -eu; ICHOR_TALLY=$(mktemp); {command}'
         env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes)}
         return subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=60)
 
@@ -58,8 +58,8 @@ class KConfig(unittest.TestCase):
         path = self.fakes / "writes"
         return path.read_text().splitlines() if path.exists() else []
 
-    def table(self, rows):
-        path = self.fakes / "settings.tsv"
+    def table(self, rows, name="settings.tsv"):
+        path = self.fakes / name
         path.write_text("".join("\t".join(row) + "\n" for row in rows))
         return path
 
@@ -69,6 +69,13 @@ class KConfig(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.writes(), ["kwinrc|Plugins|better_blur_dxEnabled"])
         self.assertIn("changed  kwinrc", r.stdout)
+
+    def test_notify_flag_is_passed_when_asked(self):
+        notified = self.table([("kwinrc", "NightColor", "Active", "true")])
+        quiet = self.table([("kwinrc", "Plugins", "blurEnabled", "false")], "quiet.tsv")
+        r = self.run_bash(f"KCONFIG_NOTIFY=1 apply_settings {notified}; apply_settings {quiet}")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.writes(), ["kwinrc|NightColor|Active notify", "kwinrc|Plugins|blurEnabled"])
 
     def test_nested_group_path_reaches_two_groups(self):
         r = self.run_bash(f"apply_settings {self.table([('kdeglobals', 'Colors:Header/Inactive', 'ForegroundNormal', '92,84,89')])}")

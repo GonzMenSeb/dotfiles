@@ -25,5 +25,40 @@ class SyncDir(unittest.TestCase):
         self.assertEqual(os.stat(target).st_uid, os.getuid())
 
 
+class ContentHash(unittest.TestCase):
+    def tree(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "symbolic").mkdir()
+        (root / "symbolic" / "ichor-bell.svg").write_text("#d9cfcf")
+        (root / "symbolic" / "notifications.svg").symlink_to("ichor-bell.svg")
+        (root / "index.theme").write_text("[Icon Theme]")
+        return root
+
+    def content_hash(self, directory):
+        script = f'source "{REPO}/lib/common.sh"; set -eu; content_hash "{directory}"'
+        result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertRegex(result.stdout, r"^[0-9a-f]{64}\n$")
+        return result.stdout
+
+    def test_same_contents_anywhere_give_the_same_hash(self):
+        self.assertEqual(self.content_hash(self.tree()), self.content_hash(self.tree()))
+
+    def test_a_same_size_edit_changes_the_hash(self):
+        tree = self.tree()
+        before = self.content_hash(tree)
+        (tree / "symbolic" / "ichor-bell.svg").write_text("#00ff00")
+        self.assertNotEqual(self.content_hash(tree), before)
+
+    def test_a_retargeted_link_changes_the_hash(self):
+        tree = self.tree()
+        before = self.content_hash(tree)
+        (tree / "symbolic" / "ichor-bolt.svg").write_text("#d9cfcf")
+        with_bolt = self.content_hash(tree)
+        (tree / "symbolic" / "notifications.svg").unlink()
+        (tree / "symbolic" / "notifications.svg").symlink_to("ichor-bolt.svg")
+        self.assertNotIn(self.content_hash(tree), (before, with_bolt))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,7 +6,7 @@ ensure_kconfig() {
   local groups=()
   for group; do groups+=(--group "$group"); done
   [[ $(kreadconfig6 --file "$file" "${groups[@]}" --key "$key" --default $'\x1fichor-unset') == "$value" ]] && return 0
-  kwriteconfig6 --file "$file" "${groups[@]}" --key "$key" -- "$value"
+  kwriteconfig6 ${KCONFIG_NOTIFY:+--notify} --file "$file" "${groups[@]}" --key "$key" -- "$value"
   KCONFIG_CHANGED=1
 }
 
