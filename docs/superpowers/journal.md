@@ -29,12 +29,13 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - [x] Task 4, Darkly (28b5484). Keys: `ControlRadius`, `CheckBoxRadius`, `Menu*`, `ShadowCss*`.
   - [x] Task 5, the local repo, installs and versionlock (016be3c). `tests/run` now uses the newest Python 3.
   - [x] Task 6: `20-packages` step (2d52513). VM suite 10/10 in 123 s, with cached builds and a lock dnf honours.
-  - Final review: an Opus reviewer is running in the background over b043d80..2d52513. Then one TDD fix pass, ledger the minors, copy the rulings into the journal, and delete the workspace.
-- [ ] **03b Desktop look config**: colour scheme (from the chart's fragment plus the palette roles), Klassy and Darkly config, effect settings, cursor, icon theme, fonts.
-  - Rule on 10 pt (13.33 px) vs the 12.5 px mocks.
-  - The Darkly menu background and row hover come from spec keys (patch adds kcfg Color keys), not hard-coded.
-  - Check whether Rounded Corners can draw the 5% inset highlight.
-  - Research is done. Results are in `.superpowers/research/look.json`: BBDX keys, Rounded Corners keys, the Bibata pin, font strings, colour-scheme format and mapping, and icon names. Write the Plan 03b doc from them.
+  - Final review came back "with fixes": the Release now carries the cache key, Plasma is held before builddep, the key is recomputed after builddep, `lock/abi.tested` pins the bench, the prebuild guard and cleanup are hardened, and the repo stamp heals. These are uncommitted: the rebuild was running (log: scratchpad `prebuild-both.log`). Then run the VM suite and commit; that also closes Plan 03.
+- [ ] **03b Desktop look** (`docs/superpowers/plans/2026-12-15-ichor-03b-desktop-look.md`, ledger `.superpowers/sdd/2026-12-15-ichor-03b-desktop-look/progress.md`)
+  - [x] Task 1, kconfig writer
+  - [x] Task 2, `generate/look.py`
+  - [x] Task 3, `generate/icontheme.py`
+  - [ ] Task 4: the steps (`steps/system/30-look.sh`, `steps/session/30-look.sh`), `tests/vm/bench.py` (one boot shared by every VM test class) and `tests/vm/test_look.py` are written but uncommitted. Run the VM suite after the Darkly rebuild.
+  - [ ] Task 5, measured geometry. [ ] Task 6, Darkly controls, which also covers deferred minors: checkable menu items, and a `MenuPressedColor` key.
 - [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
