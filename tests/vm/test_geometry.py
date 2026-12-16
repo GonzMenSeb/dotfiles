@@ -76,6 +76,7 @@ class Geometry(unittest.TestCase):
         vm.kwin_script(TOGGLE_MINIMIZED, "ichor-minimize")
         cls.windows = load_surface("windows")
         cls.menus = load_surface("menus")
+        cls.geometry = load_surface("geometry")
         cls.size = (int(cls.frame["width"]), int(cls.frame["height"]))
 
     def test_window_is_where_it_was_placed(self):
@@ -105,8 +106,13 @@ class Geometry(unittest.TestCase):
             self.assertEqual(following - previous - 1, self.windows["windows.buttons.gap"], rings)
         self.assertEqual(right - rings[-1][1], int(self.windows["windows.titlebar.padding"].split()[1].removesuffix("px")))
 
-    def assert_shadow(self, picture, css, points):
-        shadow = css_shadow(css)
+    def window_shadow(self, state):
+        prefix = f"geometry.shadow.window_{state}"
+        spread = css_shadow(self.windows[f"windows.frame.shadow.{state}"])["spread"]
+        return {"y": self.geometry[f"{prefix}.y"], "blur": self.geometry[f"{prefix}.blur"], "spread": spread,
+                "alpha": self.geometry[f"{prefix}.opacity"] / 100}
+
+    def assert_shadow(self, picture, shadow, points):
         for x, y in points:
             seen = 1 - luminance(picture.pixel(PLACE[0] + x, PLACE[1] + y)) / luminance(self.bare.pixel(PLACE[0] + x, PLACE[1] + y))
             self.assertAlmostEqual(seen, css_alpha(shadow, self.size, (x, y)), delta=0.03, msg=f"at {(x, y)} from the window's corner")
@@ -115,13 +121,13 @@ class Geometry(unittest.TestCase):
         width, height = self.size
         below = [(width // 2, height + d) for d in (4, 16, 28, 48)]
         beside = [(-d, height // 2) for d in (4, 16, 32)]
-        self.assert_shadow(self.active, self.windows["windows.frame.shadow.active"], below + beside)
+        self.assert_shadow(self.active, self.window_shadow("active"), below + beside)
 
     def test_inactive_shadow_follows_the_chart_css(self):
         width, height = self.size
         below = [(width // 2, height + d) for d in (4, 12, 24)]
         beside = [(-d, height // 2) for d in (4, 12)]
-        self.assert_shadow(self.inactive, self.windows["windows.frame.shadow.inactive"], below + beside)
+        self.assert_shadow(self.inactive, self.window_shadow("inactive"), below + beside)
 
     def test_title_text_is_bone_when_active_and_mute_when_inactive(self):
         for picture, state in ((self.active, "active"), (self.inactive, "inactive")):
@@ -130,7 +136,7 @@ class Geometry(unittest.TestCase):
             self.assertTrue(close_to(brightest, self.windows[f"windows.title.color.{state}"], 12), f"{state}: {brightest}")
 
     def test_window_corners_are_circles_of_the_chart_radius_without_outlines(self):
-        radius = self.windows["windows.frame.corner_radius"]
+        radius = self.geometry["geometry.radius.window"]
         right, bottom = PLACE[0] + CLIENT[0] - 1, PLACE[1] + self.size[1] - 1
         swatch = channels(self.menu["swatch"])
         level = lambda dx, dy: luminance(self.active.pixel(right - dx, bottom - dy))
@@ -154,7 +160,7 @@ class Geometry(unittest.TestCase):
         x = PLACE[0] + self.menu["menu_at"][0]
         y = PLACE[1] + self.windows["windows.titlebar.height"] + self.menu["menu_at"][1]
         self.assertTrue(close_to(self.active.pixel(x - 30, y - 38), self.menu["swatch"], 2), "the swatch is not under the menu")
-        *tint, alpha = [float(n) for n in self.menus["menus.menu.background"].removeprefix("rgba(").rstrip(")").split(",")]
+        *tint, alpha = [float(n) for n in self.geometry["geometry.glass.tint.menu.color"].removeprefix("rgba(").rstrip(")").split(",")]
         expected = [alpha * t + (1 - alpha) * s for t, s in zip(tint, channels(self.menu["swatch"]))]
         seen = self.active.mean(x + 40, y + 3, 40, 2)
         for got, want in zip(seen, expected):
@@ -205,6 +211,7 @@ class Controls(unittest.TestCase):
         command("focus-input")
         cls.focus_input = shot("focus-input")
         cls.widgets = load_surface("widgets")
+        cls.geometry = load_surface("geometry")
         cls.origin = (PLACE[0], PLACE[1] + load_surface("windows")["windows.titlebar.height"])
 
     def spec(self, key):
@@ -253,7 +260,7 @@ class Controls(unittest.TestCase):
         art = self.spec("input.focus.border_color.art")
         border = next((i for i, c in enumerate(column) if near(c, art, 16)), None)
         self.assertIsNotNone(border, column)
-        ring = blend(art, 0.22, self.background(self.focus_input))
+        ring = blend(art, self.geometry["geometry.focus.desktop_control.halo_opacity"] / 100, self.background(self.focus_input))
         self.assertTrue(any(near(c, ring, 8) for c in column[:border]), column[:border + 1])
 
     def test_button_is_ash_with_a_seam_border_and_radius_6(self):
@@ -268,7 +275,7 @@ class Controls(unittest.TestCase):
         fits = {(radius, offset): corner_error(picture, left + offset, top + offset, radius, background, seam, ash)
                 for radius in range(3, 10) for offset in (-0.5, 0, 0.5)}
         (radius, _), error = min(fits.items(), key=lambda item: item[1])
-        self.assertEqual(radius, self.widgets["widgets.button.radius"], fits)
+        self.assertEqual(radius, self.geometry["geometry.radius.button"], fits)
         self.assertLessEqual(error, 16)
 
     def test_default_button_is_blood(self):

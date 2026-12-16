@@ -3,6 +3,7 @@ import unittest
 from tests.vm import vm
 import json
 
+from generate.chart import load_surface
 from tests.vm.bench import USER_FONTCONFIG, exit_code, first_install, run_install
 
 EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s "
@@ -22,6 +23,13 @@ class Look(unittest.TestCase):
         self.assertEqual(session(EFFECTS + "better_blur_dx"), "b true")
         self.assertEqual(session(EFFECTS + "kwin4_effect_shapecorners"), "b true")
         self.assertEqual(session(EFFECTS + "blur"), "b false")
+
+    def test_blur_strength_noise_and_corner_radius_follow_the_geometry(self):
+        geometry = load_surface("geometry")
+        read = "kreadconfig6 --file kwinrc --group {} --key {}"
+        self.assertEqual(session(read.format("Effect-better-blur-dx", "BlurStrength")), str(geometry["geometry.glass.better_blur_dx.strength"]))
+        self.assertEqual(session(read.format("Effect-better-blur-dx", "NoiseStrength")), str(geometry["geometry.glass.better_blur_dx.noise"]))
+        self.assertEqual(session(read.format("Round-Corners", "Size")), str(geometry["geometry.radius.window"]))
 
     def test_decoration_is_klassy(self):
         info = session("busctl --user call org.kde.KWin /KWin org.kde.KWin supportInformation")
