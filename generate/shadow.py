@@ -114,20 +114,21 @@ def tiles(s, radius):
 
     left_strip, top_strip, bottom_strip = range(-pad.left, radius), range(-pad.top, radius), range(span - radius, span + pad.bottom)
     left_edge = [at(x, middle) for x in left_strip]
-    below_top = reach(radius, lambda depth: [at(x, depth) for x in left_strip], left_edge)
-    above_bottom = reach(radius, lambda depth: [at(x, span - 1 - depth) for x in left_strip], left_edge)
-    # one width for every corner: KWin's atlas then sets each stretched edge tile beside its own corner (scene/opengl/ninepatch.cpp)
+    # Every corner shares one width and one height. KWin's atlas then sets each stretched edge tile beside its own corner
+    # (scene/opengl/ninepatch.cpp), and on a short window its midpoint crop (scene/shadowitem.cpp) stays inside the window.
+    along = max(reach(radius, lambda depth: [at(x, depth) for x in left_strip], left_edge),
+                reach(radius, lambda depth: [at(x, span - 1 - depth) for x in left_strip], left_edge))
     inward = max(reach(radius, lambda depth: [at(depth, y) for y in top_strip], [at(middle, y) for y in top_strip]),
                  reach(radius, lambda depth: [at(depth, y) for y in bottom_strip], [at(middle, y) for y in bottom_strip]))
     regions = {
         "shadow-top": (middle, -pad.top, 1, pad.top + radius),
-        "shadow-topright": (span - inward, -pad.top, inward + pad.right, pad.top + below_top),
+        "shadow-topright": (span - inward, -pad.top, inward + pad.right, pad.top + along),
         "shadow-right": (span - radius, middle, radius + pad.right, 1),
-        "shadow-bottomright": (span - inward, span - above_bottom, inward + pad.right, above_bottom + pad.bottom),
+        "shadow-bottomright": (span - inward, span - along, inward + pad.right, along + pad.bottom),
         "shadow-bottom": (middle, span - radius, 1, radius + pad.bottom),
-        "shadow-bottomleft": (-pad.left, span - above_bottom, pad.left + inward, above_bottom + pad.bottom),
+        "shadow-bottomleft": (-pad.left, span - along, pad.left + inward, along + pad.bottom),
         "shadow-left": (-pad.left, middle, pad.left + radius, 1),
-        "shadow-topleft": (-pad.left, -pad.top, pad.left + inward, pad.top + below_top),
+        "shadow-topleft": (-pad.left, -pad.top, pad.left + inward, pad.top + along),
     }
     return {name: Tile(width, height, b"".join(bytes((*s.colour, byte(at(x0 + i, y0 + j))))
                                                for j in range(height) for i in range(width)))

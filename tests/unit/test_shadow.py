@@ -31,22 +31,38 @@ def corners_and_edges(t):
     return [t[f"shadow-{name}"] for name in ("topleft", "topright", "bottomleft", "bottomright", "top", "bottom", "left", "right")]
 
 
+def distribute(first, second, axis):
+    if first[axis + 2] > second[axis]:
+        end, start = min(first[axis + 2], second[axis + 2]), max(first[axis], second[axis])
+        first[axis + 2], second[axis] = end - (end - start) / 2, start + (end - start) / 2
+
+
 def drawn_by_kwin(t, pad, width, height, x, y):
     tl, tr, bl, br, top, bottom, left, right = corners_and_edges(t)
-    u, v = x + pad.left, y + pad.top
-    outer_width, outer_height = width + pad.left + pad.right, height + pad.top + pad.bottom
-    corners = ((tl, 0, 0), (tr, outer_width - tr.width, 0), (bl, 0, outer_height - bl.height),
-               (br, outer_width - br.width, outer_height - br.height))
-    for tile, x0, y0 in corners:
-        if x0 <= u < x0 + tile.width and y0 <= v < y0 + tile.height:
-            return alpha_at(tile, u - x0, v - y0)
-    edges = ((top, tl.width, 0, outer_width - tr.width, top.height),
-             (bottom, bl.width, outer_height - bottom.height, outer_width - br.width, outer_height),
-             (left, 0, tl.height, left.width, outer_height - bl.height),
-             (right, outer_width - right.width, tr.height, outer_width, outer_height - br.height))
-    for tile, x0, y0, x1, y1 in edges:
-        if x0 <= u < x1 and y0 <= v < y1:
-            return alpha_at(tile, min(u - x0, tile.width - 1), min(v - y0, tile.height - 1))
+    outer_left, outer_top, outer_right, outer_bottom = -pad.left, -pad.top, width + pad.right, height + pad.bottom
+    corners = {"tl": [outer_left, outer_top, outer_left + tl.width, outer_top + tl.height],
+               "tr": [outer_right - tr.width, outer_top, outer_right, outer_top + tr.height],
+               "bl": [outer_left, outer_bottom - bl.height, outer_left + bl.width, outer_bottom],
+               "br": [outer_right - br.width, outer_bottom - br.height, outer_right, outer_bottom]}
+    for first, second, axis in (("tl", "tr", 0), ("bl", "br", 0), ("tl", "bl", 1), ("tr", "br", 1)):
+        distribute(corners[first], corners[second], axis)
+    edges = {"top": [corners["tl"][2], outer_top, corners["tr"][0], outer_top + top.height],
+             "right": [outer_right - right.width, corners["tr"][3], outer_right, corners["br"][1]],
+             "bottom": [corners["bl"][2], outer_bottom - bottom.height, corners["br"][0], outer_bottom],
+             "left": [outer_left, corners["tl"][3], outer_left + left.width, corners["bl"][1]]}
+    distribute(edges["left"], edges["right"], 0)
+    distribute(edges["top"], edges["bottom"], 1)
+    anchored = {"tl": (tl, "left", "top"), "tr": (tr, "right", "top"), "bl": (bl, "left", "bottom"),
+                "br": (br, "right", "bottom"), "top": (top, "left", "top"), "bottom": (bottom, "left", "bottom"),
+                "left": (left, "left", "top"), "right": (right, "right", "top")}
+    centre_x, centre_y = x + 0.5, y + 0.5
+    for name, rect in (*corners.items(), *edges.items()):
+        x0, y0, x1, y1 = rect
+        if x1 > x0 and y1 > y0 and x0 <= centre_x < x1 and y0 <= centre_y < y1:
+            tile, horizontal, vertical = anchored[name]
+            u = centre_x - x0 if horizontal == "left" else tile.width - (x1 - centre_x)
+            v = centre_y - y0 if vertical == "top" else tile.height - (y1 - centre_y)
+            return alpha_at(tile, min(int(u), tile.width - 1), min(int(v), tile.height - 1))
     return 0.0
 
 
@@ -121,6 +137,13 @@ class Tiles(unittest.TestCase):
         for x, y in pixels:
             expected = shadow.alpha(POPUP, (0, 0, width, height), 14, x + 0.5, y + 0.5)
             self.assertAlmostEqual(drawn_by_kwin(self.tiles, pad, width, height, x, y), expected, delta=1 / 255, msg=(x, y))
+
+    def test_short_windows_keep_their_shadow_under_the_bottom_edge(self):
+        pad = shadow.padding(POPUP)
+        for height in range(32, 64, 4):
+            for x in range(-pad.left, 200 + pad.right):
+                if shadow.alpha(POPUP, (0, 0, 200, height), 14, x + 0.5, height + 0.5) >= 1 / 255:
+                    self.assertGreater(drawn_by_kwin(self.tiles, pad, 200, height, x, height), 0, msg=(height, x))
 
     def test_kwin_filters_each_stretched_edge_tile_against_matching_texels(self):
         atlas, inner_left, inner_top = kwin_atlas(self.tiles)
