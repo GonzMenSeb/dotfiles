@@ -1,0 +1,30 @@
+diff --git a/kdecoration/breezedecoration.cpp b/kdecoration/breezedecoration.cpp
+index 6edd46b..9365270 100644
+--- a/kdecoration/breezedecoration.cpp
++++ b/kdecoration/breezedecoration.cpp
+@@ -875,7 +875,9 @@ void Decoration::recalculateBorders()
+         top = bottom;
+     } else {
+         QFontMetrics fm(s->font());
+-        top += KDecoration3::snapToPixelGrid(qMax(qreal(fm.height()), m_scaledSmallButtonPaddedSizeNext), scale);
++        const qreal contentHeight =
++            m_internalSettings->titleBarHeightFromButtons() ? m_scaledSmallButtonPaddedSizeNext : qMax(qreal(fm.height()), m_scaledSmallButtonPaddedSizeNext);
++        top += KDecoration3::snapToPixelGrid(contentHeight, scale);
+ 
+         // padding below
+         top += scaledTitleBarSeparatorHeight(true);
+diff --git a/libbreezecommon/breezesettingsdata.kcfg b/libbreezecommon/breezesettingsdata.kcfg
+index 8e93e78..eb5644c 100644
+--- a/libbreezecommon/breezesettingsdata.kcfg
++++ b/libbreezecommon/breezesettingsdata.kcfg
+@@ -866,6 +866,10 @@
+        <max>50</max>
+     </entry>
+ 
++    <entry name="TitleBarHeightFromButtons" type = "Bool">
++        <default>false</default>
++    </entry>
++
+     <entry name="LockTitleBarTopBottomMargins" type = "Bool">
+         <default>true</default>
+     </entry>

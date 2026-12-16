@@ -1,0 +1,155 @@
+diff --git a/kdecoration/breezedecoration.cpp b/kdecoration/breezedecoration.cpp
+index 51f248d..6edd46b 100644
+--- a/kdecoration/breezedecoration.cpp
++++ b/kdecoration/breezedecoration.cpp
+@@ -141,6 +141,7 @@ static int g_shadowSizeEnumInactive = InternalSettings::EnumShadowSize::Large;
+ static int g_shadowStrengthInactive = 128;
+ static QColor g_shadowColorInactive = Qt::black;
+ static qreal g_cornerRadius = 3;
++static QList<int> g_shadowCss;
+ static bool g_hasNoBorders = true;
+ static bool g_roundAllCornersWhenNoBorders = false;
+ static bool g_hideTitleBar = false;
+@@ -1739,7 +1740,7 @@ void Decoration::updateShadow(const bool forceUpdateCache, bool noCache)
+             || g_shadowStrengthInactive != m_internalSettings->shadowStrength(false) || g_shadowColorActive != m_internalSettings->shadowColor(true)
+             || g_shadowColorInactive != m_internalSettings->shadowColor(false) || !(qAbs(g_cornerRadius - m_scaledCornerRadius) < 0.001)
+             || g_hasNoBorders != hasNoBorders() || g_roundAllCornersWhenNoBorders != m_internalSettings->roundAllCornersWhenNoBorders()
+-            || g_hideTitleBar != hideTitleBar())) {
++            || g_hideTitleBar != hideTitleBar() || g_shadowCss != shadowCssSettings())) {
+         g_sShadow.reset();
+         g_sShadowInactive.reset();
+         g_shadowSizeEnumActive = m_internalSettings->shadowSize(true);
+@@ -1752,6 +1753,7 @@ void Decoration::updateShadow(const bool forceUpdateCache, bool noCache)
+         g_hasNoBorders = hasNoBorders();
+         g_roundAllCornersWhenNoBorders = m_internalSettings->roundAllCornersWhenNoBorders();
+         g_hideTitleBar = hideTitleBar();
++        g_shadowCss = shadowCssSettings();
+     }
+ 
+     std::shared_ptr<KDecoration3::DecorationShadow> nonCachedShadow;
+@@ -1770,6 +1772,18 @@ void Decoration::updateShadow(const bool forceUpdateCache, bool noCache)
+     setShadow(*shadow);
+ }
+ 
++//________________________________________________________________
++QList<int> Decoration::shadowCssSettings() const
++{
++    return {m_internalSettings->shadowCss(),
++            m_internalSettings->shadowCssOffsetY(true),
++            m_internalSettings->shadowCssBlur(true),
++            m_internalSettings->shadowCssSpread(true),
++            m_internalSettings->shadowCssOffsetY(false),
++            m_internalSettings->shadowCssBlur(false),
++            m_internalSettings->shadowCssSpread(false)};
++}
++
+ //________________________________________________________________
+ std::shared_ptr<KDecoration3::DecorationShadow> Decoration::createShadowObject(QColor shadowColor)
+ {
+@@ -1784,19 +1798,28 @@ std::shared_ptr<KDecoration3::DecorationShadow> Decoration::createShadowObject(Q
+     }
+ 
+     const CompositeShadowParams params = lookupShadowParams(active ? m_internalSettings->shadowSize(true) : m_internalSettings->shadowSize(false));
++    const bool css = m_internalSettings->shadowCss();
++    const int cssBlur = m_internalSettings->shadowCssBlur(active);
++    const int cssSpread = m_internalSettings->shadowCssSpread(active);
+ 
+     qreal shadow1Radius = params.shadow1.radius;
+     qreal shadow2Radius = params.shadow2.radius;
+ 
+-    QSize boxSize =
+-        BoxShadowRenderer::calculateMinimumBoxSize(std::round(shadow1Radius)).expandedTo(BoxShadowRenderer::calculateMinimumBoxSize(std::round(shadow2Radius)));
++    QSize boxSize = css ? BoxShadowRenderer::calculateMinimumBoxSize(cssBlur)
++                        : BoxShadowRenderer::calculateMinimumBoxSize(std::round(shadow1Radius))
++                              .expandedTo(BoxShadowRenderer::calculateMinimumBoxSize(std::round(shadow2Radius)));
+ 
+     BoxShadowRenderer shadowRenderer;
+ 
+-    shadowRenderer.setBorderRadius((m_scaledCornerRadius + 0.5));
+     shadowRenderer.setBoxSize(boxSize);
+-    shadowRenderer.addShadow(params.shadow1.offset, shadow1Radius, ColorTools::alphaMix(shadowColor, params.shadow1.opacity));
+-    shadowRenderer.addShadow(params.shadow2.offset, shadow2Radius, ColorTools::alphaMix(shadowColor, params.shadow2.opacity));
++    if (css) {
++        shadowRenderer.setBorderRadius(qMax(0.0, m_scaledCornerRadius + cssSpread));
++        shadowRenderer.addShadow(QPoint(0, 0), cssBlur, shadowColor);
++    } else {
++        shadowRenderer.setBorderRadius((m_scaledCornerRadius + 0.5));
++        shadowRenderer.addShadow(params.shadow1.offset, shadow1Radius, ColorTools::alphaMix(shadowColor, params.shadow1.opacity));
++        shadowRenderer.addShadow(params.shadow2.offset, shadow2Radius, ColorTools::alphaMix(shadowColor, params.shadow2.opacity));
++    }
+ 
+     QImage shadowTexture = shadowRenderer.render();
+ 
+@@ -1808,9 +1831,9 @@ std::shared_ptr<KDecoration3::DecorationShadow> Decoration::createShadowObject(Q
+     QRect boxRect(QPoint(0, 0), boxSize);
+     boxRect.moveCenter(outerRect.center());
+ 
+-    qreal shadowOverlap = Metrics::Decoration_Shadow_Overlap;
+-    qreal shadowOffsetX = params.offset.x();
+-    qreal shadowOffsetY = params.offset.y();
++    qreal shadowOverlap = css ? -cssSpread : Metrics::Decoration_Shadow_Overlap;
++    qreal shadowOffsetX = css ? 0 : params.offset.x();
++    qreal shadowOffsetY = css ? m_internalSettings->shadowCssOffsetY(active) : params.offset.y();
+ 
+     // Mask out inner rect.
+     const QMargins padding = QMargins(boxRect.left() - outerRect.left() - shadowOverlap - shadowOffsetX,
+diff --git a/kdecoration/breezedecoration.h b/kdecoration/breezedecoration.h
+index 160eca7..c378208 100644
+--- a/kdecoration/breezedecoration.h
++++ b/kdecoration/breezedecoration.h
+@@ -287,6 +287,7 @@ private:
+     void paintTitleBar(QPainter *painter, const QRectF &repaintRegion);
+     void updateShadow(const bool forceUpdateCache = false, bool noCache = false);
+     std::shared_ptr<KDecoration3::DecorationShadow> createShadowObject(QColor shadowColor);
++    QList<int> shadowCssSettings() const;
+     void updateWindowOutline(bool override = false);
+     void setScaledCornerRadius();
+     void setScaledTitleBarMargins(const bool nextScale);
+diff --git a/libbreezecommon/breezesettingsdata.kcfg b/libbreezecommon/breezesettingsdata.kcfg
+index b5f31cf..10d7bdb 100644
+--- a/libbreezecommon/breezesettingsdata.kcfg
++++ b/libbreezecommon/breezesettingsdata.kcfg
+@@ -1119,6 +1119,43 @@
+     <default>Large</default>
+     </entry>
+ 
++    <entry name="ShadowCss" type = "Bool">
++        <default>false</default>
++    </entry>
++
++    <entry name="ShadowCssOffsetY$(ShadowCssOffsetYActive)" type = "Int">
++        <parameter name="ShadowCssOffsetYActive" type="Enum">
++            <values>
++                <value>Inactive</value>
++                <value>Active</value>
++            </values>
++        </parameter>
++    <default param ="Active">0</default>
++    <default param ="Inactive">0</default>
++    </entry>
++
++    <entry name="ShadowCssBlur$(ShadowCssBlurActive)" type = "Int">
++        <parameter name="ShadowCssBlurActive" type="Enum">
++            <values>
++                <value>Inactive</value>
++                <value>Active</value>
++            </values>
++        </parameter>
++    <default param ="Active">0</default>
++    <default param ="Inactive">0</default>
++    </entry>
++
++    <entry name="ShadowCssSpread$(ShadowCssSpreadActive)" type = "Int">
++        <parameter name="ShadowCssSpreadActive" type="Enum">
++            <values>
++                <value>Inactive</value>
++                <value>Active</value>
++            </values>
++        </parameter>
++    <default param ="Active">0</default>
++    <default param ="Inactive">0</default>
++    </entry>
++
+     <entry name="ShadowColor$(ShadowColorActive)" type = "Color">
+         <parameter name="ShadowColorActive" type="Enum">
+             <values>

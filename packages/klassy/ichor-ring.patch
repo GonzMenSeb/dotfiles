@@ -1,0 +1,35 @@
+diff --git a/kdecoration/breezebutton.cpp b/kdecoration/breezebutton.cpp
+index 0afde5d..d5e4d4e 100644
+--- a/kdecoration/breezebutton.cpp
++++ b/kdecoration/breezebutton.cpp
+@@ -1109,6 +1109,13 @@ void Button::paintSmallSizedButtonBackground(QPainter *painter) const
+                                  cornerRadiusScaled,
+                                  cornerRadiusScaled);
+     } else {
++        const qreal ringWidth = m_d->internalSettings()->buttonOutlineWidth();
++        if (ringWidth > 0 && m_outlineColor.isValid() && !m_isGtkCsdButton) {
++            QPen pen = painter->pen();
++            pen.setWidthF(ringWidth * m_systemScale);
++            painter->setPen(pen);
++            geometryEnlargeOffset = -ringWidth / 2;
++        }
+         painter->drawEllipse(QRectF(0 - geometryEnlargeOffset,
+                                     0 - geometryEnlargeOffset,
+                                     backgroundSize + geometryEnlargeOffset * 2,
+diff --git a/libbreezecommon/breezesettingsdata.kcfg b/libbreezecommon/breezesettingsdata.kcfg
+index 10d7bdb..8e93e78 100644
+--- a/libbreezecommon/breezesettingsdata.kcfg
++++ b/libbreezecommon/breezesettingsdata.kcfg
+@@ -82,6 +82,12 @@
+     </entry>
+ 
+     <!-- button background shape -->
++    <entry name="ButtonOutlineWidth" type = "Double">
++       <default>0</default>
++       <min>0</min>
++       <max>4</max>
++    </entry>
++
+     <entry name="ButtonShape" type="Enum">
+       <choices>
+           <choice name="FullHeightRectangle" />
