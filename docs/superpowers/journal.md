@@ -36,6 +36,9 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     5. The rest of 04d (`…04d-overview-switcher.md`, 10 tasks)
   - Ruling: one pointer and key mechanism. 04d Task 1's host-side QMP commands serve 04b and 04c too; 04b's ydotool helper is dropped.
   - Execution: subagent-driven, one implementer per task. Only one agent uses the VM at a time.
+  - USAGE LIMIT HIT (2026-12-16): every agent stopped. Resume as follows:
+    - 04a Task 1 was cut off mid-work. Its implementer left uncommitted WIP: `generate/png.py`, `generate/shadow.py`, `tests/unit/test_shadow.py` and `tests/unit/test_plasmastyle.py`. The ledger has no Task 1 line. Restart Task 1 with a fresh implementer, which reviews or discards the WIP, then run tasks 2–6.
+    - The 05–07 drafting workflow wf_7900ac4c-15e failed for all five planners. `…06c-neovim-claude.md` and `…07-apps.md` exist but may be incomplete, so check them before use. 05, 06a and 06b were not written; rerun those planners.
   - 04a is executing: workflow wf_3725e5af-877 (background) runs tasks 1–6 in order, each with a fresh Opus implementer that alone uses the VM during its task.
     - The ledger is `.superpowers/sdd/2026-12-16-ichor-04a-plasma-style/progress.md`. Lines reading `Task N: complete` mark finished tasks.
     - If it stops early, resume with Workflow resumeFromRunId, or start the next task the ledger lacks.
