@@ -22,12 +22,9 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 
 - [ ] **01 Test bench and install skeleton**
   - Tasks 1–6 are done.
-  - Task 7: the first VM run found a fonts-step trap bug (fixed) and a weak login-unit test (tightened). The re-run is going (bg task `bb0pl2b66`, log `scratchpad/vm-suite.log`).
-  - Then: commit Task 7 and the `pc-setup` sudo change, run the final review.
-- [ ] **02 Spec** (plan `2026-12-15-ichor-02-spec.md`)
-  - Task 1 is green but not committed (`generate/chart.py`, `generate/tokens.py`, `spec/tokens.json`, `chart/SHA256SUMS`, `tests/unit/test_spec.py`). Commit it after Plan 01 Task 7.
-  - Task 2: grounding tests written and RED. Workflow `wqcttyb42` (run `wf_3970c91d-58b`) is writing `spec/surfaces/*.json`.
-  - Task 3 (icons) is green but not committed: `generate/icons.py` writes 78 symbolic glyphs, 15 app tiles and the folder tile under `icons/ichor/`; `tests/unit/test_icons.py`.
+  - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
+  - Final review: an Opus reviewer is running in the background over dotfiles 6bd8eb0..df2c9c6 and pc-setup 6b8a917..caa8835. Next: re-grade, one fix pass with TDD, ledger the minors, then finishing-a-development-branch. Keep the branch; don't push dotfiles.
+- [x] **02 Spec**: done in 3a620c0. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), `spec/conflicts.json`, and icons in `icons/ichor/`. Read surfaces with `generate.chart.load_surface(id)`.
 - [ ] 03 Desktop core: `packages/` (Klassy, Darkly, gnuplot), COPR add-ons, versionlock, colours, Plasma style, decoration, effects, cursor, icons, fonts
   - Research Workflow `w310zhxa3` (run `wf_ea04fcf5-aef`) is finding the Klassy, Darkly and gnuplot patch points and the dnf5 versionlock and local-repo recipe. Results go in its journal; write the Plan 03 doc from them.
 - [ ] 04 Shell surfaces: plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
@@ -42,11 +39,12 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - 09f6ca5: thermal guard, 2 CPUs, Fedora OVMF
   - e78b199: `session`/`push`/`shot`, prompt-aware `unlock`
   - e351197: `OUTPUTS` and `RESOLUTION`
-  - Uncommitted: `test_sudo_script` (passwordless sudo for the test user), waiting on the Task 7 run.
+  - caa8835: passwordless sudo for the test user
 - **`dotfiles` (local branch `ichor`, not pushed):**
   - f168464: install skeleton
   - fb85e2a: downloads and fonts
   - a8d2827: session part and unit
+  - df2c9c6: VM reliability suite
   - Not pushed because the repo is public and the chart is private; ask the user once before the first push.
 
 ## VM facts
