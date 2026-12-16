@@ -188,7 +188,7 @@ class Commands(unittest.TestCase):
     def test_podman_counts_running_and_images(self):
         run = self.run_command("podman", {"podman": 'case "$1" in ps) printf "a\\nb\\n";; images) printf "x\\ny\\nz\\n";; esac'})
         self.assertEqual(ANSI.sub("", run.stdout), "2 running · 3 images")
-        self.assertIn("38;2;217;207;207m2", run.stdout)
+        self.assertIn(fastfetch.truecolor(FETCH["fffetch.panel.row.value.color"], ESC) + "2", run.stdout)
 
     def test_tailnet_up_prints_the_address(self):
         run = self.run_command("tailnet", {"tailscale": "echo 100.84.12.7"})

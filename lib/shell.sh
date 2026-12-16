@@ -21,6 +21,11 @@ place_zshrc() {
     ok "~/.zshrc"
     return 0
   fi
+  if [[ -f $target && ! -L $target && $(head -n 1 "$target") == "$(head -n 1 "$source")" ]]; then
+    install -m 644 "$source" "$target"
+    changed "~/.zshrc"
+    return 0
+  fi
   if [[ -e $target || -L $target ]]; then
     while [[ -e $backup || -L $backup ]]; do
       number=$((number + 1))

@@ -46,7 +46,7 @@ class Mark(unittest.TestCase):
 
     def test_a_path_that_doubles_back_is_not_blended_twice(self):
         mark = {"w": 10, "h": 10, "core": {"cx": 9, "cy": 9, "r": 0.1},
-                "paths": [{"d": "M2 5L8 5L2 5", "stroke": "#ffffff", "width": 2, "opacity": 0.5}]}
+                "paths": [{"d": "M2 5L8 5L2 5", "stroke": FETCH["fffetch.mark.full.path0.stroke"], "width": 2, "opacity": 0.5}]}
         width, _, rgba = fetchmark.render(mark, 1)
         self.assertLessEqual(abs(rgba[4 * (5 * width + 5) + 3] - 128), 2)
 

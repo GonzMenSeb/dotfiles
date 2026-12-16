@@ -158,6 +158,13 @@ class Zshrc(Bench):
         self.assertTrue((self.home / ".zshrc.pre-ichor").is_symlink())
         self.assertFalse((self.home / ".zshrc").is_symlink())
 
+    def test_an_older_generated_zshrc_is_replaced_in_place(self):
+        older = shell.zshrc().splitlines()[0] + "\n# an older generated variant\n"
+        (self.home / ".zshrc").write_text(older)
+        self.succeed()
+        self.assertEqual((self.home / ".zshrc").read_text(), shell.zshrc())
+        self.assertEqual([path.name for path in self.home.glob(".zshrc.pre-ichor*")], [])
+
     def test_ichor_files_are_placed_under_the_config_dir(self):
         self.succeed()
         directory = self.home / ".config/ichor/shell"
