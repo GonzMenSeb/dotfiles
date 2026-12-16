@@ -1,14 +1,18 @@
 import argparse
 import json
 import re
+import shutil
 import sys
 from functools import cache
 from pathlib import Path
 
 from generate import icons
+from generate.bar import POINTS_PER_PIXEL
 from generate.chart import js_object, load_surface
 from generate.icontheme import APP_TILES
 from generate.look import Setting, palette, px
+
+PACKAGE = Path(__file__).resolve().parents[1] / "plasmoids" / "org.ichor.launcher"
 
 FREE_FLOATING = Setting("krunnerrc", "General", "FreeFloating", "true")
 GROUP_PATTERNS = ("^exec://", "^file://", "^krunner_systemsettings_")
@@ -186,6 +190,11 @@ def row_values():
     }
 
 
+def with_point_sizes(values):
+    return values | {name.replace("FontSize", "PointSize"): size * POINTS_PER_PIXEL
+                     for name, size in values.items() if name.endswith("FontSize")}
+
+
 def kickoff_values():
     s, b = spec(), bar_spec()
     ring = re.fullmatch(r"0 0 0 (\d+)px (rgba\(.*\))", s["launcher.kickoff.search.focus.ring"])
@@ -194,7 +203,7 @@ def kickoff_values():
     hot_y, hot_x = px(b["bar.hot.inset"])
     by_id = {candidate: slot["glyph"] for slot in pinned() for candidate in slot["candidates"]}
     power_icons = [s[f"launcher.kickoff.power.{number}.icon"] for number in POWER]
-    return {
+    return with_point_sizes({
         **named(KICKOFF),
         **row_values(),
         "focusRingWidth": int(ring.group(1)),
@@ -218,20 +227,20 @@ def kickoff_values():
         "hotColor": b["bar.hot.background"],
         "pinned": pinned(),
         "glyphByDesktopId": by_id,
-    }
+    })
 
 
 def krunner_values():
     s = spec()
     divider_margins = px(s["launcher.krunner.divider.margin"])
     footer_padding = px(s["launcher.krunner.footer.padding"])
-    return {
+    return with_point_sizes({
         **named(KRUNNER),
         **row_values(),
         "dividerMargins": divider_margins,
         "footerPadding": footer_padding,
         "hints": [s[f"launcher.krunner.footer.hint.{number}"] for number in HINTS],
-    }
+    })
 
 
 def qml_literal(value):
@@ -360,6 +369,18 @@ def without_keys(current, removed):
     return [sequence[0] for sequence in current if sequence[0] not in removed]
 
 
+def stage_kickoff(target):
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(PACKAGE, target)
+    write_files(target, kickoff_files())
+
+
+def kickoff_files():
+    return {"contents/ui/Chart.qml": chart_qml(kickoff_values()),
+            **{f"contents/images/{name}": text for name, text in images("kickoff").items()}}
+
+
 def write_files(target, files):
     for name, text in files.items():
         path = target / name
@@ -371,14 +392,16 @@ def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--kickoff", type=Path, metavar="DIR")
+    choice.add_argument("--stage-kickoff", type=Path, metavar="DIR")
     choice.add_argument("--krunner-overlay", type=Path, metavar="DIR")
     choice.add_argument("--settings", action="store_true")
     choice.add_argument("--krunner-keys", action="store_true")
     choice.add_argument("--launcher-keys-without-krunner", action="store_true")
     args = parser.parse_args()
     if args.kickoff:
-        write_files(args.kickoff, {"contents/ui/Chart.qml": chart_qml(kickoff_values()),
-                                   **{f"contents/images/{name}": text for name, text in images("kickoff").items()}})
+        write_files(args.kickoff, kickoff_files())
+    elif args.stage_kickoff:
+        stage_kickoff(args.stage_kickoff)
     elif args.krunner_overlay:
         write_files(args.krunner_overlay, {"qml/Chart.qml": chart_qml(krunner_values()),
                                            **{f"qml/images/{name}": text for name, text in images("krunner").items()}})

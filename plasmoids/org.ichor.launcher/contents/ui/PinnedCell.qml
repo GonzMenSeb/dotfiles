@@ -37,7 +37,7 @@ Item {
     TextMetrics {
         id: metrics
 
-        font.pixelSize: Chart.labelFontSize
+        font.pointSize: Chart.labelPointSize
         text: "M"
     }
 
@@ -84,7 +84,7 @@ Item {
                 elide: Text.ElideRight
                 text: face.model.display
                 color: root.current ? Chart.labelSelectedColor : Chart.labelColor
-                font.pixelSize: Chart.labelFontSize
+                font.pointSize: Chart.labelPointSize
             }
         }
     }

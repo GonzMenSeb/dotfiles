@@ -14,3 +14,4 @@ herdr-core	0.1.23	https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64
 herdr-ichor-source	b00501bf7a34afb7ea91f5dfca67576b0b53d868	https://github.com/GonzMenSeb/herdr-ichor/archive/b00501bf7a34afb7ea91f5dfca67576b0b53d868.tar.gz	6c42ed0ec19223805cd14c9427d7501e2a50693c06032a196c441a3dc0c4a6ac
 spicetify	2.46.7	https://github.com/spicetify/cli/releases/download/v2.46.7/spicetify-2.46.7-linux-amd64.tar.gz	be73b8c82c445f0d5425ef6044d5d46330fb7a3413d81031225c71bba55bb3e2
 spicetify-css-map	1246195f8ea5d3c4d4233643e81422cff7a54c23	https://raw.githubusercontent.com/spicetify/cli/1246195f8ea5d3c4d4233643e81422cff7a54c23/css-map.json	c0a60ee6a71eaef43869186137a8c8473c369863b63337bed2b8b89d37788a21
+ichor-krunner-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918

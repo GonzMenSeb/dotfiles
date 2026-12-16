@@ -11,6 +11,7 @@ PlasmoidItem {
     toolTipSubText: ""
 
     preferredRepresentation: compactRepresentation
+    hideOnWindowDeactivate: true
     compactRepresentation: MarkButton {
         open: root.expanded
         onToggle: expand => root.expanded = expand

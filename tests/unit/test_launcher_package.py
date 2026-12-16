@@ -2,7 +2,9 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from generate import launcher
 from tests.unit.helpers import REPO
@@ -42,11 +44,11 @@ class Package(unittest.TestCase):
     def test_qml_has_no_hand_typed_values(self):
         self.assertTrue(SOURCES)
         for path in SOURCES:
-            raw = path.read_text()
-            self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", re.sub(r'"[^"\n]*"|//[^\n]*', "", raw)), path.name)
+            raw = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
+            self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", raw), path.name)
             if path.name in ALLOWED_NUMBER_FILES:
                 continue
-            numbers = set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?", code(path)))
+            numbers = set(re.findall(r"(?<![\w])\d*\.?\d+", code(path)))
             self.assertEqual(numbers - ALLOWED_NUMBERS, set(), path.name)
 
     def test_every_chart_property_used_exists(self):
@@ -64,10 +66,49 @@ class Package(unittest.TestCase):
                 if name and token:
                     self.assertIn(f"glyph-{name.group(1)}-{token.group(1)}.svg", images, path.name)
 
+    def test_staging_starts_from_nothing_and_adds_the_generated_files(self):
+        target = Path(tempfile.mkdtemp()) / "build" / "org.ichor.launcher"
+        launcher.stage_kickoff(target)
+        (target / "stale.qml").write_text("x")
+        launcher.stage_kickoff(target)
+        self.assertFalse((target / "stale.qml").exists())
+        self.assertTrue((target / "metadata.json").is_file())
+        self.assertTrue((target / "contents/ui/main.qml").is_file())
+        self.assertEqual((target / "contents/ui/Chart.qml").read_text(), launcher.chart_qml(launcher.kickoff_values()))
+        self.assertEqual({path.name for path in (target / "contents/images").iterdir()}, set(launcher.images("kickoff")))
+
     def test_every_component_is_registered(self):
         registered = {line.split()[-1] for line in (PACKAGE / "contents/ui/qmldir").read_text().splitlines()}
         components = {path.name for path in (PACKAGE / "contents/ui").glob("*.qml") if path.name != "main.qml"}
         self.assertEqual(components - {"Chart.qml"}, registered - {"Chart.qml"})
+
+
+class KRunnerPackage(unittest.TestCase):
+    package = REPO / "packages" / "ichor-krunner"
+    source_row = ("ichor-krunner-source", "6.8.4", "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz",
+                  "3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918")
+
+    def test_krunner_overlay_installs_only_the_binary(self):
+        cmake = (self.package / "overlay/CMakeLists.txt").read_text()
+        installs = re.findall(r"\binstall\(([^)]*)\)", cmake)
+        self.assertEqual(len(installs), 1, installs)
+        self.assertIn("ichor-krunner", installs[0])
+        spec = (self.package / "ichor-krunner.spec").read_text()
+        listed = spec.split("%files", 1)[1].split("\n\n")[0].splitlines()[1:]
+        self.assertEqual([line.split()[0] for line in listed if line.strip()], ["%license", "%{_kf6_bindir}/ichor-krunner"])
+
+    def test_krunner_source_is_pinned(self):
+        rows = [line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines()]
+        self.assertIn(list(self.source_row), rows)
+        version = re.search(r"^Version:\s*(\S+)", (self.package / "ichor-krunner.spec").read_text(), re.M).group(1)
+        self.assertEqual(version, self.source_row[1])
+
+    def test_abi_tested_holds_the_krunner_devel_set(self):
+        tested = (REPO / "lock/abi.tested").read_text().split()
+        for name in ("plasma-workspace-devel", "libplasma-devel", "layer-shell-qt-devel", "kf6-krunner-devel"):
+            self.assertEqual(len([row for row in tested if row.startswith(name + "-")]), 1, name)
+        self.assertEqual((self.package / "abi.rpms").read_text().split(),
+                         ["libkworkspace6", "libplasma", "layer-shell-qt", "kf6-krunner"])
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")

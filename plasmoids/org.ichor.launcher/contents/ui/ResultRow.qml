@@ -86,7 +86,7 @@ Item {
                 elide: Text.ElideRight
                 text: root.subtitle
                 color: Chart.appSubtitleColor
-                font.pixelSize: Chart.subtitleFontSize
+                font.pointSize: Chart.subtitlePointSize
             }
         }
 
@@ -95,7 +95,7 @@ Item {
             elide: Text.ElideLeft
             text: root.trailing
             color: root.current ? Chart.kbdHoverColor : Chart.kbdColor
-            font.pixelSize: Chart.kbdFontSize
+            font.pointSize: Chart.kbdPointSize
         }
     }
 
