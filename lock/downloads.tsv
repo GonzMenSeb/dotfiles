@@ -10,3 +10,4 @@ plasma-nm-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-nm-6.
 powerdevil-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/powerdevil-6.8.4.tar.xz	a36bac1adc9819a93b8a5dcdb89e9b377c89af95be52012c4c4345a80addb224
 ichor-notifications-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
 ghostty-rpm	1.4.0-2.fc45	https://download.copr.fedorainfracloud.org/results/scottames/ghostty/fedora-45-x86_64/11285703-ghostty/ghostty-1.4.0-2.fc45.x86_64.rpm	f1a9667939c7aa0ed15bb109e7ad227be0ec4c6367312396e6c17ed3946810ef
+ichor-krunner-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
