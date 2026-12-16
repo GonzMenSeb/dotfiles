@@ -23,39 +23,10 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 - [x] **01 Test bench and install skeleton**: done. Final review fixes are in dotfiles 9818232 and fce38ba, and pc-setup 8ccda97 and 3795233 (pushed). VM suite 5/5 green.
 - [x] **02 Spec**: done in 3a620c0, review fixes in 0fcf846. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), and 9 real contradictions in `spec/conflicts.json`, each side cited by line. Icons are in `icons/ichor/`. `generate.chart.load_surface(id)` returns `{key: value}` from entries only.
 - [x] **03 Packages and lock**: done. Tasks 3f1f758..2d52513, review fixes in the commit after 0fc3780. VM verified: cached builds with the key in their Release, Plasma held before builddep, 92 packages locked, a second run makes no change.
-- [ ] **03b Desktop look** (`docs/superpowers/plans/2026-12-15-ichor-03b-desktop-look.md`, ledger `.superpowers/sdd/2026-12-15-ichor-03b-desktop-look/progress.md`)
-  - [x] Task 1, kconfig writer
-  - [x] Task 2, `generate/look.py`
-  - [x] Task 3, `generate/icontheme.py`
-  - [x] Task 4, steps and look checks. The VM suite passes 15/15.
-  - [x] Task 5, measured geometry. `tests/vm/test_geometry.py` passes 8/8 live: title bar, rings, both shadows match the CSS Gaussian to within 0.006, menu rows, and the 90% tint. pc-setup `session` now quiets the test session (wallet via ksecretd, dimming, blanking, autolock). A full `tests/run --vm` from reset is running (log in scratchpad `vm-suite.log`).
-  - [x] Task 6, Darkly controls (2ffedb7). `ichor-controls.patch` adds 46+2 [Style] keys (stock defaults); `FancyMargins=false`; the gallery passes 20/20 live.
-  - [ ] Final: a full `tests/run --vm` from reset is running (scratchpad `vm-suite.log`), and an Opus final reviewer is running in the background on `review-1c994cb..2ffedb7.diff` (Plan 03 commit 5efb5d4 excluded). Next: re-grade the findings, do ONE fix pass, copy the rulings and minors into this journal, delete the 03b workspace, and mark 03b done.
-  - Research for Plans 04–07 is complete. Each file in `.superpowers/research/` has per-element verdicts:
-    - 04-bar-monitors
-    - 04-launcher
-    - 04-tray-notify
-    - 04-overview-switcher
-    - 04-plasma-style-icons
-    - 05-lock-login-splash
-    - 06-ghostty
-    - 06-shell-fetch
-    - 06-htop-btop
-    - 06-graphs-cava
-    - 06-neovim
-    - 06-claude-code
-    - 07-herdr
-    - 07-spotify
-  - Open calls the researchers flagged, which I settle when writing each plan:
-    - Overview: the stock effect's QML is compiled in.
-    - KRunner: its QML is compiled into the krunner binary.
-    - Tray applet sizes: 22 px stock against the chart's 16 px.
-    - Login: Fedora 45 ships Plasma Login Manager, whose greeter is compiled in, so SDDM is the faithful route.
-    - Lock: the QML ships as a Plasma/Shell package.
-  - Task 6, my part:
-    - Done: the `generate/look.py` darkly_controls rows, with test_darkly_controls_follow_the_chart_widgets RED→GREEN.
-    - Done: the command-driven gallery, and `Controls` in `tests/vm/test_geometry.py`. It has 11 checks, all RED on ichor1 Darkly.
-    - Remaining: the agent's patch, then a VM run, then the commit.
+- [x] **03b Desktop look**: done. Tasks cf22ef3..2ffedb7; review fixes in d555d0c. Closing VM run from a fresh reset: 41/41. It covers:
+  - colours, fonts, Klassy, Darkly controls, Better Blur DX and Rounded Corners
+  - the cursor and the Ichor icon theme, applied live to a running session
+  - the user's own fontconfig and accent handled
 - [ ] 04 Shell surfaces: four plans, committed.
   - Order:
     1. 04a (`2026-12-16-ichor-04a-plasma-style.md`, 6 tasks)
@@ -104,6 +75,41 @@ Plans 01 and 02. The full ledgers are deleted; these lines are the record.
     - chart-page styling entries
     - misleading Herdr ANSI keys
     - `line_of` unused
+
+Plan 03b decisions:
+- Colour roles:
+  - Selection is clot. View is void. Window and Header are crypt. Inputs are ash through a Darkly key.
+  - Checked controls and progress take blood or art from the Darkly keys.
+  - The open roles follow the palette.
+  - A user's AccentColor is deleted, and accentColorFromWallpaper is set to false.
+- Fonts follow the chart's KDE font table: 10 pt Geist, which is 13.33 px, rather than the mocks' 12.5 px. This is recorded in spec/conflicts.json. The title bar height does not depend on the font.
+- Icons: Ichor ships only .desktop names. Every inherited `<name>-*` icon is linked back to its parent's own path, so KDE's hyphen fallback never picks an Ichor tile. Symbolic icons will use the current-color-scheme stylesheet (Plan 04a).
+- Alphas round half up, as browsers do, so 70% becomes 179. CheckMarkWidth is 1.1, the 2.2 stroke scaled from 24 units to 12 px.
+- gtk-update-icon-cache is not run, so a reinstall stays idempotent.
+- The session step:
+  - Before applying the Ichor colour scheme, cursor and icons, it passes through Plasma's defaults (BreezeDark, breeze_cursors, breeze), so the tools that skip an already-set name still notify the session.
+  - It calls reconfigureEffect after each effect load.
+  - session_env imports DISPLAY and XAUTHORITY from the systemd user environment.
+- The Bibata cursor lives per user in ~/.icons. That is the only place Plasma's cursor tool (hard-coded ~/.icons:/usr/share/icons…), KWin and libXcursor all search. Plan 05's login screen needs its own system copy.
+- Ichor's font rules live in ~/.config/fontconfig/conf.d/90-ichor.conf. The user's fonts.conf is never touched.
+- Darkly: ichor-controls.patch adds 46 [Style] keys and the scroll bar margins (3 px at the end, 6 px at the edges). FancyMargins is false. There is no MenuPressedColor, because the chart has no pressed row.
+- A rerun does not fight a colour scheme the user picks later. The look stamp governs.
+- VM test harness:
+  - the gallery is driven by /tmp/ichor-gallery.cmd and reports Qt's own geometry
+  - KWin geometry comes from getWindowInfo
+  - shadows are fitted to the CSS Gaussian within 0.03
+  - the tint is measured over a neutral swatch
+  - the corner fit is within 1 px of 10
+  - user state is seeded and an app is started before install
+  - pc-setup `session` quiets the test session: no wallet, no dimming, no blanking, no autolock
+- Deferred minors:
+  - Plasma's applier refills the inactive Header group from Window
+  - the look stamp hashes sizes, not contents (Plan 04a's R12 changes this to contents)
+  - the hidden session tally
+  - LOOK_WORK is left behind on a failure
+  - the icontheme determinism test compares only the top level
+  - there is no tooltip VM check
+  - the agent's own calls stand: pressed secondary buttons keep Darkly's accent press, a disabled default button draws as a normal one, the focus ring shows on any focus, and the slider thumb has no hover state
 
 Plan 04 decisions (made on the user's behalf, under the exactness rule; approach B extended):
 - D1: a generated Plasma style, ichor. It ships no colors file, and its plasmarc has no AdaptiveTransparency or ContrastEffect.
