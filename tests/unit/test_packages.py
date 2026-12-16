@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do
 done
 mkdir -p "$topdir/RPMS/x86_64"
 ls "$topdir/SOURCES" > "$FAKES/sources"
-(cd "$topdir/SOURCES" && find . -type f | sort) > "$FAKES/sources-tree"
+(cd "$topdir/SOURCES" && find . -type f | sort) >> "$FAKES/source-tree"
 : > "$topdir/RPMS/x86_64/demo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debuginfo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debugsource-1-1.x86_64.rpm"
@@ -231,7 +231,7 @@ class PackageBuilder(unittest.TestCase):
         (self.bench.package / "files/qml").mkdir(parents=True)
         (self.bench.package / "files/qml/a.qml").write_text("Item {}\n")
         self.assertEqual(self.bench.build().returncode, 0)
-        tree = (self.bench.fakes / "sources-tree").read_text().split()
+        tree = (self.bench.fakes / "source-tree").read_text().split()
         self.assertIn("./files/qml/a.qml", tree)
         self.assertIn("./ichor.patch", tree)
 
@@ -241,6 +241,14 @@ class PackageBuilder(unittest.TestCase):
         before = self.bench.key()
         (self.bench.package / "files/a.qml").write_text("Rectangle {}\n")
         self.assertNotEqual(self.bench.key(), before)
+
+    def test_build_keeps_nested_package_files_in_sources(self):
+        (self.bench.package / "overlay" / "a").mkdir(parents=True)
+        (self.bench.package / "overlay" / "a" / "b.txt").write_text("nested\n")
+        self.assertEqual(self.bench.build().returncode, 0)
+        shipped = (self.bench.fakes / "source-tree").read_text().split()
+        self.assertIn("./overlay/a/b.txt", shipped)
+        self.assertNotIn("./demo.spec", shipped)
 
     def test_packaged_qml_matches_the_generated_constants(self):
         package = REPO / "packages/ichor-notifications"

@@ -34,10 +34,7 @@ build_package() {
   BUILT_DIR=$(ichor_cache)/rpms/$name-$key
   mkdir -p "$PACKAGE_WORK/SOURCES"
   cp "$source" "$PACKAGE_WORK/SOURCES/"
-  find "$package" -maxdepth 1 -type f ! -name '*.spec' -exec cp -t "$PACKAGE_WORK/SOURCES/" {} +
-  if [[ -d $package/files ]]; then
-    cp -r "$package/files" "$PACKAGE_WORK/SOURCES/files"
-  fi
+  (cd "$package" && find . -type f ! -name '*.spec' -exec cp --parents -t "$PACKAGE_WORK/SOURCES/" {} +)
 
   if ! rpmbuild -bb --define "_topdir $PACKAGE_WORK" --define "_smp_ncpus_max ${ICHOR_BUILD_JOBS:-$(nproc)}" --define "ichor_key $key" \
     "$package/$name.spec" >"$PACKAGE_WORK/build.log" 2>&1; then

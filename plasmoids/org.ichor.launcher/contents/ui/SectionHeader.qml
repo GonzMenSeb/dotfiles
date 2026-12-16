@@ -16,7 +16,7 @@ RowLayout {
         Layout.fillWidth: true
         text: root.title
         color: Chart.sectionColor
-        font.pixelSize: Chart.sectionFontSize
+        font.pointSize: Chart.sectionPointSize
         font.weight: Chart.sectionWeight
     }
 
@@ -34,7 +34,7 @@ RowLayout {
             Text {
                 text: root.link
                 color: hover.hovered ? Chart.itemHoverColor : Chart.subtitleColor
-                font.pixelSize: Chart.subtitleFontSize
+                font.pointSize: Chart.subtitlePointSize
             }
 
             Glyph {

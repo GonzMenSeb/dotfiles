@@ -71,7 +71,7 @@ Item {
                 elide: Text.ElideMiddle
                 text: Rows.tilde(root.parts.directory, root.home) + (root.age !== "" ? Chart.recentSeparator + root.age : "")
                 color: Chart.subtitleColor
-                font.pixelSize: Chart.subtitleFontSize
+                font.pointSize: Chart.subtitlePointSize
             }
         }
     }
