@@ -172,12 +172,12 @@ Plan 03 decisions:
   - e351197: `OUTPUTS` and `RESOLUTION`
   - caa8835: passwordless sudo for the test user
   - 8ccda97, 3795233: cool guard pauses, the field-border unlock probe, guarded `install`
-- **`dotfiles` (local branch `ichor`, not pushed):**
+- **`dotfiles` (branch `ichor`, pushed to origin):**
   - f168464: install skeleton
   - fb85e2a: downloads and fonts
   - a8d2827: session part and unit
   - df2c9c6: VM reliability suite
-  - Not pushed because the repo is public and the chart is private; ask the user once before the first push.
+  - Standing permission from the user (2026-12-17): push whenever work lands, never ask.
 
 ## VM facts
 
