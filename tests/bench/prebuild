@@ -7,6 +7,9 @@ pc_setup=${PC_SETUP:-$repo/../pc-setup}
 container=ichor-prebuild-$$
 guard_log=$host_cache/prebuild-guard.log
 
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/ichor-heavy.lock"
+flock 9
+
 names=("$@")
 if ((${#names[@]} == 0)); then
   for dir in "$repo"/packages/*/; do names+=("$(basename "$dir")"); done
