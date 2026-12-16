@@ -139,12 +139,13 @@ class SessionStep(unittest.TestCase):
     def effect_calls(self):
         return [line.removeprefix(EFFECTS + " ") for line in calls(self.fakes) if line.startswith(EFFECTS)]
 
-    def test_the_stock_effect_is_unloaded_before_the_fork_is_loaded(self):
+    def test_the_fork_is_reloaded_after_the_stock_effect_is_unloaded(self):
         (self.state / "overview.wanted").write_text("new\n")
         result = self.run_step()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.effect_calls(), ["unloadEffect s overview", "loadEffect s ichor_overview",
-                                               "isEffectLoaded s ichor_overview", "reconfigureEffect s ichor_overview"])
+        self.assertEqual(self.effect_calls(), ["unloadEffect s overview", "unloadEffect s ichor_overview",
+                                               "loadEffect s ichor_overview", "isEffectLoaded s ichor_overview",
+                                               "reconfigureEffect s ichor_overview"])
         self.assertEqual(calls(self.fakes)[-1], "busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure")
         self.assertIn("changed  overview applied to this session", result.stdout)
         self.assertEqual((self.state / "overview.applied").read_text(), "new\n")

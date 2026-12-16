@@ -14,6 +14,7 @@ step_main() {
   fi
 
   effect unloadEffect s "$STOCK" >/dev/null
+  effect unloadEffect s "$FORK" >/dev/null
   effect loadEffect s "$FORK" >/dev/null
   if [[ $(effect isEffectLoaded s "$FORK") != "b true" ]]; then
     error "overview: KWin did not load the $FORK effect"
