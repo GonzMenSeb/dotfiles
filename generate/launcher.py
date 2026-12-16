@@ -369,6 +369,13 @@ def without_keys(current, removed):
     return [sequence[0] for sequence in current if sequence[0] not in removed]
 
 
+def settled(launcher_text, krunner_text):
+    owned = set(krunner_keys())
+    launcher = {sequence[0] for sequence in parse_busctl_keys(launcher_text)}
+    krunner = {sequence[0] for sequence in parse_busctl_keys(krunner_text)}
+    return krunner == owned and not launcher & owned
+
+
 def stage_kickoff(target):
     if target.exists():
         shutil.rmtree(target)
@@ -397,6 +404,7 @@ def main():
     choice.add_argument("--settings", action="store_true")
     choice.add_argument("--krunner-keys", action="store_true")
     choice.add_argument("--launcher-keys-without-krunner", action="store_true")
+    choice.add_argument("--shortcuts-settled", nargs=2, type=Path, metavar=("LAUNCHER_KEYS", "KRUNNER_KEYS"))
     args = parser.parse_args()
     if args.kickoff:
         write_files(args.kickoff, kickoff_files())
@@ -409,6 +417,9 @@ def main():
         sys.stdout.write("".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in settings()))
     elif args.krunner_keys:
         print(busctl_keys(krunner_keys()))
+    elif args.shortcuts_settled:
+        launcher_keys, krunner_keys_file = args.shortcuts_settled
+        sys.exit(0 if settled(launcher_keys.read_text(), krunner_keys_file.read_text()) else 1)
     else:
         print(busctl_keys(without_keys(parse_busctl_keys(sys.stdin.read()), krunner_keys())))
 
