@@ -24,6 +24,14 @@ class Symbolic(unittest.TestCase):
     def test_state_variant_is_drawn_in(self):
         self.assertIn(f'<g fill="none" stroke="#8f8589" color="#8f8589">{GLYPHS["mic"]}</g>', symbolic.themed(GLYPHS["mic"], "#8f8589"))
 
+    def test_themed_stroke_is_optional(self):
+        self.assertNotIn("stroke-width=\"1.1\"", symbolic.themed(GLYPHS["bell"], "#fff"))
+        self.assertEqual(symbolic.themed(GLYPHS["bell"], "#fff"), symbolic.themed(GLYPHS["bell"], "#fff", None))
+        self.assertIn(f'<g fill="none" stroke="#fff" color="#fff" stroke-width="1.1">{GLYPHS["bell"]}</g>',
+                      symbolic.themed(GLYPHS["bell"], "#fff", 1.1))
+        self.assertIn('class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.2"',
+                      symbolic.themed(GLYPHS["bell"], stroke=1.2))
+
     def test_every_chart_glyph_has_an_ichor_name(self):
         self.assertLessEqual({f"ichor-{name}" for name in GLYPHS}, set(symbolic.glyphs()))
 

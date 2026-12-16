@@ -1,1 +1,275 @@
+import argparse
+import math
+import re
+import struct
+from functools import cache
+from operator import mul
+
+from generate import panorama, png, shadow, symbolic
+from generate.chart import load_surface
+from generate.look import byte, channels
+from generate.panorama import PANORAMA, Screen, canvas_rect, slice_svg
+from generate.shadow import BoxShadow, Margins
+
 QT_DATE_FORMATS = {"lock": "dddd · d MMMM", "login": "ddd d MMM · HH:mm"}
+
+SOF_MARKERS = frozenset(range(0xC0, 0xD0)) - {0xC4, 0xC8, 0xCC}
+MIN_SIGMA = 0.25
+COVERAGE_GRID = 4
+SLAB_LIMITS = (1 / 8, 1.0)
+SLAB_PER_RADIUS = 1 / 32
+
+COMMON_ENTRIES = {
+    "floor": ("lock", "lock.wallpaper.floor_fill"),
+    "grainOpacity": ("lock", "lock.grain.opacity"),
+    "grainTile": ("lock", "lock.grain.tile_size"),
+    "cropSliceHeight": ("lock", "lock.wallpaper.slice_height"),
+    "glassFill": ("lock", "lock.glass.background.gpop"),
+    "glassBorder": ("lock", "lock.glass.border_color.gline"),
+    "glassBlur": ("lock", "lock.glass.blur"),
+    "glassSaturate": ("lock", "lock.glass.saturate"),
+    "glassRadius": ("lock", "lock.glass.radius"),
+    "fontFamily": ("lock", "lock.stage.font_family"),
+    "stageLineHeight": ("lock", "lock.stage.line_height"),
+    "ghostWidth": ("lock", "lock.corner_right.button.width"),
+    "ghostHeight": ("lock", "lock.button.height"),
+    "ghostRadius": ("lock", "lock.button.radius"),
+    "ghostColour": ("lock", "lock.corner_right.button.color.bone"),
+    "menuFill": ("menus", "menus.menu.background"),
+    "menuRadius": ("menus", "menus.menu.radius"),
+    "menuPadding": ("menus", "menus.menu.padding"),
+    "menuRowHeight": ("menus", "menus.row.height"),
+    "menuRowRadius": ("menus", "menus.row.radius"),
+    "menuRowGap": ("menus", "menus.row_item.gap"),
+    "menuRowSize": ("menus", "menus.row_item.font_size"),
+    "menuRowColour": ("menus", "menus.row_item.color_bone"),
+    "menuHoverFill": ("menus", "menus.row_hover.background"),
+    "menuHoverColour": ("menus", "menus.row_hover.color_ivory"),
+}
+
+
+@cache
+def lock():
+    return load_surface("lock")
+
+
+@cache
+def surface(name):
+    return load_surface(name)
+
+
+def jpeg_width(path):
+    data = path.read_bytes()
+    position = 2
+    while position + 9 <= len(data):
+        marker = data[position + 1]
+        if marker in SOF_MARKERS:
+            return struct.unpack(">H", data[position + 7:position + 9])[0]
+        position += 2 + struct.unpack(">H", data[position + 2:position + 4])[0]
+    raise ValueError(f"{path} has no frame header")
+
+
+@cache
+def image_scale():
+    return jpeg_width(PANORAMA) / lock()["lock.wallpaper.image.width"]
+
+
+def centre():
+    low, high = (int(edge) for edge in lock()["lock.wallpaper.center_monitor_x_range"].split(".."))
+    return (low + high) / 2
+
+
+def crop(width: int, height: int) -> tuple[float, float, float, float]:
+    slice_height = lock()["lock.wallpaper.slice_height"]
+    visible = slice_height * width / height
+    scale = image_scale()
+    return (centre() - visible / 2) * scale, 0, visible * scale, slice_height * scale
+
+
+def reference_backdrop_svg(width: int, height: int, overlay: str) -> str:
+    screen = Screen(0, 0, 0, width, height, 1)
+    left, top, span_x, span_y = canvas_rect(screen, screen)
+    svg = slice_svg(screen, screen, PANORAMA, lock()["lock.lockscreen.wallpaper.opacity"])
+    cover = (f'<rect x="{panorama.number(left)}" y="{panorama.number(top)}" width="{panorama.number(span_x)}" '
+             f'height="{panorama.number(span_y)}" fill="{overlay}"/>')
+    return svg.replace("</svg>\n", f"{cover}</svg>\n")
+
+
+def grain_svg() -> str:
+    tile = lock()["lock.grain.tile_size"]
+    return (f'<svg xmlns="{panorama.SVG_NAMESPACE}" width="{tile}" height="{tile}"><filter id="n">'
+            f'<feTurbulence type="fractalNoise" baseFrequency="{lock()["lock.grain.base_frequency"]}" '
+            f'numOctaves="{lock()["lock.grain.octaves"]}" stitchTiles="{panorama.NOISE_STITCH}"/>'
+            f'<feColorMatrix values="{surface("monitors")["monitors.grain.color_matrix"]}"/></filter>'
+            f'<rect width="{tile}" height="{tile}" filter="url(#n)"/></svg>\n')
+
+
+@cache
+def drawings():
+    return symbolic.glyphs()
+
+
+def glyph(name: str, colour: str, stroke: float = 1.5) -> str:
+    return symbolic.themed(drawings()[f"ichor-{name}"][0], colour, stroke)
+
+
+OFFLINE = next(key.removeprefix("ichor-") for key, names in symbolic.NAMES.items() if "network-offline" in names)
+WIRELESS = re.compile(r"network-wireless-(\d+)")
+
+
+def network_glyph(connection_icon: str) -> str:
+    if connection_icon == "network-wired-activated" or connection_icon.startswith("network-mobile-"):
+        return "net"
+    strength = WIRELESS.fullmatch(connection_icon)
+    if not strength:
+        return OFFLINE
+    level = int(strength.group(1))
+    return "wifi" if level >= 80 else "wifi2" if level >= 40 else "wifi1"
+
+
+def split_list(css):
+    parts, depth, start = [], 0, 0
+    for index, char in enumerate(css):
+        depth += (char == "(") - (char == ")")
+        if char == "," and depth == 0:
+            parts.append(css[start:index].strip())
+            start = index + 1
+    return [*parts, css[start:].strip()]
+
+
+COLOUR = re.compile(r"rgba?\([^)]*\)|#[0-9a-fA-F]{6}")
+
+
+def number(text):
+    value = float(text)
+    return int(value) if value.is_integer() else value
+
+
+def layers(css):
+    found = []
+    for part in split_list(css):
+        if part.startswith("inset"):
+            continue
+        colour = COLOUR.search(part).group()
+        x, y, blur, spread, *_ = [*(number(n) for n in re.findall(r"-?\d*\.?\d+", part.replace(colour, ""))), 0, 0]
+        if x:
+            raise ValueError(f"horizontal shadow offsets are not drawn: {part}")
+        rgb, alpha = channels(colour)
+        found.append(BoxShadow(y, blur, spread, alpha, tuple(rgb)))
+    return found
+
+
+def shadow_margins(css) -> Margins:
+    pads = [shadow.padding(layer) for layer in layers(css)]
+    return Margins(*(math.ceil(max(pad[side] for pad in pads)) for side in range(4)))
+
+
+def slabs(shape, corner, step):
+    left, top, right, bottom = shape
+    count = max(1, math.ceil(corner / step))
+    size = corner / count
+    found = []
+    for index in range(count):
+        for start, depth in ((top + index * size, corner - (index + 0.5) * size),
+                             (bottom - corner + index * size, (index + 0.5) * size)):
+            inset = corner - math.sqrt(max(0.0, corner * corner - depth * depth))
+            found.append((start, start + size, left + inset, right - inset))
+    if bottom - corner > top + corner:
+        found.append((top + corner, bottom - corner, left, right))
+    return found
+
+
+def blurred_field(layer, box, radius, width, height):
+    left, top, right, bottom = box
+    sigma = max(layer.blur / 2, MIN_SIGMA)
+    scale = sigma * math.sqrt(2)
+    shape = (left - layer.spread, top + layer.y - layer.spread, right + layer.spread, bottom + layer.y + layer.spread)
+    corner = min(max(0.0, radius + layer.spread), (shape[2] - shape[0]) / 2, (shape[3] - shape[1]) / 2)
+    step = min(max(corner * SLAB_PER_RADIUS, SLAB_LIMITS[0]), SLAB_LIMITS[1])
+    cut = slabs(shape, corner, step)
+    rows = [[0.5 * (math.erf((end - (y + 0.5)) / scale) - math.erf((start - (y + 0.5)) / scale)) for start, end, _, _ in cut]
+            for y in range(height)]
+    columns = [[0.5 * (math.erf((b - (x + 0.5)) / scale) - math.erf((a - (x + 0.5)) / scale)) for _, _, a, b in cut]
+               for x in range(width)]
+    return [[layer.alpha * sum(map(mul, row, column)) for column in columns] for row in rows]
+
+
+def coverage(box, radius, x, y):
+    left, top, right, bottom = box
+    if x + 1 <= left or x >= right or y + 1 <= top or y >= bottom:
+        return 0.0
+    samples = [(x + (i + 0.5) / COVERAGE_GRID, y + (j + 0.5) / COVERAGE_GRID)
+               for i in range(COVERAGE_GRID) for j in range(COVERAGE_GRID)]
+    return sum(shadow.inside(box, radius, sx, sy) for sx, sy in samples) / len(samples)
+
+
+def box_shadow_png(width: int, height: int, radius: float, css: str, fill: str | None = None) -> tuple[bytes, Margins]:
+    found = layers(css)
+    margins = shadow_margins(css)
+    canvas_width, canvas_height = margins.left + width + margins.right, margins.top + height + margins.bottom
+    box = (margins.left, margins.top, margins.left + width, margins.top + height)
+    fields = [blurred_field(layer, box, radius, canvas_width, canvas_height) for layer in found]
+    fill_rgb, fill_alpha = channels(fill) if fill else ([0, 0, 0], 0.0)
+    pixels = bytearray()
+    for y in range(canvas_height):
+        for x in range(canvas_width):
+            alpha, premultiplied = 0.0, [0.0, 0.0, 0.0]
+            for layer, field in zip(reversed(found), reversed(fields)):
+                a = field[y][x]
+                premultiplied = [c * a + p * (1 - a) for c, p in zip(layer.colour, premultiplied)]
+                alpha = a + alpha * (1 - a)
+            covered = coverage(box, radius, x, y)
+            alpha = covered * fill_alpha + (1 - covered) * alpha
+            premultiplied = [covered * c * fill_alpha + (1 - covered) * p for c, p in zip(fill_rgb, premultiplied)]
+            pixels += bytes([*(int(p / alpha + 0.5) if alpha else 0 for p in premultiplied), byte(alpha)])
+    return png.encode(canvas_width, canvas_height, bytes(pixels)), margins
+
+
+def padding_of(value) -> Margins:
+    sides = [int(n) for n in re.findall(r"\d+", value)]
+    if len(sides) == 3:
+        sides.append(sides[1])
+    return Margins(*(sides * 4 if len(sides) == 1 else sides * 2 if len(sides) == 2 else sides))
+
+
+def inset_shadow():
+    return next(part for part in split_list(lock()["lock.glass.shadow"]) if part.startswith("inset"))
+
+
+def glass_highlight():
+    return COLOUR.search(inset_shadow()).group()
+
+
+def glass_highlight_width():
+    inset = inset_shadow()
+    offsets = re.findall(r"-?\d*\.?\d+", inset.replace(COLOUR.search(inset).group(), ""))
+    return number(offsets[1])
+
+
+def common_metrics() -> dict:
+    metrics = {key: surface(name)[entry] for key, (name, entry) in COMMON_ENTRIES.items()}
+    return metrics | {
+        "cropCentre": centre(),
+        "imageScale": image_scale(),
+        "glassHighlight": glass_highlight(),
+        "glassHighlightWidth": glass_highlight_width(),
+        "glassBorderWidth": int(re.match(r"(\d+)px", lock()["lock.glass.border"]).group(1)),
+        "menuRowPadding": padding_of(surface("menus")["menus.row_item.padding"]).left,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--reference-backdrop", nargs=3, metavar=("WIDTH", "HEIGHT", "OVERLAY"))
+    group.add_argument("--grain", action="store_true")
+    args = parser.parse_args()
+    if args.grain:
+        print(grain_svg(), end="")
+    else:
+        width, height, overlay = args.reference_backdrop
+        print(reference_backdrop_svg(int(width), int(height), overlay), end="")
+
+
+if __name__ == "__main__":
+    main()

@@ -64,25 +64,25 @@ def grain_defs(index):
             f'<rect width="{tile}" height="{tile}" filter="url(#noise{index})"/></pattern>')
 
 
-def screen_body(screen, primary, image):
+def screen_body(screen, primary, image, dim=1.0):
     s = spec()
     left, top, width, height = canvas_rect(screen, primary)
     factor = width / screen.width
     return (f'<defs>{grain_defs(screen.index)}</defs>'
             f'<rect x="{number(left)}" y="{number(top)}" width="{number(width)}" height="{number(height)}" fill="{s["monitors.wallpaper.floor_fill"]}"/>'
             f'<image href="{image.name}" x="0" y="0" width="{s["monitors.wallpaper.image.width"]}" height="{s["monitors.wallpaper.image.height"]}" '
-            f'preserveAspectRatio="none" opacity="{s["monitors.wallpaper.opacity"]}"/>'
+            f'preserveAspectRatio="none" opacity="{s["monitors.wallpaper.opacity"] if dim == 1 else dim}"/>'
             f'<g transform="translate({number(left)} {number(top)}) scale({number(factor)})">'
             f'<rect width="{screen.width}" height="{screen.height}" fill="url(#grain{screen.index})" opacity="{s["monitors.grain.opacity"]}"/></g>')
 
 
-def slice_svg(screen, primary, image):
+def slice_svg(screen, primary, image, dim=1.0):
     width, height = pixels(screen)
     left, top, canvas_width, canvas_height = canvas_rect(screen, primary)
     return (f'<svg xmlns="{SVG_NAMESPACE}" width="{width}" height="{height}" '
             f'viewBox="{number(left)} {number(top)} {number(canvas_width)} {number(canvas_height)}" '
             f'preserveAspectRatio="{spec()["monitors.wallpaper.slice_mode"]}">'
-            f'{screen_body(screen, primary, image)}</svg>\n')
+            f'{screen_body(screen, primary, image, dim)}</svg>\n')
 
 
 def union_svg(screens, image):

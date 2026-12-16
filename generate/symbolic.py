@@ -76,9 +76,10 @@ NAMES = {
 }
 
 
-def themed(inner, colour=None):
+def themed(inner, colour=None, stroke=None):
     paint = f'fill="none" stroke="{colour}" color="{colour}"' if colour else 'class="ColorScheme-Text" fill="none" stroke="currentColor"'
-    return icons.symbolic(f"{SCHEME}<g {paint}>{inner}</g>")
+    width = f' stroke-width="{icons.number(stroke)}"' if stroke is not None else ""
+    return icons.symbolic(f"{SCHEME}<g {paint}{width}>{inner}</g>")
 
 
 def levelled(glyph, arcs, reached):
