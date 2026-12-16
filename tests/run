@@ -7,7 +7,10 @@ done
 "$python" -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "tests/run: needs Python 3.11 or newer" >&2; exit 2; }
 heavy_lock=${XDG_RUNTIME_DIR:-/tmp}/ichor-heavy.lock
 case ${1:-} in
-  --vm-full) exec flock "$heavy_lock" "$python" -m unittest discover -s tests/vm -t . -v ;;
+  --vm-full)
+    [[ -z ${ICHOR_VM_REUSE:-} ]] || { echo "tests/run: the gate starts from reset; unset ICHOR_VM_REUSE" >&2; exit 2; }
+    export ICHOR_VM_BASELINE=1
+    exec flock "$heavy_lock" "$python" -m tests.gate ;;
   --render) exec "$python" -m unittest discover -s tests/render -t . -v ;;
   --vm)
     shift
