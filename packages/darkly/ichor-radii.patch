@@ -1,0 +1,126 @@
+diff --git a/kstyle/darkly.kcfg b/kstyle/darkly.kcfg
+index 6631de8..074b921 100644
+--- a/kstyle/darkly.kcfg
++++ b/kstyle/darkly.kcfg
+@@ -59,6 +59,18 @@
+       <max>16</max>
+     </entry>
+ 
++    <entry name="ControlRadius" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++      <max>16</max>
++    </entry>
++
++    <entry name="CheckBoxRadius" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++      <max>16</max>
++    </entry>
++
+     <!-- button size -->
+     <entry name="ButtonHeight" type="Int">
+       <default>3</default>
+diff --git a/kstyle/darklyhelper.cpp b/kstyle/darklyhelper.cpp
+index f698866..091e6cc 100644
+--- a/kstyle/darklyhelper.cpp
++++ b/kstyle/darklyhelper.cpp
+@@ -826,7 +826,7 @@ void Helper::renderButtonFrame(QPainter *painter,
+ 
+     // reduce the size of the actual button, the rest will be the shadow
+     QRectF frameRect(rect.adjusted(Metrics::Frame_FrameWidth, Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth));
+-    qreal radius(frameRadius() - qreal(Metrics::Frame_FrameWidth));
++    qreal radius(controlRadius(frameRadius() - qreal(Metrics::Frame_FrameWidth)));
+ 
+     if (sunken) {
+         frameRect.translate(0, 1);
+@@ -897,7 +897,7 @@ void Helper::renderToolButtonFrame(QPainter *painter, const QRect &rect, const Q
+     const QRectF baseRect(rect.adjusted(1, 1, -1, -1));
+ 
+     if (sunken) {
+-        const qreal radius(frameRadius(PenWidth::NoPen));
++        const qreal radius(controlRadius(frameRadius(PenWidth::NoPen)));
+ 
+         painter->setPen(Qt::NoPen);
+         painter->setBrush(color);
+@@ -905,7 +905,7 @@ void Helper::renderToolButtonFrame(QPainter *painter, const QRect &rect, const Q
+         painter->drawRoundedRect(baseRect, radius, radius);
+ 
+     } else {
+-        const qreal radius(frameRadius(PenWidth::Frame));
++        const qreal radius(controlRadius(frameRadius(PenWidth::Frame), PenWidth::Frame));
+ 
+         painter->setPen(Qt::NoPen);
+         painter->setBrush(color);
+@@ -1042,7 +1042,7 @@ void Helper::renderLineEditFade(QPainter *painter,
+     painter->setRenderHint(QPainter::Antialiasing);
+ 
+     const QRect baseRect(rect.adjusted(Metrics::Frame_FrameWidth, Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth));
+-    const qreal baseRadius(frameRadius(PenWidth::NoPen, -1));
++    const qreal baseRadius(controlRadius(frameRadius(PenWidth::NoPen, -1)));
+ 
+     qreal focus(hasFocus ? 1 : 0);
+     if (mode == AnimationFocus && opacity >= 0) {
+@@ -1156,7 +1156,7 @@ void Helper::renderLineEditWipe(QPainter *painter,
+     painter->setRenderHint(QPainter::Antialiasing);
+ 
+     QRectF frameRect(rect.adjusted(Metrics::Frame_FrameWidth, Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth));
+-    qreal radius(frameRadius(PenWidth::NoPen, -1));
++    qreal radius(controlRadius(frameRadius(PenWidth::NoPen, -1)));
+ 
+     // the focused look is wiped in (or out) from the left edge by a growing circular mask
+     const bool animated(mode == AnimationFocus && opacity > 0 && opacity < 1);
+@@ -1272,7 +1272,7 @@ void Helper::renderCheckBox(QPainter *painter,
+     // copy rect and radius
+     QRectF frameRect(rect);
+     frameRect.adjust(Metrics::Frame_FrameWidth - 1, Metrics::Frame_FrameWidth - 1, -Metrics::Frame_FrameWidth + 1, -Metrics::Frame_FrameWidth + 1);
+-    qreal radius(qRound(frameRadius(PenWidth::NoPen) / 2));
++    qreal radius(checkBoxRadius(qRound(frameRadius(PenWidth::NoPen) / 2)));
+ 
+     // setup colors
+     const bool darkTheme(isDarkTheme(palette));
+diff --git a/kstyle/darklyhelper.h b/kstyle/darklyhelper.h
+index ed2470f..7e78ba3 100644
+--- a/kstyle/darklyhelper.h
++++ b/kstyle/darklyhelper.h
+@@ -409,6 +409,18 @@ public:
+         return qMax(StyleConfigData::cornerRadius() - (0.5 * penWidth) + bias, 0.0);
+     }
+ 
++    //* ControlRadius for buttons, inputs and menu rows when set, otherwise the stock radius
++    qreal controlRadius(const qreal stock, const int penWidth = PenWidth::NoPen) const
++    {
++        return StyleConfigData::controlRadius() < 0 ? stock : qMax(StyleConfigData::controlRadius() - (0.5 * penWidth), 0.0);
++    }
++
++    //* CheckBoxRadius when set, otherwise the stock radius
++    qreal checkBoxRadius(const qreal stock) const
++    {
++        return StyleConfigData::checkBoxRadius() < 0 ? stock : qreal(StyleConfigData::checkBoxRadius());
++    }
++
+     //* frame radius with new pen width
+     constexpr qreal frameRadiusForNewPenWidth(const qreal oldRadius, const int penWidth) const
+     {
+diff --git a/kstyle/darklystyle.cpp b/kstyle/darklystyle.cpp
+index 8ec3fae..3ab306d 100644
+--- a/kstyle/darklystyle.cpp
++++ b/kstyle/darklystyle.cpp
+@@ -5914,7 +5914,7 @@ bool Style::drawMenuBarItemControl(const QStyleOption *option, QPainter *painter
+         painter->setRenderHints(QPainter::Antialiasing);
+         painter->setBrush(backgroundColor);
+         painter->setPen(Qt::NoPen);
+-        painter->drawRoundedRect(rect.adjusted(1, 1, -1, -1), StyleConfigData::cornerRadius(), StyleConfigData::cornerRadius());
++        painter->drawRoundedRect(rect.adjusted(1, 1, -1, -1), _helper->controlRadius(StyleConfigData::cornerRadius()), _helper->controlRadius(StyleConfigData::cornerRadius()));
+     }
+ 
+     /*
+@@ -6036,7 +6036,7 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+         painter->setRenderHints(QPainter::Antialiasing);
+         painter->setBrush(color);
+         painter->setPen(Qt::NoPen);
+-        const qreal radius = _helper->frameRadius(0, -1);
++        const qreal radius = _helper->controlRadius(_helper->frameRadius(0, -1));
+         if (StyleConfigData::cornerRadius() > 1)
+             painter->drawRoundedRect(sunken ? rect.adjusted(2, 2, -2, -2) : rect.adjusted(1, 1, -1, -1), radius, radius);
+         else

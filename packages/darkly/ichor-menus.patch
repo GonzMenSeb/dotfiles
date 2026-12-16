@@ -1,0 +1,399 @@
+diff --git a/kstyle/darkly.kcfg b/kstyle/darkly.kcfg
+index 074b921..f2be3ff 100644
+--- a/kstyle/darkly.kcfg
++++ b/kstyle/darkly.kcfg
+@@ -31,6 +31,23 @@
+       <default>ShadowLarge</default>
+     </entry>
+ 
++    <entry name="ShadowCss" type="Bool">
++      <default>false</default>
++    </entry>
++
++    <entry name="ShadowCssOffsetY" type="Int">
++      <default>0</default>
++    </entry>
++
++    <entry name="ShadowCssBlur" type="Int">
++      <default>0</default>
++      <min>0</min>
++    </entry>
++
++    <entry name="ShadowCssSpread" type="Int">
++      <default>0</default>
++    </entry>
++
+     <!-- shadow color -->
+     <entry name="ShadowColor" type="Color">
+       <default>0, 0, 0</default>
+@@ -341,6 +358,77 @@
+       <default>false</default>
+     </entry>
+ 
++    <entry name="MenuBackgroundColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuOutlineColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuInsetHighlightColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuHoverColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuIconColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuShortcutColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuShortcutHoverColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuSeparatorColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="MenuFramePadding" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuSeparatorMargin" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuSeparatorInset" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuItemSidePadding" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuIconSize" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuIconTextGap" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuShortcutPixelSize" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="MenuHoverInset" type="Bool">
++      <default>true</default>
++    </entry>
++
+     <!-- transparency -->
+     <entry name="MenuOpacity" type="Int">
+       <default>100</default>
+diff --git a/kstyle/darklyshadowhelper.cpp b/kstyle/darklyshadowhelper.cpp
+index f591375..1593b02 100644
+--- a/kstyle/darklyshadowhelper.cpp
++++ b/kstyle/darklyshadowhelper.cpp
+@@ -218,6 +218,12 @@ bool ShadowHelper::eventFilter(QObject *object, QEvent *event)
+ //_______________________________________________________
+ TileSet ShadowHelper::shadowTiles(QWidget *widget)
+ {
++    if (StyleConfigData::shadowCss()) {
++        if (!_shadowTiles.isValid())
++            _shadowTiles = cssShadowTiles(widget);
++        return _shadowTiles;
++    }
++
+     CompositeShadowParams params = lookupShadowParams(StyleConfigData::shadowSize());
+ 
+     if (params.isNone()) {
+@@ -507,9 +513,60 @@ void ShadowHelper::installShadows(QWidget *widget)
+     shadow->create();
+ }
+ 
++//_______________________________________________________
++TileSet ShadowHelper::cssShadowTiles(QWidget *widget)
++{
++    const qreal dpr = Helper::isWayland() ? 1 : widget->devicePixelRatioF();
++    const int blur = qRound(StyleConfigData::shadowCssBlur() * dpr);
++    const qreal frameRadius = _helper.frameRadius();
++
++    QColor color = StyleConfigData::shadowColor();
++    color.setAlphaF(StyleConfigData::shadowStrength() / 255.0);
++
++    BoxShadowRenderer shadowRenderer;
++    shadowRenderer.setBorderRadius(qMax(0.0, frameRadius + StyleConfigData::shadowCssSpread() * dpr));
++    shadowRenderer.setBoxSize(BoxShadowRenderer::calculateMinimumBoxSize(blur));
++    shadowRenderer.addShadow(QPoint(0, 0), blur, color);
++    QImage shadowTexture = shadowRenderer.render();
++
++    const QRect outerRect(QPoint(0, 0), shadowTexture.size());
++    QPainter painter(&shadowTexture);
++    painter.setRenderHint(QPainter::Antialiasing);
++    painter.setPen(Qt::NoPen);
++    painter.setBrush(Qt::black);
++    painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
++    painter.drawRoundedRect(outerRect - cssShadowMargins(dpr), frameRadius, frameRadius);
++    painter.end();
++
++    const QPoint innerRectTopLeft = outerRect.center();
++    return TileSet(QPixmap::fromImage(shadowTexture), innerRectTopLeft.x(), innerRectTopLeft.y(), 1, 1);
++}
++
++//_______________________________________________________
++QMargins ShadowHelper::cssShadowMargins(qreal devicePixelRatio) const
++{
++    const int blur = qRound(StyleConfigData::shadowCssBlur() * devicePixelRatio);
++    const int overlap = -qRound(StyleConfigData::shadowCssSpread() * devicePixelRatio);
++    const int offsetY = qRound(StyleConfigData::shadowCssOffsetY() * devicePixelRatio);
++
++    const QSize boxSize = BoxShadowRenderer::calculateMinimumBoxSize(blur);
++    const QRectF shadowRect(QPoint(0, 0), BoxShadowRenderer::calculateMinimumShadowTextureSize(boxSize, blur, QPoint(0, 0)));
++    QRectF boxRect(QPoint(0, 0), boxSize);
++    boxRect.moveCenter(shadowRect.center());
++
++    return QMarginsF(boxRect.left() - shadowRect.left() - overlap,
++                     boxRect.top() - shadowRect.top() - overlap - offsetY,
++                     shadowRect.right() - boxRect.right() - overlap,
++                     shadowRect.bottom() - boxRect.bottom() - overlap + offsetY)
++        .toMargins();
++}
++
+ //_______________________________________________________
+ QMargins ShadowHelper::shadowMargins(QWidget *widget) const
+ {
++    if (StyleConfigData::shadowCss())
++        return cssShadowMargins(Helper::isWayland() ? 1 : widget->devicePixelRatioF());
++
+     CompositeShadowParams params = lookupShadowParams(StyleConfigData::shadowSize());
+     if (params.isNone()) {
+         return QMargins();
+diff --git a/kstyle/darklyshadowhelper.h b/kstyle/darklyshadowhelper.h
+index cce9a39..b3f2bd1 100644
+--- a/kstyle/darklyshadowhelper.h
++++ b/kstyle/darklyshadowhelper.h
+@@ -136,6 +136,7 @@ public:
+     //* shadow tiles
+     /** is public because it is also needed for mdi windows */
+     TileSet shadowTiles(QWidget *);
++    TileSet cssShadowTiles(QWidget *);
+     static TileSet shadowTiles(const int frameRadius, CustomShadowParams shadow1, CustomShadowParams shadow2 = CustomShadowParams());
+ 
+ protected Q_SLOTS:
+@@ -176,6 +177,7 @@ protected:
+ 
+     //* gets the shadow margins for the given widget
+     QMargins shadowMargins(QWidget *) const;
++    QMargins cssShadowMargins(qreal devicePixelRatio) const;
+ 
+ private:
+     //* helper
+diff --git a/kstyle/darklystyle.cpp b/kstyle/darklystyle.cpp
+index 3ab306d..ff9158e 100644
+--- a/kstyle/darklystyle.cpp
++++ b/kstyle/darklystyle.cpp
+@@ -947,8 +947,11 @@ int Style::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWi
+         if (_isDolphin && widget && widget->inherits("KItemListContainer"))
+             return 0;
+ 
+-        if (qobject_cast<const QMenu *>(widget))
++        if (qobject_cast<const QMenu *>(widget)) {
++            if (StyleConfigData::menuFramePadding() >= 0)
++                return StyleConfigData::menuFramePadding();
+             return StyleConfigData::cornerRadius() > 1 ? 4 : 0;
++        }
+         if (qobject_cast<const QLineEdit *>(widget))
+             return Metrics::LineEdit_FrameWidth;
+         else if (isControl) {
+@@ -3877,13 +3880,15 @@ QSize Style::menuItemSizeFromContents(const QStyleOption *option, const QSize &c
+         if (showIconsInMenuItems()) {
+             iconWidth = isQtQuickControl(option, widget) ? qMax(pixelMetric(PM_SmallIconSize, option, widget), menuItemOption->maxIconWidth)
+                                                          : menuItemOption->maxIconWidth;
++            if (iconWidth > 0 && StyleConfigData::menuIconSize() >= 0)
++                iconWidth = StyleConfigData::menuIconSize();
+         }
+ 
+         int leftColumnWidth = 0;
+ 
+         // add icon width
+         if (iconWidth > 0) {
+-            leftColumnWidth += iconWidth + Metrics::MenuItem_ItemSpacing;
++            leftColumnWidth += iconWidth + (StyleConfigData::menuIconTextGap() >= 0 ? StyleConfigData::menuIconTextGap() : Metrics::MenuItem_ItemSpacing);
+         }
+ 
+         // add checkbox indicator width
+@@ -3911,7 +3916,8 @@ QSize Style::menuItemSizeFromContents(const QStyleOption *option, const QSize &c
+         size.setHeight(qMax(size.height(), int(Metrics::MenuButton_IndicatorWidth)));
+         size.setHeight(qMax(size.height(), int(Metrics::CheckBox_Size)));
+         size.setHeight(qMax(size.height(), iconWidth));
+-        return expandSize(size, Metrics::MenuItem_MarginWidth, (Metrics::MenuItem_MarginHeight + StyleConfigData::menuItemHeight()));
++        const int sidePadding(StyleConfigData::menuItemSidePadding() >= 0 ? StyleConfigData::menuItemSidePadding() : Metrics::MenuItem_MarginWidth);
++        return expandSize(size, sidePadding, (Metrics::MenuItem_MarginHeight + StyleConfigData::menuItemHeight()));
+     }
+ 
+     case QStyleOptionMenuItem::Separator: {
+@@ -3947,6 +3953,8 @@ QSize Style::menuItemSizeFromContents(const QStyleOption *option, const QSize &c
+             h += (Metrics::MenuItem_MarginHeight + StyleConfigData::menuItemHeight()); // extra top padding
+         }
+ 
++        if (menuItemOption->text.isEmpty() && StyleConfigData::menuSeparatorMargin() >= 0)
++            return {w + Metrics::MenuItem_MarginWidth * 2, h + StyleConfigData::menuSeparatorMargin() * 2};
+         return {w + Metrics::MenuItem_MarginWidth * 2, h + (Metrics::MenuItem_MarginHeight  + StyleConfigData::menuItemHeight())* 2};
+     }
+ 
+@@ -4798,10 +4806,11 @@ bool Style::drawPanelMenuPrimitive(const QStyleOption *option, QPainter *painter
+         return true;
+ 
+     const auto &palette(option->palette);
+-    const auto outline(_helper->isDarkTheme(palette) ? QColor(255, 255, 255, 30) : QColor());
++    const QColor outlineSetting(StyleConfigData::menuOutlineColor());
++    const auto outline(outlineSetting.isValid() ? outlineSetting : _helper->isDarkTheme(palette) ? QColor(255, 255, 255, 30) : QColor());
+     const bool hasAlpha(_helper->hasAlphaChannel(widget));
+-    // auto background( _helper->frameBackgroundColor( palette ) );
+-    auto background(palette.color(QPalette::Base));
++    const QColor backgroundSetting(StyleConfigData::menuBackgroundColor());
++    auto background(backgroundSetting.isValid() ? backgroundSetting : palette.color(QPalette::Base));
+ 
+     painter->save();
+ 
+@@ -4812,6 +4821,15 @@ bool Style::drawPanelMenuPrimitive(const QStyleOption *option, QPainter *painter
+ 
+     _helper->renderMenuFrame(painter, option->rect, background, outline, hasAlpha);
+ 
++    const QColor highlight(StyleConfigData::menuInsetHighlightColor());
++    if (hasAlpha && highlight.isValid()) {
++        const qreal radius(qMax(_helper->frameRadius() - 1, 0.0));
++        QPainterPath inside;
++        inside.addRoundedRect(QRectF(option->rect).adjusted(1, 1, -1, -1), radius, radius);
++        painter->setCompositionMode(QPainter::CompositionMode_SourceOver);
++        painter->fillPath(inside.subtracted(inside.translated(0, 1)), highlight);
++    }
++
+     painter->restore();
+ 
+     return true;
+@@ -5909,7 +5927,7 @@ bool Style::drawMenuBarItemControl(const QStyleOption *option, QPainter *painter
+         if (sunken)
+             backgroundColor = _helper->focusColor(palette);
+         else if (selected)
+-            backgroundColor = _helper->hoverColor(palette);
++            backgroundColor = StyleConfigData::menuHoverColor().isValid() ? StyleConfigData::menuHoverColor() : _helper->hoverColor(palette);
+ 
+         painter->setRenderHints(QPainter::Antialiasing);
+         painter->setBrush(backgroundColor);
+@@ -6002,8 +6020,10 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+     if (menuItemOption->menuItemType == QStyleOptionMenuItem::Separator) {
+         // normal separator
+         if (menuItemOption->text.isEmpty() && menuItemOption->icon.isNull()) {
+-            const auto color(_helper->separatorColor(palette));
+-            _helper->renderSeparator(painter, rect.adjusted(Metrics::MenuItem_MarginWidth * 2, 0, -Metrics::MenuItem_MarginWidth * 2, 0), color);
++            const QColor colorSetting(StyleConfigData::menuSeparatorColor());
++            const auto color(colorSetting.isValid() ? colorSetting : _helper->separatorColor(palette));
++            const int inset(StyleConfigData::menuSeparatorInset() >= 0 ? StyleConfigData::menuSeparatorInset() : Metrics::MenuItem_MarginWidth * 2);
++            _helper->renderSeparator(painter, rect.adjusted(inset, 0, -inset, 0), color);
+             return true;
+ 
+         } else {
+@@ -6032,12 +6052,17 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+ 
+     // render hover and focus
+     if (selected || sunken) {
+-        const auto color = useStrongFocus ? _helper->focusColor(palette).darker(sunken ? 120 : 0) : _helper->separatorColor(palette);
++        const QColor hoverSetting(StyleConfigData::menuHoverColor());
++        const auto color = !useStrongFocus            ? _helper->separatorColor(palette)
++            : (hoverSetting.isValid() && !sunken) ? hoverSetting
++                                                  : _helper->focusColor(palette).darker(sunken ? 120 : 0);
+         painter->setRenderHints(QPainter::Antialiasing);
+         painter->setBrush(color);
+         painter->setPen(Qt::NoPen);
+         const qreal radius = _helper->controlRadius(_helper->frameRadius(0, -1));
+-        if (StyleConfigData::cornerRadius() > 1)
++        if (!StyleConfigData::menuHoverInset())
++            painter->drawRoundedRect(rect, radius, radius);
++        else if (StyleConfigData::cornerRadius() > 1)
+             painter->drawRoundedRect(sunken ? rect.adjusted(2, 2, -2, -2) : rect.adjusted(1, 1, -1, -1), radius, radius);
+         else
+             painter->drawRoundedRect(sunken ? rect.adjusted(1, 1, -1, -1) : rect, radius, radius);
+@@ -6059,6 +6084,11 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+         // always have some left margin
+         contentsRect.setLeft(rect.left() + 3 * Metrics::MenuItem_ItemSpacing);
+     }
++    if (StyleConfigData::menuItemSidePadding() >= 0) {
++        if (!menuItemOption->menuHasCheckableItems)
++            contentsRect.setLeft(rect.left() + StyleConfigData::menuItemSidePadding());
++        contentsRect.setRight(rect.right() - StyleConfigData::menuItemSidePadding());
++    }
+ 
+     // render checkbox indicator
+     if (menuItemOption->checkType == QStyleOptionMenuItem::NonExclusive) {
+@@ -6090,11 +6120,14 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+             isQtQuickControl(option, widget) ? qMax(pixelMetric(PM_SmallIconSize, option, widget), menuItemOption->maxIconWidth) : menuItemOption->maxIconWidth;
+ 
+     QRect iconRect;
++    if (showIcon && iconWidth > 0 && StyleConfigData::menuIconSize() >= 0)
++        iconWidth = StyleConfigData::menuIconSize();
+     if (showIcon && iconWidth > 0) {
+         iconRect = QRect(contentsRect.left(), contentsRect.top() + (contentsRect.height() - iconWidth) / 2, iconWidth, iconWidth);
+-        contentsRect.setLeft(iconRect.right() + Metrics::MenuItem_ItemSpacing * 2);
+-        const QSize iconSize(pixelMetric(PM_SmallIconSize, option, widget), pixelMetric(PM_SmallIconSize, option, widget));
+-        iconRect = centerRect(iconRect, iconSize);
++        const int gap(StyleConfigData::menuIconTextGap() >= 0 ? StyleConfigData::menuIconTextGap() + 1 : Metrics::MenuItem_ItemSpacing * 2);
++        contentsRect.setLeft(iconRect.right() + gap);
++        const int size(StyleConfigData::menuIconSize() >= 0 ? StyleConfigData::menuIconSize() : pixelMetric(PM_SmallIconSize, option, widget));
++        iconRect = centerRect(iconRect, QSize(size, size));
+     }
+ 
+     if (showIcon && !menuItemOption->icon.isNull()) {
+@@ -6114,7 +6147,14 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+         // icon state
+         const QIcon::State iconState(sunken ? QIcon::On : QIcon::Off);
+         const qreal dpr = painter->device() ? painter->device()->devicePixelRatioF() : qApp->devicePixelRatio();
+-        const QPixmap pixmap = _helper->coloredIcon(menuItemOption->icon, menuItemOption->palette, iconRect.size(), dpr, mode, iconState);
++        QPalette iconPalette(menuItemOption->palette);
++        const QColor iconColor(StyleConfigData::menuIconColor());
++        if (iconColor.isValid() && mode == QIcon::Normal) {
++            iconPalette.setColor(QPalette::WindowText, iconColor);
++            iconPalette.setColor(QPalette::Text, iconColor);
++            iconPalette.setColor(QPalette::ButtonText, iconColor);
++        }
++        const QPixmap pixmap = _helper->coloredIcon(menuItemOption->icon, iconPalette, iconRect.size(), dpr, mode, iconState);
+         drawItemPixmap(painter, iconRect, Qt::AlignCenter, pixmap);
+     }
+ 
+@@ -6167,13 +6207,22 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+             // add a bit of transparency
+             QColor c(palette.color(role));
+             c.setAlpha(100);
++            const QColor shortcutSetting(selected || sunken ? StyleConfigData::menuShortcutHoverColor() : StyleConfigData::menuShortcutColor());
++            if (shortcutSetting.isValid())
++                c = shortcutSetting;
+             QPalette p;
+             p.setColor(role, c);
+ 
+             const int textFlags(Qt::AlignVCenter | Qt::AlignRight);
+             QString accelerator(text.mid(tabPosition + 1));
+             text = text.left(tabPosition);
++            if (StyleConfigData::menuShortcutPixelSize() > 0) {
++                QFont shortcutFont(menuItemOption->font);
++                shortcutFont.setPixelSize(StyleConfigData::menuShortcutPixelSize());
++                painter->setFont(shortcutFont);
++            }
+             drawItemText(painter, textRect, textFlags, p, enabled, accelerator, role);
++            painter->setFont(menuItemOption->font);
+         }
+ 
+         // render text
