@@ -36,6 +36,10 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     5. The rest of 04d (`…04d-overview-switcher.md`, 10 tasks)
   - Ruling: one pointer and key mechanism. 04d Task 1's host-side QMP commands serve 04b and 04c too; 04b's ydotool helper is dropped.
   - Execution: subagent-driven, one implementer per task. Only one agent uses the VM at a time.
+  - 04a is executing: workflow wf_3725e5af-877 (background) runs tasks 1–6 in order, each with a fresh Opus implementer that alone uses the VM during its task.
+    - The ledger is `.superpowers/sdd/2026-12-16-ichor-04a-plasma-style/progress.md`. Lines reading `Task N: complete` mark finished tasks.
+    - If it stops early, resume with Workflow resumeFromRunId, or start the next task the ledger lacks.
+    - After task 6: run review-package, then the Opus final reviewer, then one fix pass, then copy the rulings and minors here.
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
 - [ ] 07 Apps: `herdr-ichor`, `claude-code-ichor`, Spotify/Spicetify
