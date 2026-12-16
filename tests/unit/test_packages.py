@@ -325,5 +325,37 @@ class LocalRepo(unittest.TestCase):
         self.assertEqual(self.bench.log("dnf5"), [])
 
 
+class PackagesStep(unittest.TestCase):
+    def run_step(self):
+        work = Path(tempfile.mkdtemp())
+        for name in ("klassy", "darkly", "ichor-notifications"):
+            (work / name).mkdir()
+            (work / name / f"{name}.rpm").touch()
+        script = f'''source "{REPO}/lib/common.sh"; source "{REPO}/steps/system/20-packages.sh"
+        ensure_rpms() {{ echo "ensure $*"; }}
+        hold_plasma_release() {{ :; }}
+        build_package() {{ BUILT_DIR={work}/$1; }}
+        fetch_pinned() {{ echo "{work}/$1.rpm"; }}
+        publish_local_repo() {{ echo "publish $*"; }}
+        install_local_rpms() {{ echo "install $*"; }}
+        apply_versionlock() {{ echo "lock $*"; }}
+        step_main'''
+        result = subprocess.run(["bash", "-c", script], env={**os.environ, "ICHOR_REPO": str(REPO)}, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return work, {line.split()[0]: line for line in result.stdout.splitlines()}
+
+    def test_packages_step_publishes_ghostty_without_locking_it(self):
+        work, lines = self.run_step()
+        ghostty = f"{work}/ghostty-rpm.rpm"
+        self.assertIn(ghostty, lines["publish"])
+        self.assertIn(ghostty, lines["install"])
+        self.assertNotIn(ghostty, lines["lock"])
+        self.assertIn(f"{work}/roundcorners-rpm.rpm", lines["lock"])
+
+    def test_packages_step_takes_gtk4_layer_shell_from_fedora(self):
+        _, lines = self.run_step()
+        self.assertIn("ensure gtk4-layer-shell", lines.values())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,12 @@ step_main() {
     rpms+=("$file")
   done
 
+  local locked=("${rpms[@]}")
+  file=$(fetch_pinned ghostty-rpm)
+  rpms+=("$file")
+  ensure_rpms gtk4-layer-shell
+
   publish_local_repo "${rpms[@]}"
   install_local_rpms "${rpms[@]}"
-  apply_versionlock "${rpms[@]}"
+  apply_versionlock "${locked[@]}"
 }
