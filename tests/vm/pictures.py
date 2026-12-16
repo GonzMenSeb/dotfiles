@@ -82,3 +82,25 @@ def runs(picture, points, predicate):
     if start is not None:
         found.append((start, len(points) - start))
     return found
+
+
+def box_of(picture, region, colour, tolerance):
+    left, top, right, bottom = region
+    hits = {(x, y) for y in range(top, bottom, 2) for x in range(left, right, 2) if close_to(picture.pixel(x, y), colour, tolerance)}
+    largest = []
+    while hits:
+        pending, cluster = [hits.pop()], []
+        while pending:
+            x, y = pending.pop()
+            cluster.append((x, y))
+            for near in ((x + 2, y), (x - 2, y), (x, y + 2), (x, y - 2)):
+                if near in hits:
+                    hits.remove(near)
+                    pending.append(near)
+        largest = max(largest, cluster, key=len)
+    if not largest:
+        return None
+    xs, ys = [x for x, _ in largest], [y for _, y in largest]
+    fine = [(x, y) for y in range(max(top, min(ys) - 2), min(bottom, max(ys) + 3))
+            for x in range(max(left, min(xs) - 2), min(right, max(xs) + 3)) if close_to(picture.pixel(x, y), colour, tolerance)]
+    return min(x for x, _ in fine), min(y for _, y in fine), max(x for x, _ in fine) + 1, max(y for _, y in fine) + 1
