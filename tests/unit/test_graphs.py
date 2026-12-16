@@ -1,3 +1,4 @@
+import configparser
 import re
 import unittest
 
@@ -6,6 +7,7 @@ from generate.chart import load_surface
 from generate.termchart import committed
 
 GR = load_surface("gr")
+CAVA = load_surface("gr-cava")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 
 
@@ -105,6 +107,53 @@ class ScriptValues(unittest.TestCase):
     def test_weekdays_and_the_z_scale_match_the_gnuplot_sample(self):
         self.assertEqual(self.values["WEEKDAYS"], graphs.WEEKDAYS)
         self.assertEqual(self.values["LATENCY_Z_MAX"], graphs.Z_RANGE[1])
+
+
+def parsed(variant):
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.read_string(graphs.cava_config(variant))
+    return parser
+
+
+def value(name):
+    return CAVA[f"gr-cava.cava.config.{name}"]
+
+
+class CavaConfig(unittest.TestCase):
+    def test_cava_keys_sit_in_the_sections_cava_reads(self):
+        config = parsed("config")
+        self.assertEqual(set(config["general"]), {"bars", "bar_width", "bar_spacing", "framerate", "sleep_timer"})
+        self.assertEqual(set(config["smoothing"]), {"monstercat", "noise_reduction"})
+        self.assertEqual(dict(config["output"]), {"method": "noncurses", "channels": "stereo", "show_idle_bar_heads": "1"})
+        self.assertEqual(set(config["color"]), {"gradient", "gradient_count", *(f"gradient_color_{n}" for n in range(1, 9))})
+        self.assertEqual(dict(config["input"]), {"method": "pulse", "source": "auto"})
+        self.assertNotIn("background", graphs.cava_config("config"))
+
+    def test_values_and_stops_come_from_the_spec(self):
+        config = parsed("config")
+        for section, names in (("general", ("bars", "bar_width", "bar_spacing", "framerate", "sleep_timer")),
+                               ("smoothing", ("monstercat", "noise_reduction")),
+                               ("color", ("gradient", "gradient_count")), ("output", ("show_idle_bar_heads", "channels"))):
+            for name in names:
+                self.assertEqual(config[section][name], str(value(name)), name)
+        self.assertEqual([config["color"][f"gradient_color_{n}"] for n in range(1, 9)],
+                         [f"'{CAVA[f'gr-cava.gradient.stop.{n}']}'" for n in range(1, 9)])
+
+    def test_three_variants(self):
+        self.assertEqual(graphs.CAVA_VARIANTS, ("config", "config-pulse", "config-mono"))
+        base = graphs.cava_config("config").splitlines()
+        for variant, changed in (("config-pulse", ["gradient_color_7"]), ("config-mono", ["channels"])):
+            other = graphs.cava_config(variant).splitlines()
+            self.assertEqual([line.split(" = ")[0] for line, wanted in zip(base, other) if line != wanted], changed, variant)
+        self.assertIn("channels = mono", graphs.cava_config("config-mono"))
+        self.assertIn(f"gradient_color_7 = '{CAVA['gr-cava.gradient.pulse.stop.7']}'", graphs.cava_config("config-pulse"))
+
+    def test_an_unknown_variant_is_refused(self):
+        with self.assertRaises(ValueError):
+            graphs.cava_config("config-wide")
+
+    def test_the_series_is_the_specs_major_and_minor(self):
+        self.assertEqual(graphs.cava_series(), "0.10")
 
 
 if __name__ == "__main__":

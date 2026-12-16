@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 from functools import cache
+from pathlib import Path
 
 from generate.chart import load_surface
 from generate.termchart import committed
@@ -27,9 +28,23 @@ RGB = re.compile(r"\d+,\d+,\d+")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 
 
+CAVA_INPUT = {"method": "pulse", "source": "auto"}
+CAVA_OUTPUT_METHOD = "noncurses"
+CAVA_MONO = "mono"
+
+
 @cache
 def gr():
     return load_surface("gr")
+
+
+@cache
+def cava():
+    return load_surface("gr-cava")
+
+
+CAVA_VARIANTS = (Path(cava()["gr-cava.cava.config.file"]).name, cava()["gr-cava.cava.config.variant.pulse"],
+                 cava()["gr-cava.cava.config.variant.mono"])
 
 
 def colour(name):
@@ -128,12 +143,43 @@ def script_values() -> str:
     return "\n".join(line for line in lines if line) + "\n"
 
 
+def cava_stops(variant):
+    prefix = "gr-cava.gradient.pulse.stop" if variant == CAVA_VARIANTS[1] else "gr-cava.gradient.stop"
+    return [cava()[f"{prefix}.{number}"] for number in range(1, cava()["gr-cava.cava.config.gradient_count"] + 1)]
+
+
+def cava_config(variant: str) -> str:
+    if variant not in CAVA_VARIANTS:
+        raise ValueError(f"cava variant must be one of {', '.join(CAVA_VARIANTS)}, not {variant!r}")
+    def value(name):
+        return cava()[f"gr-cava.cava.config.{name}"]
+
+    channels = CAVA_MONO if variant == CAVA_VARIANTS[2] else value("channels")
+    sections = {
+        "general": {name: value(name) for name in ("bars", "bar_width", "bar_spacing", "framerate", "sleep_timer")},
+        "input": CAVA_INPUT,
+        "output": {"method": CAVA_OUTPUT_METHOD, "channels": channels, "show_idle_bar_heads": value("show_idle_bar_heads")},
+        "color": {"gradient": value("gradient"), "gradient_count": value("gradient_count"),
+                  **{f"gradient_color_{number}": f"'{stop}'" for number, stop in enumerate(cava_stops(variant), 1)}},
+        "smoothing": {name: value(name) for name in ("monstercat", "noise_reduction")},
+    }
+    return "\n".join(f"[{name}]\n" + "".join(f"{key} = {setting}\n" for key, setting in body.items())
+                     for name, body in sections.items())
+
+
+def cava_series() -> str:
+    return ".".join(cava()["gr-cava.cava.config.version"].split(".")[:2])
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate the gnuplot files and the graph samples from the spec")
     parser.add_argument("--ichor-gp", action="store_true")
     parser.add_argument("--latency-gp", action="store_true")
     parser.add_argument("--p95", action="store_true")
     parser.add_argument("--script-values", action="store_true")
+    parser.add_argument("--cava", choices=CAVA_VARIANTS)
+    parser.add_argument("--cava-variants", action="store_true")
+    parser.add_argument("--cava-series", action="store_true")
     arguments = parser.parse_args()
     if arguments.ichor_gp:
         print(ichor_gp(), end="")
@@ -143,8 +189,14 @@ def main():
         print(p95_dat(), end="")
     elif arguments.script_values:
         print(script_values(), end="")
+    elif arguments.cava:
+        print(cava_config(arguments.cava), end="")
+    elif arguments.cava_variants:
+        print("\n".join(CAVA_VARIANTS))
+    elif arguments.cava_series:
+        print(cava_series())
     else:
-        parser.error("give --ichor-gp, --latency-gp, --p95 or --script-values")
+        parser.error("give --ichor-gp, --latency-gp, --p95, --script-values, --cava, --cava-variants or --cava-series")
 
 
 if __name__ == "__main__":
