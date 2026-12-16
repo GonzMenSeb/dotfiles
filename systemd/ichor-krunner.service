@@ -1,0 +1,11 @@
+[Unit]
+Description=KRunner
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/ichor-krunner --daemon
+Type=dbus
+BusName=org.kde.krunner
+TimeoutSec=5sec
+Slice=background.slice
+Restart=no
