@@ -15,7 +15,7 @@ class HostCase(unittest.TestCase):
         cls.nvim = pinned.host_nvim()
         cls.env = {"XDG_DATA_DIRS": str(built_site()), **scenes.GIT_ENV}
         cls.root = Path(tempfile.mkdtemp(prefix="ichor-hero-"))
-        cls.project = scenes.hero_project(cls.root)
+        cls.project = scenes.prepare(cls.root)
         cls.grids = {}
 
     @classmethod

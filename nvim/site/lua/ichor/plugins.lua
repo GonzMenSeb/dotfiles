@@ -68,6 +68,17 @@ local function indent_blankline()
   require('ibl').setup({ indent = { char = '▏' }, scope = { show_start = false, show_end = false } })
 end
 
+local function telescope()
+  require('telescope').setup({
+    defaults = {
+      prompt_prefix = '❯ ',
+      layout_config = { horizontal = { preview_width = 0.55, height = 0.8 } },
+      buffer_previewer_maker = require('ichor.telescope').previewer_maker,
+    },
+    pickers = { live_grep = { disable_devicons = true, entry_maker = require('ichor.telescope').entry_maker } },
+  })
+end
+
 local plugins = {
   { 'plenary' },
   { 'nui' },
@@ -75,7 +86,7 @@ local plugins = {
   { 'lualine', function() require('lualine').setup(require('ichor.statusline').config()) end },
   { 'bufferline', bufferline },
   { 'neo-tree', neotree },
-  { 'telescope' },
+  { 'telescope', telescope },
   { 'gitsigns', function() require('gitsigns').setup({}) end },
   { 'indent-blankline', indent_blankline },
   { 'lspconfig' },
