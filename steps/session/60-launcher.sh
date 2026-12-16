@@ -59,6 +59,7 @@ apply_krunner() {
   local work current
   systemctl --user daemon-reload
   busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null
+  systemctl --user stop ichor-krunner.service 2>/dev/null || true
   retire_stock_krunner
 
   if ! current=$(wait_for_launcher_keys); then

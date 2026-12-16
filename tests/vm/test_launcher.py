@@ -1,12 +1,13 @@
 import contextlib
 import json
 import shlex
+import time
 import unittest
 
 from generate import launcher
 from tests.vm import vm
 from tests.vm.bench import first_install, run_install
-from tests.vm.pictures import close_to, settle, shot
+from tests.vm.pictures import close_to, luminance, settle, shot
 
 ACTIVATE = "busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu"
 KRUNNER_APP = "busctl --user call org.kde.krunner /App org.kde.krunner.App"
@@ -16,8 +17,14 @@ GLOBALACCEL = "busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGl
 LAUNCHER_ACTION = ("plasmashell", "activate application launcher", "", "")
 KRUNNER_ACTION = ("org.kde.krunner.desktop", "_launch", "", "")
 APPLIED_STAMP = "~/.local/state/ichor/launcher.applied"
-KRUNNER_WINDOW = ('workspace.windowList().filter(w => w.caption === "KRunner")'
-                  '.map(w => ({x: w.frameGeometry.x, y: w.frameGeometry.y, width: w.frameGeometry.width}))')
+KRUNNER_WINDOW = ('workspace.windowList().filter(w => w.resourceClass === "ichor-krunner")'
+                  '.map(w => ({x: w.frameGeometry.x, y: w.frameGeometry.y, width: w.frameGeometry.width, height: w.frameGeometry.height}))')
+FIXTURE_QUERY = "ichorfix"
+PARK_INSET = 40
+BLOOD_MARGIN = 20
+CARET_SHOTS = 3
+CARET_PERIOD = 0.4
+COLOUR_TOLERANCE = 24
 GEOMETRY_TOLERANCE = (1, 2)
 APPLICATION_DIRECTORIES = ("/usr/share/applications", "/var/lib/flatpak/exports/share/applications",
                            "~/.local/share/flatpak/exports/share/applications")
@@ -44,6 +51,32 @@ def krunner_shown():
         yield
     finally:
         vm.in_session(f"{KRUNNER_APP} toggleDisplay")
+
+
+def krunner_frame():
+    frames = json.loads(vm.kwin_eval(KRUNNER_WINDOW))
+    return frames[0] if frames else None
+
+
+def is_blood(colour):
+    red, green, blue = (int(colour[index:index + 2], 16) for index in (1, 3, 5))
+    return red - max(green, blue) >= BLOOD_MARGIN
+
+
+def bands(picture, frame, column):
+    found, start = [], None
+    for y in range(frame["y"], frame["y"] + frame["height"]):
+        if is_blood(picture.pixel(column, y)):
+            start = y if start is None else start
+        elif start is not None:
+            found.append((start - frame["y"], y - start))
+            start = None
+    return found
+
+
+def park_pointer():
+    output = pointer_output()
+    vm.pointer(output["x"] + PARK_INSET, output["y"] + output["height"] // 2)
 
 
 def owner_executable():
@@ -169,11 +202,12 @@ class KRunnerActivation(unittest.TestCase):
         self.assertEqual(action_keys(LAUNCHER_ACTION) & chart, set())
 
     def test_meta_opens_krunner(self):
+        park_pointer()
         output = pointer_output()
         vm.key("tap", "meta_l")
         try:
-            settle(lambda: json.loads(vm.kwin_eval(KRUNNER_WINDOW)), "the KRunner window")
-            frame = json.loads(vm.kwin_eval(KRUNNER_WINDOW))[0]
+            settle(krunner_frame, "the KRunner window")
+            frame = krunner_frame()
         finally:
             vm.in_session(f"{KRUNNER_APP} toggleDisplay")
         self.assertAlmostEqual(frame["x"] + frame["width"] / 2, output["x"] + output["width"] / 2, delta=GEOMETRY_TOLERANCE[0])
@@ -193,6 +227,122 @@ class KRunnerActivation(unittest.TestCase):
         self.assertIn("ichor: system changed=0", output)
         self.assertIn("ichor: session changed=0", output)
         self.assertEqual(vm.in_session("pgrep -u $(id -u) -x plasmashell"), shell)
+
+
+class KRunnerLook(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install()
+        vm.in_session("pkill -x ichor-krunner")
+        vm.in_session("(nohup python3 ~/dotfiles/tests/vm/fixture_runner.py >/tmp/fixture.log 2>&1 &)")
+        settle(lambda: vm.in_session("busctl --user list | grep -c org.kde.ichor.fixture") == "1", "the fixture runner")
+        cls.values = launcher.krunner_values()
+        park_pointer()
+        cls.show_first_result()
+
+    def setUp(self):
+        vm.key("tap", "esc")
+        self.show_first_result()
+
+    @classmethod
+    def show_first_result(cls):
+        vm.in_session(f"{KRUNNER_APP} query {FIXTURE_QUERY}", check=True)
+        settle(cls.first_result_shown, "the first result")
+
+    @classmethod
+    def tearDownClass(cls):
+        vm.key("tap", "esc")
+        vm.in_session("pkill -f '[f]ixture_runner.py'; pkill -x ichor-krunner")
+
+    @classmethod
+    def first_result_shown(cls):
+        frame = krunner_frame()
+        return bool(frame) and len(bands(shot("krunner-first"), frame, cls.edge(frame))) == 1
+
+    @classmethod
+    def edge(cls, frame):
+        return frame["x"] + cls.values["padding"] + cls.values["itemPadding"] - 3
+
+    def look(self):
+        frame = krunner_frame()
+        return shot("krunner"), frame, self.edge(frame)
+
+    def current_band(self, height):
+        picture, frame, column = self.look()
+        found = bands(picture, frame, column)
+        self.assertEqual(len(found), 1, found)
+        self.assertAlmostEqual(found[0][1], height, delta=1)
+        return found[0][0]
+
+    def test_field_is_44_px_borderless_with_the_divider(self):
+        picture, frame, _ = self.look()
+        pad, field = self.values["padding"], self.values["inputHeight"]
+        left, right = frame["x"] + pad + field, frame["x"] + frame["width"] - pad - field
+        divider = frame["y"] + pad + field + self.values["dividerMargins"][0]
+        level = lambda y: sum(luminance(picture.pixel(x, y)) for x in range(left, right, 4))
+        self.assertGreater(level(divider), level(divider - 3))
+        self.assertGreater(level(divider), level(divider + 3))
+        self.assertAlmostEqual(level(frame["y"] + pad), level(frame["y"] + pad + field // 2), delta=right - left)
+
+    def test_caret_is_art(self):
+        art, tallest = self.values["caretColor"], 0
+        for _ in range(CARET_SHOTS):
+            picture, frame, _ = self.look()
+            top = frame["y"] + self.values["padding"]
+            for x in range(frame["x"] + self.values["padding"], frame["x"] + frame["width"] - self.values["padding"]):
+                run = 0
+                for y in range(top, top + self.values["inputHeight"]):
+                    run = run + 1 if close_to(picture.pixel(x, y), art, COLOUR_TOLERANCE) else 0
+                    tallest = max(tallest, run)
+            time.sleep(CARET_PERIOD)
+        self.assertAlmostEqual(tallest, self.values["caretHeight"], delta=1)
+
+    def test_first_application_is_current_48_px_with_a_beadless_tile(self):
+        picture, frame, column = self.look()
+        top, height = bands(picture, frame, column)[0]
+        self.assertAlmostEqual(height, self.values["appRowHeight"], delta=1)
+        tile, art, fog = self.values["appTile"], self.values["caretColor"], self.values["kbdHoverColor"]
+        left = frame["x"] + self.values["padding"] + self.values["itemPadding"]
+        first = frame["y"] + top + (height - tile) // 2
+        self.assertFalse([1 for x in range(left, left + tile) for y in range(first, first + tile)
+                          if close_to(picture.pixel(x, y), art, COLOUR_TOLERANCE)])
+        right = frame["x"] + frame["width"] - self.values["padding"] - self.values["itemPadding"]
+        self.assertGreater(sum(close_to(picture.pixel(x, y), fog, COLOUR_TOLERANCE)
+                               for x in range(right - 60, right) for y in range(frame["y"] + top, frame["y"] + top + height)), 0)
+
+    def test_row_heights_follow_the_chart(self):
+        vm.key("tap", "down")
+        self.current_band(self.values["actionRowHeight"])
+        vm.key("tap", "down")
+        self.current_band(self.values["fileRowHeight"])
+
+    def test_files_share_one_header(self):
+        tops = [self.current_band(self.values["appRowHeight"])]
+        for _ in range(4):
+            vm.key("tap", "down")
+            picture, frame, column = self.look()
+            found = bands(picture, frame, column)
+            self.assertEqual(len(found), 1, found)
+            tops.append(found[0][0])
+        gap = self.values["groupNextMargins"][0] + self.values["groupNextMargins"][2]
+        self.assertGreater(tops[2] - tops[1], self.values["actionRowHeight"] + gap)
+        self.assertAlmostEqual(tops[3] - tops[2], self.values["fileRowHeight"], delta=1)
+        self.assertGreater(tops[4] - tops[3], self.values["fileRowHeight"] + gap)
+
+    def test_tab_moves_to_the_next_group(self):
+        first = self.current_band(self.values["appRowHeight"])
+        vm.key("tap", "tab")
+        files = self.current_band(self.values["fileRowHeight"])
+        self.assertGreater(files, first + self.values["actionRowHeight"] + self.values["actionRowHeight"])
+
+    def test_footer_hints_are_mute(self):
+        picture, frame, _ = self.look()
+        mute = self.values["footerColor"]
+        bottom = frame["y"] + frame["height"] - self.values["footerPadding"][2]
+        top = bottom - self.values["footerFontSize"]
+        found = sum(close_to(picture.pixel(x, y), mute, COLOUR_TOLERANCE)
+                    for x in range(frame["x"], frame["x"] + frame["width"]) for y in range(top, bottom))
+        self.assertGreater(found, 0)
 
 
 if __name__ == "__main__":
