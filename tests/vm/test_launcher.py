@@ -17,9 +17,10 @@ GLOBALACCEL = "busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGl
 LAUNCHER_ACTION = ("plasmashell", "activate application launcher", "", "")
 KRUNNER_ACTION = ("org.kde.krunner.desktop", "_launch", "", "")
 APPLIED_STAMP = "~/.local/state/ichor/launcher.applied"
-KRUNNER_WINDOW = ('workspace.windowList().filter(w => w.caption === "KRunner")'
+KRUNNER_WINDOW = ('workspace.windowList().filter(w => w.resourceClass === "ichor-krunner")'
                   '.map(w => ({x: w.frameGeometry.x, y: w.frameGeometry.y, width: w.frameGeometry.width, height: w.frameGeometry.height}))')
 FIXTURE_QUERY = "ichorfix"
+PARK_INSET = 40
 BLOOD_MARGIN = 20
 CARET_SHOTS = 3
 CARET_PERIOD = 0.4
@@ -71,6 +72,11 @@ def bands(picture, frame, column):
             found.append((start - frame["y"], y - start))
             start = None
     return found
+
+
+def park_pointer():
+    output = pointer_output()
+    vm.pointer(output["x"] + PARK_INSET, output["y"] + output["height"] // 2)
 
 
 def owner_executable():
@@ -196,6 +202,7 @@ class KRunnerActivation(unittest.TestCase):
         self.assertEqual(action_keys(LAUNCHER_ACTION) & chart, set())
 
     def test_meta_opens_krunner(self):
+        park_pointer()
         output = pointer_output()
         vm.key("tap", "meta_l")
         try:
@@ -230,6 +237,15 @@ class KRunnerLook(unittest.TestCase):
         vm.in_session("(nohup python3 ~/dotfiles/tests/vm/fixture_runner.py >/tmp/fixture.log 2>&1 &)")
         settle(lambda: vm.in_session("busctl --user list | grep -c org.kde.ichor.fixture") == "1", "the fixture runner")
         cls.values = launcher.krunner_values()
+        park_pointer()
+        cls.show_first_result()
+
+    def setUp(self):
+        vm.key("tap", "esc")
+        self.show_first_result()
+
+    @classmethod
+    def show_first_result(cls):
         vm.in_session(f"{KRUNNER_APP} query {FIXTURE_QUERY}", check=True)
         settle(cls.first_result_shown, "the first result")
 
@@ -299,8 +315,6 @@ class KRunnerLook(unittest.TestCase):
         self.current_band(self.values["actionRowHeight"])
         vm.key("tap", "down")
         self.current_band(self.values["fileRowHeight"])
-        vm.key("tap", "up")
-        vm.key("tap", "up")
 
     def test_files_share_one_header(self):
         tops = [self.current_band(self.values["appRowHeight"])]
@@ -314,17 +328,12 @@ class KRunnerLook(unittest.TestCase):
         self.assertGreater(tops[2] - tops[1], self.values["actionRowHeight"] + gap)
         self.assertAlmostEqual(tops[3] - tops[2], self.values["fileRowHeight"], delta=1)
         self.assertGreater(tops[4] - tops[3], self.values["fileRowHeight"] + gap)
-        for _ in range(4):
-            vm.key("tap", "up")
 
     def test_tab_moves_to_the_next_group(self):
         first = self.current_band(self.values["appRowHeight"])
         vm.key("tap", "tab")
         files = self.current_band(self.values["fileRowHeight"])
         self.assertGreater(files, first + self.values["actionRowHeight"] + self.values["actionRowHeight"])
-        vm.key("down", "shift")
-        vm.key("tap", "tab")
-        vm.key("up", "shift")
 
     def test_footer_hints_are_mute(self):
         picture, frame, _ = self.look()

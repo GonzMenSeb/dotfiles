@@ -201,6 +201,11 @@ class SessionStep(unittest.TestCase):
         self.assertEqual((self.state / "launcher.applied").read_text(), "plasmoid same\nkrunner new\n")
         self.assertIn("changed  launcher applied to this session", output)
 
+    def test_a_krunner_change_stops_the_running_fork_so_the_next_activation_loads_the_new_build(self):
+        self.want("plasmoid same\n")
+        run_session_step(self.home, self.fakes)
+        self.assertIn("systemctl --user stop ichor-krunner.service", calls(self.fakes))
+
     def test_session_step_retires_a_stock_owner(self):
         self.want("plasmoid same\n")
         process = self.owner("/usr/bin/krunner")
