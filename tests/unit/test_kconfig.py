@@ -1,0 +1,87 @@
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests.unit.helpers import REPO
+
+FAKE = """#!{python}
+import json, os, sys
+store = os.path.join(os.environ["FAKES"], "kconfig.json")
+data = json.load(open(store)) if os.path.exists(store) else {{}}
+args, groups, file, key, value = sys.argv[1:], [], None, None, None
+while args:
+    arg = args.pop(0)
+    if arg == "--file": file = args.pop(0)
+    elif arg == "--group": groups.append(args.pop(0))
+    elif arg == "--key": key = args.pop(0)
+    elif arg in ("--type", "--default"): args.pop(0)
+    elif arg == "--notify": pass
+    else: value = arg
+slot = "|".join([file, *groups, key])
+if sys.argv[0].endswith("kwriteconfig6"):
+    data[slot] = value
+    json.dump(data, open(store, "w"))
+    open(os.path.join(os.environ["FAKES"], "writes"), "a").write(slot + "\\n")
+else:
+    print(data.get(slot, ""))
+"""
+
+
+class KConfig(unittest.TestCase):
+    def setUp(self):
+        self.fakes = Path(tempfile.mkdtemp())
+        for tool in ("kreadconfig6", "kwriteconfig6"):
+            (self.fakes / tool).write_text(FAKE.format(python=sys.executable))
+            (self.fakes / tool).chmod(0o755)
+
+    def run_bash(self, command):
+        script = f'source "{REPO}/lib/common.sh"; source "{REPO}/lib/kconfig.sh"; set -e; ICHOR_TALLY=$(mktemp); {command}'
+        env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes)}
+        return subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=60)
+
+    def store(self):
+        path = self.fakes / "kconfig.json"
+        return json.loads(path.read_text()) if path.exists() else {}
+
+    def writes(self):
+        path = self.fakes / "writes"
+        return path.read_text().splitlines() if path.exists() else []
+
+    def table(self, rows):
+        path = self.fakes / "settings.tsv"
+        path.write_text("".join("\t".join(row) + "\n" for row in rows))
+        return path
+
+    def test_writes_only_differing_keys(self):
+        (self.fakes / "kconfig.json").write_text(json.dumps({"kwinrc|Plugins|blurEnabled": "false"}))
+        r = self.run_bash(f"apply_settings {self.table([('kwinrc', 'Plugins', 'blurEnabled', 'false'), ('kwinrc', 'Plugins', 'better_blur_dxEnabled', 'true')])}")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.writes(), ["kwinrc|Plugins|better_blur_dxEnabled"])
+        self.assertIn("changed  kwinrc", r.stdout)
+
+    def test_nested_group_path_reaches_two_groups(self):
+        r = self.run_bash(f"apply_settings {self.table([('kdeglobals', 'Colors:Header/Inactive', 'ForegroundNormal', '92,84,89')])}")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.store(), {"kdeglobals|Colors:Header|Inactive|ForegroundNormal": "92,84,89"})
+
+    def test_second_apply_writes_nothing(self):
+        table = self.table([("kdeglobals", "KDE", "widgetStyle", "Darkly"), ("kcminputrc", "Mouse", "cursorSize", "24")])
+        self.run_bash(f"apply_settings {table}")
+        second = self.run_bash(f'apply_settings {table}; echo "KCONFIG_CHANGED=$KCONFIG_CHANGED"')
+        self.assertEqual(len(self.writes()), 2)
+        self.assertIn("KCONFIG_CHANGED=0", second.stdout)
+        self.assertNotIn("changed", second.stdout.replace("KCONFIG_CHANGED", ""))
+
+    def test_values_with_spaces_and_commas_survive(self):
+        font = "Geist,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0"
+        self.run_bash(f"apply_settings {self.table([('kdeglobals', 'WM', 'activeFont', font), ('kdeglobals', 'General', 'Name', 'Ichor dark')])}")
+        self.assertEqual(self.store()["kdeglobals|WM|activeFont"], font)
+        self.assertEqual(self.store()["kdeglobals|General|Name"], "Ichor dark")
+
+
+if __name__ == "__main__":
+    unittest.main()
