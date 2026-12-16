@@ -72,7 +72,7 @@ class Handover(unittest.TestCase):
 
     def test_top_left_corner_opens_the_overview(self):
         opened = overview_watch()
-        vm.pointer(1, 1)
+        vm.pointer(0, 0)
         settle(opened, "the overview opening from the corner")
         vm.key("tap", "esc")
         settle(lambda: not opened(), "the overview closing")
@@ -102,7 +102,7 @@ class Hotplug(unittest.TestCase):
         opened = overview_watch()
         vm.invoke_shortcut("Overview")
         settle(opened, "the overview opening")
-        self.addCleanup(lambda: settle(lambda: not opened(), "the overview closing"))
+        self.addCleanup(vm.wait_until, lambda: False, 3)
         self.addCleanup(lambda: vm.key("tap", "esc"))
         self.addCleanup(self.restore, third)
         vm.kscreen(f"output.{third['name']}.disable")

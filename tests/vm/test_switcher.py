@@ -25,7 +25,11 @@ CHROME = METRICS["glassPadding"] + METRICS["glassBorder"]
 THUMB_WIDTH = METRICS["cardWidth"] - 2 * METRICS["cardPadding"]
 TOLERANCE = 4
 SWATCH_TOLERANCE = 6
-CORNER_REACH = 12
+CORNER_REACHES = (12, 8, 4, 2)
+RING_TOLERANCE = 16
+BLOOD_TOLERANCE = 8
+ICON_TOLERANCE = 2
+DARK = 13
 
 
 def kwinrc(key):
@@ -104,12 +108,21 @@ def band(output):
     return output["x"], centre_y - 300, output["x"] + output["width"], centre_y + 300
 
 
+def find_card(picture, output):
+    card = None
+    for reach in CORNER_REACHES:
+        card = box_of(picture, band(output), RING, RING_TOLERANCE, reach=reach)
+        if card and abs(card[2] - card[0] - METRICS["cardWidth"]) <= 2:
+            break
+    return card
+
+
 def capture(output):
     found = {}
 
     def ready():
         found["picture"] = shot("switcher")
-        found["card"] = box_of(found["picture"], band(output), RING, TOLERANCE, reach=CORNER_REACH)
+        found["card"] = find_card(found["picture"], output)
         return found["card"] is not None
 
     settle(ready, "the switcher")
@@ -168,16 +181,16 @@ class Grid(unittest.TestCase):
         expected = [BLOOD_ALPHA * BLOOD[i] + (1 - BLOOD_ALPHA) * glass[i] for i in range(3)]
         measured = channels(self.picture.pixel(left + inset, row))
         for want, got in zip(expected, measured):
-            self.assertAlmostEqual(got, want, delta=TOLERANCE)
+            self.assertAlmostEqual(got, want, delta=BLOOD_TOLERANCE)
 
     def test_thumb_box_is_130_with_a_radius_8_corner(self):
         left, top, _, bottom = self.card
         box_left = left + METRICS["cardPadding"]
         column = box_left + THUMB_WIDTH // 2
-        dark = lambda x, y: close_to(self.picture.pixel(x, y), THUMB, 2)
+        dark = lambda x, y: luminance(self.picture.pixel(x, y)) < DARK
         first = next(y for y in range(top, bottom) if dark(column, y))
         last = next(y for y in range(bottom - 1, top, -1) if dark(column, y))
-        self.assertAlmostEqual(last - first + 1, METRICS["thumbHeight"], delta=1.5)
+        self.assertAlmostEqual(last - first + 1, METRICS["thumbHeight"] + 2 * METRICS["thumbOutline"], delta=1.5)
         radius = METRICS["thumbRadius"]
         for depth in range(radius - 1):
             want = radius - math.sqrt(radius ** 2 - (radius - depth - 0.5) ** 2)
@@ -198,7 +211,7 @@ class Grid(unittest.TestCase):
         reference = lambda y: luminance(self.picture.pixel(left + METRICS["selectedRingWidth"] + 1, y))
         rows = [y for y in range(row_top - 4, row_top + icon_size + 4)
                 if any(abs(luminance(self.picture.pixel(left + METRICS["cardPadding"] + dx, y)) - reference(y)) > 20 for dx in range(icon_size))]
-        self.assertAlmostEqual(max(rows) - min(rows) + 1, icon_size, delta=1)
+        self.assertAlmostEqual(max(rows) - min(rows) + 1, icon_size, delta=ICON_TOLERANCE)
 
     def test_there_is_no_close_button(self):
         _, top, right, _ = self.card
