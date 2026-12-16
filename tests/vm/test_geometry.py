@@ -1,14 +1,11 @@
 import json
-import math
-import subprocess
-import tempfile
 import time
 import unittest
-from pathlib import Path
 
 from generate.chart import load_surface
 from tests.vm import vm
 from tests.vm.bench import first_install
+from tests.vm.pictures import channels, close_to, css_alpha, css_shadow, luminance, settle, shot
 
 GALLERY = "ichor-gallery"
 CLIENT = (800, 600)
@@ -24,59 +21,6 @@ PLACE_WINDOW = for_gallery(f"w.frameGeometry = {{x: {PLACE[0]}, y: {PLACE[1]}, w
                            "height: w.frameGeometry.height}; workspace.activeWindow = w;")
 TOGGLE_MINIMIZED = for_gallery("w.minimized = !w.minimized;")
 ACTIVATE_DESKTOP = "for (const w of workspace.windowList()) { if (w.desktopWindow) { workspace.activeWindow = w; break; } }"
-
-
-class Picture:
-    def __init__(self, path):
-        data = subprocess.run(["convert", str(path), "ppm:-"], capture_output=True, check=True).stdout
-        _, width, _, _, self.pixels = data.split(maxsplit=4)
-        self.width = int(width)
-
-    def pixel(self, x, y):
-        offset = 3 * (y * self.width + x)
-        return "#" + self.pixels[offset:offset + 3].hex()
-
-    def mean(self, x, y, width, height):
-        pixels = [channels(self.pixel(x + dx, y + dy)) for dx in range(width) for dy in range(height)]
-        return [sum(p[i] for p in pixels) / len(pixels) for i in range(3)]
-
-
-def channels(colour):
-    return [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
-
-
-def luminance(colour):
-    return sum(channels(colour)) / 3
-
-
-def close_to(a, b, tolerance):
-    return all(abs(x - y) <= tolerance for x, y in zip(channels(a), channels(b)))
-
-
-def css_shadow(text):
-    numbers = [int(n.removesuffix("px")) for n in text.split("rgba")[0].split()]
-    alpha = float(text.split("rgba(")[1].rstrip(")").split(",")[3])
-    return {"y": numbers[1], "blur": numbers[2], "spread": numbers[3], "alpha": alpha}
-
-
-def css_alpha(shadow, size, point):
-    sigma = shadow["blur"] / 2
-    cdf = lambda value: 0.5 * (1 + math.erf(value / (sigma * math.sqrt(2))))
-    spread, (width, height), (x, y) = shadow["spread"], size, point
-    across = cdf(width + spread - x) - cdf(-spread - x)
-    down = cdf(height + shadow["y"] + spread - y) - cdf(shadow["y"] - spread - y)
-    return shadow["alpha"] * across * down
-
-
-def shot(name):
-    path = Path(tempfile.mkdtemp()) / f"{name}.png"
-    vm.shot(path)
-    return Picture(path)
-
-
-def settle(predicate, what):
-    if not vm.wait_until(predicate, 30):
-        raise RuntimeError(f"{what} did not happen within 30 s")
 
 
 def command(name):
@@ -112,7 +56,7 @@ def tearDownModule():
 
 def place_and_activate():
     vm.kwin_script(PLACE_WINDOW, "ichor-place")
-    vm.move_pointer(*POINTER)
+    vm.pointer(*POINTER)
     time.sleep(0.5)
 
 

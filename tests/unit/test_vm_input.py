@@ -1,0 +1,110 @@
+import json
+import unittest
+from unittest import mock
+
+from tests.vm import vm
+
+KSCREEN = {"outputs": [
+    {"name": "Virtual-1", "connected": True, "enabled": True, "pos": {"x": 0, "y": 0}, "scale": 1, "priority": 2,
+     "size": {"width": 1920, "height": 1080}},
+    {"name": "Virtual-2", "connected": True, "enabled": True, "pos": {"x": 1920, "y": 0}, "scale": 2, "priority": 1,
+     "size": {"width": 3840, "height": 2160}},
+    {"name": "Virtual-3", "connected": True, "enabled": False, "pos": {"x": 3840, "y": 0}, "scale": 1, "priority": 0,
+     "size": {"width": 1920, "height": 1080}},
+    {"name": "Virtual-4", "connected": False, "enabled": True, "pos": {"x": 5760, "y": 0}, "scale": 1, "priority": 3,
+     "size": {"width": 1920, "height": 1080}},
+]}
+
+
+def infos(*rows):
+    return json.dumps({"type": "a(ssssssaiai)", "data": [[[name, name, "kwin", "KWin", "default", "default", keys, keys]
+                                                          for name, keys in rows]]})
+
+
+class CombinedKey(unittest.TestCase):
+    def test_letters_and_modifiers_follow_qt(self):
+        self.assertEqual(vm.combined_key("Meta+W"), 0x10000057)
+        self.assertEqual(vm.combined_key("Ctrl+Shift+a"), 0x06000041)
+
+    def test_named_keys(self):
+        self.assertEqual(vm.combined_key("Alt+Tab"), 0x09000001)
+        self.assertEqual(vm.combined_key("Space"), 0x20)
+
+    def test_unknown_key_is_an_error(self):
+        with self.assertRaises(ValueError):
+            vm.combined_key("Meta+Hyper")
+
+
+class Outputs(unittest.TestCase):
+    def test_connected_enabled_outputs_in_logical_pixels_with_the_primary(self):
+        with mock.patch.object(vm, "kscreen", return_value=json.dumps(KSCREEN)):
+            self.assertEqual(vm.outputs(), [
+                {"name": "Virtual-1", "x": 0, "y": 0, "width": 1920, "height": 1080, "primary": False},
+                {"name": "Virtual-2", "x": 1920, "y": 0, "width": 1920, "height": 1080, "primary": True},
+            ])
+
+    def test_make_primary_asks_kscreen_doctor(self):
+        with mock.patch.object(vm, "kscreen") as kscreen:
+            vm.make_primary("Virtual-2")
+        kscreen.assert_called_once_with("output.Virtual-2.primary")
+
+
+class OwnerOf(unittest.TestCase):
+    def owner(self, keys, reply):
+        with mock.patch.object(vm, "in_session", return_value=reply) as in_session:
+            owner = vm.owner_of(keys)
+        self.assertIn("allShortcutInfos", in_session.call_args.args[0])
+        return owner
+
+    def test_the_action_holding_the_key(self):
+        reply = infos(("Grid View", [0x10000047]), ("Overview", [0x10000057]), ("Cycle Overview", []))
+        self.assertEqual(self.owner("Meta+W", reply), "Overview")
+
+    def test_nobody_holds_the_key(self):
+        self.assertEqual(self.owner("Meta+Q", infos(("Overview", [0x10000057]))), "")
+
+
+class Shortcuts(unittest.TestCase):
+    def test_invoke_quotes_the_action_name(self):
+        with mock.patch.object(vm, "in_session") as in_session:
+            vm.invoke_shortcut("Cycle Overview")
+        self.assertTrue(in_session.call_args.args[0].endswith("invokeShortcut s 'Cycle Overview'"))
+
+
+class Pointer(unittest.TestCase):
+    def test_waits_until_the_cursor_is_on_the_target(self):
+        moves = iter([(0, 0), (500, 300), (1000, 300)])
+        with mock.patch.object(vm, "fedora_vm") as fedora_vm, mock.patch.object(vm, "cursor", side_effect=lambda: next(moves)), \
+                mock.patch.object(vm, "wait_until", side_effect=lambda predicate, seconds: any(predicate() for _ in range(3))):
+            vm.pointer(1000, 300, click=True)
+        fedora_vm.assert_called_once_with("pointer", "1000", "300", "click")
+
+    def test_reports_where_the_cursor_stopped(self):
+        with mock.patch.object(vm, "fedora_vm"), mock.patch.object(vm, "cursor", return_value=(999, 300)), \
+                mock.patch.object(vm, "wait_until", return_value=False):
+            with self.assertRaisesRegex(RuntimeError, r"\(1000, 300\).*\(999, 300\)"):
+                vm.pointer(1000, 300)
+
+
+class KwinEval(unittest.TestCase):
+    def test_returns_the_payload_printed_under_this_calls_marker(self):
+        journal = 'js: ICHOR-7 {"x":1,"y":2}'
+        with mock.patch.object(vm.time, "time_ns", return_value=7), mock.patch.object(vm, "kwin_script") as script, \
+                mock.patch.object(vm, "in_session", return_value=journal) as in_session:
+            self.assertEqual(vm.kwin_eval("workspace.cursorPos"), '{"x":1,"y":2}')
+        self.assertIn('print("ICHOR-7 "', script.call_args.args[0])
+        self.assertIn("grep -F 'ICHOR-7 '", in_session.call_args.args[0])
+
+    def test_cursor_reads_the_position(self):
+        with mock.patch.object(vm, "kwin_eval", return_value='{"x":1000,"y":300}'):
+            self.assertEqual(vm.cursor(), (1000, 300))
+
+    def test_nothing_printed_is_an_error(self):
+        with mock.patch.object(vm, "kwin_script"), mock.patch.object(vm, "in_session", return_value=""), \
+                mock.patch.object(vm, "wait_until", return_value=False):
+            with self.assertRaisesRegex(RuntimeError, "printed nothing"):
+                vm.kwin_eval("1")
+
+
+if __name__ == "__main__":
+    unittest.main()

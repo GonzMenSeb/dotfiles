@@ -6,6 +6,9 @@ from tests.vm import vm
 
 INSTALL = "~/dotfiles/install"
 _first = None
+_outputs = None
+_halt_at_exit = False
+_hooked = False
 
 
 def run_install(extra_env=""):
@@ -16,23 +19,35 @@ def exit_code(output):
     return int(re.search(r"EXIT=(\d+)\s*$", output).group(1))
 
 
-def first_install():
+def first_install(outputs=1):
     global _first
-    if _first is None and os.environ.get("ICHOR_VM_REUSE") and vm.running():
-        atexit.register(vm.pull_cache)
-        vm.push(vm.REPO, "dotfiles")
-        vm.push_cache()
-        _first = run_install()
+    if _first is not None and _outputs < outputs:
+        _release()
+        _first = None
     if _first is None:
-        vm.reset()
+        _first = _boot_and_install(outputs)
+    return _first
+
+
+def _boot_and_install(outputs):
+    global _outputs, _halt_at_exit, _hooked
+    running = os.environ.get("ICHOR_VM_REUSE") and vm.running() and len(vm.outputs())
+    if not _hooked:
         atexit.register(_release)
-        vm.boot()
-        vm.session()
+        _hooked = True
+    if running and running >= outputs:
+        _outputs = running
         vm.push(vm.REPO, "dotfiles")
         vm.push_cache()
-        seed_user_state()
-        _first = run_install()
-    return _first
+        return run_install()
+    _outputs, _halt_at_exit = outputs, True
+    vm.reset()
+    vm.boot(outputs)
+    vm.session()
+    vm.push(vm.REPO, "dotfiles")
+    vm.push_cache()
+    seed_user_state()
+    return run_install()
 
 
 USER_FONTCONFIG = '<?xml version="1.0"?>\n<fontconfig><!-- rules the user keeps --></fontconfig>\n'
@@ -47,7 +62,9 @@ def seed_user_state():
 
 
 def _release():
-    try:
-        vm.pull_cache()
-    finally:
-        vm.halt()
+    if vm.running():
+        try:
+            vm.pull_cache()
+        finally:
+            if _halt_at_exit:
+                vm.halt()

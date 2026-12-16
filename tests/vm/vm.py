@@ -1,6 +1,6 @@
 import json
 import os
-import socket
+import shlex
 import subprocess
 import time
 from pathlib import Path
@@ -14,9 +14,8 @@ HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
 GUEST_CACHE = ".cache/ichor"
 CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
-QMP_SOCKET = STATE / "qmp.sock"
-SCREEN = tuple(int(n) for n in os.environ.get("RESOLUTION", "1920x1080").split("x"))
-TABLET_RANGE = 0x7FFF
+MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
+NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -112,21 +111,14 @@ def shot(path):
     fedora_vm("shot", str(path))
 
 
-def move_pointer(x, y):
-    events = [{"type": "abs", "data": {"axis": axis, "value": position * TABLET_RANGE // (extent - 1)}}
-              for axis, position, extent in (("x", x, SCREEN[0]), ("y", y, SCREEN[1]))]
-    with socket.socket(socket.AF_UNIX) as qmp:
-        qmp.connect(str(QMP_SOCKET))
-        channel = qmp.makefile("rw")
-        channel.readline()
-        for request in ({"execute": "qmp_capabilities"}, {"execute": "input-send-event", "arguments": {"events": events}}):
-            channel.write(json.dumps(request) + "\n")
-            channel.flush()
-            reply = json.loads(channel.readline())
-            while "return" not in reply and "error" not in reply:
-                reply = json.loads(channel.readline())
-            if "error" in reply:
-                raise RuntimeError(f"qmp {request['execute']}: {reply['error']}")
+def key(action, *qcodes):
+    fedora_vm("key", action, *qcodes)
+
+
+def pointer(x, y, click=False, seconds=10):
+    fedora_vm("pointer", str(x), str(y), *(["click"] if click else []))
+    if not wait_until(lambda: cursor() == (x, y), seconds):
+        raise RuntimeError(f"the pointer did not reach {(x, y)}; it is at {cursor()}")
 
 
 def halt():
@@ -162,3 +154,62 @@ def window_info(caption):
     uuid = found[0][0].split("_", 1)[1]
     info = json.loads(in_session(f"busctl --user -j call org.kde.KWin /KWin org.kde.KWin getWindowInfo s '{uuid}'"))["data"][0]
     return {key: value["data"] for key, value in info.items()}
+
+
+def kwin_eval(expression, seconds=10):
+    marker = f"ICHOR-{time.time_ns()} "
+    kwin_script(f'print("{marker}" + JSON.stringify({expression}));', "ichor-eval")
+    line = ""
+
+    def printed():
+        nonlocal line
+        line = in_session(f"journalctl --user -b -o cat --since=-2min | grep -F '{marker}' | tail -n 1")
+        return bool(line)
+
+    if not wait_until(printed, seconds):
+        raise RuntimeError(f"KWin printed nothing for {expression}")
+    return line.split(marker, 1)[1]
+
+
+def cursor():
+    position = json.loads(kwin_eval("({x: workspace.cursorPos.x, y: workspace.cursorPos.y})"))
+    return position["x"], position["y"]
+
+
+def kscreen(arguments):
+    return in_session(f"WAYLAND_DISPLAY=${{WAYLAND_DISPLAY:-wayland-0}} QT_QPA_PLATFORM=wayland kscreen-doctor {arguments}", check=True)
+
+
+def outputs():
+    found = json.loads(kscreen("-j"))["outputs"]
+    return [{"name": o["name"], "x": o["pos"]["x"], "y": o["pos"]["y"], "width": round(o["size"]["width"] / o["scale"]),
+             "height": round(o["size"]["height"] / o["scale"]), "primary": o["priority"] == 1}
+            for o in found if o["connected"] and o["enabled"]]
+
+
+def make_primary(name):
+    kscreen(f"output.{name}.primary")
+
+
+KGLOBALACCEL = "busctl --user -j call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component"
+
+
+def invoke_shortcut(name):
+    in_session(f"{KGLOBALACCEL} invokeShortcut s {shlex.quote(name)}", check=True)
+
+
+def combined_key(keys):
+    *modifiers, name = keys.split("+")
+    if name in NAMED_KEYS:
+        code = NAMED_KEYS[name]
+    elif len(name) == 1:
+        code = ord(name.upper())
+    else:
+        raise ValueError(f"unknown key {name} in {keys}")
+    return code | sum(MODIFIER_BITS[modifier] for modifier in modifiers)
+
+
+def owner_of(keys):
+    infos = json.loads(in_session(f"{KGLOBALACCEL} allShortcutInfos s default", check=True))["data"][0]
+    code = combined_key(keys)
+    return next((info[0] for info in infos if code in info[6]), "")
