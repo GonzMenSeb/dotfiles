@@ -29,23 +29,14 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
   - [x] Task 3, `generate/icontheme.py`
   - [x] Task 4, steps and look checks. The VM suite passes 15/15.
   - [x] Task 5, measured geometry. `tests/vm/test_geometry.py` passes 8/8 live: title bar, rings, both shadows match the CSS Gaussian to within 0.006, menu rows, and the 90% tint. pc-setup `session` now quiets the test session (wallet via ksecretd, dimming, blanking, autolock). A full `tests/run --vm` from reset is running (log in scratchpad `vm-suite.log`).
-  - [ ] Task 6, Darkly controls. Workflow wf_fd168256-8ff (background) has an Opus agent writing scratch Darkly commit "ichor controls" on bd82e57 → `packages/darkly/ichor-controls.patch`, spec Patch2, Release 1.ichor2, and a container build. It owns only `packages/darkly/` and the scratch tree; no VM. The key names are fixed in the brief, all in darklyrc [Style]:
-    - Button*
-    - FocusRing*
-    - Input*
-    - CheckBox*
-    - CheckMark*
-    - RadioCheckedColor
-    - RadioDotInset
-    - Progress*
-    - Slider*
-    - ScrollBar*
-    - ToolTip* (with its own shadow)
-    - The checkable-menu indicator fix is part of the same patch.
-    - Ruling: no MenuPressedColor, because the chart has no pressed menu row.
-    - My part: the `generate/look.py` rows, the gallery checks (focus states driven by a command file), then VM runs.
-  - The same workflow runs 5 Sonnet investigators for Plan 04 (bar-monitors, launcher, tray-notify, overview-switcher, plasma-style-icons). Each writes `.superpowers/research/04-<topic>.md`.
-  - Workflow wf_b2d7e966-fec (background) runs 9 read-only Sonnet investigators for Plans 05–07. Each writes `.superpowers/research/<topic>.md`. The topics are:
+  - [x] Task 6, Darkly controls (2ffedb7). `ichor-controls.patch` adds 46+2 [Style] keys (stock defaults); `FancyMargins=false`; the gallery passes 20/20 live.
+  - [ ] Final: a full `tests/run --vm` from reset is running (scratchpad `vm-suite.log`), and an Opus final reviewer is running in the background on `review-1c994cb..2ffedb7.diff` (Plan 03 commit 5efb5d4 excluded). Next: re-grade the findings, do ONE fix pass, copy the rulings and minors into this journal, delete the 03b workspace, and mark 03b done.
+  - Research for Plans 04–07 is complete. Each file in `.superpowers/research/` has per-element verdicts:
+    - 04-bar-monitors
+    - 04-launcher
+    - 04-tray-notify
+    - 04-overview-switcher
+    - 04-plasma-style-icons
     - 05-lock-login-splash
     - 06-ghostty
     - 06-shell-fetch
@@ -55,6 +46,12 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - 06-claude-code
     - 07-herdr
     - 07-spotify
+  - Open calls the researchers flagged, which I settle when writing each plan:
+    - Overview: the stock effect's QML is compiled in.
+    - KRunner: its QML is compiled into the krunner binary.
+    - Tray applet sizes: 22 px stock against the chart's 16 px.
+    - Login: Fedora 45 ships Plasma Login Manager, whose greeter is compiled in, so SDDM is the faithful route.
+    - Lock: the QML ships as a Plasma/Shell package.
   - Task 6, my part:
     - Done: the `generate/look.py` darkly_controls rows, with test_darkly_controls_follow_the_chart_widgets RED→GREEN.
     - Done: the command-driven gallery, and `Controls` in `tests/vm/test_geometry.py`. It has 11 checks, all RED on ichor1 Darkly.
