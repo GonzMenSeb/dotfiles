@@ -55,7 +55,7 @@
  
              Layout.minimumWidth: Kirigami.Units.gridUnit * 25
              Layout.maximumWidth: Kirigami.Units.gridUnit * 25
-@@ -144,15 +138,34 @@
+@@ -144,15 +138,51 @@
              placeholderText: results.singleRunner ? i18nc("Textfield placeholder text, query specific KRunner plugin",
                                                      "Search '%1'…", results.singleRunnerMetaData.name)
                                                  : i18nc("Textfield placeholder text", "Search…")
@@ -66,11 +66,28 @@
 +            implicitHeight: Chart.inputHeight
 +            leftPadding: Chart.inputPadding + Chart.inputIconSize + Chart.inputGap
 +
-+            cursorDelegate: Rectangle {
++            cursorDelegate: Item {
++                id: caret
++                property bool lit: true
++
 +                width: Chart.caretWidth
-+                height: Chart.caretHeight
-+                color: Chart.caretColor
 +                visible: queryField.cursorVisible
++
++                Rectangle {
++                    anchors.verticalCenter: parent.verticalCenter
++                    width: parent.width
++                    height: Chart.caretHeight
++                    color: Chart.caretColor
++                    opacity: caret.lit ? 1 : 0
++                }
++
++                Timer {
++                    interval: Qt.styleHints.cursorFlashTime / 2
++                    repeat: true
++                    running: queryField.cursorVisible && Qt.styleHints.cursorFlashTime > 0
++                    onRunningChanged: caret.lit = true
++                    onTriggered: caret.lit = !caret.lit
++                }
 +            }
  
              KeyNavigation.up: activeListView
@@ -93,7 +110,16 @@
                  leftPadding: parent.leftPadding
                  topPadding: parent.topPadding
                  rightPadding: parent.rightPadding
-@@ -309,79 +322,49 @@
+@@ -263,6 +293,8 @@
+                     && fadedTextCompletion.text && queryField.text !== fadedTextCompletion.text) {
+                     queryField.text = fadedTextCompletion.text
+                     fadedTextCompletion.text = ""
++                } else if (results.visible && results.moveGroup(1)) {
++                    results.forceActiveFocus(Qt.TabFocusReason)
+                 } else {
+                     event.accepted = false
+                 }
+@@ -309,79 +341,49 @@
                  }
              }
          }
@@ -206,7 +232,7 @@
          }
      }
  
-@@ -390,8 +373,8 @@
+@@ -390,8 +392,8 @@
          Layout.fillWidth: true
          Layout.fillHeight: true
          Layout.maximumHeight: listView.contentHeight
@@ -217,7 +243,7 @@
          visible: root.query.length === 0 && listView.count > 0
          // don't accept keyboard input when not visible so the keys propagate to the other list
          enabled: visible
-@@ -399,24 +382,42 @@
+@@ -399,24 +401,42 @@
          ListView {
              id: listView // needs this id so the delegate can access it
              keyNavigationWraps: false
@@ -267,7 +293,7 @@
              }
  
              onActiveFocusChanged: {
-@@ -496,8 +497,16 @@
+@@ -496,8 +516,16 @@
  
      }
  
