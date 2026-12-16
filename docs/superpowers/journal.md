@@ -56,7 +56,11 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - Done: the `generate/look.py` darkly_controls rows, with test_darkly_controls_follow_the_chart_widgets RED→GREEN.
     - Done: the command-driven gallery, and `Controls` in `tests/vm/test_geometry.py`. It has 11 checks, all RED on ichor1 Darkly.
     - Remaining: the agent's patch, then a VM run, then the commit.
-- [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
+- [ ] 04 Shell surfaces, split into four plans. Workflow wf_eba19b79-95c (background) is drafting them as `docs/superpowers/plans/2026-12-16-ichor-04{a-plasma-style,b-bar,c-launcher,d-overview-switcher}.md`. Review each plan before executing it.
+  - 04a: Plasma style and glass, symbolic icons, notifications, OSD
+  - 04b: bar, plasmoids, tray wrappers, panorama
+  - 04c: Kickoff fork, KRunner fork
+  - 04d: Overview fork, Alt+Tab switcher
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
 - [ ] 07 Apps: `herdr-ichor`, `claude-code-ichor`, Spotify/Spicetify
@@ -96,6 +100,19 @@ Plans 01 and 02. The full ledgers are deleted; these lines are the record.
     - chart-page styling entries
     - misleading Herdr ANSI keys
     - `line_of` unused
+
+Plan 04 decisions (made on the user's behalf, under the exactness rule; approach B extended):
+- D1: a generated Plasma style, ichor. It ships no colors file, and its plasmarc has no AdaptiveTransparency or ContrastEffect.
+- D2: the bar.
+  - It is an auto-hiding 30 px panel on every monitor, kept in shape by an evaluateScript reconcile at login and on screen changes.
+  - It uses custom pager, clock and vitals plasmoids.
+  - The tray hosts StatusNotifier items only, with four wrapper applets drawing 16 px glyphs, 14 px gaps and the alarm dot.
+- D3: the panorama wallpaper is sliced per screen and re-sliced when the screens change.
+- D4: Kickoff is forked (design call 16).
+- D5: KRunner is forked: Plasma 6.8.4's krunner is built locally as a separate binary and started through a user D-Bus service override for org.kde.krunner. No system file is replaced.
+- D6: Overview is forked: KWin 6.8.4's overview becomes an out-of-tree effect, the same model as Better Blur DX. The stock overview is disabled.
+- D7: Alt+Tab uses an Ichor tabbox switcher package.
+- D8: the chart's radius ladder (desktop.html:327) wins over the OSD pill mock, so the OSD is one 14 px glass.
 
 Plan 03 decisions:
 - Better Blur DX and Rounded Corners come from pinned RPM files (url and sha256) in the local repo, not from enabled COPRs.
