@@ -3,6 +3,7 @@ import json
 import unittest
 
 from generate import plasmastyle
+from generate.chart import load_surface
 from generate.look import channels, palette
 from tests.vm import vm
 from tests.vm.bench import exit_code, first_install, run_install
@@ -13,11 +14,18 @@ PING = "busctl --user call org.kde.plasmashell /PlasmaShell org.freedesktop.DBus
 NIGHT_LIGHT = "busctl --user get-property org.kde.KWin /org/kde/KWin/NightLight org.kde.KWin.NightLight"
 GREEN = (0, 255, 0)
 SHEET_NAMES = ("ichor-bell", "ichor-mic-off", "start-here-kde", "com.spotify.Client")
+NOTIFY = load_surface("notify")
+TRAY = load_surface("tray")
+NIGHT_COLOR_MODES = {"after sunset": "DarkLight"}
+
+
+def config(file, group, key):
+    groups = " ".join(f"--group '{part}'" for part in group.split("/"))
+    return vm.in_session(f"kreadconfig6 --file {file} {groups} --key {key}")
 
 
 def read(setting):
-    groups = " ".join(f"--group '{group}'" for group in setting.group.split("/"))
-    return vm.in_session(f"kreadconfig6 --file {setting.file} {groups} --key {setting.key}")
+    return config(setting.file, setting.group, setting.key)
 
 
 def colour(name):
@@ -55,10 +63,18 @@ class Style(unittest.TestCase):
             if setting.file == "plasmanotifyrc" or setting.group == "OSD":
                 self.assertEqual(read(setting), setting.value, setting)
 
-    def test_night_color_is_on_at_3400(self):
-        for setting in plasmastyle.night_color():
-            self.assertEqual(read(setting), setting.value, setting)
-        self.assertEqual(vm.in_session(f"{NIGHT_LIGHT} enabled"), "b true")
+    def test_toasts_time_out_as_the_chart_says_in_the_chart_corner(self):
+        self.assertLessEqual({"notify.toast.first_top", "notify.toast.right_margin"}, NOTIFY.keys())
+        self.assertEqual(config("plasmanotifyrc", "Notifications", "PopupPosition"), "TopRight")
+        self.assertEqual(config("plasmanotifyrc", "Notifications", "PopupTimeout"), str(NOTIFY["notify.toast.timeout"] * 1000))
+
+    def test_night_color_follows_the_power_popup(self):
+        on = str(TRAY["tray.power.night_light.state_default"] == "on").lower()
+        wanted = {"Active": on, "Mode": NIGHT_COLOR_MODES[TRAY["tray.power.night_light.schedule"]],
+                  "NightTemperature": str(TRAY["tray.power.night_light.temperature"])}
+        for key, value in wanted.items():
+            self.assertEqual(config("kwinrc", "NightColor", key), value, key)
+        self.assertEqual(vm.in_session(f"{NIGHT_LIGHT} enabled"), f"b {on}")
 
     def test_power_actions_mark_and_osd_icons_are_ichor(self):
         for name in ("start-here-kde-symbolic", "system-shutdown", "system-reboot", "system-suspend", "system-lock-screen",
