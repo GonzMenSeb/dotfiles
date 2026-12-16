@@ -25,6 +25,7 @@ CHROME = METRICS["glassPadding"] + METRICS["glassBorder"]
 THUMB_WIDTH = METRICS["cardWidth"] - 2 * METRICS["cardPadding"]
 TOLERANCE = 4
 SWATCH_TOLERANCE = 6
+CORNER_REACH = 12
 
 
 def kwinrc(key):
@@ -108,7 +109,7 @@ def capture(output):
 
     def ready():
         found["picture"] = shot("switcher")
-        found["card"] = box_of(found["picture"], band(output), RING, TOLERANCE)
+        found["card"] = box_of(found["picture"], band(output), RING, TOLERANCE, reach=CORNER_REACH)
         return found["card"] is not None
 
     settle(ready, "the switcher")

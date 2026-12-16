@@ -33,9 +33,11 @@ function panelOf(panel) {
     widgets.push(widgetOf(found[i]));
   }
   widgets.sort(function (a, b) { return a.index - b.index; });
-  return {id: panel.id, screen: panel.screen, location: panel.location, height: panel.height,
-          hiding: panel.hiding, floating: panel.floating, floatingApplets: panel.floatingApplets,
-          opacity: panel.opacity, lengthMode: panel.lengthMode, widgets: widgets};
+  var seen = Math.max(panel.screen, 0) < screenCount;
+  return {id: panel.id, screen: panel.screen, location: panel.location, height: seen ? panel.height : null,
+          hiding: seen ? panel.hiding : null, floating: seen ? panel.floating : null,
+          floatingApplets: seen ? panel.floatingApplets : null, opacity: seen ? panel.opacity : null,
+          lengthMode: seen ? panel.lengthMode : null, widgets: widgets};
 }
 function desktopOf(desktop) {
   desktop.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
@@ -54,23 +56,17 @@ var foundDesktops = desktops();
 for (var d = 0; d < foundDesktops.length; ++d) {
   desktopList.push(desktopOf(foundDesktops[d]));
 }
+var panelList = [];
 var foundPanels = panels();
-var settled = screenCount > 0;
 for (var p = 0; p < foundPanels.length; ++p) {
-  settled = settled && Math.max(foundPanels[p].screen, 0) < screenCount;
+  panelList.push(panelOf(foundPanels[p]));
 }
-if (settled) {
-  var panelList = [];
-  for (var q = 0; q < foundPanels.length; ++q) {
-    panelList.push(panelOf(foundPanels[q]));
-  }
-  var knownList = [];
-  var types = knownWidgetTypes;
-  for (var k = 0; k < types.length; ++k) {
-    knownList.push(String(types[k]));
-  }
-  print(JSON.stringify({screens: screenList, desktops: desktopList, panels: panelList, known: knownList}));
+var knownList = [];
+var types = knownWidgetTypes;
+for (var k = 0; k < types.length; ++k) {
+  knownList.push(String(types[k]));
 }
+print(JSON.stringify({screens: screenList, desktops: desktopList, panels: panelList, known: knownList}));
 """
 
 

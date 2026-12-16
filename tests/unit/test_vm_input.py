@@ -21,6 +21,25 @@ def infos(*rows):
                                                           for name, keys in rows]]})
 
 
+class Unreachable(unittest.TestCase):
+    def run_with(self, *results):
+        replies = [mock.Mock(returncode=code, stdout="out", stderr=message) for code, message in results]
+        with mock.patch.object(vm.subprocess, "run", side_effect=replies) as run:
+            return vm.fedora_vm("ssh", "true", check=False), run.call_count
+
+    def test_a_banner_timeout_is_retried_because_the_command_never_ran(self):
+        result, calls = self.run_with((255, vm.UNREACHABLE), (255, vm.UNREACHABLE), (0, ""))
+        self.assertEqual((result.returncode, calls), (0, 3))
+
+    def test_other_failures_are_not_retried(self):
+        result, calls = self.run_with((1, "Call failed"))
+        self.assertEqual((result.returncode, calls), (1, 1))
+
+    def test_a_guest_that_stays_unreachable_gives_up(self):
+        result, calls = self.run_with(*[(255, vm.UNREACHABLE)] * vm.UNREACHABLE_ATTEMPTS)
+        self.assertEqual((result.returncode, calls), (255, vm.UNREACHABLE_ATTEMPTS))
+
+
 class CombinedKey(unittest.TestCase):
     def test_letters_and_modifiers_follow_qt(self):
         self.assertEqual(vm.combined_key("Meta+W"), 0x10000057)

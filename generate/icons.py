@@ -28,6 +28,11 @@ def symbolic(paths):
             f"{paths}</svg>\n")
 
 
+def placed(paths, offset, size, attributes):
+    scale = f"{size / 24:.5f}".rstrip("0").rstrip(".")
+    return f'<g transform="translate({offset} {offset}) scale({scale})" fill="none" {attributes}>{paths}</g>'
+
+
 def tile_stroke(size):
     return "1.6" if 1.5 * 24 / (size * 0.5) > 1.9 else "1.5"
 
@@ -55,9 +60,8 @@ def tile(paths, top, bottom, colour, stroke, bead, size=TILE):
         f'<rect x="-1" y="-1" width="{size + 2}" height="{size + 2}" rx="{number(radius + 1)}" fill="#000" fill-opacity=".6"/>'
         f'<rect width="{size}" height="{size}" rx="{number(radius)}" fill="url(#face)"/>'
         f'<rect width="{size}" height="{size}" fill="#fff" fill-opacity=".06" clip-path="url(#shape)" mask="url(#highlight)"/>'
-        f'<svg x="{offset}" y="{offset}" width="{glyph_size}" height="{glyph_size}" viewBox="0 0 24 24" fill="none" '
-        f'color="{colour}" stroke="{colour}" stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
-        f"{bead_mark}</svg>\n"
+        + placed(paths, offset, glyph_size, f'color="{colour}" stroke="{colour}" stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round"')
+        + f"{bead_mark}</svg>\n"
     )
 
 

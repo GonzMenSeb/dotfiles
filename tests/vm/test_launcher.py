@@ -282,7 +282,7 @@ class KRunnerLook(unittest.TestCase):
         level = lambda y: sum(luminance(picture.pixel(x, y)) for x in range(left, right, 4))
         self.assertGreater(level(divider), level(divider - 3))
         self.assertGreater(level(divider), level(divider + 3))
-        self.assertAlmostEqual(level(frame["y"] + pad), level(frame["y"] + pad + field // 2), delta=right - left)
+        self.assertAlmostEqual(level(frame["y"] + pad), level(frame["y"] + pad + 4), delta=right - left)
 
     def test_caret_is_art(self):
         art, tallest = self.values["caretColor"], 0
@@ -338,7 +338,7 @@ class KRunnerLook(unittest.TestCase):
     def test_footer_hints_are_mute(self):
         picture, frame, _ = self.look()
         mute = self.values["footerColor"]
-        bottom = frame["y"] + frame["height"] - self.values["footerPadding"][2]
+        bottom = frame["y"] + frame["height"] - self.values["padding"] - self.values["footerPadding"][2]
         top = bottom - self.values["footerFontSize"]
         found = sum(close_to(picture.pixel(x, y), mute, COLOUR_TOLERANCE)
                     for x in range(frame["x"], frame["x"] + frame["width"]) for y in range(top, bottom))
