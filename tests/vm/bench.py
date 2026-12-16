@@ -35,6 +35,7 @@ def first_install(outputs=OUTPUTS):
 
 def _boot_and_install(outputs):
     global _outputs, _halt_at_exit, _hooked
+    vm.claim()
     running = os.environ.get("ICHOR_VM_REUSE") and vm.running() and len(vm.outputs())
     if not _hooked:
         atexit.register(_release)

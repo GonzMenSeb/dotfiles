@@ -28,6 +28,11 @@ class FirstInstall(unittest.TestCase):
         bench.first_install()
         self.assertEqual(self.boots(), [(2,)])
 
+    def test_the_vm_is_claimed_before_it_is_reset(self):
+        self.vm.reset.side_effect = lambda: self.vm.claim.assert_called_once_with()
+        bench.first_install()
+        self.vm.reset.assert_called_once()
+
     def test_asking_for_more_outputs_boots_again(self):
         bench.first_install()
         self.vm.running.return_value = True
