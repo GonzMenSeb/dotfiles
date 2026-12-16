@@ -45,6 +45,20 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
     - Ruling: no MenuPressedColor, because the chart has no pressed menu row.
     - My part: the `generate/look.py` rows, the gallery checks (focus states driven by a command file), then VM runs.
   - The same workflow runs 5 Sonnet investigators for Plan 04 (bar-monitors, launcher, tray-notify, overview-switcher, plasma-style-icons). Each writes `.superpowers/research/04-<topic>.md`.
+  - Workflow wf_b2d7e966-fec (background) runs 9 read-only Sonnet investigators for Plans 05–07. Each writes `.superpowers/research/<topic>.md`. The topics are:
+    - 05-lock-login-splash
+    - 06-ghostty
+    - 06-shell-fetch
+    - 06-htop-btop
+    - 06-graphs-cava
+    - 06-neovim
+    - 06-claude-code
+    - 07-herdr
+    - 07-spotify
+  - Task 6, my part:
+    - Done: the `generate/look.py` darkly_controls rows, with test_darkly_controls_follow_the_chart_widgets RED→GREEN.
+    - Done: the command-driven gallery, and `Controls` in `tests/vm/test_geometry.py`. It has 11 checks, all RED on ichor1 Darkly.
+    - Remaining: the agent's patch, then a VM run, then the commit.
 - [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
 - [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
