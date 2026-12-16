@@ -36,3 +36,42 @@ run_part() {
   say "ichor: $part changed=$(tally changed) ok=$(tally ok)"
   rm -f "$ICHOR_TALLY"
 }
+
+as_root() {
+  if (($(id -u) == 0)); then
+    "$@"
+  elif sudo -n true 2>/dev/null || [[ -t 0 ]]; then
+    sudo "$@"
+  else
+    error "sudo needs a password and there is no terminal to ask on: run install from a terminal"
+    return 1
+  fi
+}
+
+ensure_rpms() {
+  local package missing=()
+  for package; do
+    rpm -q "$package" >/dev/null 2>&1 || missing+=("$package")
+  done
+  if ((${#missing[@]} == 0)); then
+    ok "packages: $*"
+    return 0
+  fi
+  as_root dnf install -y -q "${missing[@]}"
+  changed "installed ${missing[*]}"
+}
+
+SYNCED=0
+sync_dir_as_root() {
+  local source=$1 target=$2 label=$3
+  if diff -rq "$source" "$target" >/dev/null 2>&1; then
+    ok "$label"
+    return 0
+  fi
+  as_root rm -rf "$target"
+  as_root install -d -m 755 "$target"
+  as_root cp -r --no-preserve=ownership "$source"/. "$target"/
+  as_root chmod -R a+rX "$target"
+  changed "$label"
+  SYNCED=1
+}
