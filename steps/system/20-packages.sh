@@ -1,0 +1,21 @@
+source "$ICHOR_REPO/lib/download.sh"
+source "$ICHOR_REPO/lib/packages.sh"
+source "$ICHOR_REPO/lib/lock.sh"
+
+step_main() {
+  ensure_rpms rpm-build createrepo_c dnf5-plugins python3
+
+  local name file rpms=()
+  for name in klassy darkly; do
+    build_package "$name"
+    rpms+=("$BUILT_DIR"/*.rpm)
+  done
+  for name in better-blur-dx-rpm roundcorners-rpm; do
+    file=$(fetch_pinned "$name")
+    rpms+=("$file")
+  done
+
+  publish_local_repo "${rpms[@]}"
+  install_local_rpms "${rpms[@]}"
+  apply_versionlock "${rpms[@]}"
+}
