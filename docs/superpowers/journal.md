@@ -20,31 +20,62 @@ The `ichor` branch reproduces Ichor chart v5 exactly on `pc-setup`'s Fedora 45 V
 
 ## Checklist
 
-- [ ] **01 Test bench and install skeleton**
-  - Tasks 1–6 are done.
-  - Task 7 is done (df2c9c6). The VM suite passes 5/5 in 661 s. The `pc-setup` sudo change is caa8835 (pushed).
-  - Final review is done and its fixes are committed: dotfiles 9818232 and fce38ba, pc-setup 8ccda97 and 3795233 (the unlock probe now matches only the field border; pc-setup NOT pushed yet). The `.pyc` files are purged from history.
-  - VM suite re-run in progress (log: scratchpad `vm-suite.log`). When it passes:
-    - push pc-setup
-    - delete `.superpowers/sdd/2026-12-15-ichor-01-*`
-    - mark Plan 01 done
-- [x] **02 Spec**: done in 3a620c0. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), `spec/conflicts.json`, and icons in `icons/ichor/`. Read surfaces with `generate.chart.load_surface(id)`.
-  - Final review fixes are committed in 0fcf846 (strict grounding in `generate/surfaces.py`, the Dolphin tile, 9 real conflicts). When the Plan 01 VM run is green, delete the Plan 02 workspace.
-- [ ] 03 Desktop core: `packages/` (Klassy, Darkly, gnuplot), COPR add-ons, versionlock, colours, Plasma style, decoration, effects, cursor, icons, fonts
-  - Research is done. Results are in `.superpowers/research/packages.json`; draft patches (Klassy shadow, title-bar height, ring; Darkly radii; gnuplot spec) are in `.superpowers/research/files/`. Write the Plan 03 doc from these.
-- [ ] 04 Shell surfaces: plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
+- [x] **01 Test bench and install skeleton**: done. Final review fixes are in dotfiles 9818232 and fce38ba, and pc-setup 8ccda97 and 3795233 (pushed). VM suite 5/5 green.
+- [x] **02 Spec**: done in 3a620c0, review fixes in 0fcf846. Tokens, 42 grounded surfaces (`entries` are machine-safe, `derived` are paraphrases), and 9 real contradictions in `spec/conflicts.json`, each side cited by line. Icons are in `icons/ichor/`. `generate.chart.load_surface(id)` returns `{key: value}` from entries only.
+- [ ] **03 Packages and lock**: the `packages/` builder and cache (Klassy and Darkly patched, Qt6), the local repo, the archive of COPR RPMs (BBDX and Rounded Corners), and `versionlock.toml` for the KWin-coupled set.
+  - Research: `.superpowers/research/packages.json` and `.superpowers/research/files/`.
+  - Task 1 is a compile spike. Docker is on the host, so the spike can use a fedora:45 container without holding the VM.
+- [ ] **03b Desktop look config**: colour scheme (from the chart's fragment plus the palette roles), Klassy and Darkly config, effect settings, cursor, icon theme, fonts.
+  - Rule on 10 pt (13.33 px) vs the 12.5 px mocks.
+  - The Darkly menu background and row hover come from spec keys (patch adds kcfg Color keys), not hard-coded.
+  - Check whether Rounded Corners can draw the 5% inset highlight.
+- [ ] 04 Shell surfaces: Plasma style, plasmoids, bars, KRunner, tray, OSD, Overview, Alt+Tab, panorama
 - [ ] 05 Lock, login, splash
-- [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs, Neovim
+- [ ] 06 Terminal: Ghostty, zsh/Starship, fastfetch, htop, btop, cava, graphs (gnuplot in `packages/`), Neovim
 - [ ] 07 Apps: `herdr-ichor`, `claude-code-ichor`, Spotify/Spicetify
 - [ ] 08 Guard, upgrade, performance, look gate, Ansible handoff
 
 ## State
+
+## Decisions made on the user's behalf
+
+Plans 01 and 02. The full ledgers are deleted; these lines are the record.
+
+- `unlock` waits for the passphrase field's border colour, which the test fixtures check, or for 25 unpaused seconds under `GL=1`.
+- `OUTPUTS=n` adds one virtio GPU per monitor, because QEMU 6.2 leaves extra heads disconnected. `RESOLUTION` fixes each mode.
+- The test VM gets passwordless sudo and autologin. Neither ever comes from the dotfiles.
+- All Monaspace Neon static cuts are installed, Wide and SemiWide included.
+- The install lock lives in `/run/user/<uid>` even when `XDG_RUNTIME_DIR` is unset.
+- Spec: paraphrased values go to `derived`, and generators must not read them.
+  - A single colour word in a snippet grounds that colour.
+  - Drawn glyph runs are counted, and expressions are evaluated against the chart's constants.
+- App tiles are drawn on a 64 px canvas so the drop shadow fits.
+- Deferred minors:
+  - Plan 01:
+    - preflight message when `kwin` is missing
+    - curl stall timeout
+    - empty filename after a failed fetch
+    - unit `ExecStart` with spaces in the path
+    - guest path `~/dotfiles` hardcoded
+    - login-unit test should require an exit timestamp
+    - second-run test trusts step counts
+    - "guard off" only logged
+    - README lacks the sudo rule
+  - Plan 02:
+    - tile shadow clipped by about 1/255 at the edges
+    - per-size tiles below 38 px
+    - tile values hard-coded
+    - unit synonyms
+    - chart-page styling entries
+    - misleading Herdr ANSI keys
+    - `line_of` unused
 
 - **`pc-setup` (pushed):**
   - 09f6ca5: thermal guard, 2 CPUs, Fedora OVMF
   - e78b199: `session`/`push`/`shot`, prompt-aware `unlock`
   - e351197: `OUTPUTS` and `RESOLUTION`
   - caa8835: passwordless sudo for the test user
+  - 8ccda97, 3795233: cool guard pauses, the field-border unlock probe, guarded `install`
 - **`dotfiles` (local branch `ichor`, not pushed):**
   - f168464: install skeleton
   - fb85e2a: downloads and fonts
