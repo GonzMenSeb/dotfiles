@@ -339,6 +339,150 @@
       "token": "mute"
     },
     {
+      "key": "spbuild.colorini.text.hex",
+      "value": "d9cfcf",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1560,
+      "snippet": "['text','d9cfcf',"
+    },
+    {
+      "key": "spbuild.colorini.subtext.hex",
+      "value": "8f8589",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1561,
+      "snippet": "['subtext','8f8589',"
+    },
+    {
+      "key": "spbuild.colorini.main.hex",
+      "value": "0b0a0c",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1562,
+      "snippet": "['main','0b0a0c',"
+    },
+    {
+      "key": "spbuild.colorini.main-elevated.hex",
+      "value": "1a171b",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1563,
+      "snippet": "['main-elevated','1a171b',"
+    },
+    {
+      "key": "spbuild.colorini.highlight.hex",
+      "value": "1a171b",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1564,
+      "snippet": "['highlight','1a171b',"
+    },
+    {
+      "key": "spbuild.colorini.highlight-elevated.hex",
+      "value": "252126",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1565,
+      "snippet": "['highlight-elevated','252126',"
+    },
+    {
+      "key": "spbuild.colorini.sidebar.hex",
+      "value": "121014",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1566,
+      "snippet": "['sidebar','121014',"
+    },
+    {
+      "key": "spbuild.colorini.player.hex",
+      "value": "060506",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1567,
+      "snippet": "['player','060506',"
+    },
+    {
+      "key": "spbuild.colorini.card.hex",
+      "value": "121014",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1568,
+      "snippet": "['card','121014',"
+    },
+    {
+      "key": "spbuild.colorini.shadow.hex",
+      "value": "000000",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1569,
+      "snippet": "['shadow','000000',"
+    },
+    {
+      "key": "spbuild.colorini.selected-row.hex",
+      "value": "3d0c12",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1570,
+      "snippet": "['selected-row','3d0c12',"
+    },
+    {
+      "key": "spbuild.colorini.button.hex",
+      "value": "a3121f",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1571,
+      "snippet": "['button','a3121f',"
+    },
+    {
+      "key": "spbuild.colorini.button-active.hex",
+      "value": "d42a35",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1572,
+      "snippet": "['button-active','d42a35',"
+    },
+    {
+      "key": "spbuild.colorini.button-disabled.hex",
+      "value": "5c5459",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1573,
+      "snippet": "['button-disabled','5c5459',"
+    },
+    {
+      "key": "spbuild.colorini.tab-active.hex",
+      "value": "2e292f",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1574,
+      "snippet": "['tab-active','2e292f',"
+    },
+    {
+      "key": "spbuild.colorini.notification.hex",
+      "value": "252126",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1575,
+      "snippet": "['notification','252126',"
+    },
+    {
+      "key": "spbuild.colorini.notification-error.hex",
+      "value": "ff4545",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1576,
+      "snippet": "['notification-error','ff4545',"
+    },
+    {
+      "key": "spbuild.colorini.misc.hex",
+      "value": "5c5459",
+      "unit": "text",
+      "file": "apps.html",
+      "line": 1577,
+      "snippet": "['misc','5c5459',"
+    },
+    {
       "key": "spbuild.colorini.view.swatch.width",
       "value": 42,
       "unit": "px",

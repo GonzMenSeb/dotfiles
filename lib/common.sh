@@ -140,6 +140,27 @@ ensure_line() {
   changed "${file/#$HOME/\~}"
 }
 
+place_executable() {
+  local source=$1 target=$2
+  if cmp -s "$source" "$target" && [[ -x $target ]]; then
+    ok "${target/#$HOME/\~}"
+    return 0
+  fi
+  install -D -m 755 "$source" "$target"
+  changed "${target/#$HOME/\~}"
+}
+
+ensure_link() {
+  local target=$1 link=$2
+  if [[ $(readlink "$link" 2>/dev/null) == "$target" ]]; then
+    ok "${link/#$HOME/\~}"
+    return 0
+  fi
+  mkdir -p "$(dirname "$link")"
+  ln -sfn "$target" "$link"
+  changed "${link/#$HOME/\~}"
+}
+
 content_hash() {
   (
     cd "$1"

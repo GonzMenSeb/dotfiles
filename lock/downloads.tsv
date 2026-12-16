@@ -27,6 +27,11 @@ ts-go	228db22	https://github.com/stefanvanburen/tree-sitter-go/archive/228db229c
 ts-printf	ec4e567	https://github.com/tree-sitter-grammars/tree-sitter-printf/archive/ec4e5674573d5554fccb87a887c97d4aec489da7.tar.gz	6ce2466de5eb157e05c198c00f1814bb37cd75f9a74df8bb29dd7cbe1d0b6563
 ts-hcl	64ad627	https://github.com/tree-sitter-grammars/tree-sitter-hcl/archive/64ad62785d442eb4d45df3a1764962dafd5bc98b.tar.gz	b71a0efe45b2aef5e91410d8d4ce15d107be47bc1f729752efae53c60d2d1158
 claude-code-ichor	f489d630	https://github.com/GonzMenSeb/claude-code-ichor/archive/f489d630b1974d0b50eec96b68dcf48b55c0076b.tar.gz	b3e402eb27f9cccfb942608d461007b6d7907a53c34ae8209d970ec776d9f42d
+herdr-app	0.1.21	https://releases.herdr.dev/app/0.1.21/herdr-app-linux-x86_64.tar.gz	bcd5055b2309268cdd9e7fa4b6ddfa3e3abc5c6ffb133dcbe61cea44a4a51d35
+herdr-core	0.1.23	https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz	c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d
+herdr-ichor-source	b00501bf7a34afb7ea91f5dfca67576b0b53d868	https://github.com/GonzMenSeb/herdr-ichor/archive/b00501bf7a34afb7ea91f5dfca67576b0b53d868.tar.gz	6c42ed0ec19223805cd14c9427d7501e2a50693c06032a196c441a3dc0c4a6ac
+spicetify	2.46.7	https://github.com/spicetify/cli/releases/download/v2.46.7/spicetify-2.46.7-linux-amd64.tar.gz	be73b8c82c445f0d5425ef6044d5d46330fb7a3413d81031225c71bba55bb3e2
+spicetify-css-map	1246195f8ea5d3c4d4233643e81422cff7a54c23	https://raw.githubusercontent.com/spicetify/cli/1246195f8ea5d3c4d4233643e81422cff7a54c23/css-map.json	c0a60ee6a71eaef43869186137a8c8473c369863b63337bed2b8b89d37788a21
 ichor-krunner-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
 starship	v1.28.0	https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-musl.tar.gz	fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04
 gnuplot-source	6.0.4	https://downloads.sourceforge.net/gnuplot/gnuplot-6.0.4.tar.gz	458d94769625e73d5f6232500f49cbadcb2b183380d43d2266a0f9701aeb9c5b
