@@ -1,5 +1,6 @@
 import json
 import os
+import socket
 import subprocess
 import time
 from pathlib import Path
@@ -13,6 +14,9 @@ HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
 GUEST_CACHE = ".cache/ichor"
 CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
+QMP_SOCKET = STATE / "qmp.sock"
+SCREEN = tuple(int(n) for n in os.environ.get("RESOLUTION", "1920x1080").split("x"))
+TABLET_RANGE = 0x7FFF
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -106,6 +110,23 @@ def reboot():
 
 def shot(path):
     fedora_vm("shot", str(path))
+
+
+def move_pointer(x, y):
+    events = [{"type": "abs", "data": {"axis": axis, "value": position * TABLET_RANGE // (extent - 1)}}
+              for axis, position, extent in (("x", x, SCREEN[0]), ("y", y, SCREEN[1]))]
+    with socket.socket(socket.AF_UNIX) as qmp:
+        qmp.connect(str(QMP_SOCKET))
+        channel = qmp.makefile("rw")
+        channel.readline()
+        for request in ({"execute": "qmp_capabilities"}, {"execute": "input-send-event", "arguments": {"events": events}}):
+            channel.write(json.dumps(request) + "\n")
+            channel.flush()
+            reply = json.loads(channel.readline())
+            while "return" not in reply and "error" not in reply:
+                reply = json.loads(channel.readline())
+            if "error" in reply:
+                raise RuntimeError(f"qmp {request['execute']}: {reply['error']}")
 
 
 def halt():

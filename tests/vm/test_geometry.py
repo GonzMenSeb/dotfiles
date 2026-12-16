@@ -13,6 +13,7 @@ from tests.vm.bench import first_install
 GALLERY = "ichor-gallery"
 CLIENT = (800, 600)
 PLACE = (300, 200)
+POINTER = (PLACE[0] + 600, PLACE[1] + 450)
 
 
 def for_gallery(body):
@@ -111,6 +112,7 @@ def tearDownModule():
 
 def place_and_activate():
     vm.kwin_script(PLACE_WINDOW, "ichor-place")
+    vm.move_pointer(*POINTER)
     time.sleep(0.5)
 
 
