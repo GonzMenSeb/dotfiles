@@ -21,6 +21,8 @@ Item {
             required property string name
 
             Component.onCompleted: {
+                if (index === 0 && root.userName === "")
+                    root.userName = name
                 if (index === userModel.lastIndex)
                     root.userName = name
             }

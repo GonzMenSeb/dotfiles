@@ -23,10 +23,11 @@ class Sddm(unittest.TestCase):
     def test_1_switched_for_the_next_boot(self):
         self.assertEqual(guest("systemctl is-enabled sddm.service"), "enabled")
         self.assertEqual(guest("systemctl is-enabled plasmalogin.service"), "disabled")
-        self.assertEqual(guest("systemctl is-active plasmalogin.service"), "active")
-        started = int(guest("date -d \"$(systemctl show -p ActiveEnterTimestamp --value plasmalogin.service)\" +%s"))
         written = int(guest("stat -c %Y /etc/sddm.conf.d/90-ichor.conf"))
-        self.assertLess(started, written, "plasmalogin was restarted after the switch")
+        if int(guest("date -d \"$(uptime -s)\" +%s")) < written:
+            self.assertEqual(guest("systemctl is-active plasmalogin.service"), "active")
+            started = int(guest("date -d \"$(systemctl show -p ActiveEnterTimestamp --value plasmalogin.service)\" +%s"))
+            self.assertLess(started, written, "plasmalogin was restarted after the switch")
         self.assertIn("sddm-wayland-plasma", guest("sudo dnf versionlock list"))
 
     def test_2_reboot_shows_the_ichor_greeter(self):

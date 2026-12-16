@@ -40,11 +40,19 @@ Item {
     ShaderEffectSource {
         id: capture
 
-        visible: root.frosted
+        visible: false
         width: root.width
         height: root.height
-        sourceItem: root.backdrop
-        sourceRect: root.backdrop ? root.mapToItem(root.backdrop, 0, 0, root.width, root.height) : Qt.rect(0, 0, 0, 0)
+        sourceItem: root.frosted ? root.backdrop : null
+        sourceRect: {
+            root.x
+            root.y
+            if (root.parent) {
+                root.parent.x
+                root.parent.y
+            }
+            return root.backdrop ? root.mapToItem(root.backdrop, 0, 0, root.width, root.height) : Qt.rect(0, 0, 0, 0)
+        }
     }
 
     Item {
