@@ -356,6 +356,14 @@
       "snippet": "color:var(--fog);text-transform:uppercase;padding-left:.34em"
     },
     {
+      "key": "lock.clock.date.sample",
+      "value": "Monday · 14 December",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "text-transform:uppercase;padding-left:.34em\">Monday · 14 December</div>"
+    },
+    {
       "key": "lock.clock.date.padding_left",
       "value": 0.34,
       "unit": "em",
@@ -1108,6 +1116,14 @@
       "expression": "var(--fog)"
     },
     {
+      "key": "lock.login.date.sample",
+      "value": "Mon 14 Dec · 22:40",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "color:var(--fog)\">Mon 14 Dec · 22:40</div>"
+    },
+    {
       "key": "lock.login.column.left",
       "value": 50,
       "unit": "%",
@@ -1236,6 +1252,14 @@
       "line": 778,
       "snippet": "justify-content:center;color:var(--bone)\">${ic('user',46",
       "expression": "var(--bone)"
+    },
+    {
+      "key": "lock.login.avatar.shadow",
+      "value": "0 20px 50px rgba(0,0,0,.7)",
+      "unit": "css",
+      "file": "desktop.html",
+      "line": 778,
+      "snippet": "box-shadow:0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)"
     },
     {
       "key": "lock.login.name.font_size",
@@ -1385,6 +1409,23 @@
       "expression": "var(--blood)"
     },
     {
+      "key": "lock.login.field.submit.color.ivory",
+      "value": "#f2ebe9",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "justify-content:center;color:var(--ivory)\">${ic('chev',16)}</span></div>",
+      "expression": "var(--ivory)"
+    },
+    {
+      "key": "lock.login.field.submit.icon_size",
+      "value": 16,
+      "unit": "px",
+      "file": "desktop.html",
+      "line": 780,
+      "snippet": "color:var(--ivory)\">${ic('chev',16)}</span></div>"
+    },
+    {
       "key": "lock.login.session_row.margin_top",
       "value": 18,
       "unit": "px",
@@ -1399,6 +1440,14 @@
       "file": "desktop.html",
       "line": 781,
       "snippet": "style=\"justify-content:center;margin-top:18px;gap:28px\">"
+    },
+    {
+      "key": "lock.login.session_row.other_user",
+      "value": "Other user",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "[['user','Other user'],['grid','Plasma (Wayland)']]"
     },
     {
       "key": "lock.login.session_item.gap",
@@ -1441,6 +1490,15 @@
       "snippet": "ic('chevd',12)"
     },
     {
+      "key": "lock.login.session_item.color.fog",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 204,
+      "snippet": ".lab{font-size:11.5px;color:var(--fog)}",
+      "expression": "var(--fog)"
+    },
+    {
       "key": "lock.login.corner_right.right",
       "value": 28,
       "unit": "px",
@@ -1471,6 +1529,15 @@
       "file": "desktop.html",
       "line": 782,
       "snippet": "<span class=\"btn g\" style=\"width:34px;padding:0;color:var(--bone)\">${ic(n,16)}</span>"
+    },
+    {
+      "key": "lock.login.corner_right.button.color.bone",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "desktop.html",
+      "line": 782,
+      "snippet": "<span class=\"btn g\" style=\"width:34px;padding:0;color:var(--bone)\">",
+      "expression": "var(--bone)"
     },
     {
       "key": "lock.login.corner_right.button.icon_size",
@@ -1529,6 +1596,14 @@
       "snippet": "${ic('mark',16)} fedora"
     },
     {
+      "key": "lock.login.corner_left.separator",
+      "value": " · ",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "${ic('mark',16)} fedora · 6.12"
+    },
+    {
       "key": "lock.login.corner_left.color.fog",
       "value": "#8f8589",
       "unit": "hex",
@@ -1544,6 +1619,14 @@
       "file": "desktop.html",
       "line": 781,
       "snippet": "['grid','Plasma (Wayland)']"
+    },
+    {
+      "key": "lock.login.background_key",
+      "value": "background=",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "The Ichor SDDM theme takes a <code>background=</code> path in its theme.conf."
     },
     {
       "key": "lock.splash.background",
@@ -1904,14 +1987,6 @@
       "line": 217,
       "snippet": ".callout{position:absolute;font:12px/1.35 var(--ui);color:var(--fog);white-space:nowrap}",
       "expression": "12px/1.35 var(--ui)"
-    },
-    {
-      "key": "lock.login.avatar.shadow",
-      "value": "0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)",
-      "unit": "css",
-      "file": "desktop.html",
-      "line": 778,
-      "snippet": "box-shadow:0 0 0 2px var(--ox),0 0 0 7px rgba(110,15,23,.25),0 20px 50px rgba(0,0,0,.7)"
     }
   ]
 }

@@ -197,6 +197,54 @@
     "ruling": "the code governs: a 5760x1920 canvas; the asset is 4320x1440, scaled 4/3"
   },
   {
+    "topic": "lock and login wallpaper",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 429,
+        "snippet": "Lock and login sit on Strata darkened to 60%",
+        "says": "lock and login both sit on Strata at 60 %"
+      },
+      {
+        "file": "desktop.html",
+        "line": 769,
+        "snippet": "wallC(1280,720,.6)",
+        "says": "the lock mock draws Strata's wallC crop at 0.6"
+      },
+      {
+        "file": "wallpapers.html",
+        "line": 92,
+        "snippet": "'lock screen'",
+        "says": "Eclipse is assigned to the lock screen"
+      },
+      {
+        "file": "wallpapers.html",
+        "line": 95,
+        "snippet": "'login'",
+        "says": "Monolith is assigned to login"
+      }
+    ],
+    "ruling": "D11: the Desktop tab's lock section governs; Strata for both"
+  },
+  {
+    "topic": "lock minutes colour",
+    "sides": [
+      {
+        "file": "desktop.html",
+        "line": 426,
+        "snippet": "minutes fog",
+        "says": "the caption calls the minutes fog"
+      },
+      {
+        "file": "desktop.html",
+        "line": 227,
+        "snippet": "linear-gradient(180deg,#a99ea2 0%,#6a6166 100%)",
+        "says": "the minutes draw a #a99ea2 to #6a6166 gradient"
+      }
+    ],
+    "ruling": "the code governs (R5)"
+  },
+  {
     "topic": "switcher card width",
     "sides": [
       {

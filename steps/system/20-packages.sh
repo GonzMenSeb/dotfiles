@@ -6,6 +6,7 @@ step_main() {
   ensure_rpms rpm-build createrepo_c dnf5-plugins python3
 
   hold_plasma_release
+  ensure_rpms sddm kde-settings-sddm "sddm-wayland-plasma-$(rpm -q --qf '%{EVR}' plasma-workspace)"
 
   local name file rpms=()
   for name in klassy darkly ichor-notifications ichor-krunner ichor-overview; do

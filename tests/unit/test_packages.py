@@ -16,7 +16,9 @@ FAKES = {
 case $1 in
   -qp) for f; do case $f in *.rpm) case $3 in *EVR*) basename "$f" .rpm ;; *) basename "$f" .rpm | sed 's/-[0-9].*//' ;; esac ;; esac; done ;;
   -qa) cat "$FAKES/qa" ;;
-  -q) if [ "$2" = --qf ] && [ "$4" = kwin ] && [ "$#" = 4 ]; then
+  -q) if [ "$2" = --qf ] && [ "$3" = '%{EVR}' ]; then
+        cat "$FAKES/evr-$4"
+      elif [ "$2" = --qf ] && [ "$4" = kwin ] && [ "$#" = 4 ]; then
         echo 6.8.4
       elif [ "$2" = --qf ]; then
         shift 3
@@ -347,6 +349,23 @@ class LocalRepo(unittest.TestCase):
         r = self.bench.run("install_local_rpms " + " ".join(map(str, self.rpms)), **self.env)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.bench.log("dnf5"), [])
+
+
+class SddmInstall(unittest.TestCase):
+    def test_sddm_packages_install_after_the_hold_and_before_the_lock(self):
+        bench = Bench()
+        (bench.fakes / "evr-plasma-workspace").write_text("6.8.4-2.fc45")
+        (bench.fakes / "dnf").write_text('#!/bin/sh\necho "dnf $*" >> "$FAKES/order"\n')
+        (bench.fakes / "dnf").chmod(0o755)
+        stubs = "; ".join(f'{name}() {{ echo {name} >> "$FAKES/order"; }}' for name in (
+            "hold_plasma_release", "build_package", "fetch_pinned", "publish_local_repo", "install_local_rpms", "apply_versionlock"))
+        result = bench.run(f'source "{REPO}/steps/system/20-packages.sh"; {stubs}; step_main', ICHOR_REPO=str(REPO))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        order = (bench.fakes / "order").read_text().splitlines()
+        sddm = "dnf install -y -q sddm kde-settings-sddm sddm-wayland-plasma-6.8.4-2.fc45"
+        self.assertIn(sddm, order)
+        self.assertLess(order.index("hold_plasma_release"), order.index(sddm))
+        self.assertLess(order.index(sddm), order.index("apply_versionlock"))
 
 
 if __name__ == "__main__":

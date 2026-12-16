@@ -1,0 +1,81 @@
+import argparse
+import os
+import shutil
+from pathlib import Path
+
+from generate import greeter, look, panorama, qmlmetrics
+
+THEME = "ichor"
+FACTS = "/etc/ichor/greeter-facts.conf"
+FACE = "faces/.face.icon"
+METADATA = {"Name": "Ichor", "Type": "sddm-theme", "MainScript": "Main.qml", "ConfigFile": "theme.conf", "Theme-Id": THEME,
+            "Theme-API": "2.0", "QtVersion": "6"}
+
+
+def metadata() -> str:
+    return "[SddmGreeterTheme]\n" + "".join(f"{key}={value}\n" for key, value in METADATA.items())
+
+
+def theme_conf() -> str:
+    return f"[General]\n{greeter.lock()['lock.login.background_key']}{panorama.PANORAMA.name}\n"
+
+
+def glyphs() -> dict[str, str]:
+    lock = greeter.lock()
+    fog, bone = lock["lock.login.session_item.color.fog"], lock["lock.login.corner_right.button.color.bone"]
+    return {
+        "chev": greeter.glyph("chev", lock["lock.login.field.submit.color.ivory"]),
+        "mark": greeter.glyph("mark", lock["lock.login.corner_left.color.fog"]),
+        **{name: greeter.glyph(name, fog) for name in ("user", "grid", "chevd")},
+        **{name: greeter.glyph(name, bone) for name in ("moon", "restart", "power")},
+        "avatar": face(),
+    }
+
+
+def face() -> str:
+    lock = greeter.lock()
+    return greeter.glyph(lock["lock.login.avatar.icon"], lock["lock.login.avatar.icon_color.bone"], lock["lock.login.avatar.icon_stroke"])
+
+
+def dropin() -> str:
+    cursor = {row.key: row.value for row in look.settings() if (row.file, row.group) == ("kcminputrc", "Mouse")}
+    return f"[Theme]\nCurrent={THEME}\nCursorTheme={cursor['cursorTheme']}\nCursorSize={cursor['cursorSize']}\n"
+
+
+def facts_unit() -> str:
+    return ("[Unit]\nDescription=Ichor login screen facts\nBefore=display-manager.service\n\n"
+            "[Service]\nType=oneshot\nExecStart=/usr/local/libexec/ichor-greeter-facts\n\n"
+            "[Install]\nWantedBy=display-manager.service\n")
+
+
+def build(target: Path, facts: str = FACTS) -> None:
+    shutil.rmtree(target, ignore_errors=True)
+    types = sorted({*greeter.qml_types(greeter.GREETERS / "common"), *greeter.qml_types(greeter.GREETERS / "sddm")})
+    files = {"metadata.desktop": metadata(), "theme.conf": theme_conf(), "qmldir": greeter.qmldir(types),
+             "Metrics.qml": qmlmetrics.singleton("Metrics", greeter.login_metrics()), FACE: face(),
+             "images/grain.svg": greeter.grain_svg(), "images/avatar-shadow.png": greeter.avatar_shadow()[0],
+             **{f"glyphs/{name}.svg": svg for name, svg in glyphs().items()}}
+    greeter.write_tree(target, files)
+    for source in (*(greeter.GREETERS / "common").glob("*.qml"), *(greeter.GREETERS / "sddm").glob("*.qml"), panorama.PANORAMA):
+        shutil.copyfile(source, target / source.name)
+    os.symlink(facts, target / "theme.conf.user")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--build", type=Path, metavar="DIR")
+    group.add_argument("--dropin", action="store_true")
+    group.add_argument("--facts-unit", action="store_true")
+    parser.add_argument("--facts", default=FACTS)
+    args = parser.parse_args()
+    if args.build:
+        build(args.build, args.facts)
+    elif args.dropin:
+        print(dropin(), end="")
+    else:
+        print(facts_unit(), end="")
+
+
+if __name__ == "__main__":
+    main()
