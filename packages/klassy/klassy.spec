@@ -1,6 +1,6 @@
 Name:           klassy
 Version:        6.7.4
-Release:        1.ichor1%{?dist}
+Release:        1.ichor1%{?ichor_key:.%{ichor_key}}%{?dist}
 Summary:        Klassy window decoration for KDE Plasma, with Ichor's shadow, ring and title bar options
 
 License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND MIT

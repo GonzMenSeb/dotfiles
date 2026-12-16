@@ -1,7 +1,7 @@
 package_key() {
   local name=$1
   {
-    (cd "$ICHOR_REPO/packages/$name" && find . -type f -print0 | sort -z | xargs -0 sha256sum)
+    (cd "$ICHOR_REPO/packages/$name" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)
     awk -F'\t' -v row="$name-source" '$1 == row' "${ICHOR_DOWNLOADS_LOCK:-$ICHOR_REPO/lock/downloads.tsv}"
     rpm -q --qf '%{NAME}-%{EVR}\n' kwin kdecoration qt6-qtbase kf6-kconfig
   } | sha256sum | cut -c1-16
@@ -26,11 +26,13 @@ build_package() {
     error "could not install the build dependencies of $name"
     return 1
   fi
+  key=$(package_key "$name")
+  BUILT_DIR=$(ichor_cache)/rpms/$name-$key
   mkdir -p "$PACKAGE_WORK/SOURCES"
   cp "$source" "$PACKAGE_WORK/SOURCES/"
   find "$package" -maxdepth 1 -name '*.patch' -exec cp -t "$PACKAGE_WORK/SOURCES/" {} +
 
-  if ! rpmbuild -bb --define "_topdir $PACKAGE_WORK" --define "_smp_ncpus_max ${ICHOR_BUILD_JOBS:-$(nproc)}" \
+  if ! rpmbuild -bb --define "_topdir $PACKAGE_WORK" --define "_smp_ncpus_max ${ICHOR_BUILD_JOBS:-$(nproc)}" --define "ichor_key $key" \
     "$package/$name.spec" >"$PACKAGE_WORK/build.log" 2>&1; then
     tail -n 40 "$PACKAGE_WORK/build.log" >&2
     rm -rf "$PACKAGE_WORK"
@@ -52,26 +54,19 @@ LOCAL_REPO=${ICHOR_LOCAL_REPO:-/var/lib/ichor/repo}
 LOCAL_REPO_FILE=${ICHOR_LOCAL_REPO_FILE:-/etc/yum.repos.d/ichor-local.repo}
 
 publish_local_repo() {
-  local rpm stale changes=0
-  local -A wanted=()
-  as_root install -d -m 755 "$LOCAL_REPO"
-  for rpm; do
-    wanted[${rpm##*/}]=1
-    if ! cmp -s "$rpm" "$LOCAL_REPO/${rpm##*/}"; then
-      as_root install -m 644 "$rpm" "$LOCAL_REPO/"
-      changes=1
-    fi
-  done
-  for stale in "$LOCAL_REPO"/*.rpm; do
-    [[ -e $stale && -z ${wanted[${stale##*/}]:-} ]] || continue
-    as_root rm -f "$stale"
-    changes=1
-  done
-  if ((changes)) || [[ ! -d $LOCAL_REPO/repodata ]]; then
-    as_root createrepo_c --update -q "$LOCAL_REPO" >/dev/null
-    changed "local repo: $# packages"
-  else
+  local rpm stale wanted
+  wanted=$(for rpm; do printf '%s %s\n' "$(sha256_of "$rpm")" "${rpm##*/}"; done | LC_ALL=C sort)
+  if [[ $(cat "$LOCAL_REPO/.published" 2>/dev/null) == "$wanted" && -d $LOCAL_REPO/repodata ]]; then
     ok "local repo: $# packages"
+  else
+    as_root install -d -m 755 "$LOCAL_REPO"
+    for stale in "$LOCAL_REPO"/*.rpm; do
+      [[ -e $stale ]] && as_root rm -f "$stale"
+    done
+    as_root install -m 644 "$@" "$LOCAL_REPO/"
+    as_root createrepo_c --update -q "$LOCAL_REPO" >/dev/null
+    printf '%s\n' "$wanted" | as_root tee "$LOCAL_REPO/.published" >/dev/null
+    changed "local repo: $# packages"
   fi
 
   local definition

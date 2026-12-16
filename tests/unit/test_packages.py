@@ -14,7 +14,10 @@ FAKES = {
     "rpm": """#!/bin/sh
 case $1 in
   -qp) for f; do case $f in *.rpm) case $3 in *EVR*) basename "$f" .rpm ;; *) basename "$f" .rpm | sed 's/-[0-9].*//' ;; esac ;; esac; done ;;
-  -q) if [ "$2" = --qf ]; then
+  -qa) cat "$FAKES/qa" ;;
+  -q) if [ "$2" = --qf ] && [ "$4" = kwin ] && [ "$#" = 4 ]; then
+        echo 6.8.4
+      elif [ "$2" = --qf ]; then
         shift 3
         for p; do echo "$p-$(cat "$FAKES/evr-$p" 2>/dev/null || echo 1.0-1)"; done
       else
@@ -39,6 +42,8 @@ mkdir -p "$topdir/RPMS/x86_64"
 """,
     "dnf5": """#!/bin/sh
 echo "$*" >> "$FAKES/log-dnf5"
+[ "$1" = builddep ] && [ -e "$FAKES/builddep-moves-qt" ] && echo 6.12.2-1.fc45 > "$FAKES/evr-qt6-qtbase"
+exit 0
 """,
     "sudo": """#!/bin/sh
 [ "$1" = -n ] && shift
@@ -126,6 +131,11 @@ class PackageBuilder(unittest.TestCase):
         (self.bench.fakes / "evr-qt6-qtbase").write_text("6.12.2-1.fc45")
         self.assertNotEqual(self.bench.key(), before)
 
+    def test_every_package_spec_carries_the_cache_key_in_its_release(self):
+        for spec in sorted((REPO / "packages").glob("*/*.spec")):
+            release = next(line for line in spec.read_text().splitlines() if line.startswith("Release:"))
+            self.assertIn("%{?ichor_key:.%{ichor_key}}", release, spec.name)
+
     def test_failed_rpmbuild_leaves_no_cache_entry(self):
         (self.bench.fakes / "fail-rpmbuild").touch()
         r = self.bench.build()
@@ -151,6 +161,19 @@ class PackageBuilder(unittest.TestCase):
         r = self.bench.run("fetch_pinned addon-rpm")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("./upgrade", r.stderr)
+
+    def test_the_cache_key_reaches_the_release(self):
+        r = self.bench.build()
+        key = self.built_dir(r).name.removeprefix("demo-")
+        self.assertIn(f"ichor_key {key}", self.bench.log("rpmbuild")[0])
+
+    def test_a_build_after_builddep_moved_qt_is_filed_under_the_new_key(self):
+        (self.bench.fakes / "builddep-moves-qt").touch()
+        first = self.bench.build()
+        (self.bench.fakes / "builddep-moves-qt").unlink()
+        second = self.bench.build()
+        self.assertEqual(self.built_dir(first), self.built_dir(second))
+        self.assertEqual(len(self.bench.log("rpmbuild")), 1)
 
     def test_build_jobs_are_capped(self):
         self.bench.build(ICHOR_BUILD_JOBS="2")
@@ -182,6 +205,14 @@ class LocalRepo(unittest.TestCase):
         self.assertIn("baseurl=file://" + str(self.repo_dir), self.repo_file.read_text())
         self.assertIn("skip_if_unavailable=1", self.repo_file.read_text())
         self.assertNotIn("changed", second.stdout)
+
+    def test_publish_heals_after_an_interrupted_run(self):
+        self.publish(self.rpms)
+        (self.repo_dir / "extra.rpm").write_text("copied before an interruption")
+        (self.repo_dir / ".published").unlink()
+        self.publish(self.rpms)
+        self.assertEqual(len(self.bench.log("createrepo_c")), 2)
+        self.assertFalse((self.repo_dir / "extra.rpm").exists())
 
     def test_publish_drops_packages_no_longer_pinned(self):
         self.publish(self.rpms)
@@ -218,6 +249,17 @@ class LocalRepo(unittest.TestCase):
         r = self.bench.run(f"install_local_rpms {self.rpms[1]}", **self.env)
         self.assertNotEqual(r.returncode, 0)
         self.assertEqual(self.bench.log("dnf5"), [])
+
+    def test_hold_keeps_existing_pins_and_adds_the_plasma_release(self):
+        lock = self.bench.root / "versionlock.toml"
+        lock.write_text(merge("", [("klassy", "6.7.4-1.ichor1.fc45"), ("kwin", "6.8.4-2.fc45")]))
+        (self.bench.fakes / "qa").write_text("6.8.4 kwin 6.8.4-2.fc45\n6.8.4 plasma-workspace 6.8.4-2.fc45\n6.33.0 kf6-kconfig 6.33.0-1.fc45\n")
+        first = self.bench.run("hold_plasma_release", **self.env)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        pins = {e["name"]: e["conditions"][0]["value"] for e in tomllib.loads(lock.read_text())["packages"]}
+        self.assertEqual(pins, {"klassy": "6.7.4-1.ichor1.fc45", "kwin": "6.8.4-2.fc45", "plasma-workspace": "6.8.4-2.fc45"})
+        second = self.bench.run("hold_plasma_release", **self.env)
+        self.assertIn("ok       Plasma release held", second.stdout)
 
     def test_nothing_to_install_runs_no_dnf(self):
         (self.bench.fakes / "installed").write_text("".join(p.stem + "\n" for p in self.rpms))

@@ -1,10 +1,9 @@
 VERSIONLOCK=${ICHOR_VERSIONLOCK:-/etc/dnf/versionlock.toml}
 
 ichor_lock_set() {
-  local kwin_version rpm
-  kwin_version=$(rpm -q --qf '%{VERSION}' kwin)
+  local rpm
   {
-    rpm -qa --qf '%{VERSION} %{NAME} %{EVR}\n' | awk -v version="$kwin_version" '$1 == version { print $2, $3 }'
+    plasma_release
     for rpm; do
       rpm -q --qf '%{NAME} %{EVR}\n' "$(rpm -qp --qf '%{NAME}' "$rpm")"
     done
@@ -29,6 +28,22 @@ apply_versionlock() {
     return 1
   fi
   write_versionlock "$merged" "versionlock: $(wc -l <<<"$set") packages held"
+}
+
+plasma_release() {
+  local kwin_version
+  kwin_version=$(rpm -q --qf '%{VERSION}' kwin)
+  rpm -qa --qf '%{VERSION} %{NAME} %{EVR}\n' | awk -v version="$kwin_version" '$1 == version { print $2, $3 }'
+}
+
+hold_plasma_release() {
+  local set merged
+  set=$(plasma_release | LC_ALL=C sort -u)
+  if ! merged=$(cd "$ICHOR_REPO" && python3 -m generate.versionlock --merge "$VERSIONLOCK" --hold <<<"$set"); then
+    error "could not hold the Plasma release in $VERSIONLOCK"
+    return 1
+  fi
+  write_versionlock "$merged" "Plasma release held"
 }
 
 release_versionlock() {

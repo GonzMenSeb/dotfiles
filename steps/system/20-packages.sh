@@ -5,6 +5,8 @@ source "$ICHOR_REPO/lib/lock.sh"
 step_main() {
   ensure_rpms rpm-build createrepo_c dnf5-plugins python3
 
+  hold_plasma_release
+
   local name file rpms=()
   for name in klassy darkly; do
     build_package "$name"

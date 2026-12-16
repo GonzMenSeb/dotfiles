@@ -27,10 +27,10 @@ guard_container() {
 
 inside=$(cat <<'INSIDE'
 set -euo pipefail
-dnf -y --setopt=keepcache=1 install kwin kdecoration qt6-qtbase kf6-kconfig rpm-build dnf5-plugins findutils >/tmp/dnf.log 2>&1 ||
-  { tail -n 20 /tmp/dnf.log >&2; exit 1; }
-kwin=$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)
-grep -qxF "$kwin" /ichor/lock/kwin.tested || { echo "prebuild: container kwin $kwin is not in lock/kwin.tested" >&2; exit 3; }
+mapfile -t abi </ichor/lock/abi.tested
+dnf -y --setopt=keepcache=1 install "${abi[@]}" rpm-build dnf5-plugins findutils >/tmp/dnf.log 2>&1 ||
+  { tail -n 20 /tmp/dnf.log >&2; echo "prebuild: lock/abi.tested is no longer installable from Fedora: refresh the bench" >&2; exit 3; }
+dnf5 versionlock add "${abi[@]}" >/dev/null
 cd /ichor
 source lib/common.sh
 source lib/download.sh
@@ -40,17 +40,24 @@ for name; do
   build_package "$name"
   echo "prebuild: $name -> ${BUILT_DIR#/cache/}"
 done
-chown -R "$HOST_UID:$HOST_GID" /cache
 INSIDE
 )
 
-[[ -x $pc_setup/vm/fedora-vm ]] || { echo "prebuild: no thermal guard: $pc_setup/vm/fedora-vm not found (set PC_SETUP)" >&2; exit 2; }
+if ! (source "$pc_setup/vm/fedora-vm" --source-only && [[ -n $(read_cpu_temp) ]]) 2>/dev/null; then
+  echo "prebuild: no thermal guard: cannot read the CPU temperature through $pc_setup/vm/fedora-vm (set PC_SETUP)" >&2
+  exit 2
+fi
 mkdir -p "$host_cache"
 guard_container &
 guard=$!
-trap 'kill "$guard" 2>/dev/null || true' EXIT
+release_container() {
+  kill "$guard" 2>/dev/null || true
+  docker rm -f "$container" >/dev/null 2>&1 || true
+  docker run --rm -v "$host_cache:/cache" fedora:45 chown -R "$(id -u):$(id -g)" /cache
+}
+trap release_container EXIT
 
-docker run --rm --name "$container" --cpus 2 \
+docker run --rm --init --name "$container" --cpus 2 \
   -v "$repo:/ichor:ro" -v "$host_cache:/cache" -v ichor-prebuild-dnf:/var/cache/libdnf5 \
-  -e ICHOR_REPO=/ichor -e ICHOR_CACHE=/cache -e ICHOR_BUILD_JOBS=2 -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+  -e ICHOR_REPO=/ichor -e ICHOR_CACHE=/cache -e ICHOR_BUILD_JOBS=2 \
   fedora:45 bash -c "$inside" prebuild "${names[@]}"

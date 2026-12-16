@@ -1,6 +1,6 @@
 Name:           darkly
 Version:        0.5.49
-Release:        1.ichor1%{?dist}
+Release:        1.ichor1%{?ichor_key:.%{ichor_key}}%{?dist}
 Summary:        Darkly Qt widget style, with Ichor's control radii and configurable menus
 
 License:        GPL-2.0-or-later

@@ -38,12 +38,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--merge", type=Path, required=True)
     parser.add_argument("--release", nargs="+", metavar="NAME")
+    parser.add_argument("--hold", action="store_true", help="add the stdin pins, keep the other Ichor pins")
     args = parser.parse_args()
     current = args.merge.read_text() if args.merge.exists() else ""
     if args.release:
         ours = [pin for pin in ichor_pins(current) if pin[0] not in args.release]
     else:
         ours = [tuple(line.split()) for line in sys.stdin if line.strip()]
+        if args.hold:
+            held = {name for name, _ in ours}
+            ours += [pin for pin in ichor_pins(current) if pin[0] not in held]
     sys.stdout.write(merge(current, ours))
 
 
