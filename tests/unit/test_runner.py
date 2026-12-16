@@ -9,7 +9,7 @@ class Runner(unittest.TestCase):
     def test_reports_changed_and_ok(self):
         r = run_install("--system", steps={"system/10-a.sh": 'step_main(){ changed "a"; ok "b"; }'})
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertTrue(r.stdout.rstrip().endswith("ichor: system changed=1 ok=1"), r.stdout)
+        self.assertRegex(r.stdout.rstrip(), r"ichor: system changed=1 ok=1 in \d+\.\ds$")
 
     def test_runs_steps_in_name_order(self):
         r = run_install("--system", steps={

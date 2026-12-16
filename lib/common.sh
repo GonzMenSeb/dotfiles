@@ -27,13 +27,19 @@ discard_work() {
   rmdir "$1"
 }
 
+now_us() { NOW_US=${EPOCHREALTIME/[.,]/}; }
+
 run_part() {
-  local part=$1 step status
+  local part=$1 step status part_began step_began elapsed
   ICHOR_TALLY=$(mktemp)
+  now_us
+  part_began=$NOW_US
   say "ichor: $part part"
   for step in "$ICHOR_STEPS/$part"/*.sh; do
     [[ -e $step ]] || continue
     say "$(basename "$step" .sh)"
+    now_us
+    step_began=$NOW_US
     # Run as a plain statement: bash ignores set -e inside anything called from && or ||.
     set +e
     (
@@ -43,13 +49,17 @@ run_part() {
     ) 9>&-
     status=$?
     set -e
+    now_us
+    say "  took     $(((NOW_US - step_began) / 1000)) ms"
     if ((status != 0)); then
       error "$part step $(basename "$step") failed"
       rm -f "$ICHOR_TALLY"
       exit 4
     fi
   done
-  say "ichor: $part changed=$(tally changed) ok=$(tally ok)"
+  now_us
+  elapsed=$((NOW_US - part_began))
+  say "ichor: $part changed=$(tally changed) ok=$(tally ok) in $((elapsed / 1000000)).$((elapsed % 1000000 / 100000))s"
   rm -f "$ICHOR_TALLY"
 }
 
