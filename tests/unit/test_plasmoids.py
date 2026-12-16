@@ -431,7 +431,14 @@ class SystemStep(unittest.TestCase):
         launcher = self.home / ".local/share/plasma/plasmoids/org.ichor.launcher/metadata.json"
         launcher.parent.mkdir(parents=True)
         launcher.write_text("{}")
-        first, second = self.run_step(), self.run_step()
+        first = self.run_step()
+        stamp = self.home / ".local/state/ichor/bar.wanted"
+        before = stamp.read_text()
+        staged = self.home / ".local/state/ichor/build/org.ichor.launcher/contents/ui/main.qml"
+        staged.parent.mkdir(parents=True)
+        staged.write_text("Item {}\n")
+        second = self.run_step()
+        self.assertEqual(stamp.read_text(), before)
         self.assertEqual((first.returncode, second.returncode), (0, 0), first.stderr + second.stderr)
         for name in (bar.PAGER, bar.CLOCK, bar.VITALS, *(fork.plugin for fork in plasmoids.FORKS.values())):
             self.assertTrue((self.home / ".local/share/plasma/plasmoids" / name / "metadata.json").is_file())
