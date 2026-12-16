@@ -195,5 +195,83 @@
       }
     ],
     "ruling": "the code governs: a 5760x1920 canvas; the asset is 4320x1440, scaled 4/3"
+  },
+  {
+    "topic": "terminal title source",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 531,
+        "snippet": "'no-cursor, sudo, title, ssh-terminfo'",
+        "says": "Ghostty's title feature names the tabs"
+      },
+      {
+        "file": "terminal.html",
+        "line": 754,
+        "snippet": "const tt=(m?m[1]:'')+' — Ghostty'",
+        "says": "the header is the active tab's text plus ' — Ghostty'"
+      }
+    ],
+    "ruling": "Ichor's shell hook names the tabs and shell-integration-features drops title; the header carries no ' — Ghostty' suffix, because Ghostty draws one title for header and tab"
+  },
+  {
+    "topic": "prompt dirty mark",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 348,
+        "snippet": "C('gh-art','•')",
+        "says": "the mark is the '•' glyph"
+      },
+      {
+        "file": "terminal.html",
+        "line": 700,
+        "snippet": "radial-gradient(circle at 50% 52%,${c} 0 2.6px",
+        "says": "the mark is a drawn 2.6 px dot"
+      }
+    ],
+    "ruling": "the glyph governs: it is the only character the chart names (ghostty.prompt.dirty.glyph)"
+  },
+  {
+    "topic": "terminal padding",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 529,
+        "snippet": "['window-padding-x, -y, -balance','11, 9, true'",
+        "says": "the settings row sets one padding of 11 and 9"
+      },
+      {
+        "file": "terminal.html",
+        "line": 279,
+        "snippet": ".gh-pane .term{background:transparent;padding:10px 14px}",
+        "says": "split panes pad 10 and 14"
+      },
+      {
+        "file": "terminal.html",
+        "line": 485,
+        "snippet": "padding:14px 18px",
+        "says": "the quick terminal pads 14 and 18"
+      }
+    ],
+    "ruling": "the settings row governs: Ghostty has one padding for every surface"
+  },
+  {
+    "topic": "quick terminal height",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 326,
+        "snippet": "42% of the screen height",
+        "says": "the caption gives 42% of the screen height"
+      },
+      {
+        "file": "terminal.html",
+        "line": 469,
+        "snippet": "QH=Math.round((H-30)*.42)",
+        "says": "the code gives 42% of the height under the 30 px bar"
+      }
+    ],
+    "ruling": "the code wins in principle, but Ghostty sizes the quick terminal against the full output height, so it follows the caption"
   }
 ]

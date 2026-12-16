@@ -1681,6 +1681,18 @@
       "expression": "2*CW"
     },
     {
+      "key": "fffetch.mark.newtab.position.y_px",
+      "value": 100,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 847,
+      "snippet": "fetchWin(rows,markSvg(MK.full,240,300),2*CW,5*RH)",
+      "expression": "5*RH",
+      "bindings": {
+        "RH": 20
+      }
+    },
+    {
       "key": "fffetch.mark.split.position.x_px",
       "value": 8,
       "unit": "px",
@@ -1688,6 +1700,18 @@
       "line": 875,
       "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
       "expression": "CW"
+    },
+    {
+      "key": "fffetch.mark.split.position.y_px",
+      "value": 20,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 875,
+      "snippet": "fetchWin(right,markSvg(MK.small,112,140),CW,RH)",
+      "expression": "RH",
+      "bindings": {
+        "RH": 20
+      }
     },
     {
       "key": "fffetch.mark.logo.inset",
@@ -1705,6 +1729,18 @@
       "line": 881,
       "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
       "expression": "2*CW"
+    },
+    {
+      "key": "fffetch.mark.text.position.y_px",
+      "value": 120,
+      "unit": "px",
+      "file": "terminal.html",
+      "line": 881,
+      "snippet": "brailleSvg(MK.braille),2*CW,6*RH",
+      "expression": "6*RH",
+      "bindings": {
+        "RH": 20
+      }
     },
     {
       "key": "fffetch.braille.cols",
