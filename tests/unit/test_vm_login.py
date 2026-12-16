@@ -45,11 +45,13 @@ class ScreenLock(unittest.TestCase):
                 self.assertIs(vm.is_locked(), expected)
             self.assertTrue(in_session.call_args.args[0].endswith("org.freedesktop.ScreenSaver GetActive"))
 
-    def test_lock_asks_the_screensaver_then_waits_for_the_locker(self):
-        with mock.patch.object(vm, "in_session") as in_session, mock.patch.object(vm, "wait_until", return_value=True), \
-                mock.patch.object(vm.time, "sleep"):
+    def test_lock_asks_the_screensaver_then_waits_for_the_locker_by_its_15_character_name(self):
+        with mock.patch.object(vm, "in_session", side_effect=["", "b true"]) as in_session, \
+                mock.patch.object(vm, "ssh", return_value=mock.Mock(returncode=0)) as ssh, \
+                mock.patch.object(vm, "wait_until", side_effect=lambda predicate, seconds: predicate()), mock.patch.object(vm.time, "sleep"):
             vm.lock()
-        self.assertTrue(in_session.call_args.args[0].endswith("org.freedesktop.ScreenSaver Lock"))
+        self.assertTrue(in_session.call_args_list[0].args[0].endswith("org.freedesktop.ScreenSaver Lock"))
+        ssh.assert_called_once_with("pgrep -x kscreenlocker_g", check=False)
 
     def test_lock_that_never_engages_is_an_error(self):
         with mock.patch.object(vm, "in_session"), mock.patch.object(vm, "wait_until", return_value=False):

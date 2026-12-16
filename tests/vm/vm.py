@@ -17,6 +17,7 @@ DNF_CACHE = "/var/cache/libdnf5"
 MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
 TYPED_QCODES = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
+LOCKER_COMM = "kscreenlocker_g"
 SCREEN_SAVER = "busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver"
 
 
@@ -179,7 +180,7 @@ def is_locked():
 
 def lock():
     in_session(f"{SCREEN_SAVER} Lock")
-    locked = lambda: is_locked() and ssh("pgrep -x kscreenlocker_greet", check=False).returncode == 0
+    locked = lambda: is_locked() and ssh(f"pgrep -x {LOCKER_COMM}", check=False).returncode == 0
     if not wait_until(locked, 60):
         raise RuntimeError("the session did not lock")
     time.sleep(2)
