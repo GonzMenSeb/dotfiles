@@ -5,6 +5,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=oneshot
+Environment=ICHOR_LOCK_WAIT=600
 ExecStart=@ICHOR_REPO@/install --session
 
 [Install]

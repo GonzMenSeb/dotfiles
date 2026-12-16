@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Description": "Re-lays Ichor's bar and wallpaper when screens are plugged, unplugged or rearranged",
+        "Id": "ichor-screens",
+        "Name": "Ichor Screens"
+    },
+    "X-Plasma-API": "javascript"
+}

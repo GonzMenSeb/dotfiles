@@ -5,6 +5,8 @@ BAR_SLICES=$BAR_STATE/wallpaper
 BAR_WAIT=${ICHOR_BAR_WAIT:-60}
 BAR_PASSES=3
 BAR_WORK=
+KWIN_SCRIPTING=(org.kde.KWin /Scripting org.kde.kwin.Scripting)
+SCREENS_SCRIPT=ichor-screens
 
 plan_ops() {
   if ! ichor_generate reconcile --state "$1" --desired "$2" >"$3" 2>"$4"; then
@@ -35,12 +37,49 @@ cut_slices() {
   done
 }
 
+screens_script_loaded() {
+  [[ $(busctl --user call "${KWIN_SCRIPTING[@]}" isScriptLoaded s "$SCREENS_SCRIPT") == "b true" ]]
+}
+
+unload_screens_script() {
+  local attempt
+  busctl --user call "${KWIN_SCRIPTING[@]}" unloadScript s "$SCREENS_SCRIPT" >/dev/null
+  for ((attempt = 0; attempt < 50; attempt++)); do
+    screens_script_loaded || return 0
+    sleep 0.1
+  done
+  return 1
+}
+
+follow_screens() {
+  [[ -e $BAR_STATE/screens.wanted ]] || return 0
+  if screens_script_loaded; then
+    if cmp -s "$BAR_STATE/screens.wanted" "$BAR_STATE/screens.applied"; then
+      ok "screens script"
+      return 0
+    fi
+    if ! unload_screens_script; then
+      error "bar: KWin did not unload the $SCREENS_SCRIPT script"
+      return 1
+    fi
+  fi
+  busctl --user call "${KWIN_SCRIPTING[@]}" start >/dev/null
+  if ! screens_script_loaded; then
+    error "bar: KWin did not load the $SCREENS_SCRIPT script"
+    return 1
+  fi
+  cp "$BAR_STATE/screens.wanted" "$BAR_STATE/screens.applied"
+  changed "screens script loaded"
+}
+
 step_main() {
   local state desired slices ops missing result applied=0 pass
   BAR_WORK=$(mktemp -d)
   trap 'discard_work "$BAR_WORK"' EXIT
   state=$BAR_WORK/state.json desired=$BAR_WORK/desired.json slices=$BAR_WORK/slices.json
   ops=$BAR_WORK/ops.js missing=$BAR_WORK/missing
+
+  follow_screens || return 1
 
   if ! wait_for_shell "$BAR_WAIT" "$state"; then
     ok "bar: no plasmashell yet"

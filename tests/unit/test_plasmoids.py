@@ -1,3 +1,4 @@
+import configparser
 import hashlib
 import io
 import json
@@ -13,6 +14,7 @@ import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
 from generate import bar, plasmoids
+from generate.look import Setting
 from tests.unit.helpers import REPO, run_install
 from tests.unit.test_bar import constants
 from tests.unit.test_kconfig import FAKE
@@ -344,6 +346,37 @@ class ForkLayout(unittest.TestCase):
         self.assertEqual(built, [plasmoids.plugin_id(name) for name in plasmoids.OWN])
 
 
+def unit_file(name):
+    parser = configparser.ConfigParser(interpolation=None, strict=False)
+    parser.optionxform = str
+    parser.read(REPO / "systemd" / name)
+    return parser
+
+
+class ScreensScript(unittest.TestCase):
+    def test_kwin_script_metadata_and_enable_key_agree(self):
+        script = REPO / "kwin/ichor-screens"
+        metadata = json.loads((script / "metadata.json").read_text())
+        self.assertEqual(metadata["KPackageStructure"], "KWin/Script")
+        self.assertEqual(metadata["X-Plasma-API"], "javascript")
+        self.assertEqual(metadata["KPlugin"]["Id"], script.name)
+        self.assertIn(Setting("kwinrc", "Plugins", f"{script.name}Enabled", "true"), bar.settings())
+        unit = f"{script.name}.service"
+        self.assertIn(f'"{unit}"', (script / "contents/code/main.js").read_text())
+        self.assertTrue((REPO / "systemd" / unit).is_file())
+
+    def test_screens_unit_waits_for_the_lock(self):
+        screens, session = unit_file("ichor-screens.service"), unit_file("ichor-session.service")
+        for unit in (screens, session):
+            self.assertEqual(unit["Service"]["Environment"], "ICHOR_LOCK_WAIT=600")
+            self.assertEqual(unit["Service"]["ExecStart"], "@ICHOR_REPO@/install --session")
+        self.assertEqual(screens["Service"]["Type"], "oneshot")
+        self.assertFalse(screens.has_section("Install"))
+
+    def test_a_burst_of_screen_signals_is_never_rate_limited(self):
+        self.assertEqual(unit_file("ichor-screens.service")["Unit"]["StartLimitIntervalSec"], "0")
+
+
 class Build(unittest.TestCase):
     def test_build_is_deterministic(self):
         first, second = build(), build()
@@ -379,6 +412,7 @@ class SystemStep(unittest.TestCase):
         self.fakes = Path(tempfile.mkdtemp())
         for tool in ("kreadconfig6", "kwriteconfig6"):
             (self.fakes / tool).write_text(FAKE.format(python=sys.executable))
+        (self.fakes / "systemctl").write_text('#!/bin/sh\necho "systemctl $*" >> "$FAKES/calls"\n')
         (self.fakes / "rpm").write_text('#!/bin/sh\n[ -f "$FAKES/bell" ] && cat "$FAKES/bell"\nexit 0\n')
         for tool in self.fakes.iterdir():
             tool.chmod(0o755)
@@ -389,6 +423,7 @@ class SystemStep(unittest.TestCase):
         step = (REPO / "steps/system/40-bar.sh").read_text()
         return run_install("--system", steps={"system/40-bar.sh": step}, env={
             "HOME": str(self.home), "XDG_STATE_HOME": str(self.home / ".local/state"), "XDG_DATA_HOME": str(self.home / ".local/share"),
+            "XDG_CONFIG_HOME": str(self.home / ".config"),
             "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes),
             "ICHOR_DOWNLOADS_LOCK": str(self.lock), "ICHOR_CACHE": str(self.home / "cache")})
 
@@ -404,6 +439,30 @@ class SystemStep(unittest.TestCase):
         self.assertRegex((self.home / ".local/state/ichor/bar.wanted").read_text(), r"^[0-9a-f]{64}\n$")
         self.assertIn("ichor: system changed=0", second.stdout)
         self.assertNotIn("ichor: system changed=0", first.stdout)
+
+    def test_places_the_screens_script_and_unit_and_stamps_the_script(self):
+        first, second = self.run_step(), self.run_step()
+        self.assertEqual((first.returncode, second.returncode), (0, 0), first.stderr + second.stderr)
+        script = self.home / ".local/share/kwin/scripts/ichor-screens"
+        for relative in ("metadata.json", "contents/code/main.js"):
+            self.assertEqual((script / relative).read_bytes(), (REPO / "kwin/ichor-screens" / relative).read_bytes())
+        unit = (self.home / ".config/systemd/user/ichor-screens.service").read_text()
+        self.assertIn(f"ExecStart={REPO}/install --session", unit)
+        self.assertNotIn("@ICHOR_REPO@", unit)
+        self.assertRegex((self.home / ".local/state/ichor/screens.wanted").read_text(), r"^[0-9a-f]{64}\n$")
+        calls = (self.fakes / "calls").read_text().splitlines()
+        self.assertEqual(calls, ["systemctl --user daemon-reload"])
+        self.assertIn("ichor: system changed=0", second.stdout)
+
+    def test_an_edited_screens_script_is_restored_with_its_stamp(self):
+        self.run_step()
+        placed = self.home / ".local/share/kwin/scripts/ichor-screens/contents/code/main.js"
+        stamp = self.home / ".local/state/ichor/screens.wanted"
+        before = stamp.read_text()
+        placed.write_text("edited\n")
+        self.run_step()
+        self.assertEqual(placed.read_bytes(), (REPO / "kwin/ichor-screens/contents/code/main.js").read_bytes())
+        self.assertEqual(stamp.read_text(), before)
 
     def test_a_new_bell_package_asks_for_a_shell_restart(self):
         self.run_step()
