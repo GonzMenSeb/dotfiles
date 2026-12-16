@@ -83,6 +83,34 @@ class Package(unittest.TestCase):
         self.assertEqual(components - {"Chart.qml"}, registered - {"Chart.qml"})
 
 
+class KRunnerPackage(unittest.TestCase):
+    package = REPO / "packages" / "ichor-krunner"
+    source_row = ("ichor-krunner-source", "6.8.4", "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz",
+                  "3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918")
+
+    def test_krunner_overlay_installs_only_the_binary(self):
+        cmake = (self.package / "overlay/CMakeLists.txt").read_text()
+        installs = re.findall(r"\binstall\(([^)]*)\)", cmake)
+        self.assertEqual(len(installs), 1, installs)
+        self.assertIn("ichor-krunner", installs[0])
+        spec = (self.package / "ichor-krunner.spec").read_text()
+        listed = spec.split("%files", 1)[1].split("\n\n")[0].splitlines()[1:]
+        self.assertEqual([line.split()[0] for line in listed if line.strip()], ["%license", "%{_kf6_bindir}/ichor-krunner"])
+
+    def test_krunner_source_is_pinned(self):
+        rows = [line.split("\t") for line in (REPO / "lock/downloads.tsv").read_text().splitlines()]
+        self.assertIn(list(self.source_row), rows)
+        version = re.search(r"^Version:\s*(\S+)", (self.package / "ichor-krunner.spec").read_text(), re.M).group(1)
+        self.assertEqual(version, self.source_row[1])
+
+    def test_abi_tested_holds_the_krunner_devel_set(self):
+        tested = (REPO / "lock/abi.tested").read_text().split()
+        for name in ("plasma-workspace-devel", "libplasma-devel", "layer-shell-qt-devel", "kf6-krunner-devel"):
+            self.assertEqual(len([row for row in tested if row.startswith(name + "-")]), 1, name)
+        self.assertEqual((self.package / "abi.rpms").read_text().split(),
+                         ["libkworkspace6", "libplasma", "layer-shell-qt", "kf6-krunner"])
+
+
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class Scripts(unittest.TestCase):
     def test_age_formats_like_the_chart(self):

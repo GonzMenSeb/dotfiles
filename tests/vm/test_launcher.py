@@ -99,5 +99,24 @@ class Kickoff(unittest.TestCase):
         self.assertEqual(log, "")
 
 
+class KRunnerPackage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        first_install()
+
+    def test_package_owns_only_its_binary(self):
+        files = vm.ssh("rpm -ql ichor-krunner").stdout.split()
+        self.assertIn("/usr/bin/ichor-krunner", files)
+        owned = ("/usr/bin/ichor-krunner", "/usr/share/licenses/ichor-krunner", "/usr/lib/.build-id")
+        self.assertEqual([path for path in files if not path.startswith(owned)], [])
+
+    def test_plasma_workspace_is_untouched(self):
+        self.assertEqual(vm.ssh("rpm -V plasma-workspace", check=False).stdout.strip(), "")
+
+    def test_fork_lists_the_stock_runners(self):
+        listing = vm.in_session("ichor-krunner --list", check=True)
+        self.assertIn("krunner_services", listing)
+
+
 if __name__ == "__main__":
     unittest.main()
