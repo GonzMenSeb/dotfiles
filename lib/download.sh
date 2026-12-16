@@ -19,6 +19,7 @@ fetch_pinned() {
   if ! curl -fsSL --retry 3 -o "$file.part" "$url"; then
     rm -f "$file.part"
     error "could not download $name $version from $url"
+    [[ $name == *-rpm ]] && error "the pinned build may have been pruned upstream: run ./upgrade on the test bench"
     return 1
   fi
   if [[ $(sha256_of "$file.part") != "$sha" ]]; then

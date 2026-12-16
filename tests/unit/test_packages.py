@@ -1,15 +1,30 @@
 import hashlib
 import os
 import subprocess
+import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
+from generate.versionlock import merge
 from tests.unit.helpers import REPO
 
 FAKES = {
     "rpm": """#!/bin/sh
-for p; do case $p in -*|*%*) ;; *) echo "$p-$(cat "$FAKES/evr-$p" 2>/dev/null || echo 1.0-1)" ;; esac; done
+case $1 in
+  -qp) for f; do case $f in *.rpm) case $3 in *EVR*) basename "$f" .rpm ;; *) basename "$f" .rpm | sed 's/-[0-9].*//' ;; esac ;; esac; done ;;
+  -q) if [ "$2" = --qf ]; then
+        shift 3
+        for p; do echo "$p-$(cat "$FAKES/evr-$p" 2>/dev/null || echo 1.0-1)"; done
+      else
+        grep -qx "$2" "$FAKES/installed" 2>/dev/null
+      fi ;;
+esac
+""",
+    "createrepo_c": """#!/bin/sh
+echo "$*" >> "$FAKES/log-createrepo_c"
+mkdir -p "$3/repodata"
 """,
     "rpmbuild": """#!/bin/sh
 echo "$*" >> "$FAKES/log-rpmbuild"
@@ -40,9 +55,11 @@ class Bench:
         for name, body in FAKES.items():
             (self.fakes / name).write_text(body)
             (self.fakes / name).chmod(0o755)
+        (self.fakes / "python3").symlink_to(sys.executable)
         self.repo = self.root / "repo"
         self.package = self.repo / "packages" / "demo"
         self.package.mkdir(parents=True)
+        (self.repo / "generate").symlink_to(REPO / "generate")
         (self.package / "demo.spec").write_text("Name: demo\nVersion: 1\n")
         (self.package / "ichor.patch").write_text("--- a\n+++ b\n")
         tarball = self.root / "demo-1.tar.gz"
@@ -58,6 +75,7 @@ class Bench:
 
     def run(self, command, **env):
         script = (f'source "{REPO}/lib/common.sh"; source "{REPO}/lib/download.sh"; source "{REPO}/lib/packages.sh"; '
+                  f'source "{REPO}/lib/lock.sh"; set -e; '
                   f'ICHOR_TALLY=$(mktemp); {command}')
         full_env = {**os.environ, "PATH": f"{self.fakes}:{os.environ['PATH']}", "FAKES": str(self.fakes),
                     "ICHOR_REPO": str(self.repo), "ICHOR_DOWNLOADS_LOCK": str(self.lock),
@@ -127,9 +145,85 @@ class PackageBuilder(unittest.TestCase):
         r = self.bench.run('trap "echo caller-trap-ran" EXIT; build_package demo')
         self.assertIn("caller-trap-ran", r.stdout)
 
+    def test_missing_pinned_rpm_stops_with_the_upgrade_hint(self):
+        gone = self.bench.root / "gone" / "addon-1-1.fc45.x86_64.rpm"
+        self.bench.lock.write_text(f"addon-rpm\t1-1.fc45\t{gone.as_uri()}\t{'0' * 64}\n")
+        r = self.bench.run("fetch_pinned addon-rpm")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("./upgrade", r.stderr)
+
     def test_build_jobs_are_capped(self):
         self.bench.build(ICHOR_BUILD_JOBS="2")
         self.assertIn("_smp_ncpus_max 2", self.bench.log("rpmbuild")[0])
+
+
+class LocalRepo(unittest.TestCase):
+    def setUp(self):
+        self.bench = Bench()
+        self.repo_dir = self.bench.root / "var-lib-ichor-repo"
+        self.repo_file = self.bench.root / "ichor-local.repo"
+        self.env = {"ICHOR_LOCAL_REPO": str(self.repo_dir), "ICHOR_LOCAL_REPO_FILE": str(self.repo_file),
+                    "ICHOR_VERSIONLOCK": str(self.bench.root / "versionlock.toml")}
+        self.rpms = []
+        for nevra in ("klassy-6.7.4-1.ichor1.fc45.x86_64", "darkly-0.5.49-1.ichor1.fc45.x86_64"):
+            rpm = self.bench.root / f"{nevra}.rpm"
+            rpm.write_text(nevra)
+            self.rpms.append(rpm)
+
+    def publish(self, rpms):
+        return self.bench.run("publish_local_repo " + " ".join(map(str, rpms)), **self.env)
+
+    def test_publish_copies_once_and_runs_createrepo_once(self):
+        first = self.publish(self.rpms)
+        second = self.publish(self.rpms)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(sorted(p.name for p in self.repo_dir.glob("*.rpm")), sorted(p.name for p in self.rpms))
+        self.assertEqual(len(self.bench.log("createrepo_c")), 1)
+        self.assertIn("baseurl=file://" + str(self.repo_dir), self.repo_file.read_text())
+        self.assertIn("skip_if_unavailable=1", self.repo_file.read_text())
+        self.assertNotIn("changed", second.stdout)
+
+    def test_publish_drops_packages_no_longer_pinned(self):
+        self.publish(self.rpms)
+        self.publish(self.rpms[:1])
+        self.assertEqual([p.name for p in self.repo_dir.glob("*.rpm")], [self.rpms[0].name])
+        self.assertEqual(len(self.bench.log("createrepo_c")), 2)
+
+    def test_install_local_rpms_skips_installed_nevras(self):
+        (self.bench.fakes / "installed").write_text("klassy-6.7.4-1.ichor1.fc45.x86_64\n")
+        r = self.bench.run("install_local_rpms " + " ".join(map(str, self.rpms)), **self.env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        installs = [line for line in self.bench.log("dnf5") if line.startswith("install")]
+        self.assertEqual(len(installs), 1)
+        self.assertIn("darkly-0.5.49-1.ichor1.fc45.x86_64", installs[0])
+        self.assertNotIn("klassy", installs[0])
+
+    def test_install_releases_the_ichor_lock_of_what_it_replaces(self):
+        lock = self.bench.root / "versionlock.toml"
+        lock.write_text(merge("", [("darkly", "0.5.48-1.ichor1.fc45"), ("kwin", "6.8.4-2.fc45")]))
+        (self.bench.fakes / "installed").write_text("klassy-6.7.4-1.ichor1.fc45.x86_64\n")
+        r = self.bench.run("install_local_rpms " + " ".join(map(str, self.rpms)), **self.env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([e["name"] for e in tomllib.loads(lock.read_text())["packages"]], ["kwin"])
+
+    def test_a_failed_merge_keeps_the_existing_lock(self):
+        lock = self.bench.root / "versionlock.toml"
+        lock.write_text("not = [valid toml\n")
+        r = self.bench.run("release_versionlock darkly", **self.env)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(lock.read_text(), "not = [valid toml\n")
+
+    def test_a_failed_release_stops_the_install(self):
+        (self.bench.root / "versionlock.toml").write_text("not = [valid toml\n")
+        r = self.bench.run(f"install_local_rpms {self.rpms[1]}", **self.env)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.bench.log("dnf5"), [])
+
+    def test_nothing_to_install_runs_no_dnf(self):
+        (self.bench.fakes / "installed").write_text("".join(p.stem + "\n" for p in self.rpms))
+        r = self.bench.run("install_local_rpms " + " ".join(map(str, self.rpms)), **self.env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.bench.log("dnf5"), [])
 
 
 if __name__ == "__main__":

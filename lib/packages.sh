@@ -47,3 +47,56 @@ build_package() {
   rm -rf "$PACKAGE_WORK"
   changed "built $name"
 }
+
+LOCAL_REPO=${ICHOR_LOCAL_REPO:-/var/lib/ichor/repo}
+LOCAL_REPO_FILE=${ICHOR_LOCAL_REPO_FILE:-/etc/yum.repos.d/ichor-local.repo}
+
+publish_local_repo() {
+  local rpm stale changes=0
+  local -A wanted=()
+  as_root install -d -m 755 "$LOCAL_REPO"
+  for rpm; do
+    wanted[${rpm##*/}]=1
+    if ! cmp -s "$rpm" "$LOCAL_REPO/${rpm##*/}"; then
+      as_root install -m 644 "$rpm" "$LOCAL_REPO/"
+      changes=1
+    fi
+  done
+  for stale in "$LOCAL_REPO"/*.rpm; do
+    [[ -e $stale && -z ${wanted[${stale##*/}]:-} ]] || continue
+    as_root rm -f "$stale"
+    changes=1
+  done
+  if ((changes)) || [[ ! -d $LOCAL_REPO/repodata ]]; then
+    as_root createrepo_c --update -q "$LOCAL_REPO" >/dev/null
+    changed "local repo: $# packages"
+  else
+    ok "local repo: $# packages"
+  fi
+
+  local definition
+  definition=$(printf '%s\n' '[ichor-local]' 'name=Ichor local packages' "baseurl=file://$LOCAL_REPO" 'enabled=1' 'gpgcheck=0' \
+    'metadata_expire=0' 'skip_if_unavailable=1')
+  if [[ $(cat "$LOCAL_REPO_FILE" 2>/dev/null) != "$definition" ]]; then
+    printf '%s\n' "$definition" | as_root tee "$LOCAL_REPO_FILE" >/dev/null
+    changed "ichor-local repo definition"
+  fi
+}
+
+install_local_rpms() {
+  local rpm nevra missing=() names=()
+  for rpm; do
+    nevra=$(rpm -qp --qf '%{NAME}-%{EVR}.%{ARCH}' "$rpm")
+    if ! rpm -q "$nevra" >/dev/null 2>&1; then
+      missing+=("$nevra")
+      names+=("$(rpm -qp --qf '%{NAME}' "$rpm")")
+    fi
+  done
+  if ((${#missing[@]} == 0)); then
+    ok "Ichor packages installed"
+    return 0
+  fi
+  release_versionlock "${names[@]}"
+  as_root dnf5 install -y -q "${missing[@]}"
+  changed "installed ${missing[*]}"
+}
