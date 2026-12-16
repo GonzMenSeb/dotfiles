@@ -92,7 +92,7 @@ FAKE_BUSCTL = '#!/bin/sh\necho "busctl $*" >>"$FAKES/calls"\ncase "$*" in *isEff
 
 
 def fake_kde_tools():
-    fakes = fake_tools(["rpm", "busctl"], {"rpm": FAKE_RPM, "busctl": FAKE_BUSCTL})
+    fakes = fake_tools({"rpm": FAKE_RPM, "busctl": FAKE_BUSCTL})
     for tool in ("kreadconfig6", "kwriteconfig6"):
         (fakes / tool).write_text(KCONFIG_FAKE.format(python=sys.executable))
         (fakes / tool).chmod(0o755)
