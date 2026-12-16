@@ -356,6 +356,14 @@
       "snippet": "color:var(--fog);text-transform:uppercase;padding-left:.34em"
     },
     {
+      "key": "lock.clock.date.sample",
+      "value": "Monday · 14 December",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 623,
+      "snippet": "text-transform:uppercase;padding-left:.34em\">Monday · 14 December</div>"
+    },
+    {
       "key": "lock.clock.date.padding_left",
       "value": 0.34,
       "unit": "em",
@@ -1108,6 +1116,14 @@
       "expression": "var(--fog)"
     },
     {
+      "key": "lock.login.date.sample",
+      "value": "Mon 14 Dec · 22:40",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 776,
+      "snippet": "color:var(--fog)\">Mon 14 Dec · 22:40</div>"
+    },
+    {
       "key": "lock.login.column.left",
       "value": 50,
       "unit": "%",
@@ -1401,6 +1417,14 @@
       "snippet": "style=\"justify-content:center;margin-top:18px;gap:28px\">"
     },
     {
+      "key": "lock.login.session_row.other_user",
+      "value": "Other user",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 781,
+      "snippet": "[['user','Other user'],['grid','Plasma (Wayland)']]"
+    },
+    {
       "key": "lock.login.session_item.gap",
       "value": 6,
       "unit": "px",
@@ -1529,6 +1553,14 @@
       "snippet": "${ic('mark',16)} fedora"
     },
     {
+      "key": "lock.login.corner_left.separator",
+      "value": " · ",
+      "unit": "text",
+      "file": "desktop.html",
+      "line": 783,
+      "snippet": "${ic('mark',16)} fedora · 6.12"
+    },
+    {
       "key": "lock.login.corner_left.color.fog",
       "value": "#8f8589",
       "unit": "hex",
@@ -1544,6 +1576,14 @@
       "file": "desktop.html",
       "line": 781,
       "snippet": "['grid','Plasma (Wayland)']"
+    },
+    {
+      "key": "lock.login.background_key",
+      "value": "background=",
+      "unit": "text",
+      "file": "wallpapers.html",
+      "line": 84,
+      "snippet": "The Ichor SDDM theme takes a <code>background=</code> path in its theme.conf."
     },
     {
       "key": "lock.splash.background",

@@ -850,6 +850,14 @@
       "file": "desktop.html",
       "line": 98,
       "snippet": "border:1px solid var(--gline)"
+    },
+    {
+      "key": "geometry.motion.lock_colon.period",
+      "value": 1,
+      "unit": "s",
+      "file": "desktop.html",
+      "line": 356,
+      "snippet": "Two arterial dots fade 100 to 45% once a second"
     }
   ],
   "behaviours": [
@@ -984,14 +992,6 @@
       "file": "desktop.html",
       "line": 354,
       "snippet": "One arterial cell glints along the oxblood fill"
-    },
-    {
-      "key": "geometry.motion.lock_colon.period",
-      "value": 1,
-      "unit": "s",
-      "file": "desktop.html",
-      "line": 356,
-      "snippet": "Two arterial dots fade 100 to 45% once a second"
     },
     {
       "key": "geometry.radius.toggle",
