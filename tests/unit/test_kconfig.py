@@ -21,6 +21,8 @@ while args:
     elif arg == "--type": args.pop(0)
     elif arg == "--default": default = args.pop(0)
     elif arg == "--notify": pass
+    elif arg == "--": value = args.pop(0)
+    elif arg.startswith("-"): sys.exit(f"kwriteconfig6: Unknown options: {{arg}}")
     else: value = arg
 slot = "|".join([file, *groups, key])
 if sys.argv[0].endswith("kwriteconfig6"):
@@ -80,6 +82,11 @@ class KConfig(unittest.TestCase):
     def test_an_empty_value_is_written_when_the_key_is_missing(self):
         self.run_bash(f"apply_settings {self.table([('kwinrc', 'org.kde.kdecoration2', 'ButtonsOnLeft', '')])}")
         self.assertEqual(self.store(), {"kwinrc|org.kde.kdecoration2|ButtonsOnLeft": ""})
+
+    def test_negative_values_are_not_read_as_options(self):
+        r = self.run_bash(f"apply_settings {self.table([('klassy/klassyrc', 'ShadowStyle', 'ShadowCssSpreadActive', '-14')])}")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.store(), {"klassy/klassyrc|ShadowStyle|ShadowCssSpreadActive": "-14"})
 
     def test_values_with_spaces_and_commas_survive(self):
         font = "Geist,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0"

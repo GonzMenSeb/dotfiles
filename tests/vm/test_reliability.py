@@ -2,42 +2,24 @@ import re
 import unittest
 
 from tests.vm import vm
+from tests.vm.bench import exit_code, first_install, run_install
 
-INSTALL = "~/dotfiles/install"
 ICHOR_PACKAGES = ("klassy", "darkly", "darkly-qt6", "kwin-effects-better-blur-dx", "kwin-effect-roundcorners")
 PINNED_ADDONS = {"kwin-effects-better-blur-dx": "2.6.0-1.20261209_133349git811bce8.fc45",
                  "kwin-effect-roundcorners": "0.11.0.13-6.8.4.fc45"}
 FONT_LISTING = "find /usr/local/share/fonts/ichor -printf '%p %T@\\n' | sort"
 
 
-def run_install(extra_env=""):
-    return vm.ssh(f"{extra_env} {INSTALL} 2>&1; echo EXIT=$?", check=False).stdout
-
-
-def exit_code(output):
-    return int(re.search(r"EXIT=(\d+)\s*$", output).group(1))
-
-
 class Reliability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        vm.reset()
-        cls.addClassCleanup(vm.halt)
-        vm.boot()
-        vm.session()
-        vm.push(vm.REPO)
-        vm.push_cache()
-        cls.first = run_install()
-
-    @classmethod
-    def tearDownClass(cls):
-        vm.pull_cache()
+        cls.first = first_install()
 
     def test_1_fresh_install_succeeds(self):
         self.assertEqual(exit_code(self.first), 0, self.first)
         changed = int(re.search(r"ichor: system changed=(\d+)", self.first).group(1))
         self.assertGreaterEqual(changed, 1, self.first)
-        self.assertIn("ichor: session changed=0 ok=0", self.first)
+        self.assertRegex(self.first, r"ichor: session changed=[1-9]")
 
     def test_1_ichor_packages_installed_at_their_pins(self):
         installed = dict(line.split() for line in vm.ssh(

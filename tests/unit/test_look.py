@@ -75,6 +75,10 @@ class Settings(unittest.TestCase):
         self.assertIn(int(self.t[("kwinrc", "Effect-better-blur-dx", "BlurStrength")]), range(1, 16))
         self.assertEqual(self.t[("kwinrc", "Plugins", "blurEnabled")], "false")
 
+    def test_inactive_title_colour_survives_scheme_applies(self):
+        self.assertEqual(self.t[("kdeglobals", "Colors:Header/Inactive", "ForegroundNormal")], "92,84,89")
+        self.assertNotIn(("kdeglobals", "General", "ColorScheme"), self.t)
+
     def test_cursor_from_the_chart(self):
         self.assertEqual(self.t[("kcminputrc", "Mouse", "cursorTheme")], "Bibata-Modern-Classic")
         self.assertEqual(self.t[("kcminputrc", "Mouse", "cursorSize")], "24")
