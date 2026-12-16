@@ -1,4 +1,6 @@
 import argparse
+import json
+import re
 from functools import cache
 
 from generate.chart import load_surface
@@ -19,6 +21,10 @@ SUBTITLE_AT = (0.04, 0.915)
 PEAK_POINT = {"type": 7, "size": 1.3}
 PEAK_LABEL_OFFSET = "1.5,1"
 DATA_FILE = "p95.dat"
+SCRIPT_PREFIXES = ("gr.torus.", "gr.mesh.", "gr.canvas.", "gr.braille.")
+RAMP = re.compile(r"\[\d+,\d+,\d+\](,\[\d+,\d+,\d+\])*")
+RGB = re.compile(r"\d+,\d+,\d+")
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 @cache
@@ -102,11 +108,32 @@ def latency_gp() -> str:
     return "\n".join(lines) + "\n"
 
 
+def script_constant(key, value):
+    if isinstance(value, str):
+        if RAMP.fullmatch(value):
+            value = tuple(tuple(stop) for stop in json.loads(f"[{value}]"))
+        elif RGB.fullmatch(value):
+            value = tuple(int(part) for part in value.split(","))
+        elif HEX.fullmatch(value):
+            value = tuple(int(value[at:at + 2], 16) for at in (1, 3, 5))
+        elif not key.endswith(".glyph"):
+            return None
+    name = key.removeprefix("gr.").replace(".", "_").replace("-", "_").upper()
+    return f"{name} = {ascii(value)}"
+
+
+def script_values() -> str:
+    lines = [script_constant(key, value) for key, value in sorted(gr().items()) if key.startswith(SCRIPT_PREFIXES)]
+    lines += [f"WEEKDAYS = {WEEKDAYS!r}", f"LATENCY_Z_MAX = {Z_RANGE[1]!r}"]
+    return "\n".join(line for line in lines if line) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate the gnuplot files and the graph samples from the spec")
     parser.add_argument("--ichor-gp", action="store_true")
     parser.add_argument("--latency-gp", action="store_true")
     parser.add_argument("--p95", action="store_true")
+    parser.add_argument("--script-values", action="store_true")
     arguments = parser.parse_args()
     if arguments.ichor_gp:
         print(ichor_gp(), end="")
@@ -114,8 +141,10 @@ def main():
         print(latency_gp(), end="")
     elif arguments.p95:
         print(p95_dat(), end="")
+    elif arguments.script_values:
+        print(script_values(), end="")
     else:
-        parser.error("give --ichor-gp, --latency-gp or --p95")
+        parser.error("give --ichor-gp, --latency-gp, --p95 or --script-values")
 
 
 if __name__ == "__main__":

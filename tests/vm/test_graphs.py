@@ -7,11 +7,12 @@ from pathlib import Path
 
 from generate import graphs
 from generate.chart import load_surface
+from generate.termchart import committed
 from tests.term import kitty
 from tests.vm import vm
 from tests.vm.bench import first_install
 from tests.vm.pictures import Picture, close_to
-from tests.vm.terminal import capture
+from tests.vm.terminal import capture, grids
 
 GR = load_surface("gr")
 SAMPLES = "/usr/local/share/ichor/graphs"
@@ -23,6 +24,17 @@ MIN_PIXELS = 20
 ARTEFACTS = Path(__file__).resolve().parents[1] / "out"
 CHART_IMAGE = re.compile(r'class="gr-six"[^>]*src="data:image/webp;base64,([A-Za-z0-9+/=]+)"')
 BRAILLE = re.compile("[⠀-⣿]")
+CHART_FRAMES = committed()["graphs"]
+PANE = (GR["gr.braille.torus.cols"], GR["gr.braille.torus.rows"] + 1)
+PEAK = GR["gr.braille.mesh.peak-marker.color"]
+RED = GR["gr.canvas.red.rgb"]
+RED_HEX = "#%02x%02x%02x" % tuple(int(part) for part in RED.split(","))
+TRUECOLOUR = re.compile(r"#[0-9a-f]{6}")
+LIT_AGREEMENT = 0.98
+TORUS_STATUS = "torus  R 1.00  r 0.44"
+PLAIN_TERM = "tmux-256color"
+SHOW_CURSOR = b"\x1b[?25h"
+KITTY_GRAPHICS = b"\x1b_G"
 
 
 def setUpModule():
@@ -86,6 +98,58 @@ class Gnuplot(unittest.TestCase):
         drawn = vm.ssh(f'cd {SAMPLES} && gnuplot -e "{command}"').stdout
         self.assertRegex(drawn, BRAILLE)
         self.assertIn("\x1b[38;2;", drawn)
+
+
+def lit(cell):
+    return cell.ch != " " and ord(cell.ch) != 0x2800 and ord(cell.ch) in range(0x2800, 0x2900)
+
+
+def red_cells(grid):
+    return {(row, col) for row in range(PANE[1] - 1) for col in range(PANE[0]) if lit(grid.cell(row, col)) and grid.cell(row, col).fg == RED_HEX}
+
+
+class Braille(unittest.TestCase):
+    def test_torus_in_a_pty(self):
+        result = capture(["python3", "bin/torus.py"], *PANE, snapshots=[1.5], sends=[(2.0, "q")], timeout=10)
+        self.assertEqual(result["exit"], 0)
+        grid = grids(result)[0]
+        for row in range(PANE[1] - 1):
+            for col in range(PANE[0]):
+                cell = grid.cell(row, col)
+                self.assertTrue(cell.ch == " " or ord(cell.ch) in range(0x2800, 0x2900), (row, col, cell))
+                if lit(cell):
+                    self.assertRegex(cell.fg, TRUECOLOUR, (row, col))
+        self.assertTrue(grid.text(PANE[1] - 1).startswith(TORUS_STATUS))
+        self.assertTrue(base64.b64decode(result["raw"]).endswith(SHOW_CURSOR))
+
+    def test_mesh_still_in_a_pty(self):
+        result = capture(["python3", f"{vm.ssh('printf %s $HOME').stdout}/bin/mesh.py", "p95.dat", "--still"], *PANE, snapshots=[1.0], cwd=SAMPLES, timeout=10)
+        self.assertEqual(result["exit"], 0)
+        grid = grids(result)[0]
+        chart = CHART_FRAMES["mesh"]
+        cells = [(row, col) for row in range(PANE[1] - 1) for col in range(PANE[0])]
+        agree = sum(lit(grid.cell(row, col)) == bool(chart[row][col][0]) for row, col in cells)
+        self.assertGreaterEqual(agree / len(cells), LIT_AGREEMENT)
+        theirs = {(row, col) for row, col in cells if chart[row][col][1] == RED_HEX}
+        ours = red_cells(grid)
+        self.assertLessEqual(abs(len(ours) - len(theirs)), 2)
+        for row, col in ours:
+            self.assertTrue(any((row + dr, col + dc) in theirs for dr in (-1, 0, 1) for dc in (-1, 0, 1)), (row, col))
+        found = grid.find(GR["gr.braille.mesh.peak-marker.glyph"])
+        self.assertIsNotNone(found)
+        self.assertEqual(grid.cell(*found).fg, PEAK)
+
+    def test_plain_terminal(self):
+        result = capture(["python3", "bin/torus.py", "--still"], *PANE, env={"TERM": PLAIN_TERM}, snapshots=[1.0], timeout=10)
+        self.assertEqual(result["exit"], 0)
+        self.assertNotIn(KITTY_GRAPHICS, base64.b64decode(result["raw"]))
+        self.assertTrue(any(lit(cell) for row in grids(result)[0].cells for cell in row))
+
+    def test_a_pipe_gets_one_frame(self):
+        for command in ("python3 ~/bin/torus.py", "python3 ~/bin/mesh.py p95.dat"):
+            drawn = vm.ssh(f"cd {SAMPLES} && {command} | cat").stdout
+            self.assertEqual(len(drawn.splitlines()), PANE[1], command)
+            self.assertNotIn("\x1b_G", drawn)
 
 
 if __name__ == "__main__":

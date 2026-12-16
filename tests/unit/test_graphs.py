@@ -83,5 +83,29 @@ class P95Dat(unittest.TestCase):
                 self.assertEqual(line, f"{hour} {day} {lat[hour][day]:.2f}")
 
 
+class ScriptValues(unittest.TestCase):
+    def setUp(self):
+        self.values = {}
+        exec(graphs.script_values(), self.values)
+
+    def test_numbers_and_colours_come_from_the_spec(self):
+        self.assertEqual(self.values["TORUS_MINOR_RADIUS"], GR["gr.torus.minor.radius"])
+        self.assertEqual(self.values["CANVAS_RED_RGB"], (212, 42, 53))
+        self.assertEqual(self.values["BRAILLE_MESH_PEAK_MARKER_COLOR"], (212, 42, 53))
+        self.assertEqual(self.values["BRAILLE_MESH_PEAK_MARKER_GLYPH"], GR["gr.braille.mesh.peak-marker.glyph"])
+
+    def test_ramps_are_tuples_of_colours(self):
+        self.assertEqual(len(self.values["TORUS_DEPTH_RAMP_STOPS"]), 5)
+        self.assertEqual(self.values["MESH_DEPTH_RAMP_STOPS"][0], (104, 95, 100))
+
+    def test_sentences_and_css_are_left_out(self):
+        self.assertNotIn("BRAILLE_WINDOW_TITLE", self.values)
+        self.assertNotIn("BRAILLE_TORUS_COMMAND", self.values)
+
+    def test_weekdays_and_the_z_scale_match_the_gnuplot_sample(self):
+        self.assertEqual(self.values["WEEKDAYS"], graphs.WEEKDAYS)
+        self.assertEqual(self.values["LATENCY_Z_MAX"], graphs.Z_RANGE[1])
+
+
 if __name__ == "__main__":
     unittest.main()

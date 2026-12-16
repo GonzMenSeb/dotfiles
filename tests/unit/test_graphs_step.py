@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,6 +43,40 @@ class Bench(unittest.TestCase):
     @property
     def ichor_gp(self):
         return self.home / ".config" / "gnuplot" / "ichor.gp"
+
+
+class Braille(Bench):
+    def test_the_scripts_and_their_values_are_installed(self):
+        self.succeed()
+        for name in ("braille.py", "torus.py", "mesh.py"):
+            self.assertEqual((self.shared / name).read_text(), (REPO / "graphs" / name).read_text(), name)
+        self.assertEqual((self.shared / "chartvalues.py").read_text(), graphs.script_values())
+        self.assertFalse((REPO / "graphs" / "chartvalues.py").exists())
+
+    def test_links_into_bin(self):
+        output = self.succeed()
+        for name in ("torus.py", "mesh.py"):
+            self.assertEqual(os.readlink(self.home / "bin" / name), str(self.shared / name))
+            self.assertIn(f"changed  ~/bin/{name}", output)
+        again = self.succeed()
+        self.assertIn("changed=0", again)
+        self.assertIn("ok       ~/bin/torus.py", again)
+
+    def test_a_users_own_torus_is_left_alone(self):
+        (self.home / "bin").mkdir()
+        (self.home / "bin" / "torus.py").write_text("print('mine')\n")
+        output = self.succeed()
+        self.assertEqual((self.home / "bin" / "torus.py").read_text(), "print('mine')\n")
+        self.assertFalse((self.home / "bin" / "torus.py").is_symlink())
+        self.assertIn("ok       ~/bin/torus.py is yours; left alone", output)
+        self.assertTrue((self.home / "bin" / "mesh.py").is_symlink())
+
+    def test_the_installed_torus_runs_from_the_link(self):
+        self.succeed()
+        result = subprocess.run([sys.executable, str(self.home / "bin" / "torus.py"), "--size", "20x6"], capture_output=True,
+                                text=True, timeout=30, cwd=self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("40 × 24 dots", result.stdout)
 
 
 class Gnuplot(Bench):
