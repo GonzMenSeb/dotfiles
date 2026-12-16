@@ -57,6 +57,29 @@ class Settings(unittest.TestCase):
         self.assertEqual(inactive["OutlineNormal"], [46, 41, 47])
         self.assertEqual(self.t[("klassy/klassyrc", "Windeco", "ButtonOutlineWidth")], "1.5")
 
+    def test_darkly_controls_follow_the_chart_widgets(self):
+        style = lambda *keys: tuple(self.t[("darklyrc", "Style", key)] for key in keys)
+        self.assertEqual(style("ButtonBackgroundColor", "ButtonBorderColor", "ButtonHoverColor"), ("26,23,27", "46,41,47", "37,33,38"))
+        self.assertEqual(style("ButtonDefaultColor", "ButtonDefaultHoverColor", "ButtonDefaultPressedColor", "ButtonDefaultTextColor"),
+                         ("163,18,31", "184,26,39", "126,13,23", "242,235,233"))
+        self.assertEqual(style("FocusRingColor", "FocusRingGapColor", "FocusRingGap", "FocusRingWidth"), ("212,42,53", "11,10,12", "2", "2"))
+        self.assertEqual(style("InputBackgroundColor", "InputBorderColor", "InputFocusBorderColor", "InputFocusRingColor", "InputFocusRingWidth"),
+                         ("26,23,27", "46,41,47", "212,42,53", "212,42,53,56", "3"))
+        self.assertEqual(style("CheckBoxBorderColor", "CheckBoxBorderWidth", "CheckBoxCheckedColor", "CheckMarkColor", "CheckMarkWidth"),
+                         ("143,133,137", "1.5", "163,18,31", "242,235,233", "1.1"))
+        self.assertEqual(style("RadioCheckedColor", "RadioDotInset"), ("212,42,53", "3"))
+        self.assertEqual(style("ProgressTrackColor", "ProgressFillColor", "ProgressThickness"), ("37,33,38", "212,42,53", "6"))
+        self.assertEqual(style("SliderTrackColor", "SliderFillColor", "SliderThumbColor", "SliderTrackThickness", "SliderThumbSize"),
+                         ("37,33,38", "217,207,207", "242,235,233", "4", "14"))
+        self.assertEqual(style("ScrollBarWidth", "ScrollBarThumbInset", "ScrollBarThumbColor", "ScrollBarThumbHoverColor", "ScrollBarThumbRadius"),
+                         ("6", "1", "242,235,233,46", "242,235,233,97", "3"))
+        self.assertEqual(style("ScrollBarMarginEnd", "ScrollBarMarginEdges"), ("3", "6"))
+        self.assertEqual(self.t[("darklyrc", "Common", "FancyMargins")], "false")
+        self.assertEqual(style("ToolTipRadius", "ToolTipBackgroundColor", "ToolTipBorderColor", "ToolTipPaddingX", "ToolTipPaddingY"),
+                         ("6", "26,23,27,245", "242,235,233,20", "10", "6"))
+        self.assertEqual(style("ToolTipShadowCss", "ToolTipShadowCssOffsetY", "ToolTipShadowCssBlur", "ToolTipShadowCssSpread", "ToolTipShadowCssStrength"),
+                         ("true", "8", "20", "0", "153"))
+
     def test_menu_colours_are_rgba_from_the_spec(self):
         self.assertEqual(self.t[("darklyrc", "Style", "MenuHoverColor")], "163,18,31,82")
         self.assertEqual(self.t[("darklyrc", "Style", "MenuBackgroundColor")], "18,16,20")

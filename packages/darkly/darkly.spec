@@ -1,13 +1,14 @@
 Name:           darkly
 Version:        0.5.49
-Release:        1.ichor1%{?ichor_key:.%{ichor_key}}%{?dist}
-Summary:        Darkly Qt widget style, with Ichor's control radii and configurable menus
+Release:        1.ichor2%{?ichor_key:.%{ichor_key}}%{?dist}
+Summary:        Darkly Qt widget style, with Ichor's configurable controls and menus
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/Bali10050/Darkly
 Source:         %{url}/archive/v%{version}/Darkly-%{version}.tar.gz
 Patch0:         ichor-radii.patch
 Patch1:         ichor-menus.patch
+Patch2:         ichor-controls.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake >= 3.16

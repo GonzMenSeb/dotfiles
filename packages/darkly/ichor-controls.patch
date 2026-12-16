@@ -1,0 +1,1799 @@
+diff --git a/kstyle/darkly.kcfg b/kstyle/darkly.kcfg
+index f2be3ff..8ae5225 100644
+--- a/kstyle/darkly.kcfg
++++ b/kstyle/darkly.kcfg
+@@ -429,6 +429,216 @@
+       <default>true</default>
+     </entry>
+ 
++    <entry name="ButtonBackgroundColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonBorderColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonHoverColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonDefaultColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonDefaultHoverColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonDefaultPressedColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ButtonDefaultTextColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="FocusRingColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="FocusRingGapColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="FocusRingGap" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="FocusRingWidth" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="InputBackgroundColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="InputBorderColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="InputFocusBorderColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="InputFocusRingColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="InputFocusRingWidth" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="CheckBoxBorderColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="CheckBoxBorderWidth" type="Double">
++      <default>-1</default>
++    </entry>
++
++    <entry name="CheckBoxCheckedColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="CheckMarkColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="CheckMarkWidth" type="Double">
++      <default>-1</default>
++    </entry>
++
++    <entry name="RadioCheckedColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="RadioDotInset" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ProgressTrackColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ProgressFillColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ProgressThickness" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="SliderTrackColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="SliderFillColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="SliderThumbColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="SliderTrackThickness" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="SliderThumbSize" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ScrollBarWidth" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ScrollBarThumbInset" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ScrollBarThumbColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ScrollBarThumbHoverColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ScrollBarThumbRadius" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ScrollBarMarginEnd" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ScrollBarMarginEdges" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ToolTipRadius" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ToolTipBackgroundColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ToolTipBorderColor" type="Color">
++      <default code="true">QColor()</default>
++    </entry>
++
++    <entry name="ToolTipPaddingX" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ToolTipPaddingY" type="Int">
++      <default>-1</default>
++      <min>-1</min>
++    </entry>
++
++    <entry name="ToolTipShadowCss" type="Bool">
++      <default>false</default>
++    </entry>
++
++    <entry name="ToolTipShadowCssOffsetY" type="Int">
++      <default>0</default>
++    </entry>
++
++    <entry name="ToolTipShadowCssBlur" type="Int">
++      <default>0</default>
++      <min>0</min>
++    </entry>
++
++    <entry name="ToolTipShadowCssSpread" type="Int">
++      <default>0</default>
++    </entry>
++
++    <entry name="ToolTipShadowCssStrength" type="Int">
++      <default>0</default>
++      <min>0</min>
++      <max>255</max>
++    </entry>
++
+     <!-- transparency -->
+     <entry name="MenuOpacity" type="Int">
+       <default>100</default>
+diff --git a/kstyle/darklyhelper.cpp b/kstyle/darklyhelper.cpp
+index 091e6cc..336744c 100644
+--- a/kstyle/darklyhelper.cpp
++++ b/kstyle/darklyhelper.cpp
+@@ -40,6 +40,7 @@
+ 
+ #include <QDialog>
+ #include <algorithm>
++#include <cmath>
+ 
+ #include <QEvent>
+ 
+@@ -807,6 +808,56 @@ void Helper::renderOutlineLine(QPainter *painter, const QRectF &rect, const QPal
+     painter->restore();
+ }
+ 
++//______________________________________________________________________________
++QColor Helper::buttonFillColor(const bool isDefault, const bool mouseOver, const bool sunken) const
++{
++    if (isDefault && StyleConfigData::buttonDefaultColor().isValid()) {
++        if (sunken)
++            return StyleConfigData::buttonDefaultPressedColor();
++        if (mouseOver && StyleConfigData::buttonDefaultHoverColor().isValid())
++            return StyleConfigData::buttonDefaultHoverColor();
++        return StyleConfigData::buttonDefaultColor();
++    }
++
++    if (sunken || !StyleConfigData::buttonBackgroundColor().isValid())
++        return QColor();
++    if (mouseOver && StyleConfigData::buttonHoverColor().isValid())
++        return StyleConfigData::buttonHoverColor();
++    return StyleConfigData::buttonBackgroundColor();
++}
++
++//______________________________________________________________________________
++QPainterPath Helper::roundedRing(const QRectF &rect, const qreal radius, const qreal inner, const qreal outer) const
++{
++    QPainterPath path;
++    for (const qreal grow : {outer, inner}) {
++        const qreal r(radius > 0 ? qMax(radius + grow, 0.0) : 0.0);
++        path.addRoundedRect(rect.adjusted(-grow, -grow, grow, grow), r, r);
++    }
++    path.setFillRule(Qt::OddEvenFill);
++    return path;
++}
++
++//______________________________________________________________________________
++void Helper::renderFocusRing(QPainter *painter, const QRectF &rect, const qreal radius) const
++{
++    if (!focusRingEnabled())
++        return;
++
++    const qreal gap(qMax(StyleConfigData::focusRingGap(), 0));
++    painter->save();
++    painter->setRenderHint(QPainter::Antialiasing, true);
++    painter->setPen(Qt::NoPen);
++    if (gap > 0 && StyleConfigData::focusRingGapColor().isValid()) {
++        painter->setBrush(StyleConfigData::focusRingGapColor());
++        painter->drawPath(roundedRing(rect, radius, 0, gap));
++    }
++
++    painter->setBrush(StyleConfigData::focusRingColor());
++    painter->drawPath(roundedRing(rect, radius, gap, gap + StyleConfigData::focusRingWidth()));
++    painter->restore();
++}
++
+ //______________________________________________________________________________
+ void Helper::renderButtonFrame(QPainter *painter,
+                                const QRect &rect,
+@@ -817,7 +868,9 @@ void Helper::renderButtonFrame(QPainter *painter,
+                                const bool mouseOver,
+                                const bool enabled,
+                                const AnimationMode mode,
+-                               const qreal opacity) const
++                               const qreal opacity,
++                               const bool isDefault,
++                               const bool focusRing) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+@@ -825,14 +878,20 @@ void Helper::renderButtonFrame(QPainter *painter,
+     painter->setPen(Qt::NoPen);
+ 
+     // reduce the size of the actual button, the rest will be the shadow
+-    QRectF frameRect(rect.adjusted(Metrics::Frame_FrameWidth, Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth, -Metrics::Frame_FrameWidth));
++    const int margin(Metrics::Frame_FrameWidth + buttonRingMargin());
++    QRectF frameRect(rect.adjusted(margin, margin, -margin, -margin));
+     qreal radius(controlRadius(frameRadius() - qreal(Metrics::Frame_FrameWidth)));
+ 
++    // the Button* keys replace the shadow, highlight and focus fill
++    const bool colored(buttonColored(isDefault));
++    const QColor keyFill(colored ? buttonFillColor(isDefault, mouseOver, sunken) : QColor());
++
+     if (sunken) {
+         frameRect.translate(0, 1);
+-        renderBoxShadow(painter, frameRect, 0, 1, 2, radius);
++        if (!colored)
++            renderBoxShadow(painter, frameRect, 0, 1, 2, radius);
+ 
+-    } else if (enabled && color.alphaF() == 1) { // shadow
++    } else if (!colored && enabled && color.alphaF() == 1) { // shadow
+ 
+         if (mouseOver || hasFocus) {
+             // frameRect.translate( 0, -1 ); feels cheap without animations
+@@ -844,7 +903,10 @@ void Helper::renderButtonFrame(QPainter *painter,
+     }
+ 
+     // content
+-    if (color.isValid())
++    if (colored)
++        painter->setBrush(keyFill.isValid() ? keyFill : focusColor(palette).darker(110));
++
++    else if (color.isValid())
+         painter->setBrush(sunken ? focusColor(palette).darker(110) : mouseOver ? color.lighter(hasFocus ? 102 : 105) : color);
+ 
+     else
+@@ -853,17 +915,29 @@ void Helper::renderButtonFrame(QPainter *painter,
+     // render
+     painter->drawRoundedRect(frameRect, radius, radius);
+ 
+-    if (isDarkTheme(palette) && enabled)
++    const QColor border(colored && !(isDefault && StyleConfigData::buttonDefaultColor().isValid()) ? StyleConfigData::buttonBorderColor() : QColor());
++    if (border.isValid()) {
++        painter->setBrush(border);
++        painter->drawPath(roundedRing(frameRect, radius, -1, 0));
++    }
++
++    if (!colored && isDarkTheme(palette) && enabled)
+         topHighlight(painter, frameRect, radius);
+ 
++    if (focusRing)
++        renderFocusRing(painter, frameRect, radius);
++
++    // the pressed colour of a default button replaces the ripple
++    const bool keyPressed(sunken && keyFill.isValid());
++
+     // pressed animation
+-    if (mode == AnimationPressed) {
++    if (mode == AnimationPressed && !keyPressed) {
+         QRegion oldRegion(painter->clipRegion());
+         // constrain ripple effect area
+         painter->setClipRect(frameRect, Qt::IntersectClip);
+ 
+         // ripple color
+-        painter->setBrush(alphaColor(color.darker(200), sunken ? 0.5 : 0.5 * (1 - opacity)));
++        painter->setBrush(alphaColor((keyFill.isValid() ? keyFill : color).darker(200), sunken ? 0.5 : 0.5 * (1 - opacity)));
+ 
+         // Pythagorean theorem
+         int finalRadius = qCeil(qSqrt(qPow(frameRect.width() / 2, 2) + qPow(frameRect.height() / 2, 2)));
+@@ -876,7 +950,7 @@ void Helper::renderButtonFrame(QPainter *painter,
+     }
+ 
+     // pressed button background when animation is done
+-    else if (sunken && mouseOver) {
++    else if (sunken && mouseOver && !keyPressed) {
+         // fix kcharselect combobox sunken: use the same background color when combobox is sunken
+         const auto fc = focusColor(palette);
+         painter->setBrush(alphaColor(fc.darker(200), 0.5));
+@@ -1016,6 +1090,11 @@ void Helper::renderLineEdit(QPainter *painter,
+                             const AnimationMode mode,
+                             const qreal opacity) const
+ {
++    if (StyleConfigData::inputBackgroundColor().isValid()) {
++        renderFlatLineEdit(painter, rect, hasFocus, enabled, mode, opacity);
++        return;
++    }
++
+     switch (StyleConfigData::lineEditFocusAnimation()) {
+     case StyleConfigData::LFA_WIPE:
+         renderLineEditWipe(painter, rect, palette, background, outline, hasFocus, enabled, mode, opacity);
+@@ -1028,6 +1107,40 @@ void Helper::renderLineEdit(QPainter *painter,
+     }
+ }
+ 
++//______________________________________________________________________________
++void Helper::renderFlatLineEdit(QPainter *painter, const QRect &rect, const bool hasFocus, const bool enabled, const AnimationMode mode, const qreal opacity) const
++{
++    painter->setRenderHint(QPainter::Antialiasing);
++    painter->setPen(Qt::NoPen);
++
++    const int margin(Metrics::Frame_FrameWidth + inputRingMargin());
++    const QRectF frameRect(rect.adjusted(margin, margin, -margin, -margin));
++    const qreal radius(controlRadius(frameRadius(PenWidth::NoPen, -1)));
++
++    qreal focus(enabled && hasFocus ? 1 : 0);
++    if (enabled && mode == AnimationFocus && opacity >= 0)
++        focus = qBound<qreal>(0, opacity, 1);
++
++    const QColor ring(StyleConfigData::inputFocusRingColor());
++    if (focus > 0 && ring.isValid() && StyleConfigData::inputFocusRingWidth() > 0) {
++        painter->setBrush(alphaColor(ring, focus));
++        painter->drawPath(roundedRing(frameRect, radius, 0, StyleConfigData::inputFocusRingWidth()));
++    }
++
++    painter->setBrush(StyleConfigData::inputBackgroundColor());
++    painter->drawRoundedRect(frameRect, radius, radius);
++
++    QColor border(StyleConfigData::inputBorderColor());
++    const QColor focusBorder(StyleConfigData::inputFocusBorderColor());
++    if (focus > 0 && focusBorder.isValid())
++        border = border.isValid() ? KColorUtils::mix(border, focusBorder, focus) : alphaColor(focusBorder, focus);
++
++    if (border.isValid()) {
++        painter->setBrush(border);
++        painter->drawPath(roundedRing(frameRect, radius, -1, 0));
++    }
++}
++
+ //______________________________________________________________________________
+ void Helper::renderLineEditFade(QPainter *painter,
+                                 const QRect &rect,
+@@ -1263,7 +1376,8 @@ void Helper::renderCheckBox(QPainter *painter,
+                             bool sunken,
+                             const bool mouseOver,
+                             CheckBoxState state,
+-                            qreal animation) const
++                            qreal animation,
++                            const bool focusRing) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+@@ -1291,6 +1405,13 @@ void Helper::renderCheckBox(QPainter *painter,
+         frameRect.translate(-1, -1);
+     }
+ 
++    if (StyleConfigData::checkBoxBorderColor().isValid()) {
++        renderFlatCheckBox(painter, frameRect, radius, palette, state, animation);
++        if (focusRing)
++            renderFocusRing(painter, frameRect, radius);
++        return;
++    }
++
+     if (state == CheckOff) {
+         // shadow
+         renderBoxShadow(painter, frameRect, 0, 1, 2, radius);
+@@ -1447,6 +1568,73 @@ void Helper::renderCheckBox(QPainter *painter,
+ 
+     if (darkTheme)
+         topHighlight(painter, frameRect, radius);
++
++    if (focusRing)
++        renderFocusRing(painter, frameRect, radius);
++}
++
++//______________________________________________________________________________
++void Helper::renderFlatCheckBox(QPainter *painter, const QRectF &rect, const qreal radius, const QPalette &palette, CheckBoxState state, qreal animation) const
++{
++    const qreal borderWidth(StyleConfigData::checkBoxBorderWidth() > 0 ? StyleConfigData::checkBoxBorderWidth() : 1.0);
++    const qreal on(state == CheckOff ? 0 : state == CheckAnimated ? (animation < 0 ? 1 : qBound<qreal>(0, animation, 1)) : 1);
++
++    painter->setPen(Qt::NoPen);
++    painter->setBrush(StyleConfigData::checkBoxBorderColor());
++    painter->drawPath(roundedRing(rect, radius, -borderWidth, 0));
++    if (on <= 0)
++        return;
++
++    const QColor checked(StyleConfigData::checkBoxCheckedColor().isValid() ? StyleConfigData::checkBoxCheckedColor() : palette.color(QPalette::Highlight));
++    painter->setBrush(alphaColor(checked, on));
++    painter->drawRoundedRect(rect, radius, radius);
++
++    const QColor mark(alphaColor(StyleConfigData::checkMarkColor().isValid() ? StyleConfigData::checkMarkColor() : palette.color(QPalette::HighlightedText), on));
++    const qreal scale(rect.width() / 16);
++    if (state == CheckPartial) {
++        painter->setBrush(mark);
++        for (const qreal x : {3, 7, 11})
++            painter->drawEllipse(QRectF(rect.x() + x * scale, rect.y() + 7 * scale, 2 * scale, 2 * scale));
++        return;
++    }
++
++    // the chart's 24 unit check icon drawn 12 px wide, centred in the 16 px box
++    const QPointF origin(rect.topLeft() + QPointF(2, 2) * scale);
++    const qreal unit(0.5 * scale);
++    QPainterPath check;
++    check.moveTo(origin + QPointF(5, 12.5) * unit);
++    check.lineTo(origin + QPointF(9.5, 17) * unit);
++    check.lineTo(origin + QPointF(19, 7.5) * unit);
++
++    QPen pen(mark, StyleConfigData::checkMarkWidth() > 0 ? StyleConfigData::checkMarkWidth() : 2.0);
++    pen.setCapStyle(Qt::RoundCap);
++    pen.setJoinStyle(Qt::RoundJoin);
++    painter->setPen(pen);
++    painter->setBrush(Qt::NoBrush);
++    painter->drawPath(check);
++}
++
++//______________________________________________________________________________
++void Helper::renderFlatRadioButton(QPainter *painter, const QRectF &rect, const QPalette &palette, RadioButtonState state, qreal animation) const
++{
++    const qreal borderWidth(StyleConfigData::checkBoxBorderWidth() > 0 ? StyleConfigData::checkBoxBorderWidth() : 1.0);
++    const qreal on(state == RadioOn ? 1 : state == RadioAnimated ? qBound<qreal>(0, animation, 1) : 0);
++    const QColor offColor(StyleConfigData::checkBoxBorderColor());
++    const QColor onColor(StyleConfigData::radioCheckedColor().isValid() ? StyleConfigData::radioCheckedColor() : palette.color(QPalette::Highlight));
++
++    painter->setPen(Qt::NoPen);
++    painter->setBrush(on > 0 ? KColorUtils::mix(offColor, onColor, on) : offColor);
++    painter->drawPath(roundedRing(rect, rect.width() / 2, -borderWidth, 0));
++    if (on <= 0)
++        return;
++
++    // RadioDotInset is measured inside the border, like the chart's inset
++    const qreal inset(StyleConfigData::radioDotInset() >= 0 ? borderWidth + StyleConfigData::radioDotInset() : 4);
++    QRectF dot(rect.adjusted(inset, inset, -inset, -inset));
++    const qreal shrink(0.5 * dot.width() * (1 - on));
++    dot.adjust(shrink, shrink, -shrink, -shrink);
++    painter->setBrush(onColor);
++    painter->drawEllipse(dot);
+ }
+ 
+ //______________________________________________________________________________
+@@ -1457,7 +1645,8 @@ void Helper::renderRadioButton(QPainter *painter,
+                                bool sunken,
+                                RadioButtonState state,
+                                const bool isInMenu,
+-                               qreal animation) const
++                               qreal animation,
++                               const bool focusRing) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+@@ -1483,6 +1672,13 @@ void Helper::renderRadioButton(QPainter *painter,
+         frameRect.translate(-1, -1);
+     }
+ 
++    if (StyleConfigData::checkBoxBorderColor().isValid()) {
++        renderFlatRadioButton(painter, frameRect, palette, state, animation);
++        if (focusRing)
++            renderFocusRing(painter, frameRect, frameRect.width() / 2);
++        return;
++    }
++
+     // mark
+     if (state == RadioOn) {
+         // strong shadows don't look good with light themes
+@@ -1572,20 +1768,23 @@ void Helper::renderRadioButton(QPainter *painter,
+     }
+     if (darkTheme)
+         topHighlight(painter, frameRect, frameRect.width() / 2);
++
++    if (focusRing)
++        renderFocusRing(painter, frameRect, frameRect.width() / 2);
+ }
+ 
+ //______________________________________________________________________________
+-void Helper::renderSliderGroove(QPainter *painter, const QRect &rect, const QColor &color) const
++void Helper::renderSliderGroove(QPainter *painter, const QRect &rect, const QColor &color, const bool flat) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+ 
+     const QRectF baseRect(rect);
+-    const qreal radius(0.5 * static_cast<qreal>(Metrics::Slider_GrooveThickness));
++    const qreal radius(0.5 * static_cast<qreal>(sliderGrooveThickness()));
+ 
+     // content
+     if (color.isValid()) {
+-        if (color.alpha() == 255) {
++        if (color.alpha() == 255 && !flat) {
+             QColor c = color;
+             QLinearGradient gradient(rect.topLeft(), rect.bottomRight());
+ 
+@@ -1670,6 +1869,19 @@ void Helper::renderSliderHandle(QPainter *painter, const QRect &rect, const QCol
+     // copy rect
+     QRectF frameRect(rect);
+     frameRect.adjust(3, 3, -3, -3);
++    if (StyleConfigData::sliderThumbSize() >= 0) {
++        const qreal inset(0.5 * (rect.width() - StyleConfigData::sliderThumbSize()));
++        frameRect = QRectF(rect).adjusted(inset, inset, -inset, -inset);
++    }
++
++    // flat thumb with the chart's 0 1px 4px rgba(0,0,0,.6) shadow
++    if (StyleConfigData::sliderThumbColor().isValid()) {
++        renderCircleShadow(painter, frameRect, 1, 4, QColor(0, 0, 0, 153));
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(StyleConfigData::sliderThumbColor());
++        painter->drawEllipse(frameRect);
++        return;
++    }
+ 
+     // shadow
+     if (!sunken) {
+@@ -1691,15 +1903,39 @@ void Helper::renderSliderHandle(QPainter *painter, const QRect &rect, const QCol
+ }
+ 
+ //______________________________________________________________________________
+-void Helper::renderProgressBarGroove(QPainter *painter, const QRect &rect, const QColor &color) const
++void Helper::renderCircleShadow(QPainter *painter, const QRectF &rect, const qreal offsetY, const qreal blur, const QColor &color) const
++{
++    // a blurred disc: alpha follows the Gaussian edge profile with sigma = blur / 2, as in CSS
++    const qreal radius(0.5 * rect.width());
++    const qreal sigma(0.5 * blur);
++    const qreal outer(radius + 4 * sigma);
++    const QPointF center(rect.center() + QPointF(0, offsetY));
++
++    QRadialGradient gradient(center, outer);
++    constexpr int steps(24);
++    for (int i = 0; i <= steps; ++i) {
++        const qreal distance(outer * i / steps);
++        QColor stop(color);
++        stop.setAlphaF(color.alphaF() * 0.5 * std::erfc((distance - radius) / (sigma * M_SQRT2)));
++        gradient.setColorAt(qreal(i) / steps, stop);
++    }
++
++    painter->save();
++    painter->setRenderHint(QPainter::Antialiasing, true);
++    painter->setPen(Qt::NoPen);
++    painter->setBrush(gradient);
++    painter->drawEllipse(center, outer, outer);
++    painter->restore();
++}
++
++//______________________________________________________________________________
++void Helper::renderProgressBarGroove(QPainter *painter, const QRect &rect, const QColor &color, const qreal radius) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+ 
+     const QRectF baseRect(rect);
+ 
+-    const qreal radius(0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness));
+-
+     // content
+     if (color.isValid()) {
+         painter->setPen(Qt::NoPen);
+@@ -1721,7 +1957,7 @@ void Helper::renderProgressBarBusyContents(QPainter *painter,
+     painter->setRenderHint(QPainter::Antialiasing, true);
+ 
+     const QRectF baseRect(rect);
+-    const qreal radius(0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness));
++    const qreal radius(0.5 * static_cast<qreal>(progressBarThickness()));
+ 
+     // setup brush
+     QPixmap pixmap(horizontal ? 2 * Metrics::ProgressBar_BusyIndicatorSize : 1, horizontal ? 1 : 2 * Metrics::ProgressBar_BusyIndicatorSize);
+@@ -1760,13 +1996,14 @@ void Helper::renderProgressBarBusyContents(QPainter *painter,
+ }
+ 
+ //______________________________________________________________________________
+-void Helper::renderScrollBarHandle(QPainter *painter, const QRectF &rect, const QColor &color) const
++void Helper::renderScrollBarHandle(QPainter *painter, const QRectF &rect, const QColor &color, const qreal radiusSetting) const
+ {
+     // setup painter
+     painter->setRenderHint(QPainter::Antialiasing, true);
+ 
+     const QRectF baseRect(rect);
+-    const qreal radius(0.5 * std::min({baseRect.width(), baseRect.height()}));
++    const qreal radius(radiusSetting < 0 ? 0.5 * std::min({baseRect.width(), baseRect.height()})
++                                         : std::min({radiusSetting, 0.5 * baseRect.width(), 0.5 * baseRect.height()}));
+ 
+     // content
+     if (color.isValid()) {
+diff --git a/kstyle/darklyhelper.h b/kstyle/darklyhelper.h
+index 7e78ba3..afcf27a 100644
+--- a/kstyle/darklyhelper.h
++++ b/kstyle/darklyhelper.h
+@@ -258,7 +258,9 @@ public:
+                            const bool mouseOver,
+                            const bool enabled,
+                            const AnimationMode mode = AnimationNone,
+-                           const qreal opacity = AnimationData::OpacityInvalid) const;
++                           const qreal opacity = AnimationData::OpacityInvalid,
++                           const bool isDefault = false,
++                           const bool focusRing = false) const;
+ 
+     //* toolbutton frame
+     void renderToolButtonFrame(QPainter *, const QRect &, const QColor &color, bool sunken) const;
+@@ -297,7 +299,8 @@ public:
+                         bool sunken,
+                         const bool mouseOver,
+                         CheckBoxState state,
+-                        qreal animation = AnimationData::OpacityInvalid) const;
++                        qreal animation = AnimationData::OpacityInvalid,
++                        const bool focusRing = false) const;
+ 
+     //* radio button
+     void renderRadioButton(QPainter *,
+@@ -307,10 +310,11 @@ public:
+                            bool sunken,
+                            RadioButtonState state,
+                            const bool isInMenu,
+-                           qreal animation = AnimationData::OpacityInvalid) const;
++                           qreal animation = AnimationData::OpacityInvalid,
++                           const bool focusRing = false) const;
+ 
+     //* slider groove
+-    void renderSliderGroove(QPainter *, const QRect &, const QColor &) const;
++    void renderSliderGroove(QPainter *, const QRect &, const QColor &, const bool flat = false) const;
+ 
+     //* slider handle
+     void renderSliderHandle(QPainter *, const QRect &, const QColor &, const bool focus, bool sunken) const;
+@@ -322,12 +326,12 @@ public:
+     void renderDialContents(QPainter *, const QRect &, const QColor &, qreal first, qreal second) const;
+ 
+     //* progress bar groove
+-    void renderProgressBarGroove(QPainter *, const QRect &, const QColor &) const;
++    void renderProgressBarGroove(QPainter *, const QRect &, const QColor &, const qreal radius = 0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness)) const;
+ 
+     //* progress bar contents
+-    void renderProgressBarContents(QPainter *painter, const QRect &rect, const QColor &color) const
++    void renderProgressBarContents(QPainter *painter, const QRect &rect, const QColor &color, const qreal radius = 0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness)) const
+     {
+-        return renderProgressBarGroove(painter, rect, color);
++        return renderProgressBarGroove(painter, rect, color, radius);
+     }
+ 
+     //* progress bar contents (animated)
+@@ -346,7 +350,7 @@ public:
+     }
+ 
+     //* scrollbar handle
+-    void renderScrollBarHandle(QPainter *, const QRectF &, const QColor &) const;
++    void renderScrollBarHandle(QPainter *, const QRectF &, const QColor &, const qreal radius = -1) const;
+ 
+     //* toolbar handle
+     void renderToolBarHandle(QPainter *painter, const QRect &rect, const QColor &color) const
+@@ -421,6 +425,63 @@ public:
+         return StyleConfigData::checkBoxRadius() < 0 ? stock : qreal(StyleConfigData::checkBoxRadius());
+     }
+ 
++    //* margin added around a frame that has `available` pixels of room, so the focus ring fits; 0 unless FocusRingGap is set
++    int focusRingMargin(const int available) const
++    {
++        return StyleConfigData::focusRingGap() < 0 ? 0 : qMax(StyleConfigData::focusRingGap() + qMax(StyleConfigData::focusRingWidth(), 0) - available, 0);
++    }
++
++    int buttonRingMargin() const
++    {
++        return focusRingMargin(Metrics::Frame_FrameWidth);
++    }
++
++    int checkBoxRingMargin() const
++    {
++        return focusRingMargin(Metrics::Frame_FrameWidth - 1);
++    }
++
++    //* margin added around input frames so the input focus ring fits; 0 unless InputFocusRingWidth is set
++    int inputRingMargin() const
++    {
++        return qMax(StyleConfigData::inputFocusRingWidth() - int(Metrics::Frame_FrameWidth), 0);
++    }
++
++    bool focusRingEnabled() const
++    {
++        return StyleConfigData::focusRingColor().isValid() && StyleConfigData::focusRingWidth() > 0;
++    }
++
++    //* true when the Button* colours paint this button
++    bool buttonColored(const bool isDefault) const
++    {
++        return StyleConfigData::buttonBackgroundColor().isValid() || (isDefault && StyleConfigData::buttonDefaultColor().isValid());
++    }
++
++    //* fill of a coloured button; invalid where the stock pressed fill applies
++    QColor buttonFillColor(const bool isDefault, const bool mouseOver, const bool sunken) const;
++
++    int progressBarThickness() const
++    {
++        return StyleConfigData::progressThickness() < 0 ? int(Metrics::ProgressBar_Thickness) : StyleConfigData::progressThickness();
++    }
++
++    int sliderGrooveThickness() const
++    {
++        return StyleConfigData::sliderTrackThickness() < 0 ? int(Metrics::Slider_GrooveThickness) : StyleConfigData::sliderTrackThickness();
++    }
++
++    qreal toolTipRadius() const
++    {
++        return StyleConfigData::toolTipRadius() < 0 ? frameRadius() : qreal(StyleConfigData::toolTipRadius());
++    }
++
++    //* band between the rounded rect grown by `inner` and grown by `outer`, radii following the growth like CSS spread
++    QPainterPath roundedRing(const QRectF &, const qreal radius, const qreal inner, const qreal outer) const;
++
++    //* FocusRingGapColor band then FocusRingColor band outside the given shape
++    void renderFocusRing(QPainter *, const QRectF &, const qreal radius) const;
++
+     //* frame radius with new pen width
+     constexpr qreal frameRadiusForNewPenWidth(const qreal oldRadius, const int penWidth) const
+     {
+@@ -480,6 +541,14 @@ protected:
+                                  const qreal layerOpacity,
+                                  const int outlineGrow) const;
+ 
++    //* flat controls painted from the Input*, CheckBox* and Radio* keys
++    void renderFlatLineEdit(QPainter *, const QRect &, const bool hasFocus, const bool enabled, const AnimationMode mode, const qreal opacity) const;
++    void renderFlatCheckBox(QPainter *, const QRectF &, const qreal radius, const QPalette &, CheckBoxState state, qreal animation) const;
++    void renderFlatRadioButton(QPainter *, const QRectF &, const QPalette &, RadioButtonState state, qreal animation) const;
++
++    //* CSS-like blurred shadow of a circle
++    void renderCircleShadow(QPainter *, const QRectF &, const qreal offsetY, const qreal blur, const QColor &) const;
++
+ private:
+     //* configuration
+     KSharedConfig::Ptr _config;
+diff --git a/kstyle/darklyshadowhelper.cpp b/kstyle/darklyshadowhelper.cpp
+index 1593b02..2422dd5 100644
+--- a/kstyle/darklyshadowhelper.cpp
++++ b/kstyle/darklyshadowhelper.cpp
+@@ -126,6 +126,8 @@ void ShadowHelper::reset()
+ {
+     _tiles.clear();
+     _shadowTiles = TileSet();
++    _toolTipTiles.clear();
++    _toolTipShadowTiles = TileSet();
+ }
+ 
+ //_______________________________________________________
+@@ -218,6 +220,12 @@ bool ShadowHelper::eventFilter(QObject *object, QEvent *event)
+ //_______________________________________________________
+ TileSet ShadowHelper::shadowTiles(QWidget *widget)
+ {
++    if (isCssToolTip(widget)) {
++        if (!_toolTipShadowTiles.isValid())
++            _toolTipShadowTiles = cssShadowTiles(widget, true);
++        return _toolTipShadowTiles;
++    }
++
+     if (StyleConfigData::shadowCss()) {
+         if (!_shadowTiles.isValid())
+             _shadowTiles = cssShadowTiles(widget);
+@@ -388,6 +396,12 @@ bool ShadowHelper::isToolTip(QWidget *widget) const
+     return widget->inherits("QTipLabel") || (widget->windowFlags() & Qt::WindowType_Mask) == Qt::ToolTip;
+ }
+ 
++//_______________________________________________________
++bool ShadowHelper::isCssToolTip(QWidget *widget) const
++{
++    return StyleConfigData::toolTipShadowCss() && isToolTip(widget);
++}
++
+ //_______________________________________________________
+ bool ShadowHelper::isDockWidget(QWidget *widget) const
+ {
+@@ -432,22 +446,22 @@ bool ShadowHelper::acceptWidget(QWidget *widget) const
+ }
+ 
+ //______________________________________________
+-const QVector<KWindowShadowTile::Ptr> &ShadowHelper::createShadowTiles()
++const QVector<KWindowShadowTile::Ptr> &ShadowHelper::createShadowTiles(const TileSet &shadowTiles, QVector<KWindowShadowTile::Ptr> &tiles)
+ {
+     // make sure size is valid
+-    if (_tiles.isEmpty()) {
+-        _tiles = {createTile(_shadowTiles.pixmap(1)),
+-                  createTile(_shadowTiles.pixmap(2)),
+-                  createTile(_shadowTiles.pixmap(5)),
+-                  createTile(_shadowTiles.pixmap(8)),
+-                  createTile(_shadowTiles.pixmap(7)),
+-                  createTile(_shadowTiles.pixmap(6)),
+-                  createTile(_shadowTiles.pixmap(3)),
+-                  createTile(_shadowTiles.pixmap(0))};
++    if (tiles.isEmpty()) {
++        tiles = {createTile(shadowTiles.pixmap(1)),
++                 createTile(shadowTiles.pixmap(2)),
++                 createTile(shadowTiles.pixmap(5)),
++                 createTile(shadowTiles.pixmap(8)),
++                 createTile(shadowTiles.pixmap(7)),
++                 createTile(shadowTiles.pixmap(6)),
++                 createTile(shadowTiles.pixmap(3)),
++                 createTile(shadowTiles.pixmap(0))};
+     }
+ 
+     // return relevant list of shadow tiles
+-    return _tiles;
++    return tiles;
+ }
+ 
+ //______________________________________________
+@@ -473,12 +487,12 @@ void ShadowHelper::installShadows(QWidget *widget)
+         return;
+ 
+     // create shadow tiles if needed
+-    shadowTiles(widget);
+-    if (!_shadowTiles.isValid())
++    const TileSet tileSet(shadowTiles(widget));
++    if (!tileSet.isValid())
+         return;
+ 
+     // create platform shadow tiles if needed
+-    const QVector<KWindowShadowTile::Ptr> &tiles = createShadowTiles();
++    const QVector<KWindowShadowTile::Ptr> &tiles = createShadowTiles(tileSet, isCssToolTip(widget) ? _toolTipTiles : _tiles);
+     if (tiles.count() != numTiles)
+         return;
+ 
+@@ -514,17 +528,18 @@ void ShadowHelper::installShadows(QWidget *widget)
+ }
+ 
+ //_______________________________________________________
+-TileSet ShadowHelper::cssShadowTiles(QWidget *widget)
++TileSet ShadowHelper::cssShadowTiles(QWidget *widget, bool toolTip)
+ {
+     const qreal dpr = Helper::isWayland() ? 1 : widget->devicePixelRatioF();
+-    const int blur = qRound(StyleConfigData::shadowCssBlur() * dpr);
+-    const qreal frameRadius = _helper.frameRadius();
++    const int blur = qRound((toolTip ? StyleConfigData::toolTipShadowCssBlur() : StyleConfigData::shadowCssBlur()) * dpr);
++    const int spread(toolTip ? StyleConfigData::toolTipShadowCssSpread() : StyleConfigData::shadowCssSpread());
++    const qreal frameRadius = toolTip ? _helper.toolTipRadius() : _helper.frameRadius();
+ 
+     QColor color = StyleConfigData::shadowColor();
+-    color.setAlphaF(StyleConfigData::shadowStrength() / 255.0);
++    color.setAlphaF((toolTip ? StyleConfigData::toolTipShadowCssStrength() : StyleConfigData::shadowStrength()) / 255.0);
+ 
+     BoxShadowRenderer shadowRenderer;
+-    shadowRenderer.setBorderRadius(qMax(0.0, frameRadius + StyleConfigData::shadowCssSpread() * dpr));
++    shadowRenderer.setBorderRadius(qMax(0.0, frameRadius + spread * dpr));
+     shadowRenderer.setBoxSize(BoxShadowRenderer::calculateMinimumBoxSize(blur));
+     shadowRenderer.addShadow(QPoint(0, 0), blur, color);
+     QImage shadowTexture = shadowRenderer.render();
+@@ -535,7 +550,7 @@ TileSet ShadowHelper::cssShadowTiles(QWidget *widget)
+     painter.setPen(Qt::NoPen);
+     painter.setBrush(Qt::black);
+     painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+-    painter.drawRoundedRect(outerRect - cssShadowMargins(dpr), frameRadius, frameRadius);
++    painter.drawRoundedRect(outerRect - cssShadowMargins(dpr, toolTip), frameRadius, frameRadius);
+     painter.end();
+ 
+     const QPoint innerRectTopLeft = outerRect.center();
+@@ -543,11 +558,11 @@ TileSet ShadowHelper::cssShadowTiles(QWidget *widget)
+ }
+ 
+ //_______________________________________________________
+-QMargins ShadowHelper::cssShadowMargins(qreal devicePixelRatio) const
++QMargins ShadowHelper::cssShadowMargins(qreal devicePixelRatio, bool toolTip) const
+ {
+-    const int blur = qRound(StyleConfigData::shadowCssBlur() * devicePixelRatio);
+-    const int overlap = -qRound(StyleConfigData::shadowCssSpread() * devicePixelRatio);
+-    const int offsetY = qRound(StyleConfigData::shadowCssOffsetY() * devicePixelRatio);
++    const int blur = qRound((toolTip ? StyleConfigData::toolTipShadowCssBlur() : StyleConfigData::shadowCssBlur()) * devicePixelRatio);
++    const int overlap = -qRound((toolTip ? StyleConfigData::toolTipShadowCssSpread() : StyleConfigData::shadowCssSpread()) * devicePixelRatio);
++    const int offsetY = qRound((toolTip ? StyleConfigData::toolTipShadowCssOffsetY() : StyleConfigData::shadowCssOffsetY()) * devicePixelRatio);
+ 
+     const QSize boxSize = BoxShadowRenderer::calculateMinimumBoxSize(blur);
+     const QRectF shadowRect(QPoint(0, 0), BoxShadowRenderer::calculateMinimumShadowTextureSize(boxSize, blur, QPoint(0, 0)));
+@@ -564,6 +579,9 @@ QMargins ShadowHelper::cssShadowMargins(qreal devicePixelRatio) const
+ //_______________________________________________________
+ QMargins ShadowHelper::shadowMargins(QWidget *widget) const
+ {
++    if (isCssToolTip(widget))
++        return cssShadowMargins(Helper::isWayland() ? 1 : widget->devicePixelRatioF(), true);
++
+     if (StyleConfigData::shadowCss())
+         return cssShadowMargins(Helper::isWayland() ? 1 : widget->devicePixelRatioF());
+ 
+diff --git a/kstyle/darklyshadowhelper.h b/kstyle/darklyshadowhelper.h
+index b3f2bd1..b714782 100644
+--- a/kstyle/darklyshadowhelper.h
++++ b/kstyle/darklyshadowhelper.h
+@@ -136,7 +136,7 @@ public:
+     //* shadow tiles
+     /** is public because it is also needed for mdi windows */
+     TileSet shadowTiles(QWidget *);
+-    TileSet cssShadowTiles(QWidget *);
++    TileSet cssShadowTiles(QWidget *, bool toolTip = false);
+     static TileSet shadowTiles(const int frameRadius, CustomShadowParams shadow1, CustomShadowParams shadow2 = CustomShadowParams());
+ 
+ protected Q_SLOTS:
+@@ -154,6 +154,9 @@ protected:
+     //* true if widget is a tooltip
+     bool isToolTip(QWidget *) const;
+ 
++    //* true if widget is a tooltip with its own CSS shadow
++    bool isCssToolTip(QWidget *) const;
++
+     //* dock widget
+     bool isDockWidget(QWidget *) const;
+ 
+@@ -164,7 +167,7 @@ protected:
+     bool acceptWidget(QWidget *) const;
+ 
+     // create shared shadow tiles from tileset
+-    const QVector<KWindowShadowTile::Ptr> &createShadowTiles();
++    const QVector<KWindowShadowTile::Ptr> &createShadowTiles(const TileSet &, QVector<KWindowShadowTile::Ptr> &);
+ 
+     // create shadow tile from pixmap
+     KWindowShadowTile::Ptr createTile(const QPixmap &);
+@@ -177,7 +180,7 @@ protected:
+ 
+     //* gets the shadow margins for the given widget
+     QMargins shadowMargins(QWidget *) const;
+-    QMargins cssShadowMargins(qreal devicePixelRatio) const;
++    QMargins cssShadowMargins(qreal devicePixelRatio, bool toolTip = false) const;
+ 
+ private:
+     //* helper
+@@ -199,6 +202,10 @@ private:
+ 
+     //* shared shadow tiles
+     QVector<KWindowShadowTile::Ptr> _tiles;
++
++    //* tooltip shadow, when ToolTipShadowCss is set
++    TileSet _toolTipShadowTiles;
++    QVector<KWindowShadowTile::Ptr> _toolTipTiles;
+ };
+ 
+ }
+diff --git a/kstyle/darklystyle.cpp b/kstyle/darklystyle.cpp
+index ff9158e..3061e3c 100644
+--- a/kstyle/darklystyle.cpp
++++ b/kstyle/darklystyle.cpp
+@@ -781,6 +781,13 @@ void Style::polish(QWidget *widget)
+     } else if (widget->inherits("QTipLabel")) {
+         setTranslucentBackground(widget);
+ 
++        // QTipLabel pads with margin 1 + PM_ToolTipLabelFrameWidth on every side and indent 1 on the left
++        if (StyleConfigData::toolTipPaddingX() >= 0) {
++            const int margin(1 + pixelMetric(PM_ToolTipLabelFrameWidth, nullptr, widget));
++            const int padding(StyleConfigData::toolTipPaddingX() + (StyleConfigData::toolTipBorderColor().isValid() ? 1 : 0));
++            widget->setContentsMargins(qMax(padding - margin - 1, 0), 0, qMax(padding - margin, 0), 0);
++        }
++
+     } else if (qobject_cast<QMainWindow *>(widget)) {
+         widget->setAttribute(Qt::WA_StyledBackground);
+     } else if (qobject_cast<QDialogButtonBox *>(widget)) {
+@@ -913,6 +920,9 @@ void Style::unpolish(QWidget *widget)
+     if (widget->inherits("DolphinStatusBar"))
+         delete FloatingStatusBar::find(widget);
+ 
++    if (widget->inherits("QTipLabel") && StyleConfigData::toolTipPaddingX() >= 0)
++        widget->setContentsMargins(0, 0, 0, 0);
++
+     // remove event filter
+     if (qobject_cast<QAbstractScrollArea *>(widget) || qobject_cast<QDockWidget *>(widget) || qobject_cast<QMdiSubWindow *>(widget)
+         || widget->inherits("QComboBoxPrivateContainer")) {
+@@ -953,14 +963,14 @@ int Style::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWi
+             return StyleConfigData::cornerRadius() > 1 ? 4 : 0;
+         }
+         if (qobject_cast<const QLineEdit *>(widget))
+-            return Metrics::LineEdit_FrameWidth;
++            return Metrics::LineEdit_FrameWidth + _helper->inputRingMargin();
+         else if (isControl) {
+             const QString &elementType = option->styleObject->property("elementType").toString();
+             if (elementType == QLatin1String("edit") || elementType == QLatin1String("spinbox")) {
+-                return Metrics::LineEdit_FrameWidth;
++                return Metrics::LineEdit_FrameWidth + _helper->inputRingMargin();
+ 
+             } else if (elementType == QLatin1String("combobox")) {
+-                return Metrics::ComboBox_FrameWidth;
++                return Metrics::ComboBox_FrameWidth + _helper->buttonRingMargin();
+             }
+ 
+             return Metrics::Frame_FrameWidth;
+@@ -998,14 +1008,18 @@ int Style::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWi
+ 
+     case PM_ComboBoxFrameWidth: {
+         const auto comboBoxOption(qstyleoption_cast<const QStyleOptionComboBox *>(option));
+-        return comboBoxOption && comboBoxOption->editable ? Metrics::LineEdit_FrameWidth : Metrics::ComboBox_FrameWidth;
++        return comboBoxOption && comboBoxOption->editable ? Metrics::LineEdit_FrameWidth + _helper->inputRingMargin()
++                                                          : Metrics::ComboBox_FrameWidth + _helper->buttonRingMargin();
+     }
+ 
+     case PM_SpinBoxFrameWidth:
+-        return Metrics::SpinBox_FrameWidth;
++        return Metrics::SpinBox_FrameWidth + _helper->inputRingMargin();
+     case PM_ToolBarFrameWidth:
+         return Metrics::ToolBar_FrameWidth;
+     case PM_ToolTipLabelFrameWidth:
++        // QTipLabel's margin is 1 + this; the padding sits inside the border
++        if (StyleConfigData::toolTipPaddingY() >= 0)
++            return qMax(StyleConfigData::toolTipPaddingY() + (StyleConfigData::toolTipBorderColor().isValid() ? 1 : 0) - 1, 0);
+         return Metrics::ToolTip_FrameWidth;
+ 
+     // layout
+@@ -1100,7 +1114,8 @@ int Style::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWi
+ 
+     // scrollbars
+     case PM_ScrollBarExtent:
+-        return Metrics::ScrollBar_Extend;
++        return StyleConfigData::scrollBarWidth() >= 0 ? StyleConfigData::scrollBarWidth() + qMax(0, StyleConfigData::scrollBarMarginEnd())
++                                                      : int(Metrics::ScrollBar_Extend);
+     case PM_ScrollBarSliderMin:
+         return Metrics::ScrollBar_MinSliderHeight;
+ 
+@@ -1264,6 +1279,13 @@ QRect Style::subElementRect(SubElement element, const QStyleOption *option, cons
+         return checkBoxContentsRect(option, widget);
+     case SE_RadioButtonContents:
+         return checkBoxContentsRect(option, widget);
++    case SE_CheckBoxIndicator:
++    case SE_RadioButtonIndicator: {
++        // room for the focus ring left of the indicator
++        const QRect rect(ParentStyleClass::subElementRect(element, option, widget));
++        const int margin(hasCheckBoxRing(widget) ? _helper->checkBoxRingMargin() : 0);
++        return margin ? visualRect(option, visualRect(option, rect).translated(margin, 0)) : rect;
++    }
+     case SE_LineEditContents:
+         return lineEditContentsRect(option, widget);
+     case SE_ProgressBarGroove:
+@@ -2535,6 +2557,12 @@ void Style::loadConfiguration()
+         break;
+     }
+ 
++    // a set ScrollBarWidth draws no arrows
++    if (StyleConfigData::scrollBarWidth() >= 0) {
++        _addLineButtons = NoButton;
++        _subLineButtons = NoButton;
++    }
++
+     // frame focus
+     if (StyleConfigData::viewDrawFocusIndicator())
+         _frameFocusPrimitive = &Style::drawFrameFocusRectPrimitive;
+@@ -2549,13 +2577,16 @@ void Style::loadConfiguration()
+ //___________________________________________________________________________________________________________________
+ QRect Style::pushButtonContentsRect(const QStyleOption *option, const QWidget *) const
+ {
+-    return insideMargin(option->rect, Metrics::Frame_FrameWidth);
++    const auto buttonOption(qstyleoption_cast<const QStyleOptionButton *>(option));
++    const bool flat(buttonOption && (buttonOption->features & QStyleOptionButton::Flat));
++    return insideMargin(option->rect, Metrics::Frame_FrameWidth + (flat ? 0 : _helper->buttonRingMargin()));
+ }
+ 
+ //___________________________________________________________________________________________________________________
+-QRect Style::checkBoxContentsRect(const QStyleOption *option, const QWidget *) const
++QRect Style::checkBoxContentsRect(const QStyleOption *option, const QWidget *widget) const
+ {
+-    return visualRect(option, option->rect.adjusted(Metrics::CheckBox_Size + Metrics::CheckBox_ItemSpacing, 0, 0, 0));
++    const int ringMargin(hasCheckBoxRing(widget) ? _helper->checkBoxRingMargin() : 0);
++    return visualRect(option, option->rect.adjusted(Metrics::CheckBox_Size + Metrics::CheckBox_ItemSpacing + 2 * ringMargin, 0, 0, 0));
+ }
+ 
+ //___________________________________________________________________________________________________________________
+@@ -2608,13 +2639,13 @@ QRect Style::progressBarGrooveRect(const QStyleOption *option, const QWidget *wi
+         textRect = visualRect(option, textRect);
+         rect.setRight(textRect.left() - Metrics::ProgressBar_ItemSpacing - 1);
+         rect = visualRect(option, rect);
+-        rect = centerRect(rect, rect.width(), Metrics::ProgressBar_Thickness);
++        rect = centerRect(rect, rect.width(), _helper->progressBarThickness());
+ 
+     } else if (horizontal) {
+-        rect = centerRect(rect, rect.width(), Metrics::ProgressBar_Thickness);
++        rect = centerRect(rect, rect.width(), _helper->progressBarThickness());
+ 
+     } else {
+-        rect = centerRect(rect, Metrics::ProgressBar_Thickness, rect.height());
++        rect = centerRect(rect, _helper->progressBarThickness(), rect.height());
+     }
+ 
+     return rect;
+@@ -3287,7 +3318,7 @@ QRect Style::comboBoxSubControlRect(const QStyleOptionComplex *option, SubContro
+     case SC_ComboBoxArrow: {
+         // take out frame width
+         if (!flat)
+-            rect = insideMargin(rect, Metrics::Frame_FrameWidth);
++            rect = insideMargin(rect, Metrics::Frame_FrameWidth + (editable ? _helper->inputRingMargin() : _helper->buttonRingMargin()));
+ 
+         QRect arrowRect(rect.right() - Metrics::MenuButton_IndicatorWidth + 1, rect.top(), Metrics::MenuButton_IndicatorWidth, rect.height());
+ 
+@@ -3335,7 +3366,7 @@ QRect Style::spinBoxSubControlRect(const QStyleOptionComplex *option, SubControl
+     case SC_SpinBoxDown: {
+         // take out frame width
+         if (!flat && rect.height() >= 2 * Metrics::Frame_FrameWidth + Metrics::SpinBox_ArrowButtonWidth)
+-            rect = insideMargin(rect, Metrics::Frame_FrameWidth);
++            rect = insideMargin(rect, Metrics::Frame_FrameWidth + _helper->inputRingMargin());
+ 
+         QRect arrowRect;
+         arrowRect = QRect(rect.right() - Metrics::SpinBox_ArrowButtonWidth + 1, rect.top(), Metrics::SpinBox_ArrowButtonWidth, rect.height());
+@@ -3431,8 +3462,16 @@ QRect Style::scrollBarSubControlRect(const QStyleOptionComplex *option, SubContr
+             botRightCorner = QPoint(topRect.right(), bottomRect.top() - 1);
+         }
+ 
+-        // define rect
+-        return visualRect(option, QRect(topLeftCorner, botRightCorner));
++        QRect groove(topLeftCorner, botRightCorner);
++        if (StyleConfigData::scrollBarWidth() >= 0) {
++            const int end(qMax(0, StyleConfigData::scrollBarMarginEnd()));
++            const int edges(StyleConfigData::scrollBarMarginEdges());
++            if (edges >= 0)
++                groove = horizontal ? option->rect.adjusted(edges, 0, -edges, -end) : option->rect.adjusted(0, edges, -end, -edges);
++            else
++                groove = horizontal ? groove.adjusted(0, 0, 0, -end) : groove.adjusted(0, 0, -end, 0);
++        }
++        return visualRect(option, groove);
+     }
+ 
+     case SC_ScrollBarSlider: {
+@@ -3605,9 +3644,9 @@ QRect Style::sliderSubControlRect(const QStyleOptionComplex *option, SubControl
+ 
+         // centering
+         if (horizontal) {
+-            grooveRect = centerRect(rect, grooveRect.width(), Metrics::Slider_GrooveThickness);
++            grooveRect = centerRect(rect, grooveRect.width(), _helper->sliderGrooveThickness());
+         } else {
+-            grooveRect = centerRect(rect, Metrics::Slider_GrooveThickness, grooveRect.height());
++            grooveRect = centerRect(rect, _helper->sliderGrooveThickness(), grooveRect.height());
+         }
+         return grooveRect;
+     }
+@@ -3618,19 +3657,22 @@ QRect Style::sliderSubControlRect(const QStyleOptionComplex *option, SubControl
+ }
+ 
+ //______________________________________________________________
+-QSize Style::checkBoxSizeFromContents(const QStyleOption *, const QSize &contentsSize, const QWidget *) const
++QSize Style::checkBoxSizeFromContents(const QStyleOption *, const QSize &contentsSize, const QWidget *widget) const
+ {
+     // get contents size
+     QSize size(contentsSize);
+ 
++    // room for the focus ring around the indicator
++    const int ringMargin(hasCheckBoxRing(widget) ? _helper->checkBoxRingMargin() : 0);
++
+     // add focus height
+     size = expandSize(size, 0, Metrics::CheckBox_FocusMarginWidth);
+ 
+     // make sure there is enough height for indicator
+-    size.setHeight(qMax(size.height(), int(Metrics::CheckBox_Size)));
++    size.setHeight(qMax(size.height(), int(Metrics::CheckBox_Size) + 2 * ringMargin));
+ 
+     // Add space for the indicator and the icon
+-    size.rwidth() += Metrics::CheckBox_Size + Metrics::CheckBox_ItemSpacing;
++    size.rwidth() += Metrics::CheckBox_Size + Metrics::CheckBox_ItemSpacing + 2 * ringMargin;
+ 
+     // also add extra space, to leave room to the right of the label
+     size.rwidth() += Metrics::CheckBox_ItemSpacing;
+@@ -3819,7 +3861,7 @@ QSize Style::pushButtonSizeFromContents(const QStyleOption *option, const QSize
+     size.rheight() += StyleConfigData::buttonHeight();
+ 
+     // finally add frame margins
+-    return expandSize(size, Metrics::Frame_FrameWidth);
++    return expandSize(size, Metrics::Frame_FrameWidth + (flat ? 0 : _helper->buttonRingMargin()));
+ }
+ 
+ //______________________________________________________________
+@@ -3837,7 +3879,7 @@ QSize Style::toolButtonSizeFromContents(const QStyleOption *option, const QSize
+     const State &state(option->state);
+     const bool autoRaise(state & State_AutoRaise);
+ 
+-    const int marginWidth(autoRaise ? Metrics::ToolButton_MarginWidth : Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth);
++    const int marginWidth(autoRaise ? Metrics::ToolButton_MarginWidth : Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth + _helper->buttonRingMargin());
+ 
+     size = expandSize(size, marginWidth);
+ 
+@@ -3884,6 +3926,11 @@ QSize Style::menuItemSizeFromContents(const QStyleOption *option, const QSize &c
+                 iconWidth = StyleConfigData::menuIconSize();
+         }
+ 
++        // a set MenuIconSize puts the check indicators in the icon column
++        const bool iconColumn(StyleConfigData::menuIconSize() >= 0);
++        if (iconColumn && menuItemOption->menuHasCheckableItems)
++            iconWidth = StyleConfigData::menuIconSize();
++
+         int leftColumnWidth = 0;
+ 
+         // add icon width
+@@ -3892,7 +3939,7 @@ QSize Style::menuItemSizeFromContents(const QStyleOption *option, const QSize &c
+         }
+ 
+         // add checkbox indicator width
+-        if (menuItemOption->menuHasCheckableItems) {
++        if (menuItemOption->menuHasCheckableItems && !iconColumn) {
+             leftColumnWidth += Metrics::CheckBox_Size + Metrics::MenuItem_ItemSpacing;
+         }
+ 
+@@ -3981,14 +4028,14 @@ QSize Style::progressBarSizeFromContents(const QStyleOption *option, const QSize
+         // check text visibility
+         const bool textVisible(progressBarOption->textVisible);
+ 
+-        size.setWidth(qMax(size.width(), int(Metrics::ProgressBar_Thickness)));
+-        size.setHeight(qMax(size.height(), int(Metrics::ProgressBar_Thickness)));
++        size.setWidth(qMax(size.width(), _helper->progressBarThickness()));
++        size.setHeight(qMax(size.height(), _helper->progressBarThickness()));
+         if (textVisible)
+             size.setHeight(qMax(size.height(), option->fontMetrics.height()));
+ 
+     } else {
+-        size.setHeight(qMax(size.height(), int(Metrics::ProgressBar_Thickness)));
+-        size.setWidth(qMax(size.width(), int(Metrics::ProgressBar_Thickness)));
++        size.setHeight(qMax(size.height(), _helper->progressBarThickness()));
++        size.setWidth(qMax(size.width(), _helper->progressBarThickness()));
+     }
+ 
+     return size;
+@@ -4554,7 +4601,7 @@ bool Style::drawIndicatorArrowPrimitive(ArrowOrientation orientation, const QSty
+             else
+                 color = _helper->arrowColor(palette, QPalette::WindowText);
+ 
+-        } else if (hasFocus && !mouseOver) {
++        } else if (hasFocus && !mouseOver && !_helper->buttonColored(false)) {
+             color = palette.color(QPalette::HighlightedText);
+ 
+         } else if (sunken) {
+@@ -4642,7 +4689,8 @@ bool Style::drawPanelButtonCommandPrimitive(const QStyleOption *option, QPainter
+     } else {
+         // update button color from palette in case button is default
+         QPalette palette(option->palette);
+-        if (enabled && buttonOption->features & QStyleOptionButton::DefaultButton) {
++        const bool isDefault(enabled && buttonOption->features & QStyleOptionButton::DefaultButton);
++        if (isDefault) {
+             const auto button(palette.color(QPalette::Button));
+             const auto base(palette.color(QPalette::Base));
+             palette.setColor(QPalette::Button, KColorUtils::mix(button, base, 0.7));
+@@ -4651,7 +4699,7 @@ bool Style::drawPanelButtonCommandPrimitive(const QStyleOption *option, QPainter
+         const auto background(_helper->buttonBackgroundColor(palette, mouseOver, hasFocus, sunken, opacity, mode));
+ 
+         // render
+-        _helper->renderButtonFrame(painter, rect, background, palette, hasFocus, sunken, mouseOver, enabled, mode, opacity);
++        _helper->renderButtonFrame(painter, rect, background, palette, hasFocus, sunken, mouseOver, enabled, mode, opacity, isDefault, hasFocus);
+     }
+ 
+     return true;
+@@ -4697,7 +4745,18 @@ bool Style::drawPanelButtonToolPrimitive(const QStyleOption *option, QPainter *p
+         }
+ 
+         // render
+-        _helper->renderButtonFrame(painter, rect, background, palette, hasFocus, sunken, mouseOver, enabled);
++        _helper->renderButtonFrame(painter,
++                                   rect,
++                                   background,
++                                   palette,
++                                   hasFocus,
++                                   sunken,
++                                   mouseOver,
++                                   enabled,
++                                   AnimationNone,
++                                   AnimationData::OpacityInvalid,
++                                   false,
++                                   enabled && (state & State_HasFocus));
+ 
+     } else {
+         const auto color(_helper->toolButtonColor(palette, mouseOver, hasFocus, sunken, opacity, mode));
+@@ -4848,6 +4907,22 @@ bool Style::drawPanelTipLabelPrimitive(const QStyleOption *option, QPainter *pai
+     // const auto outline( KColorUtils::mix( palette.color( QPalette::ToolTipBase ), palette.color( QPalette::ToolTipText ), 0.25 ) );
+     const bool hasAlpha(_helper->hasAlphaChannel(widget));
+ 
++    const QColor backgroundSetting(StyleConfigData::toolTipBackgroundColor());
++    const QColor border(StyleConfigData::toolTipBorderColor());
++    if (backgroundSetting.isValid() || border.isValid() || StyleConfigData::toolTipRadius() >= 0) {
++        const QRectF rect(option->rect);
++        const qreal radius(hasAlpha ? _helper->toolTipRadius() : 0);
++        painter->setRenderHint(QPainter::Antialiasing, hasAlpha);
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(backgroundSetting.isValid() ? backgroundSetting : background);
++        painter->drawRoundedRect(rect, radius, radius);
++        if (border.isValid()) {
++            painter->setBrush(border);
++            painter->drawPath(_helper->roundedRing(rect, radius, -1, 0));
++        }
++        return true;
++    }
++
+     _helper->renderMenuFrame(painter, option->rect, background, QColor(), hasAlpha);
+     return true;
+ }
+@@ -4984,7 +5059,8 @@ bool Style::drawIndicatorCheckBoxPrimitive(const QStyleOption *option, QPainter
+ 
+     // render
+     //_helper->renderCheckBoxBackground( painter, rect, background, sunken );   // needed??
+-    _helper->renderCheckBox(painter, rect, palette, false, sunken, mouseOver, checkBoxState, animation);
++    const bool focusRing(enabled && (state & State_HasFocus) && hasCheckBoxRing(widget));
++    _helper->renderCheckBox(painter, rect, palette, false, sunken, mouseOver, checkBoxState, animation, focusRing);
+     return true;
+ }
+ 
+@@ -5021,7 +5097,8 @@ bool Style::drawIndicatorRadioButtonPrimitive(const QStyleOption *option, QPaint
+     // ) ); const QColor color( palette.color( QPalette::HighlightedText ) );
+     // render
+     //_helper->renderRadioButtonBackground( painter, rect, background, sunken );
+-    _helper->renderRadioButton(painter, rect, palette, mouseOver, sunken, radioButtonState, false, animation);
++    const bool focusRing(enabled && (state & State_HasFocus) && hasCheckBoxRing(widget));
++    _helper->renderRadioButton(painter, rect, palette, mouseOver, sunken, radioButtonState, false, animation, focusRing);
+ 
+     return true;
+ }
+@@ -5062,7 +5139,8 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
+ 
+     // render as push button
+     // const auto shadow( _helper->shadowColor( palette ) );
+-    const auto outline(_helper->buttonOutlineColor(palette, mouseOver, hasFocus, opacity, mode));
++    const QColor borderSetting(_helper->buttonColored(false) ? StyleConfigData::buttonBorderColor() : QColor());
++    const auto outline(borderSetting.isValid() ? borderSetting : _helper->buttonOutlineColor(palette, mouseOver, hasFocus, opacity, mode));
+     const auto background(_helper->buttonBackgroundColor(palette, mouseOver, hasFocus, false, opacity, mode));
+ 
+     auto frameRect(rect);
+@@ -5071,7 +5149,18 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
+     frameRect = visualRect(option, frameRect);
+ 
+     // render
+-    _helper->renderButtonFrame(painter, frameRect, background, palette, hasFocus, sunken, mouseOver, enabled); // TODO: use sides?
++    _helper->renderButtonFrame(painter,
++                               frameRect,
++                               background,
++                               palette,
++                               hasFocus,
++                               sunken,
++                               mouseOver,
++                               enabled,
++                               AnimationNone,
++                               AnimationData::OpacityInvalid,
++                               false,
++                               enabled && (state & State_HasFocus)); // TODO: use sides?
+ 
+     // also render separator
+     auto separatorRect(rect.adjusted(0, 9, -2, -9));
+@@ -5330,7 +5419,7 @@ bool Style::drawPushButtonLabelControl(const QStyleOption *option, QPainter *pai
+ 
+     // copy rect and palette
+     const auto &rect(option->rect);
+-    const auto &palette(option->palette);
++    QPalette palette(option->palette);
+ 
+     // state
+     const State &state(option->state);
+@@ -5340,6 +5429,13 @@ bool Style::drawPushButtonLabelControl(const QStyleOption *option, QPainter *pai
+     const bool hasFocus(enabled && (option->state & State_HasFocus));
+     const bool flat(buttonOption->features & QStyleOptionButton::Flat);
+ 
++    // coloured buttons have no focus fill: the text is highlighted only on the stock pressed fill
++    const bool isDefault(enabled && (buttonOption->features & QStyleOptionButton::DefaultButton));
++    const bool colored(!flat && _helper->buttonColored(isDefault));
++    const bool highlighted(colored ? sunken && !_helper->buttonFillColor(isDefault, false, true).isValid() : hasFocus);
++    if (colored && isDefault && StyleConfigData::buttonDefaultColor().isValid() && StyleConfigData::buttonDefaultTextColor().isValid())
++        palette.setColor(QPalette::ButtonText, StyleConfigData::buttonDefaultTextColor());
++
+     // content
+     const bool hasText(!buttonOption->text.isEmpty());
+     const bool hasIcon((showIconsOnPushButtons() || flat || !hasText) && !buttonOption->icon.isNull());
+@@ -5358,11 +5454,11 @@ bool Style::drawPushButtonLabelControl(const QStyleOption *option, QPainter *pai
+         else
+             textRole = QPalette::WindowText;
+ 
+-    } else if (hasFocus || (hasFocus && mouseOver))
++    } else if (highlighted || (highlighted && mouseOver))
+         textRole = QPalette::HighlightedText;
+     // Fixes kinfocentor energy tab "Charge Percentage" button color error
+     // when the button is checked, the text label should be a light color (HighlightedText)
+-    else if (state & State_On)
++    else if ((state & State_On) && !colored)
+         textRole = QPalette::HighlightedText;
+     else
+         textRole = QPalette::ButtonText;
+@@ -5432,7 +5528,7 @@ bool Style::drawPushButtonLabelControl(const QStyleOption *option, QPainter *pai
+         QIcon::Mode iconMode;
+         if (!enabled)
+             iconMode = QIcon::Disabled;
+-        else if (!flat && hasFocus)
++        else if (!flat && highlighted)
+             iconMode = QIcon::Selected;
+         else if (mouseOver && flat)
+             iconMode = QIcon::Active;
+@@ -5473,6 +5569,8 @@ bool Style::drawToolButtonLabelControl(const QStyleOption *option, QPainter *pai
+     bool hasFocus(false);
+     if (flat)
+         hasFocus = enabled && !mouseOver && (option->state & State_HasFocus);
++    else if (_helper->buttonColored(false))
++        hasFocus = enabled && !mouseOver && (option->state & State_Sunken);
+     else
+         hasFocus = enabled && !mouseOver && (option->state & (State_HasFocus | State_Sunken));
+ 
+@@ -5517,7 +5615,7 @@ bool Style::drawToolButtonLabelControl(const QStyleOption *option, QPainter *pai
+     } else {
+         const bool leftAlign(widget && widget->property(PropertyNames::toolButtonAlignment).toInt() == Qt::AlignLeft);
+         if (leftAlign) {
+-            const int marginWidth(Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth + 1);
++            const int marginWidth(Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth + 1 + (flat ? 0 : _helper->buttonRingMargin()));
+             iconRect = QRect(QPoint(contentsRect.left() + marginWidth, contentsRect.top() + (contentsRect.height() - iconSize.height()) / 2), iconSize);
+         } else {
+             const int contentsWidth(iconSize.width() + textSize.width() + Metrics::ToolButton_ItemSpacing);
+@@ -5649,8 +5747,9 @@ bool Style::drawCheckBoxLabelControl(const QStyleOption *option, QPainter *paint
+         else if (hasFocus)
+             focusColor = _helper->focusColor(palette);
+ 
+-        // render focus
+-        _helper->renderFocusLine(painter, textRect, focusColor);
++        // render focus, unless the indicator shows the focus ring
++        if (!(_helper->focusRingEnabled() && hasCheckBoxRing(widget)))
++            _helper->renderFocusLine(painter, textRect, focusColor);
+     }
+ 
+     return true;
+@@ -5680,7 +5779,7 @@ bool Style::drawComboBoxLabelControl(const QStyleOption *option, QPainter *paint
+         else
+             textRole = QPalette::WindowText;
+ 
+-    } else if (option->state & State_HasFocus || sunken)
++    } else if (((option->state & State_HasFocus) && !_helper->buttonColored(false)) || sunken)
+         textRole = QPalette::HighlightedText;
+     else
+         textRole = QPalette::ButtonText;
+@@ -5702,7 +5801,7 @@ bool Style::drawComboBoxLabelControl(const QStyleOption *option, QPainter *paint
+ 
+             if (!enabled)
+                 mode = QIcon::Disabled;
+-            else if (!flat && hasFocus)
++            else if (!flat && hasFocus && !_helper->buttonColored(false))
+                 mode = QIcon::Selected;
+             else if (mouseOver && flat)
+                 mode = QIcon::Active;
+@@ -6072,9 +6171,10 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+     auto contentsRect(insideMargin(rect, Metrics::MenuItem_MarginWidth, (Metrics::MenuItem_MarginHeight + StyleConfigData::menuItemHeight())));
+ 
+     // define relevant rectangles
+-    // checkbox
++    // checkbox; a set MenuIconSize puts it in the icon column instead
++    const bool iconColumn(StyleConfigData::menuIconSize() >= 0);
+     QRect checkBoxRect;
+-    if (menuItemOption->menuHasCheckableItems) {
++    if (menuItemOption->menuHasCheckableItems && !iconColumn) {
+         checkBoxRect = QRect(contentsRect.left(),
+                              contentsRect.top() + (contentsRect.height() - Metrics::CheckBox_Size) / 2,
+                              Metrics::CheckBox_Size,
+@@ -6085,10 +6185,15 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+         contentsRect.setLeft(rect.left() + 3 * Metrics::MenuItem_ItemSpacing);
+     }
+     if (StyleConfigData::menuItemSidePadding() >= 0) {
+-        if (!menuItemOption->menuHasCheckableItems)
++        if (!menuItemOption->menuHasCheckableItems || iconColumn)
+             contentsRect.setLeft(rect.left() + StyleConfigData::menuItemSidePadding());
+         contentsRect.setRight(rect.right() - StyleConfigData::menuItemSidePadding());
+     }
++    if (iconColumn && menuItemOption->menuHasCheckableItems) {
++        // where the icon goes, grown by the 1 px the indicator renderers take off
++        const int size(StyleConfigData::menuIconSize());
++        checkBoxRect = QRect(contentsRect.left(), contentsRect.top() + (contentsRect.height() - size) / 2, size, size).adjusted(-1, -1, 1, 1);
++    }
+ 
+     // render checkbox indicator
+     if (menuItemOption->checkType == QStyleOptionMenuItem::NonExclusive) {
+@@ -6122,7 +6227,9 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+     QRect iconRect;
+     if (showIcon && iconWidth > 0 && StyleConfigData::menuIconSize() >= 0)
+         iconWidth = StyleConfigData::menuIconSize();
+-    if (showIcon && iconWidth > 0) {
++    if (iconColumn && menuItemOption->menuHasCheckableItems)
++        iconWidth = StyleConfigData::menuIconSize();
++    if (iconWidth > 0) {
+         iconRect = QRect(contentsRect.left(), contentsRect.top() + (contentsRect.height() - iconWidth) / 2, iconWidth, iconWidth);
+         const int gap(StyleConfigData::menuIconTextGap() >= 0 ? StyleConfigData::menuIconTextGap() + 1 : Metrics::MenuItem_ItemSpacing * 2);
+         contentsRect.setLeft(iconRect.right() + gap);
+@@ -6130,7 +6237,8 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
+         iconRect = centerRect(iconRect, QSize(size, size));
+     }
+ 
+-    if (showIcon && !menuItemOption->icon.isNull()) {
++    // in the icon column a check indicator takes the place of the icon
++    if (showIcon && !menuItemOption->icon.isNull() && !(iconColumn && menuItemOption->checkType != QStyleOptionMenuItem::NotCheckable)) {
+         iconRect = visualRect(option, iconRect);
+ 
+         // icon mode
+@@ -6499,34 +6607,39 @@ bool Style::drawProgressBarContentsControl(const QStyleOption *option, QPainter
+     if (busy) {
+         const qreal progress(_animations->busyIndicatorEngine().value());
+ 
+-        const auto &first = palette.color(QPalette::Highlight);
+-        const auto second(KColorUtils::mix(palette.color(QPalette::Highlight), palette.color(QPalette::Window), 0.7));
++        const QColor fillSetting(StyleConfigData::progressFillColor());
++        const QColor trackSetting(StyleConfigData::progressTrackColor());
++        const auto &first = fillSetting.isValid() ? fillSetting : palette.color(QPalette::Highlight);
++        const auto second(trackSetting.isValid() ? trackSetting : KColorUtils::mix(palette.color(QPalette::Highlight), palette.color(QPalette::Window), 0.7));
+         _helper->renderProgressBarBusyContents(painter, rect, first, second, horizontal, reverse, progress);
+ 
+     } else {
+         const QRegion oldClipRegion(painter->clipRegion());
+         if (horizontal) {
+-            if (rect.width() < Metrics::ProgressBar_Thickness) {
++            if (rect.width() < _helper->progressBarThickness()) {
+                 painter->setClipRect(rect, Qt::IntersectClip);
+                 if (reverse)
+-                    rect.setLeft(rect.left() - Metrics::ProgressBar_Thickness + rect.width());
++                    rect.setLeft(rect.left() - _helper->progressBarThickness() + rect.width());
+                 else
+-                    rect.setWidth(Metrics::ProgressBar_Thickness);
++                    rect.setWidth(_helper->progressBarThickness());
+             }
+ 
+         } else {
+-            if (rect.height() < Metrics::ProgressBar_Thickness) {
++            if (rect.height() < _helper->progressBarThickness()) {
+                 painter->setClipRect(rect, Qt::IntersectClip);
+                 if (reverse)
+-                    rect.setHeight(Metrics::ProgressBar_Thickness);
++                    rect.setHeight(_helper->progressBarThickness());
+                 else
+-                    rect.setTop(rect.top() - Metrics::ProgressBar_Thickness + rect.height());
++                    rect.setTop(rect.top() - _helper->progressBarThickness() + rect.height());
+             }
+         }
+ 
+-        auto contentsColor(option->state.testFlag(QStyle::State_Selected) ? palette.color(QPalette::HighlightedText) : palette.color(QPalette::Highlight));
++        const QColor fillSetting(StyleConfigData::progressFillColor());
++        auto contentsColor(option->state.testFlag(QStyle::State_Selected) ? palette.color(QPalette::HighlightedText)
++                               : fillSetting.isValid()                    ? fillSetting
++                                                                          : palette.color(QPalette::Highlight));
+ 
+-        _helper->renderProgressBarContents(painter, rect, contentsColor);
++        _helper->renderProgressBarContents(painter, rect, contentsColor, 0.5 * _helper->progressBarThickness());
+         painter->setClipRegion(oldClipRegion);
+     }
+ 
+@@ -6537,8 +6650,14 @@ bool Style::drawProgressBarContentsControl(const QStyleOption *option, QPainter
+ bool Style::drawProgressBarGrooveControl(const QStyleOption *option, QPainter *painter, const QWidget *) const
+ {
+     const auto &palette(option->palette);
+-    const auto color(_helper->alphaColor(palette.color(QPalette::WindowText), 0.3));
+-    _helper->renderProgressBarGroove(painter, option->rect.adjusted(1, 1, -1, -1), color);
++    const QColor trackSetting(StyleConfigData::progressTrackColor());
++    const auto color(trackSetting.isValid() ? trackSetting : _helper->alphaColor(palette.color(QPalette::WindowText), 0.3));
++
++    // a set ProgressThickness paints the track as thick as the fill
++    if (StyleConfigData::progressThickness() >= 0)
++        _helper->renderProgressBarGroove(painter, option->rect, color, 0.5 * _helper->progressBarThickness());
++    else
++        _helper->renderProgressBarGroove(painter, option->rect.adjusted(1, 1, -1, -1), color);
+     return true;
+ }
+ 
+@@ -6585,13 +6704,16 @@ bool Style::drawScrollBarSliderControl(const QStyleOption *option, QPainter *pai
+ 
+     // need to make it center due to the thin line separator
+     QRect rect = option->rect;
++    const bool thin(StyleConfigData::scrollBarWidth() >= 0);
+ 
+-    if (option->state & State_Horizontal) {
+-        rect.setTop(PenWidth::Frame);
+-    } else if (option->direction == Qt::RightToLeft) {
+-        rect.setRight(rect.right() - PenWidth::Frame);
+-    } else {
+-        rect.setLeft(PenWidth::Frame);
++    if (!thin) {
++        if (option->state & State_Horizontal) {
++            rect.setTop(PenWidth::Frame);
++        } else if (option->direction == Qt::RightToLeft) {
++            rect.setRight(rect.right() - PenWidth::Frame);
++        } else {
++            rect.setLeft(PenWidth::Frame);
++        }
+     }
+ 
+     // try to understand if anywhere the widget is under mouse, not just the handle, use _animations in case of QWidget, option->styleObject in case of QML
+@@ -6625,19 +6747,27 @@ bool Style::drawScrollBarSliderControl(const QStyleOption *option, QPainter *pai
+     const qreal opacity(_animations->scrollBarEngine().opacity(widget, SC_ScrollBarSlider));
+     auto color = _helper->scrollBarHandleColor(palette, mouseOver, hasFocus, opacity, mode);
+ 
+-    if (StyleConfigData::animationsEnabled()) {
++    // set thumb colours follow the hover of the whole scrollbar, like its width
++    const QColor thumbSetting(StyleConfigData::scrollBarThumbColor());
++    const QColor thumbHoverSetting(StyleConfigData::scrollBarThumbHoverColor());
++    if (thumbSetting.isValid())
++        color = thumbHoverSetting.isValid() ? KColorUtils::mix(thumbSetting, thumbHoverSetting, grooveAnimationOpacity) : thumbSetting;
++
++    else if (StyleConfigData::animationsEnabled()) {
+         color.setAlphaF(color.alphaF() * (0.7 + 0.3 * grooveAnimationOpacity));
+     }
+ 
+     // define handle rect
+     QRectF handleRect;
+-    const qreal sliderWidth = static_cast<qreal>(Metrics::ScrollBar_SliderWidth) / (2 - grooveAnimationOpacity);
++    qreal sliderWidth = static_cast<qreal>(Metrics::ScrollBar_SliderWidth) / (2 - grooveAnimationOpacity);
++    if (thin)
++        sliderWidth = (horizontal ? rect.height() : rect.width()) - 2 * qMax(StyleConfigData::scrollBarThumbInset(), 0) * (1 - grooveAnimationOpacity);
+     if (horizontal)
+         handleRect = centerRectF(rect, rect.width(), sliderWidth);
+     else
+         handleRect = centerRectF(rect, sliderWidth, rect.height());
+ 
+-    _helper->renderScrollBarHandle(painter, handleRect, color);
++    _helper->renderScrollBarHandle(painter, handleRect, color, StyleConfigData::scrollBarThumbRadius());
+     return true;
+ }
+ 
+@@ -7906,7 +8036,7 @@ bool Style::drawToolButtonComplexControl(const QStyleOptionComplex *option, QPai
+                 copy.state |= State_On;
+ 
+         } else if (!inTabBar && hasInlineIndicator) {
+-            const int marginWidth(flat ? Metrics::ToolButton_MarginWidth : Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth);
++            const int marginWidth(flat ? Metrics::ToolButton_MarginWidth : Metrics::Button_MarginWidth + Metrics::Frame_FrameWidth + _helper->buttonRingMargin());
+             contentsRect = insideMargin(contentsRect, marginWidth, 0);
+             contentsRect = visualRect(option, contentsRect);
+         }
+@@ -7976,7 +8106,18 @@ bool Style::drawComboBoxComplexControl(const QStyleOptionComplex *option, QPaint
+                 const auto background(_helper->buttonBackgroundColor(palette, mouseOver, hasFocus, false, opacity, mode));
+ 
+                 // render
+-                _helper->renderButtonFrame(painter, rect, background, palette, hasFocus, sunken, mouseOver, enabled);
++                _helper->renderButtonFrame(painter,
++                                           rect,
++                                           background,
++                                           palette,
++                                           hasFocus,
++                                           sunken,
++                                           mouseOver,
++                                           enabled,
++                                           AnimationNone,
++                                           AnimationData::OpacityInvalid,
++                                           false,
++                                           enabled && (state & State_HasFocus));
+             }
+         }
+     }
+@@ -8026,7 +8167,7 @@ bool Style::drawComboBoxComplexControl(const QStyleOptionComplex *option, QPaint
+         } else if (empty || !enabled)
+             arrowColor = _helper->arrowColor(palette, QPalette::Disabled, QPalette::ButtonText);
+         // arrow in dropdown menu shoud use light color (highlightedtext) upon mouseover
+-        else if (hasFocus)
++        else if (_helper->buttonColored(false) ? sunken : hasFocus)
+             arrowColor = palette.color(QPalette::HighlightedText);
+         // arrow in combo menu click should use light color in the On state (checked)
+         else if (state & State_On)
+@@ -8175,10 +8316,16 @@ bool Style::drawSliderComplexControl(const QStyleOptionComplex *option, QPainter
+         auto grooveRect(subControlRect(CC_Slider, sliderOption, SC_SliderGroove, widget));
+ 
+         // base color
+-        const auto grooveColor(_helper->alphaColor(palette.color(QPalette::WindowText), 0.3));
++        const QColor trackSetting(StyleConfigData::sliderTrackColor());
++        const QColor fillSetting(StyleConfigData::sliderFillColor());
++        const auto grooveColor(trackSetting.isValid() ? trackSetting : _helper->alphaColor(palette.color(QPalette::WindowText), 0.3));
++
++        // set colours paint flat; a set SliderTrackThickness keeps the unfilled side as thick as the fill
++        const bool flat(trackSetting.isValid() || fillSetting.isValid());
++        const int thin(StyleConfigData::sliderTrackThickness() >= 0 ? 0 : 1);
+ 
+         if (!enabled)
+-            _helper->renderSliderGroove(painter, grooveRect, grooveColor);
++            _helper->renderSliderGroove(painter, grooveRect, grooveColor, flat);
+         else {
+             const bool upsideDown(sliderOption->upsideDown);
+ 
+@@ -8186,25 +8333,25 @@ bool Style::drawSliderComplexControl(const QStyleOptionComplex *option, QPainter
+             auto handleRect(subControlRect(CC_Slider, sliderOption, SC_SliderHandle, widget));
+ 
+             // highlight color
+-            const auto &highlight = palette.color(QPalette::Highlight);
++            const auto &highlight = fillSetting.isValid() ? fillSetting : palette.color(QPalette::Highlight);
+ 
+             if (sliderOption->orientation == Qt::Horizontal) {
+                 auto leftRect(grooveRect);
+                 leftRect.setRight(handleRect.right() - Metrics::Slider_ControlThickness / 2);
+-                _helper->renderSliderGroove(painter, upsideDown ? leftRect.adjusted(0, 1, 0, -1) : leftRect, upsideDown ? grooveColor : highlight);
++                _helper->renderSliderGroove(painter, upsideDown ? leftRect.adjusted(0, thin, 0, -thin) : leftRect, upsideDown ? grooveColor : highlight, flat);
+ 
+                 auto rightRect(grooveRect);
+                 rightRect.setLeft(handleRect.left() + Metrics::Slider_ControlThickness / 2);
+-                _helper->renderSliderGroove(painter, upsideDown ? rightRect : rightRect.adjusted(0, 1, 0, -1), upsideDown ? highlight : grooveColor);
++                _helper->renderSliderGroove(painter, upsideDown ? rightRect : rightRect.adjusted(0, thin, 0, -thin), upsideDown ? highlight : grooveColor, flat);
+ 
+             } else {
+                 auto topRect(grooveRect);
+                 topRect.setBottom(handleRect.bottom() - Metrics::Slider_ControlThickness / 2);
+-                _helper->renderSliderGroove(painter, upsideDown ? topRect.adjusted(1, 0, -1, 0) : topRect, upsideDown ? grooveColor : highlight);
++                _helper->renderSliderGroove(painter, upsideDown ? topRect.adjusted(thin, 0, -thin, 0) : topRect, upsideDown ? grooveColor : highlight, flat);
+ 
+                 auto bottomRect(grooveRect);
+                 bottomRect.setTop(handleRect.top() + Metrics::Slider_ControlThickness / 2);
+-                _helper->renderSliderGroove(painter, upsideDown ? bottomRect : bottomRect.adjusted(1, 0, -1, 0), upsideDown ? highlight : grooveColor);
++                _helper->renderSliderGroove(painter, upsideDown ? bottomRect : bottomRect.adjusted(thin, 0, -thin, 0), upsideDown ? highlight : grooveColor, flat);
+             }
+         }
+     }
+@@ -8329,7 +8476,8 @@ bool Style::drawScrollBarComplexControl(const QStyleOptionComplex *option, QPain
+     }
+ 
+     // render full groove directly, rather than using the addPage and subPage control element methods
+-    if ((!StyleConfigData::animationsEnabled() || mouseOver || animated) && option->subControls & SC_ScrollBarGroove) {
++    // a set ScrollBarWidth draws no track
++    if (StyleConfigData::scrollBarWidth() < 0 && (!StyleConfigData::animationsEnabled() || mouseOver || animated) && option->subControls & SC_ScrollBarGroove) {
+         // retrieve groove rectangle
+         auto grooveRect(subControlRect(CC_ScrollBar, option, SC_ScrollBarGroove, widget));
+ 
+@@ -8948,6 +9096,12 @@ bool Style::showIconsOnPushButtons() const
+     return g.readEntry("ShowIconsOnPushButtons", true);
+ }
+ 
++//____________________________________________________________________
++bool Style::hasCheckBoxRing(const QWidget *widget) const
++{
++    return qobject_cast<const QCheckBox *>(widget) || qobject_cast<const QRadioButton *>(widget);
++}
++
+ //____________________________________________________________________
+ bool Style::isMenuTitle(const QWidget *widget) const
+ {
+diff --git a/kstyle/darklystyle.h b/kstyle/darklystyle.h
+index ace1b76..56eda3a 100644
+--- a/kstyle/darklystyle.h
++++ b/kstyle/darklystyle.h
+@@ -521,6 +521,9 @@ private:
+     //* return true if passed widget is a menu title (KMenu::addTitle)
+     bool isMenuTitle(const QWidget *) const;
+ 
++    //* true for the check boxes and radio buttons that show the focus ring
++    bool hasCheckBoxRing(const QWidget *) const;
++
+     //* return true if passed widget is a menu title (KMenu::addTitle)
+     bool hasAlteredBackground(const QWidget *) const;
+ 

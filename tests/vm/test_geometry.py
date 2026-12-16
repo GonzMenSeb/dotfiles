@@ -78,18 +78,48 @@ def settle(predicate, what):
         raise RuntimeError(f"{what} did not happen within 30 s")
 
 
+def command(name):
+    global sequence
+    sequence += 1
+    vm.ssh(f"echo '{sequence} {name}' > /tmp/ichor-gallery.cmd")
+    report = {}
+
+    def answered():
+        nonlocal report
+        text = vm.ssh("cat /tmp/ichor-gallery.json 2>/dev/null", check=False).stdout
+        report = json.loads(text) if text.strip() else {}
+        return report.get("seq") == str(sequence)
+
+    settle(answered, f"the gallery's answer to {name}")
+    time.sleep(0.5)
+    return report
+
+
+sequence = 0
+
+
+def setUpModule():
+    first_install()
+    vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
+    vm.in_session("(nohup python3 ~/dotfiles/tests/vm/gallery.py >/tmp/gallery.log 2>&1 &)")
+    settle(lambda: vm.window_info(GALLERY), "the gallery window")
+
+
+def tearDownModule():
+    vm.in_session("pkill -f '[t]ests/vm/gallery.py'")
+
+
+def place_and_activate():
+    vm.kwin_script(PLACE_WINDOW, "ichor-place")
+    time.sleep(0.5)
+
+
 class Geometry(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        first_install()
-        vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
-        vm.in_session("(nohup python3 ~/dotfiles/tests/vm/gallery.py >/tmp/gallery.log 2>&1 &)")
-        settle(lambda: vm.window_info(GALLERY), "the gallery window")
-        vm.kwin_script(PLACE_WINDOW, "ichor-place")
-        settle(lambda: vm.ssh("test -s /tmp/ichor-gallery.json", check=False).returncode == 0, "the gallery menu")
-        time.sleep(1)
+        place_and_activate()
+        cls.menu = command("menu")
         cls.frame = vm.window_info(GALLERY)
-        cls.menu = json.loads(vm.ssh("cat /tmp/ichor-gallery.json").stdout)
         cls.active = shot("active")
         vm.kwin_script(ACTIVATE_DESKTOP, "ichor-desktop")
         time.sleep(1)
@@ -101,10 +131,6 @@ class Geometry(unittest.TestCase):
         cls.windows = load_surface("windows")
         cls.menus = load_surface("menus")
         cls.size = (int(cls.frame["width"]), int(cls.frame["height"]))
-
-    @classmethod
-    def tearDownClass(cls):
-        vm.in_session("pkill -f '[t]ests/vm/gallery.py'")
 
     def test_window_is_where_it_was_placed(self):
         self.assertEqual((self.frame["x"], self.frame["y"]), PLACE)
@@ -169,6 +195,171 @@ class Geometry(unittest.TestCase):
         for got, want in zip(seen, expected):
             self.assertAlmostEqual(got, want, delta=4, msg=f"menu {seen} against {expected}")
 
+
+
+def blend(top, alpha, bottom):
+    return [alpha * t + (1 - alpha) * b for t, b in zip(top, bottom)]
+
+
+def near(seen, want, tolerance):
+    return all(abs(a - b) <= tolerance for a, b in zip(seen, want))
+
+
+def inside_corner(x, y, left, top, radius):
+    if x < left or y < top:
+        return False
+    if x >= left + radius or y >= top + radius:
+        return True
+    return (x - left - radius) ** 2 + (y - top - radius) ** 2 <= radius ** 2
+
+
+def coverage(px, py, left, top, radius, samples=6):
+    points = [(px + (i + 0.5) / samples, py + (j + 0.5) / samples) for i in range(samples) for j in range(samples)]
+    return sum(inside_corner(x, y, left, top, radius) for x, y in points) / len(points)
+
+
+def corner_error(picture, left, top, radius, background, border, fill):
+    worst = 0
+    for py in range(int(top) - 1, int(top) + radius + 2):
+        for px in range(int(left) - 1, int(left) + radius + 2):
+            outer = coverage(px, py, left, top, radius)
+            inner = coverage(px, py, left + 1, top + 1, radius - 1)
+            expected = [inner * f + (outer - inner) * b + (1 - outer) * g for f, b, g in zip(fill, border, background)]
+            worst = max(worst, max(abs(a - b) for a, b in zip(channels(picture.pixel(px, py)), expected)))
+    return worst
+
+
+class Controls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        place_and_activate()
+        cls.at = command("rest")
+        cls.rest = shot("rest")
+        command("focus-button")
+        cls.focus_button = shot("focus-button")
+        command("focus-input")
+        cls.focus_input = shot("focus-input")
+        cls.widgets = load_surface("widgets")
+        cls.origin = (PLACE[0], PLACE[1] + load_surface("windows")["windows.titlebar.height"])
+
+    def spec(self, key):
+        return channels(self.widgets[f"widgets.{key}"].split("solid ")[-1])
+
+    def rect(self, name):
+        x, y, width, height = self.at[name]
+        return self.origin[0] + x, self.origin[1] + y, width, height
+
+    def background(self, picture):
+        x, y, width, height = self.rect("cancel")
+        return channels(picture.pixel(x + width + 2, y + height // 2))
+
+    def test_checked_checkbox_is_blood(self):
+        x, y, _, _ = self.rect("checked")
+        self.assertTrue(near(self.rest.mean(x + 7, y + 3, 2, 2), self.spec("checkbox.on.background.blood"), 6), self.rest.mean(x + 7, y + 3, 2, 2))
+
+    def test_unchecked_checkbox_is_an_empty_fog_ring(self):
+        x, y, width, height = self.rect("unchecked")
+        background = self.background(self.rest)
+        self.assertTrue(near(channels(self.rest.pixel(x + width // 2, y + height // 2)), background, 4))
+        edge = max(luminance(self.rest.pixel(x + dx, y + height // 2)) for dx in range(5))
+        fog = sum(self.spec("checkbox.border")) / 3
+        self.assertGreaterEqual(edge, sum(background) / 3 + 0.6 * (fog - sum(background) / 3))
+
+    def test_radio_on_is_an_art_dot(self):
+        x, y, width, height = self.rect("radio_on")
+        self.assertTrue(near(channels(self.rest.pixel(x + width // 2, y + height // 2)), self.spec("radio.on.dot_color.art"), 8))
+
+    def test_radio_off_is_empty(self):
+        x, y, width, height = self.rect("radio_off")
+        self.assertTrue(near(channels(self.rest.pixel(x + width // 2, y + height // 2)), self.background(self.rest), 4))
+
+    def column(self, picture, x, top, bottom):
+        return [channels(picture.pixel(x, y)) for y in range(top, bottom)]
+
+    def test_input_is_ash_with_a_seam_border(self):
+        x, y, width, height = self.rect("search")
+        column = self.column(self.rest, x + width - 30, y, y + height // 2 + 1)
+        self.assertTrue(near(column[-1], self.spec("input.background.ash"), 3), column[-1])
+        self.assertTrue(any(near(c, self.spec("input.border"), 8) for c in column), column)
+
+    def test_focused_input_has_an_art_border_and_a_translucent_ring(self):
+        x, y, width, height = self.rect("search")
+        column = self.column(self.focus_input, x + width - 30, y - 4, y + height // 2)
+        art = self.spec("input.focus.border_color.art")
+        border = next((i for i, c in enumerate(column) if near(c, art, 16)), None)
+        self.assertIsNotNone(border, column)
+        ring = blend(art, 0.22, self.background(self.focus_input))
+        self.assertTrue(any(near(c, ring, 8) for c in column[:border]), column[:border + 1])
+
+    def test_button_is_ash_with_a_seam_border_and_radius_6(self):
+        x, y, width, height = self.rect("cancel")
+        picture, background = self.rest, self.background(self.rest)
+        ash, seam = self.spec("button.background.ash"), self.spec("button.border")
+        self.assertTrue(near(channels(picture.pixel(x + 14, y + height // 2)), ash, 3))
+        threshold = (sum(background) + sum(seam)) / 6
+        left = next((px for px in range(x, x + 10) if luminance(picture.pixel(px, y + height // 2)) >= threshold), None)
+        top = next((py for py in range(y, y + 10) if luminance(picture.pixel(x + width // 2, py)) >= threshold), None)
+        self.assertFalse(None in (left, top), "no border found at the button's edge")
+        fits = {(radius, offset): corner_error(picture, left + offset, top + offset, radius, background, seam, ash)
+                for radius in range(3, 10) for offset in (-0.5, 0, 0.5)}
+        (radius, _), error = min(fits.items(), key=lambda item: item[1])
+        self.assertEqual(radius, self.widgets["widgets.button.radius"], fits)
+        self.assertLessEqual(error, 16)
+
+    def test_default_button_is_blood(self):
+        x, y, width, height = self.rect("apply")
+        self.assertTrue(near(channels(self.rest.pixel(x + 14, y + height // 2)), self.spec("button_primary.background.blood"), 4))
+
+    def test_focused_button_has_a_void_gap_and_an_art_ring(self):
+        x, y, width, height = self.rect("cancel")
+        column = self.column(self.focus_button, x + width // 3, y - 6, y + height // 2)
+        seam = next((i for i, c in enumerate(column) if near(c, self.spec("button.border"), 8)), None)
+        self.assertIsNotNone(seam, column)
+        above = column[:seam]
+        art = next((i for i, c in enumerate(above) if near(c, self.spec("button.focus.ring_outer.art"), 16)), None)
+        self.assertIsNotNone(art, above)
+        self.assertTrue(any(near(c, self.spec("button.focus.gap_ring.void"), 4) for c in above[art:]), above)
+
+    def test_progress_is_6px_of_art_on_smoke(self):
+        x, y, width, height = self.rect("progress")
+        filled = self.column(self.rest, x + width // 4, y, y + height)
+        empty = self.column(self.rest, x + width * 9 // 10, y, y + height)
+        self.assertEqual(sum(near(c, self.spec("progress.fill.art"), 10) for c in filled), self.widgets["widgets.meter.height"], filled)
+        self.assertEqual(sum(near(c, self.spec("meter.track.smoke"), 6) for c in empty), self.widgets["widgets.meter.height"], empty)
+
+    def test_slider_track_fill_and_thumb(self):
+        x, y, width, height = self.rect("slider_groove")
+        hx, hy, hw, hh = self.rect("slider_handle")
+        fill = self.column(self.rest, x + 4, y, y + height)
+        track = self.column(self.rest, x + width - 4, y, y + height)
+        thickness = self.widgets["widgets.slider.track.height"]
+        self.assertEqual(sum(near(c, self.spec("slider.fill.background.bone"), 10) for c in fill), thickness, fill)
+        self.assertEqual(sum(near(c, self.spec("slider.track.background.smoke"), 6) for c in track), thickness, track)
+        centre = (hx + hw // 2, hy + hh // 2)
+        ivory = self.spec("slider.thumb.background.ivory")
+        self.assertTrue(near(channels(self.rest.pixel(*centre)), ivory, 8))
+        middle = (sum(ivory) / 3 + luminance(self.rest.pixel(hx - 3, centre[1]))) / 2
+        across = sum(luminance(self.rest.pixel(px, centre[1])) >= middle for px in range(hx - 4, hx + hw + 4))
+        self.assertEqual(across, self.widgets["widgets.slider.thumb.size"])
+
+    def test_scrollbar_floats_on_the_view_with_an_inset_rounded_thumb(self):
+        x, y, width, height = self.rect("scrollbar")
+        margin_end = self.widgets["widgets.scrollbar.right"]
+        bar_width = self.widgets["widgets.scrollbar.width"]
+        self.assertEqual(width, bar_width + margin_end)
+        tx, ty, tw, th = self.rect("scrollbar_thumb")
+        self.assertEqual(ty - y, self.widgets["widgets.scrollbar.top"])
+        view = channels(self.rest.pixel(x - 12, ty + th // 2))
+        row = [channels(self.rest.pixel(px, ty + th // 2)) for px in range(x, x + width)]
+        thumb = blend(channels("#f2ebe9"), 0.18, view)
+        inset = self.widgets["widgets.scrollbar.thumb.inset_x"]
+        expected = [False] * inset + [True] * (bar_width - 2 * inset) + [False] * (inset + margin_end)
+        self.assertEqual([near(c, thumb, 4) for c in row], expected, row)
+        for c, is_thumb in zip(row, expected):
+            if not is_thumb:
+                self.assertTrue(near(c, view, 2), f"{row}: the view surface does not reach under the bar")
+        first = [luminance(self.rest.pixel(px, ty)) for px in range(x + inset, x + bar_width - inset)]
+        self.assertLess(first[0], max(first), first)
 
 if __name__ == "__main__":
     unittest.main()

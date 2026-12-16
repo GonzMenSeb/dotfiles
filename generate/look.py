@@ -45,7 +45,7 @@ def rgba(colour):
 
 
 def css_shadow(text):
-    _, y, blur, spread = (int(n) for n in re.findall(r"-?\d+(?=px|\s)", text.split("rgba")[0])[:4])
+    _, y, blur, spread = ([int(n) for n in re.findall(r"-?\d+(?=px|\s)", text.split("rgba")[0])] + [0, 0])[:4]
     return {"y": y, "blur": blur, "spread": spread, "alpha": channels("rgba" + text.split("rgba")[1])[1]}
 
 
@@ -157,6 +157,7 @@ def darkly(menus, widgets):
         ("Common", "ShadowCssSpread"): str(shadow["spread"]),
         ("Common", "ShadowStrength"): str(byte(shadow["alpha"])),
         ("Common", "ShadowColor"): "0,0,0",
+        ("Common", "FancyMargins"): "false",
         ("Style", "MenuOpacity"): str(round(tint * 100)),
         ("Style", "MenuBackgroundColor"): ",".join(map(str, background)),
         ("Style", "MenuOutlineColor"): rgba(menus["menus.menu.border"].split("solid ")[1]),
@@ -175,8 +176,69 @@ def darkly(menus, widgets):
         ("Style", "MenuShortcutHoverColor"): rgb(menus["menus.row_hover.shortcut_color_fog"]),
         ("Style", "MenuShortcutPixelSize"): str(menus["menus.row_item.right_text.font.size"]),
         ("Style", "MenuItemDrawStrongFocus"): "true",
-    }
+    } | {("Style", key): value for key, value in darkly_controls(widgets).items()}
     return [Setting("darklyrc", group, key, value) for (group, key), value in rows.items()]
+
+
+def border_colour(border):
+    return border.split("solid ")[1]
+
+
+def darkly_controls(widgets):
+    w = lambda key: widgets[f"widgets.{key}"]
+    focus_ring = w("input.focus.ring")
+    tooltip_shadow = css_shadow(w("tooltip.shadow"))
+    padding_y, padding_x = px(w("tooltip.padding"))
+    return {
+        "ButtonBackgroundColor": rgb(w("button.background.ash")),
+        "ButtonBorderColor": rgb(border_colour(w("button.border"))),
+        "ButtonHoverColor": rgb(w("button_secondary.hover.background.smoke")),
+        "ButtonDefaultColor": rgb(w("button_primary.background.blood")),
+        "ButtonDefaultHoverColor": rgb(w("button_primary.hover.background")),
+        "ButtonDefaultPressedColor": rgb(w("button_primary.pressed.background")),
+        "ButtonDefaultTextColor": rgb(w("button_primary.color.ivory")),
+        "FocusRingColor": rgb(w("button.focus.ring_outer.art")),
+        "FocusRingGapColor": rgb(w("button.focus.gap_ring.void")),
+        "FocusRingGap": str(w("button.focus.gap_ring_width")),
+        "FocusRingWidth": str(w("button.focus.ring_outer_width") - w("button.focus.gap_ring_width")),
+        "InputBackgroundColor": rgb(w("input.background.ash")),
+        "InputBorderColor": rgb(border_colour(w("input.border"))),
+        "InputFocusBorderColor": rgb(w("input.focus.border_color.art")),
+        "InputFocusRingColor": rgba("rgba" + focus_ring.split("rgba")[1]),
+        "InputFocusRingWidth": str(w("input.focus.ring_width")),
+        "CheckBoxBorderColor": rgb(border_colour(w("checkbox.border"))),
+        "CheckBoxBorderWidth": w("checkbox.border").split("px")[0],
+        "CheckBoxCheckedColor": rgb(w("checkbox.on.background.blood")),
+        "CheckMarkColor": rgb(w("checkbox.check.color")),
+        "CheckMarkWidth": f'{w("checkbox.check.stroke") * w("checkbox.check.size") / w("icon.viewbox"):g}',
+        "RadioCheckedColor": rgb(w("radio.on.border_color.art")),
+        "RadioDotInset": str(w("radio.on.dot_inset")),
+        "ProgressTrackColor": rgb(w("meter.track.smoke")),
+        "ProgressFillColor": rgb(w("progress.fill.art")),
+        "ProgressThickness": str(w("meter.height")),
+        "SliderTrackColor": rgb(w("slider.track.background.smoke")),
+        "SliderFillColor": rgb(w("slider.fill.background.bone")),
+        "SliderThumbColor": rgb(w("slider.thumb.background.ivory")),
+        "SliderTrackThickness": str(w("slider.track.height")),
+        "SliderThumbSize": str(w("slider.thumb.size")),
+        "ScrollBarWidth": str(w("scrollbar.width")),
+        "ScrollBarThumbInset": str(w("scrollbar.thumb.inset_x")),
+        "ScrollBarThumbColor": rgba(w("scrollbar.thumb.background")),
+        "ScrollBarThumbHoverColor": rgba(w("scrollbar.thumb_hover.background")),
+        "ScrollBarThumbRadius": str(w("scrollbar.thumb.radius")),
+        "ScrollBarMarginEnd": str(w("scrollbar.right")),
+        "ScrollBarMarginEdges": str(w("scrollbar.top")),
+        "ToolTipRadius": str(w("tooltip.radius")),
+        "ToolTipBackgroundColor": rgba(w("tooltip.background")),
+        "ToolTipBorderColor": rgba(border_colour(w("tooltip.border"))),
+        "ToolTipPaddingX": str(padding_x),
+        "ToolTipPaddingY": str(padding_y),
+        "ToolTipShadowCss": "true",
+        "ToolTipShadowCssOffsetY": str(tooltip_shadow["y"]),
+        "ToolTipShadowCssBlur": str(tooltip_shadow["blur"]),
+        "ToolTipShadowCssSpread": str(tooltip_shadow["spread"]),
+        "ToolTipShadowCssStrength": str(byte(tooltip_shadow["alpha"])),
+    }
 
 
 def settings():
