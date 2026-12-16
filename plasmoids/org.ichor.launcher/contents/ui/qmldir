@@ -1,0 +1,17 @@
+singleton Chart 1.0 Chart.qml
+MarkButton 1.0 MarkButton.qml
+LauncherPanel 1.0 LauncherPanel.qml
+SearchField 1.0 SearchField.qml
+SectionHeader 1.0 SectionHeader.qml
+PinnedGrid 1.0 PinnedGrid.qml
+PinnedCell 1.0 PinnedCell.qml
+RecentList 1.0 RecentList.qml
+RecentRow 1.0 RecentRow.qml
+AppList 1.0 AppList.qml
+ResultView 1.0 ResultView.qml
+ResultRow 1.0 ResultRow.qml
+Tile 1.0 Tile.qml
+Glyph 1.0 Glyph.qml
+SessionFooter 1.0 SessionFooter.qml
+PowerButton 1.0 PowerButton.qml
+Avatar 1.0 Avatar.qml

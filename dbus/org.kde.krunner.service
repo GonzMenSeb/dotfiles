@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.kde.krunner
+Exec=/usr/bin/ichor-krunner --daemon
+SystemdService=ichor-krunner.service
