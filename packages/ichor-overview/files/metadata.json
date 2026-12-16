@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Window Management",
+        "Description": "Overview of windows and virtual desktops, drawn as the Ichor chart draws it",
+        "EnabledByDefault": false,
+        "Id": "ichor_overview",
+        "License": "GPL",
+        "Name": "Ichor Overview"
+    }
+}

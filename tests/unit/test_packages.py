@@ -43,6 +43,7 @@ while [ $# -gt 0 ]; do
 done
 mkdir -p "$topdir/RPMS/x86_64"
 ls "$topdir/SOURCES" > "$FAKES/sources"
+(cd "$topdir/SOURCES" && find . -type f | sort) > "$FAKES/sources-tree"
 : > "$topdir/RPMS/x86_64/demo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debuginfo-1-1.x86_64.rpm"
 : > "$topdir/RPMS/x86_64/demo-debugsource-1-1.x86_64.rpm"
@@ -225,6 +226,21 @@ class PackageBuilder(unittest.TestCase):
         self.assertEqual(self.bench.build().returncode, 0)
         shipped = (self.bench.fakes / "sources").read_text().split()
         self.assertEqual(sorted(shipped), ["abi.rpms", "demo-1.tar.gz", "extra.qml", "ichor.patch"])
+
+    def test_files_directory_is_staged_into_sources(self):
+        (self.bench.package / "files/qml").mkdir(parents=True)
+        (self.bench.package / "files/qml/a.qml").write_text("Item {}\n")
+        self.assertEqual(self.bench.build().returncode, 0)
+        tree = (self.bench.fakes / "sources-tree").read_text().split()
+        self.assertIn("./files/qml/a.qml", tree)
+        self.assertIn("./ichor.patch", tree)
+
+    def test_key_changes_when_a_staged_file_changes(self):
+        (self.bench.package / "files").mkdir()
+        (self.bench.package / "files/a.qml").write_text("Item {}\n")
+        before = self.bench.key()
+        (self.bench.package / "files/a.qml").write_text("Rectangle {}\n")
+        self.assertNotEqual(self.bench.key(), before)
 
     def test_packaged_qml_matches_the_generated_constants(self):
         package = REPO / "packages/ichor-notifications"

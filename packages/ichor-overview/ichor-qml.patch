@@ -1,0 +1,97 @@
+--- a/src/plugins/overview/DesktopBar.qml
++++ b/src/plugins/overview/DesktopBar.qml
+@@ -11,7 +11,6 @@
+ import Qt5Compat.GraphicalEffects
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
+ import org.kde.plasma.components as PC3
+ 
+ Item {
+--- a/src/plugins/overview/Main.qml
++++ b/src/plugins/overview/Main.qml
+@@ -11,8 +11,6 @@
+ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
+-import org.kde.milou as Milou
+ import org.kde.plasma.components as PC3
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.kcmutils as KCM
+@@ -791,31 +789,6 @@
+                 anchors.horizontalCenter: parent.horizontalCenter
+                 text: i18ndc("kwin", "@info:placeholder", "No matching windows")
+             }
+-
+-            Milou.ResultsView {
+-                id: milouView
+-                anchors.bottom: parent.bottom
+-                anchors.horizontalCenter: parent.horizontalCenter
+-                width: parent.width / 2
+-                height: effect.filterWindows
+-                    ? parent.height - placeholderMessage.height - Kirigami.Units.largeSpacing
+-                    : parent.height - Kirigami.Units.largeSpacing
+-
+-                runnerManager: effect.manager
+-
+-                // Only bind queryString after init is done. Otherwise, the model initializes its own RunnerManager instance
+-                property bool initialized: false
+-                queryString: initialized ? effect.searchText : ""
+-                Component.onCompleted: {
+-                    initialized = true
+-                }
+-
+-                onActivated: {
+-                    effect.deactivate();
+-                }
+-            }
+-
+-            Keys.forwardTo: milouView
+         }
+ 
+         Keys.forwardTo: item
+--- a/src/plugins/private/qml/WindowHeap.qml
++++ b/src/plugins/private/qml/WindowHeap.qml
+@@ -9,7 +9,7 @@
+ import QtQuick.Window
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
++import org.kde.kwin.private.effects as Expo
+ 
+ FocusScope {
+     id: heap
+@@ -121,13 +121,13 @@
+         }
+     }
+ 
+-    ExpoLayout {
++    Expo.ExpoLayout {
+         id: expoLayout
+ 
+         anchors.fill: parent
+         anchors.margins: heap.padding
+ 
+-        placementMode: width >= height ? ExpoLayout.Rows : ExpoLayout.Columns
++        placementMode: width >= height ? Expo.ExpoLayout.Rows : Expo.ExpoLayout.Columns
+ 
+         Instantiator {
+             id: windowsInstantiator
+--- a/src/plugins/private/qml/WindowHeapDelegate.qml
++++ b/src/plugins/private/qml/WindowHeapDelegate.qml
+@@ -11,12 +11,12 @@
+ import Qt5Compat.GraphicalEffects
+ import org.kde.kirigami as Kirigami
+ import org.kde.kwin as KWinComponents
+-import org.kde.kwin.private.effects
++import org.kde.kwin.private.effects as Expo
+ import org.kde.plasma.components as PC3
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.ksvg as KSvg
+ 
+-ExpoCell {
++Expo.ExpoCell {
+     id: thumb
+ 
+     required property KWinComponents.Window window
