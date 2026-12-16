@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import time
@@ -106,21 +107,27 @@ def halt():
         wait_until(lambda: not running(), 30)
 
 
-SESSION_ENV = ("export $(systemctl --user show-environment | "
-               "grep -E '^(DBUS_SESSION_BUS_ADDRESS|WAYLAND_DISPLAY|XDG_RUNTIME_DIR)=');")
+SESSION_ENV = "set -a; . <(systemctl --user show-environment); set +a;"
 
 
 def in_session(command, check=False):
     return ssh(f"{SESSION_ENV} {command}", check=check).stdout.strip()
 
 
-def kwin_script(source, marker):
-    path = f"/tmp/{marker}.js"
+def kwin_script(source, name):
+    path = f"/tmp/{name}.js"
     ssh(f"cat > {path} <<'JS'\n{source}\nJS")
-    since = in_session("date +%s.%N")
-    script_id = in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss {path} {marker}").split()[-1]
-    in_session(f"busctl --user call org.kde.KWin /Scripting/Script{script_id} org.kde.kwin.Script run")
+    loaded = in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss {path} {name}")
+    in_session(f"busctl --user call org.kde.KWin /Scripting/Script{loaded.split()[-1]} org.kde.kwin.Script run")
     time.sleep(1)
-    in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s {marker}")
-    log = in_session(f"journalctl --user -b --no-pager -o cat --since @{since}")
-    return [line.split(f"{marker}: ", 1)[1] for line in log.splitlines() if f"{marker}: " in line]
+    in_session(f"busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s {name}")
+
+
+def window_info(caption):
+    matches = in_session(f"busctl --user -j call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s {caption}")
+    found = [m for m in json.loads(matches or '{"data": [[]]}')["data"][0] if m[1] == caption]
+    if not found:
+        return None
+    uuid = found[0][0].split("_", 1)[1]
+    info = json.loads(in_session(f"busctl --user -j call org.kde.KWin /KWin org.kde.KWin getWindowInfo s '{uuid}'"))["data"][0]
+    return {key: value["data"] for key, value in info.items()}
