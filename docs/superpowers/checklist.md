@@ -18,4 +18,4 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [ ] 07 Herdr, Spotify
 - [ ] 08 Upgrade guard, final run from reset
 
-Running: desktop lane `ichor-build-paired.js` (run wf_b28892d3-08c, 04b to 05 with VM checks) in this tree; apps lane `ichor-build-apps-lane-wf_20e8c0c4-b45.js` (run wf_20e8c0c4-b45, 06a to 07, no VM) in worktree ../dotfiles-apps on branch ichor-apps. Then: merge ichor-apps, VM check 06a-06c, full run with 07, Plan 08. Resume either with resumeFromRunId.
+Running: `ichor-lanes` (run wf_45330b56-2fb; script ichor-lanes-wf_45330b56-2fb.js). Lanes at once: 04c here, 04d/05/06a-06b/06c/07 in worktrees ../dotfiles-{overview,lock,apps,nvim,media}, Plan 08 drafted in ../dotfiles-plan08. Then: VM check 04b-04d, merge lanes, VM check 05-07 while Plan 08 builds, final full run. Resume with resumeFromRunId.
