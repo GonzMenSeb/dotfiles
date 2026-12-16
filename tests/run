@@ -8,6 +8,7 @@ done
 heavy_lock=${XDG_RUNTIME_DIR:-/tmp}/ichor-heavy.lock
 case ${1:-} in
   --vm-full) exec flock "$heavy_lock" "$python" -m unittest discover -s tests/vm -t . -v ;;
+  --render) exec "$python" -m unittest discover -s tests/render -t . -v ;;
   --vm)
     shift
     modules=()

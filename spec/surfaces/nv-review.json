@@ -183,6 +183,22 @@
       "expression": "P.mute"
     },
     {
+      "key": "nv-review.diff.fold.text.long",
+      "value": "+--- 17 lines: package proxy",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2363,
+      "snippet": "+--- 17 lines: package proxy"
+    },
+    {
+      "key": "nv-review.diff.fold.text.short",
+      "value": "+---  6 lines: // Len reports how many upstreams the pool holds.",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 2381,
+      "snippet": "+---  6 lines: // Len reports how many upstreams the pool holds."
+    },
+    {
       "key": "nv-review.diff.sign.added.color",
       "value": "#7f9a6a",
       "unit": "hex",

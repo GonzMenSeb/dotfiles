@@ -38,6 +38,11 @@ class StrictValues(unittest.TestCase):
         self.assertTrue(value_grounded(entry(22, "${ic(n,Math.round(s*.5))}", expression="Math.round(s*.5)", bindings={"s": 44})))
         self.assertFalse(value_grounded(entry(22, "${ic(n,Math.round(s*.5))}", expression="Math.round(s*.5)")))
 
+    def test_expression_may_combine_names_the_snippet_binds(self):
+        snippet = "const W=1240,ROWS=38;"
+        self.assertTrue(value_grounded(entry(40, snippet, expression="ROWS+2", bindings={"ROWS": 38})))
+        self.assertFalse(value_grounded(entry(40, snippet, expression="ROWS+2", bindings={"ROWS": 37})))
+        self.assertFalse(value_grounded(entry(40, snippet, expression="ROWS+2")))
 
     def test_counted_values_equal_occurrences(self):
         cells = '<i class="on"></i><i class="on"></i><i class="off"></i>'
