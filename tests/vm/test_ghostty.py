@@ -129,7 +129,9 @@ def active_span(picture, frame):
 class Chrome(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(window.unstage)
         cls.addClassCleanup(window.close_all)
+        window.stage()
         cls.frame = window.open_window(CAPTION, session_size(), tabs=TABS)
         cls.top = cls.frame["y"]
         cls.bar = cls.top + spec("gc.header.height")
@@ -262,7 +264,9 @@ class Chrome(unittest.TestCase):
 class Cells(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(window.unstage)
         cls.addClassCleanup(window.close_all)
+        window.stage()
         cls.ffterm = load_surface("ffterm")
         vm.ssh(f"rm -f {window.GO_FILE} {window.SIZE_FILE}")
         cls.frame = window.open_window(CAPTION, session_size(), tabs=TABS, command=window.fixture_command())
@@ -336,7 +340,9 @@ class Cells(unittest.TestCase):
 class Frame(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(window.unstage)
         cls.addClassCleanup(window.close_all)
+        window.stage()
         cls.frame = window.open_window(CAPTION, session_size())
         vm.pointer(*window.park(cls.frame))
         cls.picture = shot("frame")
@@ -362,18 +368,16 @@ class Frame(unittest.TestCase):
 class Blur(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.addClassCleanup(window.stop_backdrop)
-        cls.addClassCleanup(window.hide_probe, False)
+        cls.addClassCleanup(window.unstage)
         cls.addClassCleanup(window.close_all)
         size = session_size()
         cls.split = window.ORIGIN[0] + size[0] * 3 // 4
-        window.hide_probe()
-        window.start_backdrop(cls.split)
+        window.stage(cls.split)
         cls.frame = window.open_window(CAPTION, size)
         vm.pointer(*window.park(cls.frame))
         cls.row = cls.frame["y"] + int(cls.frame["height"] * LAST_ROW_FRACTION)
         cls.edge = shot("blur-edge")
-        window.start_backdrop()
+        window.start_backdrop(window.BACKDROP_STRIPES)
         cls.stripes = shot("blur-stripes")
 
     def test_backdrop_edge_is_blurred_behind_the_terminal(self):

@@ -6,6 +6,8 @@ from PyQt6.QtWidgets import QApplication, QWidget
 
 CAPTION = "ichor-backdrop"
 STRIPES = "stripes"
+GREY_MODE = "grey"
+GREY = QColor(110, 110, 110)
 BLACK = QColor("#000000")
 WHITE = QColor("#ffffff")
 
@@ -18,25 +20,28 @@ def stripe_tile():
 
 
 class Backdrop(QWidget):
-    def __init__(self, split):
+    def __init__(self, mode):
         super().__init__()
-        self.split = split
+        self.mode = mode
         self.tile = stripe_tile()
         self.setWindowTitle(CAPTION)
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnBottomHint)
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        if self.split is None:
+        if self.mode == STRIPES:
             painter.drawTiledPixmap(self.rect(), self.tile)
-            return
-        painter.fillRect(0, 0, self.split, self.height(), BLACK)
-        painter.fillRect(self.split, 0, self.width() - self.split, self.height(), WHITE)
+        elif self.mode == GREY_MODE:
+            painter.fillRect(self.rect(), GREY)
+        else:
+            split = int(self.mode)
+            painter.fillRect(0, 0, split, self.height(), BLACK)
+            painter.fillRect(split, 0, self.width() - split, self.height(), WHITE)
 
 
 def main():
     app = QApplication(sys.argv)
-    window = Backdrop(None if sys.argv[1] == STRIPES else int(sys.argv[1]))
+    window = Backdrop(sys.argv[1])
     window.showMaximized()
     sys.exit(app.exec())
 

@@ -1,3 +1,4 @@
+import json
 import math
 import re
 import shlex
@@ -13,6 +14,7 @@ APP_CLASS = "com.mitchellh.ghostty"
 PROBE_CAPTION = "ichor-probe"
 BACKDROP_CAPTION = "ichor-backdrop"
 BACKDROP_STRIPES = "stripes"
+BACKDROP_GREY = "grey"
 NEW_TAB_SETTLE = 0.5
 RENDER_SETTLE = 1.5
 PARK_GAP = 150
@@ -54,20 +56,26 @@ def launch_command(caption, cwd=None, command=None):
     return f"{line} -e {command}" if command else line
 
 
+def windows(condition):
+    fields = "id: String(w.internalId), caption: w.caption, x: w.x, y: w.y, width: w.width, height: w.height"
+    query = f"(() => {{ const found = []; for (const w of workspace.windowList()) {{ if ({condition}) {{ found.push({{{fields}}}); }} }} return found; }})()"
+    return json.loads(vm.kwin_eval(query))
+
+
 def frame_of(window_id):
-    found = vm.windows_where(f'String(w.internalId) === "{window_id}"')
+    found = windows(f'String(w.internalId) === "{window_id}"')
     return {key: found[0][key] for key in ("x", "y", "width", "height")} if found else None
 
 
 def open_window(caption, size, tabs=1, cwd=None, command=None):
     condition = f'w.caption === "{caption}"' if caption is not None else f'w.resourceClass === "{APP_CLASS}"'
-    known = {w["id"] for w in vm.windows_where(condition)}
+    known = {w["id"] for w in windows(condition)}
     vm.in_session(launch_command(caption, cwd, command), check=True)
     fresh = []
 
     def appeared():
         nonlocal fresh
-        fresh = [w for w in vm.windows_where(condition) if w["id"] not in known]
+        fresh = [w for w in windows(condition) if w["id"] not in known]
         return bool(fresh)
 
     settle(appeared, "the Ghostty window")
@@ -87,7 +95,7 @@ def open_window(caption, size, tabs=1, cwd=None, command=None):
 
 def close_all():
     vm.in_session("pkill -x ghostty")
-    vm.wait_until(lambda: not vm.windows_where(f'w.resourceClass === "{APP_CLASS}"'), 15)
+    vm.wait_until(lambda: not windows(f'w.resourceClass === "{APP_CLASS}"'), 15)
 
 
 def defocus():
@@ -104,19 +112,29 @@ def output_at(x, y):
 
 def stop_backdrop():
     vm.in_session("pkill -f '[b]ackdrop.py'")
-    vm.wait_until(lambda: not vm.windows_where(f'w.caption === "{BACKDROP_CAPTION}"'), 10)
+    vm.wait_until(lambda: not windows(f'w.caption === "{BACKDROP_CAPTION}"'), 10)
 
 
-def start_backdrop(split=None):
+def start_backdrop(mode):
     stop_backdrop()
     output = output_at(*ORIGIN)
-    argument = BACKDROP_STRIPES if split is None else split - output["x"]
+    argument = mode - output["x"] if isinstance(mode, int) else mode
     vm.in_session(f"(nohup python3 ~/dotfiles/tests/vm/backdrop.py {argument} >/tmp/backdrop.log 2>&1 &)")
-    settle(lambda: vm.windows_where(f'w.caption === "{BACKDROP_CAPTION}"'), "the backdrop window")
+    settle(lambda: windows(f'w.caption === "{BACKDROP_CAPTION}"'), "the backdrop window")
     rectangle = f"{{x: {output['x']}, y: {output['y']}, width: {output['width']}, height: {output['height']}}}"
     body = f"w.keepBelow = true; if (w.setMaximize) {{ w.setMaximize(false, false); }} w.frameGeometry = {rectangle};"
     vm.kwin_script(on_windows(f'w.caption === "{BACKDROP_CAPTION}"', body), "ichor-backdrop-place")
     time.sleep(RENDER_SETTLE)
+
+
+def stage(mode=BACKDROP_GREY):
+    hide_probe()
+    start_backdrop(mode)
+
+
+def unstage():
+    stop_backdrop()
+    hide_probe(False)
 
 
 def park(frame):
@@ -131,7 +149,7 @@ def content_origin(frame, tabs):
 def backdrop_grey(picture, frame):
     colour = channels(picture.pixel(frame["x"] + frame["width"] + BACKDROP_GAP, frame["y"] + frame["height"] // 2))
     if len(set(colour)) != 1:
-        raise RuntimeError(f"the probe's grey is not under the window: {colour}")
+        raise RuntimeError(f"the grey backdrop is not under the window: {colour}")
     return colour
 
 

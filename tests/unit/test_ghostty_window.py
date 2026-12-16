@@ -39,6 +39,21 @@ class Launch(unittest.TestCase):
         self.assertIn(window.GO_FILE, words[2])
         self.assertEqual(subprocess.run(["sh", "-n", "-c", words[2]]).returncode, 0)
 
+    def test_window_query_runs_the_condition_in_kwin_and_reads_the_json_back(self):
+        with mock.patch.object(vm, "kwin_eval", return_value='[{"id": "{a}", "caption": "ic1", "x": 80, "y": 60, "width": 1, "height": 2}]') as evaluate:
+            found = window.windows('w.caption === "ic1"')
+        self.assertIn('if (w.caption === "ic1")', evaluate.call_args.args[0])
+        self.assertEqual(found[0]["id"], "{a}")
+
+    def test_an_integer_backdrop_mode_is_a_split_column_on_the_output(self):
+        outputs = [{"name": "A", "x": 0, "y": 0, "width": 1920, "height": 1080, "primary": True}]
+        with mock.patch.object(vm, "outputs", return_value=outputs), mock.patch.object(vm, "in_session") as session, \
+                mock.patch.object(vm, "kwin_script"), mock.patch.object(window, "stop_backdrop"), \
+                mock.patch.object(window, "settle"), mock.patch.object(window.time, "sleep"):
+            window.start_backdrop(1040)
+            window.start_backdrop(window.BACKDROP_GREY)
+        self.assertEqual([call.args[0].split("backdrop.py ")[1].split(" ")[0] for call in session.call_args_list], ["1040", "grey"])
+
     def test_fixture_has_one_line_per_chart_row(self):
         self.assertEqual(len(window.fixture_lines()), window.CURSOR_ROW)
 
