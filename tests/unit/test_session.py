@@ -1,5 +1,9 @@
+import os
+import shutil
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from tests.unit.helpers import REPO, run_install
@@ -40,3 +44,17 @@ class SessionUnit(unittest.TestCase):
         self.assertIn("ichor: system changed=1 ok=0", first.stdout)
         second = self.run_step(home)
         self.assertIn("ichor: system changed=0 ok=1", second.stdout)
+
+
+class CallerSession(unittest.TestCase):
+    def test_skips_even_when_the_caller_runs_plasma(self):
+        fake = Path(tempfile.mkdtemp()) / "plasmashell"
+        shutil.copy("/bin/sleep", fake)
+        process = subprocess.Popen([str(fake), "30"])
+        try:
+            with mock.patch.dict(os.environ, {"WAYLAND_DISPLAY": "wayland-0", "DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent"}):
+                r = run_install("--session", steps={"session/10-a.sh": 'step_main(){ changed "ran"; }'})
+        finally:
+            process.kill()
+            process.wait()
+        self.assertIn("ichor: session skipped (no Plasma session)", r.stdout)

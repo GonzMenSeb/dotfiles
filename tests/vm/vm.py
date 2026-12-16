@@ -12,6 +12,25 @@ HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
 GUEST_DOWNLOADS = ".cache/ichor/downloads"
 
 
+def guard_paused(guard_log=STATE / "guard.log"):
+    lines = guard_log.read_text().splitlines() if guard_log.exists() else []
+    return bool(lines) and "paused at" in lines[-1]
+
+
+def wait_until(predicate, seconds, guard_log=STATE / "guard.log", poll=1.0):
+    left = seconds
+    while left > 0:
+        started = time.monotonic()
+        if guard_paused(guard_log):
+            time.sleep(poll)
+            continue
+        if predicate():
+            return True
+        time.sleep(poll)
+        left -= time.monotonic() - started
+    return False
+
+
 def fedora_vm(*args, check=True, env=None):
     return subprocess.run([str(FEDORA_VM), *args], check=check, capture_output=True, text=True,
                           env={**os.environ, **(env or {})})
@@ -35,8 +54,8 @@ def boot(outputs=1):
     log = open(STATE / "run.log", "w")
     subprocess.Popen([str(FEDORA_VM), "run"], env={**os.environ, "OUTPUTS": str(outputs)},
                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-    while not running():
-        time.sleep(0.5)
+    if not wait_until(running, 60):
+        raise RuntimeError(f"fedora-vm run did not start; see {STATE / 'run.log'}")
     fedora_vm("unlock")
 
 
@@ -63,8 +82,8 @@ def pull_cache():
 
 def reboot():
     ssh("sudo systemctl reboot", check=False)
-    while ssh("true", check=False).returncode == 0:
-        time.sleep(1)
+    if not wait_until(lambda: ssh("true", check=False).returncode != 0, 120):
+        raise RuntimeError("the guest did not go down for the reboot")
     fedora_vm("unlock")
     return session()
 
@@ -74,6 +93,9 @@ def shot(path):
 
 
 def halt():
+    if not running():
+        return
     fedora_vm("stop", check=False)
-    while running():
-        time.sleep(1)
+    if not wait_until(lambda: not running(), 120):
+        fedora_vm("kill", check=False)
+        wait_until(lambda: not running(), 30)

@@ -6,8 +6,15 @@ ok() { printf '  ok       %s\n' "$*"; echo ok >>"$ICHOR_TALLY"; }
 
 tally() { grep -cx "$1" "$ICHOR_TALLY" || true; }
 
+install_lock_path() {
+  local runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+  [[ -d $runtime ]] || runtime=/tmp/ichor-$(id -u)
+  mkdir -p "$runtime"
+  printf '%s/ichor-install.lock' "$runtime"
+}
+
 hold_install_lock() {
-  exec 9>"${XDG_RUNTIME_DIR:-/tmp}/ichor-install.lock"
+  exec 9>"$(install_lock_path)"
   flock -n 9 || { error "another install is running"; return 1; }
 }
 
@@ -24,7 +31,7 @@ run_part() {
       set -e
       source "$step"
       step_main
-    )
+    ) 9>&-
     status=$?
     set -e
     if ((status != 0)); then

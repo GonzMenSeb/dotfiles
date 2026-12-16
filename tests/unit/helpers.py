@@ -20,14 +20,16 @@ def run_install(*args, os_release=FEDORA45, kwin=TESTED_KWIN, steps=None, runtim
         step.write_text(body + "\n")
     runtime = Path(runtime_dir) if runtime_dir else work / "runtime"
     runtime.mkdir(exist_ok=True)
+    caller = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
     full_env = {
-        **os.environ,
+        **caller,
         "ICHOR_OS_RELEASE": str(work / "os-release"),
         "ICHOR_KWIN_VERSION": kwin,
         "ICHOR_STEPS": str(steps_dir),
         "XDG_RUNTIME_DIR": str(runtime),
         **(env or {}),
     }
+    full_env = {k: v for k, v in full_env.items() if v != ""}
     command = [str(REPO / "install"), *args]
     if as_uid0:
         command = ["unshare", "-r", *command]

@@ -19,6 +19,7 @@ class Reliability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         vm.reset()
+        cls.addClassCleanup(vm.halt)
         vm.boot()
         vm.session()
         vm.push(vm.REPO)
@@ -28,7 +29,6 @@ class Reliability(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         vm.pull_cache()
-        vm.halt()
 
     def test_1_fresh_install_succeeds(self):
         self.assertEqual(exit_code(self.first), 0, self.first)

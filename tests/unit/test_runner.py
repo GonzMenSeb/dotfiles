@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 
@@ -38,3 +39,21 @@ class Runner(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LockHygiene(unittest.TestCase):
+    def test_process_started_by_a_step_does_not_keep_the_lock(self):
+        runtime_dir = tempfile.mkdtemp()
+        first = run_install("--system", runtime_dir=runtime_dir,
+                            steps={"system/10-a.sh": 'step_main(){ (sleep 20 >/dev/null 2>&1 &); ok "started a helper"; }'})
+        self.assertEqual(first.returncode, 0, first.stderr)
+        second = run_install("--system", runtime_dir=runtime_dir, steps={"system/10-a.sh": 'step_main(){ ok "again"; }'})
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+
+    def test_lock_without_runtime_dir_is_the_login_units_lock(self):
+        login_runtime = f"/run/user/{os.getuid()}"
+        if not os.path.isdir(login_runtime):
+            self.skipTest("no login runtime dir on this host")
+        with held_lock(login_runtime):
+            r = run_install("--system", env={"XDG_RUNTIME_DIR": ""}, steps={"system/10-a.sh": 'step_main(){ ok "x"; }'})
+        self.assertEqual(r.returncode, 5, r.stdout + r.stderr)
