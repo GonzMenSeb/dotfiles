@@ -2,8 +2,10 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
+from tests.vm import vm
 from tests.vm.vm import wait_until
 
 
@@ -32,6 +34,16 @@ class WaitUntil(unittest.TestCase):
         waiter.join(5)
         self.assertEqual(outcome, [False])
         self.assertTrue(calls)
+
+
+class FedoraVmErrors(unittest.TestCase):
+    def test_a_failed_command_reports_what_fedora_vm_said(self):
+        fake = Path(tempfile.mkdtemp()) / "fedora-vm"
+        fake.write_text("#!/bin/sh\necho 'No SSH after 300 s of running time' >&2\nexit 1\n")
+        fake.chmod(0o755)
+        with mock.patch.object(vm, "FEDORA_VM", fake):
+            with self.assertRaisesRegex(RuntimeError, "session.*No SSH after 300 s"):
+                vm.fedora_vm("session")
 
 
 if __name__ == "__main__":

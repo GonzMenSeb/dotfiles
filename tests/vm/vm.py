@@ -32,8 +32,10 @@ def wait_until(predicate, seconds, guard_log=STATE / "guard.log", poll=1.0):
 
 
 def fedora_vm(*args, check=True, env=None):
-    return subprocess.run([str(FEDORA_VM), *args], check=check, capture_output=True, text=True,
-                          env={**os.environ, **(env or {})})
+    result = subprocess.run([str(FEDORA_VM), *args], capture_output=True, text=True, env={**os.environ, **(env or {})})
+    if check and result.returncode != 0:
+        raise RuntimeError(f"fedora-vm {' '.join(args)} exited {result.returncode}: {result.stderr.strip()}")
+    return result
 
 
 def ssh(command, check=True):
