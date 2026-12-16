@@ -77,13 +77,19 @@ while IFS=$'\t' read -r name url; do
   say "  $name -> $new_version"
 done < <(lockbump source-urls "$old_version" "$new_version")
 
+copr_latest() { in_container bash -c "$copr_build" _ "$1" "$2" || fail "could not query COPR $1 for $2"; }
+
 while IFS=$'\t' read -r name project package _ url; do
   file=${url##*/}
+  build=
   if curl -fsSL --retry 3 -o "$work/$file" "$url"; then
     requires=$(in_container rpm -qp --nosignature --requires "/work/$file") || fail "could not read the requirements of $file"
-    lockbump coupled <<<"$requires" || continue
+  else
+    build=$(copr_latest "$project" "$package")
+    requires=$(tail -n +2 <<<"$build")
   fi
-  build=$(in_container bash -c "$copr_build" _ "$project" "$package") || fail "could not query COPR $project for $package"
+  lockbump coupled <<<"$requires" || continue
+  build=${build:-$(copr_latest "$project" "$package")}
   location=$(head -n1 <<<"$build")
   [[ -n $location ]] || fail "COPR $project has no build of $package"
   if lockbump pins-other "$new" < <(tail -n +2 <<<"$build"); then

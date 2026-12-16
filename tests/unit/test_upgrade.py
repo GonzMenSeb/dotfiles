@@ -10,6 +10,7 @@ from tests.unit.helpers import REPO
 
 NEW = "6.8.5-1.fc45"
 ROUNDED_BUILD = "https://download.copr.fedorainfracloud.org/results/matinlotfali/KDE-Rounded-Corners/fedora-45-x86_64/Packages/k/kwin-effect-roundcorners-0.11.0.14-6.8.5.fc45.x86_64.rpm"
+GHOSTTY_BUILD = "https://download.copr.fedorainfracloud.org/results/scottames/ghostty/fedora-45-x86_64/Packages/g/ghostty-1.5.0-1.fc45.x86_64.rpm"
 BLUR_BUILD = "https://download.copr.fedorainfracloud.org/results/infinality/kwin-effects-better-blur-dx/fedora-45-x86_64/Packages/k/kwin-effects-better-blur-dx-2.7.0-1.fc45.x86_64.rpm"
 
 FAKE_DOCKER = r'''#!/usr/bin/env python3
@@ -95,6 +96,7 @@ class Upgrade(unittest.TestCase):
             "copr": {
                 "kwin-effect-roundcorners": {"location": ROUNDED_BUILD, "requires": ["kwin(x86-64) = 6.8.5", "libkwin.so.6()(64bit)"]},
                 "kwin-effects-better-blur-dx": {"location": BLUR_BUILD, "requires": ["libkwin.so.6()(64bit)"]},
+                "ghostty": {"location": GHOSTTY_BUILD, "requires": ["gtk4"]},
             },
             "sources": "right",
             "gone": [],
@@ -167,6 +169,14 @@ class Upgrade(unittest.TestCase):
         self.assertIn(f"COPR matinlotfali/KDE-Rounded-Corners has no build for KWin {NEW} yet", result.stderr)
         self.assertEqual(self.status(), "")
         self.assertEqual(self.log("gates.log"), [])
+
+    def test_a_pruned_pin_is_judged_by_the_new_build(self):
+        self.config["gone"] = ["ghostty-1.4.0-2.fc45.x86_64.rpm", "kwin-effect-roundcorners-0.11.0.13-6.8.4.fc45.x86_64.rpm"]
+        result = self.upgrade("--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.status(), "")
+        self.assertIn("roundcorners-rpm", result.stdout)
+        self.assertNotIn("ghostty-rpm", result.stdout)
 
     def test_a_tarball_that_is_not_fedoras_stops_the_run(self):
         for sources, message in (("wrong", "does not match Fedora's sha512"), ("empty", "has no entry")):
