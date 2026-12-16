@@ -1,0 +1,6 @@
+- [ ] htop in Ghostty draws bold default text ivory: "htop.term.fg.bold"
+- [ ] btop shows red only on a pinned core: "btop.states.red_rule"
+- [ ] The kitty image scrolls with the text and is sharp at 900 × 560: "gr.latency.image.size-text"
+- [ ] The braille panes inside Herdr and tmux: "gr.braille.pane.columns.example"
+- [ ] cava on real music, ember from about 60% of the height and red only in the top three rows: "gr-cava.gradient.ember.start"
+- [ ] torus.py stops under Animation speed Instant: "gr.torus.reduced-motion.t"
