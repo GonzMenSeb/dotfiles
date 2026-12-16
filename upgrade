@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)
+cd "$repo"
+source lib/common.sh
+source lib/download.sh
+
+for python in python3.14 python3.13 python3.12 python3.11 python3; do
+  command -v "$python" >/dev/null && break
+done
+
+usage() {
+  error "usage: upgrade [--testing] [--dry-run]"
+  exit 2
+}
+
+fail() {
+  error "$*"
+  exit 1
+}
+
+testing=
+dry_run=0
+for argument; do
+  case $argument in
+    --testing) testing=testing ;;
+    --dry-run) dry_run=1 ;;
+    *) usage ;;
+  esac
+done
+
+[[ -z $(git status --porcelain lock packages) ]] || fail "lock/ or packages/ has uncommitted changes: commit or discard them first"
+
+work=$(mktemp -d)
+finish() {
+  rm -f "$work"/*
+  rmdir "$work"
+  git checkout -- lock
+}
+trap finish EXIT
+
+lockbump() { "$python" -m generate.lockbump "$@"; }
+in_container() { docker run --rm -v "$work:/work:ro" fedora:45 "$@"; }
+repoquery() { in_container dnf5 repoquery -q --latest-limit 1 --arch x86_64,noarch ${testing:+--enablerepo=updates-testing} "$@"; }
+download() { curl -fsSL --retry 3 -o "$work/${2##*/}" "$2" || fail "could not download $1 from $2"; }
+
+copr_build='{ dnf5 -q -y install dnf5-plugins && dnf5 -q -y copr enable "$1"; } >/tmp/copr.log 2>&1 || { cat /tmp/copr.log >&2; exit 1; }
+  dnf5 repoquery -q --latest-limit 1 --arch x86_64 --location "$2" &&
+  dnf5 repoquery -q --latest-limit 1 --arch x86_64 --requires "$2"'
+
+target=$("$python" -m generate.release --target)
+new=$(repoquery --qf '%{evr}\n' kwin | head -n1)
+[[ -n $new ]] || fail "Fedora offers no kwin"
+if grep -qxF -- "$new" lock/kwin.tested; then
+  say "ichor: KWin $new is already tested"
+  exit 0
+fi
+order=$(in_container rpm --eval "%{lua: print(rpm.vercmp(\"$new\", \"$target\"))}")
+((order > 0)) || fail "Fedora offers KWin $new, which is older than the tested $target"
+old_version=${target%%-*}
+new_version=${new%%-*}
+say "ichor: KWin $target -> $new"
+
+mapfile -t names < <(lockbump abi-names)
+repoquery --qf '%{name} %{evr}\n' "${names[@]}" | lockbump abi
+say "  abi.tested bumped"
+
+while IFS=$'\t' read -r name url; do
+  file=${url##*/}
+  package=${file%-"$new_version".tar.xz}
+  download "$name" "$url"
+  expected=$(curl -fsSL "https://src.fedoraproject.org/rpms/$package/raw/f45/f/sources" | lockbump sha512 "$file") ||
+    fail "Fedora's $package sources has no entry for $file"
+  [[ $(sha512sum "$work/$file" | cut -d' ' -f1) == "$expected" ]] || fail "$file does not match Fedora's sha512"
+  lockbump set-source "$name" "$new_version" "$(sha256_of "$work/$file")"
+  say "  $name -> $new_version"
+done < <(lockbump source-urls "$old_version" "$new_version")
+
+while IFS=$'\t' read -r name project package _ url; do
+  file=${url##*/}
+  if curl -fsSL --retry 3 -o "$work/$file" "$url"; then
+    requires=$(in_container rpm -qp --nosignature --requires "/work/$file") || fail "could not read the requirements of $file"
+    lockbump coupled <<<"$requires" || continue
+  fi
+  build=$(in_container bash -c "$copr_build" _ "$project" "$package") || fail "could not query COPR $project for $package"
+  location=$(head -n1 <<<"$build")
+  [[ -n $location ]] || fail "COPR $project has no build of $package"
+  if lockbump pins-other "$new" < <(tail -n +2 <<<"$build"); then
+    fail "COPR $project has no build for KWin $new yet"
+  fi
+  download "$name" "$location"
+  lockbump set-copr "$name" "$location" "$(sha256_of "$work/${location##*/}")"
+  say "  $name -> ${location##*/}"
+done < <(lockbump copr-rows)
+
+echo "$new" >>lock/kwin.tested
+tests/bench/release-set "$new_version" ${testing:+--testing} >"$work/plasma.tested"
+[[ -s $work/plasma.tested ]] || fail "Fedora offers no Plasma $new_version release set"
+cp "$work/plasma.tested" lock/plasma.tested
+say "  kwin.tested and plasma.tested extended"
+
+gate() {
+  local label=$1 status=0
+  shift
+  "$@" || status=$?
+  ((status == 0)) || { error "upgrade to $new failed at $label"; exit "$status"; }
+}
+
+prebuild=${ICHOR_UPGRADE_PREBUILD:-$repo/tests/bench/prebuild}
+runner=${ICHOR_UPGRADE_RUN:-$repo/tests/run}
+gate prebuild env ICHOR_PREBUILD_TESTING="$testing" "$prebuild"
+gate tests "$runner"
+gate vm-full env ICHOR_VM_UPDATE="${testing:-stable}" "$runner" --vm-full
+
+if ((dry_run)); then
+  say "ichor: upgrade to $new passed (dry run)"
+  exit 0
+fi
+git commit -q -m "Lock: Plasma $new tested" -- lock
+say "ichor: upgrade to $new passed and committed"

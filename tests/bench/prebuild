@@ -31,7 +31,9 @@ guard_container() {
 inside=$(cat <<'INSIDE'
 set -euo pipefail
 mapfile -t abi </ichor/lock/abi.tested
-dnf -y --setopt=keepcache=1 install "${abi[@]}" rpm-build dnf5-plugins findutils >/tmp/dnf.log 2>&1 ||
+testing=()
+[[ -z ${ICHOR_PREBUILD_TESTING:-} ]] || testing=(--enablerepo=updates-testing)
+dnf -y --setopt=keepcache=1 "${testing[@]}" install "${abi[@]}" rpm-build dnf5-plugins findutils >/tmp/dnf.log 2>&1 ||
   { tail -n 20 /tmp/dnf.log >&2; echo "prebuild: lock/abi.tested is no longer installable from Fedora: refresh the bench" >&2; exit 3; }
 dnf5 versionlock add "${abi[@]}" >/dev/null
 cd /ichor
@@ -62,5 +64,5 @@ trap release_container EXIT
 
 docker run --rm --init --name "$container" --cpus 2 \
   -v "$repo:/ichor:ro" -v "$host_cache:/cache" -v ichor-prebuild-dnf:/var/cache/libdnf5 \
-  -e ICHOR_REPO=/ichor -e ICHOR_CACHE=/cache -e ICHOR_BUILD_JOBS=2 \
+  -e ICHOR_REPO=/ichor -e ICHOR_CACHE=/cache -e ICHOR_BUILD_JOBS=2 -e ICHOR_PREBUILD_TESTING \
   fedora:45 bash -c "$inside" prebuild "${names[@]}"
