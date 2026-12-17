@@ -44,11 +44,11 @@ kwayland 6.8.4-2.fc45
 kwayland-devel 6.8.4-2.fc45
 kwayland-doc 6.8.4-2.fc45
 kwayland-integration 6.8.4-1.fc45
-kwin 6.8.4-2.fc45
-kwin-common 6.8.4-2.fc45
-kwin-devel 6.8.4-2.fc45
-kwin-doc 6.8.4-2.fc45
-kwin-libs 6.8.4-2.fc45
+kwin 6.8.4-3.fc45
+kwin-common 6.8.4-3.fc45
+kwin-devel 6.8.4-3.fc45
+kwin-doc 6.8.4-3.fc45
+kwin-libs 6.8.4-3.fc45
 kwrited 6.8.4-1.fc45
 layer-shell-qt 6.8.4-2.fc45
 layer-shell-qt-devel 6.8.4-2.fc45
