@@ -6,8 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from generate.release import tested_kwin, tested_kwins
 from tests.unit.helpers import REPO
 
+TESTED = tested_kwin()
 NEW = "6.8.5-1.fc45"
 ROUNDED_BUILD = "https://download.copr.fedorainfracloud.org/results/matinlotfali/KDE-Rounded-Corners/fedora-45-x86_64/Packages/k/kwin-effect-roundcorners-0.11.0.14-6.8.5.fc45.x86_64.rpm"
 GHOSTTY_BUILD = "https://download.copr.fedorainfracloud.org/results/scottames/ghostty/fedora-45-x86_64/Packages/g/ghostty-1.5.0-1.fc45.x86_64.rpm"
@@ -148,10 +150,10 @@ class Upgrade(unittest.TestCase):
         self.assertEqual(self.log("docker.log"), [])
 
     def test_already_tested_is_a_no_op(self):
-        self.config["kwin"] = "6.8.4-2.fc45"
+        self.config["kwin"] = TESTED
         result = self.upgrade()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "ichor: KWin 6.8.4-2.fc45 is already tested")
+        self.assertEqual(result.stdout.strip(), f"ichor: KWin {TESTED} is already tested")
         self.assertEqual(self.status(), "")
         self.assertEqual(self.log("gates.log"), [])
 
@@ -159,7 +161,7 @@ class Upgrade(unittest.TestCase):
         self.config["kwin"] = "6.8.3-1.fc45"
         result = self.upgrade()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("older than the tested 6.8.4-2.fc45", result.stderr)
+        self.assertIn(f"older than the tested {TESTED}", result.stderr)
         self.assertEqual(self.status(), "")
 
     def test_missing_copr_build_restores_the_lock(self):
@@ -222,7 +224,7 @@ class Upgrade(unittest.TestCase):
         self.assertEqual(self.git("log", "-1", "--format=%s").stdout.strip(), f"Lock: Plasma {NEW} tested")
         self.assertEqual(self.git("show", "--name-only", "--format=").stdout.split(), [
             "lock/abi.tested", "lock/downloads.tsv", "lock/kwin.tested", "lock/plasma.tested"])
-        self.assertEqual(self.lock("kwin.tested").split(), ["6.8.4-2.fc45", NEW])
+        self.assertEqual(self.lock("kwin.tested").split(), [*tested_kwins(), NEW])
         self.assertEqual(self.lock("plasma.tested").splitlines(), [f"kwin {NEW}", f"plasma-workspace {NEW}"])
         self.assertTrue(all(line.rsplit("-", 2)[0] and line.endswith("-9.9-1.fc45") for line in self.lock("abi.tested").split()))
         rows = {line.split("\t")[0]: line.split("\t") for line in self.lock("downloads.tsv").splitlines()}
