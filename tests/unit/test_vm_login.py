@@ -21,7 +21,7 @@ class TypeText(unittest.TestCase):
 
 class Greeter(unittest.TestCase):
     def reboot(self, **kwargs):
-        with mock.patch.object(vm, "ssh", side_effect=[mock.Mock(), mock.Mock(returncode=255)]), \
+        with mock.patch.object(vm, "ssh", side_effect=[mock.Mock(), mock.Mock(), mock.Mock(returncode=255)]), \
                 mock.patch.object(vm, "wait_until", side_effect=lambda predicate, seconds: predicate()), \
                 mock.patch.object(vm, "fedora_vm") as fedora_vm, mock.patch.object(vm, "session", return_value="WAYLAND_DISPLAY=wayland-0") as session:
             result = vm.reboot(**kwargs)
