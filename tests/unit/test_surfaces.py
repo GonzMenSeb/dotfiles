@@ -51,6 +51,12 @@ class StrictValues(unittest.TestCase):
             self.assertEqual((item["value"], item["token"]), ("rgba(242,235,233,.08)", "gline"))
             self.assertTrue(value_grounded(item))
 
+    def test_bracket_members_resolve(self):
+        item = entry("#929fc6", "cached:[TOK.mute,TOK.dusk,TOK['ANSI 12']]", expression="TOK['ANSI 12']", file="terminal.html", line=1351)
+        self.assertTrue(value_grounded(item))
+        self.assertFalse(value_grounded({**item, "value": "#929fc7"}))
+
+
 class CommittedSurfaces(unittest.TestCase):
     def test_committed_surfaces_are_normalized(self):
         for path in sorted(SURFACES.glob("*.json")):

@@ -1465,6 +1465,70 @@
       "file": "terminal.html",
       "line": 176,
       "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.1",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.2",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.3",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.4",
+      "value": "#b4aaac",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.5",
+      "value": "#d9cfcf",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.6",
+      "value": "#c4876a",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.7",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
+    },
+    {
+      "key": "gr-cava.gradient.pulse.stop.8",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1827,
+      "snippet": "const STOPS_PULSE=['#2e292f','#5c5459','#8f8589','#b4aaac','#d9cfcf','#c4876a','#d42a35','#d42a35'];"
     }
   ],
   "behaviours": [

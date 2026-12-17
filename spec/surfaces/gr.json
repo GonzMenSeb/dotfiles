@@ -1769,6 +1769,102 @@
       "file": "terminal.html",
       "line": 176,
       "snippet": "stroke='%238f8589' stroke-width='2.6' stroke-linecap='round'"
+    },
+    {
+      "key": "gr.latency.background",
+      "value": "#0b0a0c",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#0b0a0c','Background','void']"
+    },
+    {
+      "key": "gr.latency.facets.color",
+      "value": "#121014",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#121014','Facet edges','crypt']"
+    },
+    {
+      "key": "gr.latency.floor.color",
+      "value": "#5c5459",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#5c5459','Floor, border, contours','mute']"
+    },
+    {
+      "key": "gr.latency.grid.color",
+      "value": "#2e292f",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#2e292f','Grid','seam']"
+    },
+    {
+      "key": "gr.latency.ticks.color",
+      "value": "#8f8589",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#8f8589','Tick labels','fog']"
+    },
+    {
+      "key": "gr.latency.peak.color",
+      "value": "#d42a35",
+      "unit": "hex",
+      "file": "terminal.html",
+      "line": 1822,
+      "snippet": "['#d42a35','Peak marker','arterial']"
+    },
+    {
+      "key": "gr.latency.palette.ash.position",
+      "value": 0,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1821,
+      "snippet": "[0,'#1a171b']"
+    },
+    {
+      "key": "gr.latency.palette.arterial.position",
+      "value": 1,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1821,
+      "snippet": "[1,'#d42a35']"
+    },
+    {
+      "key": "gr.latency.labels.font.family",
+      "value": "MonaspiceNe Nerd Font",
+      "unit": "font",
+      "file": "terminal.html",
+      "line": 525,
+      "snippet": "['font-family','MonaspiceNe Nerd Font','Monaspace Neon with Nerd Font icons']"
+    },
+    {
+      "key": "gr.latency.image.scrolls",
+      "value": "scrolls away with the text like any output",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1689,
+      "snippet": "The image scrolls away with the text like any output."
+    },
+    {
+      "key": "gr.torus.anim.offset",
+      "value": 1.3,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 1942,
+      "snippet": "fn===torus?1.3+t:t+2.857"
+    },
+    {
+      "key": "gr.mesh.anim.offset",
+      "value": 2.857,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 1942,
+      "snippet": "fn===torus?1.3+t:t+2.857"
     }
   ],
   "behaviours": [
@@ -1886,30 +1982,6 @@
     "Palette stop for exact colour interpolation mode (linear, steps) in gnuplot is not stated"
   ],
   "derived": [
-    {
-      "key": "gr.latency.grid.color",
-      "value": "#2e292f",
-      "unit": "hex",
-      "file": "terminal.html",
-      "line": 1662,
-      "snippet": "grid seam, labels MonaspiceNe 9 pt in fog"
-    },
-    {
-      "key": "gr.latency.palette.arterial.position",
-      "value": 1.0,
-      "unit": "ratio",
-      "file": "terminal.html",
-      "line": 1673,
-      "snippet": "<i style=\"background:#d42a35\"></i><code>1.00</code>"
-    },
-    {
-      "key": "gr.latency.palette.ash.position",
-      "value": 0.0,
-      "unit": "ratio",
-      "file": "terminal.html",
-      "line": 1678,
-      "snippet": "<i style=\"background:#1a171b\"></i><code>0.00</code>"
-    },
     {
       "key": "gr.braille.depth.near.color",
       "value": "#d9cfcf",

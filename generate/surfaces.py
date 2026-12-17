@@ -91,12 +91,12 @@ def arithmetic(expression, names):
     return walk(ast.parse(expression, mode="eval"))
 
 
-MEMBER = re.compile(r"\b(?!Math\b)([A-Z][A-Za-z0-9_]*)\.([A-Za-z_][\w]*)\b")
+MEMBER = re.compile(r"\b(?!Math\b)([A-Z][A-Za-z0-9_]*)(?:\.([A-Za-z_]\w*)\b|\[(['\"])([^'\"]+)\3\])")
 
 
 def member_value(page, match, line):
     try:
-        return str(js_object(page, match.group(1), line)[match.group(2)])
+        return str(js_object(page, match.group(1), line)[match.group(2) or match.group(4)])
     except (KeyError, TypeError, ValueError, IndexError):
         return None
 

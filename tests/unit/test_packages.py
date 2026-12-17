@@ -368,5 +368,90 @@ class SddmInstall(unittest.TestCase):
         self.assertLess(order.index(sddm), order.index("apply_versionlock"))
 
 
+GNUPLOT_RPMS = ("gnuplot", "gnuplot-wx", "gnuplot-minimal", "gnuplot-common", "gnuplot-latex", "gnuplot-debuginfo", "gnuplot-debugsource")
+
+
+class RpmsToInstall(unittest.TestCase):
+    def setUp(self):
+        self.bench = Bench()
+        self.dir = self.bench.root / "gnuplot"
+        self.dir.mkdir()
+        for name in GNUPLOT_RPMS:
+            (self.dir / f"{name}-6.0.4-3.ichor1.fc45.x86_64.rpm").touch()
+
+    def wanted(self, *installed):
+        (self.bench.fakes / "installed").write_text("".join(f"{name}\n" for name in installed))
+        r = self.bench.run(f"rpms_to_install {self.dir} gnuplot-minimal gnuplot-common")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return [Path(line).name.split("-6.0.4")[0] for line in r.stdout.splitlines()]
+
+    def test_rpms_to_install_takes_named_and_installed_siblings(self):
+        self.assertEqual(sorted(self.wanted("gnuplot-wx")), ["gnuplot-common", "gnuplot-minimal", "gnuplot-wx"])
+
+    def test_rpms_to_install_takes_only_the_named_on_a_clean_machine(self):
+        self.assertEqual(sorted(self.wanted()), ["gnuplot-common", "gnuplot-minimal"])
+
+    def test_rpms_to_install_never_takes_debug_rpms(self):
+        self.assertEqual(sorted(self.wanted("gnuplot-debuginfo", "gnuplot-debugsource", "gnuplot", "gnuplot-latex")),
+                         ["gnuplot", "gnuplot-common", "gnuplot-latex", "gnuplot-minimal"])
+
+    def test_rpms_to_install_in_an_empty_directory_prints_nothing(self):
+        empty = self.bench.root / "empty"
+        empty.mkdir()
+        r = self.bench.run(f"rpms_to_install {empty} gnuplot-minimal")
+        self.assertEqual((r.returncode, r.stdout), (0, ""))
+
+
+class PackagesStep(unittest.TestCase):
+    def run_step(self, installed=()):
+        bench = Bench()
+        work = bench.root / "built"
+        for name in ("klassy", "darkly", "ichor-notifications"):
+            (work / name).mkdir(parents=True)
+            (work / name / f"{name}.rpm").touch()
+        (work / "gnuplot").mkdir()
+        for name in GNUPLOT_RPMS:
+            (work / "gnuplot" / f"{name}-6.0.4-3.ichor1.fc45.x86_64.rpm").touch()
+        (bench.fakes / "installed").write_text("".join(f"{name}\n" for name in installed))
+        script = f'''source "{REPO}/lib/common.sh"; source "{REPO}/steps/system/20-packages.sh"
+        ensure_rpms() {{ echo "ensure $*"; }}
+        hold_plasma_release() {{ :; }}
+        build_package() {{ BUILT_DIR={work}/$1; }}
+        fetch_pinned() {{ echo "{work}/$1.rpm"; }}
+        publish_local_repo() {{ echo "publish $*"; }}
+        install_local_rpms() {{ echo "install $*"; }}
+        apply_versionlock() {{ echo "lock $*"; }}
+        step_main'''
+        env = {**os.environ, "PATH": f"{bench.fakes}:{os.environ['PATH']}", "FAKES": str(bench.fakes), "ICHOR_REPO": str(REPO)}
+        result = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return work, {line.split()[0]: line for line in result.stdout.splitlines()}
+
+    def test_packages_step_publishes_ghostty_without_locking_it(self):
+        work, lines = self.run_step()
+        ghostty = f"{work}/ghostty-rpm.rpm"
+        self.assertIn(ghostty, lines["publish"])
+        self.assertIn(ghostty, lines["install"])
+        self.assertNotIn(ghostty, lines["lock"])
+        self.assertIn(f"{work}/roundcorners-rpm.rpm", lines["lock"])
+
+    def test_packages_step_publishes_all_gnuplot_and_installs_the_wanted(self):
+        work, lines = self.run_step(installed=["gnuplot-wx"])
+        built = work / "gnuplot"
+        for name in ("gnuplot", "gnuplot-wx", "gnuplot-minimal", "gnuplot-common", "gnuplot-latex"):
+            self.assertIn(f"{built}/{name}-6.0.4", lines["publish"], name)
+        for name in ("gnuplot-wx", "gnuplot-minimal", "gnuplot-common"):
+            self.assertIn(f"{built}/{name}-6.0.4", lines["install"], name)
+            self.assertIn(f"{built}/{name}-6.0.4", lines["lock"], name)
+        for name in ("gnuplot", "gnuplot-latex"):
+            self.assertNotIn(f"{built}/{name}-6.0.4", lines["install"], name)
+            self.assertNotIn(f"{built}/{name}-6.0.4", lines["lock"], name)
+        self.assertNotIn("debuginfo", lines["install"])
+
+    def test_packages_step_takes_gtk4_layer_shell_from_fedora(self):
+        _, lines = self.run_step()
+        self.assertIn("ensure gtk4-layer-shell", lines.values())
+
+
 if __name__ == "__main__":
     unittest.main()

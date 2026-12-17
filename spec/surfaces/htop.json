@@ -2210,6 +2210,54 @@
       "file": "terminal.html",
       "line": 983,
       "snippet": ".ht-li small{display:block;font:11.5px/1.4 var(--mono);color:var(--mute);margin-top:2px}"
+    },
+    {
+      "key": "htop.screen.columns.0.meters",
+      "value": "LeftCPUs, Memory",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 0','LeftCPUs, Memory','Bar Bar']"
+    },
+    {
+      "key": "htop.screen.columns.0.modes",
+      "value": "Bar Bar",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 0','LeftCPUs, Memory','Bar Bar']"
+    },
+    {
+      "key": "htop.screen.columns.1.meters",
+      "value": "RightCPUs, Swap",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 1','RightCPUs, Swap','Bar Bar']"
+    },
+    {
+      "key": "htop.screen.columns.1.modes",
+      "value": "Bar Bar",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 1','RightCPUs, Swap','Bar Bar']"
+    },
+    {
+      "key": "htop.screen.columns.2.meters",
+      "value": "CPU, Tasks, Load, Uptime, Host, Clock",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 2','CPU, Tasks, Load, Uptime, Host, Clock','Graph Text']"
+    },
+    {
+      "key": "htop.screen.columns.2.modes",
+      "value": "Graph Text",
+      "unit": "text",
+      "file": "terminal.html",
+      "line": 1262,
+      "snippet": "['Column 2','CPU, Tasks, Load, Uptime, Host, Clock','Graph Text']"
     }
   ],
   "behaviours": [

@@ -9,7 +9,14 @@ heavy_lock=${XDG_RUNTIME_DIR:-/tmp}/ichor-heavy.lock
 case ${1:-} in
   --vm-full) exec flock "$heavy_lock" "$python" -m unittest discover -s tests/vm -t . -v ;;
   --vm)
-    mapfile -t modules < <(cd tests/vm && ls test_*.py | grep -vx test_reliability.py | sed 's/\.py$//; s/^/tests.vm./')
+    shift
+    modules=()
+    for module; do
+      module=${module##*/}
+      module=${module%.py}
+      modules+=("tests.vm.${module#tests.vm.}")
+    done
+    ((${#modules[@]})) || mapfile -t modules < <(cd tests/vm && ls test_*.py | grep -vx test_reliability.py | sed 's/\.py$//; s/^/tests.vm./')
     exec flock "$heavy_lock" "$python" -m unittest -v "${modules[@]}" ;;
 esac
 exec "$python" -m unittest discover -s tests/unit -t .

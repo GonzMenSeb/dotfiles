@@ -128,6 +128,23 @@ restore_labels() {
   fi
 }
 
+LINE_ADDED=0
+ensure_line() {
+  local file=$1 line=$2
+  LINE_ADDED=0
+  if grep -qxF -- "$line" "$file" 2>/dev/null; then
+    ok "${file/#$HOME/\~}"
+    return 0
+  fi
+  mkdir -p "$(dirname "$file")"
+  if [[ -s $file && -n $(tail -c1 "$file") ]]; then
+    printf '\n' >>"$file"
+  fi
+  printf '%s\n' "$line" >>"$file"
+  LINE_ADDED=1
+  changed "${file/#$HOME/\~}"
+}
+
 content_hash() {
   (
     cd "$1"

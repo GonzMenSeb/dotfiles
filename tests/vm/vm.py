@@ -3,6 +3,7 @@ import json
 import os
 import shlex
 import socket
+import string
 import subprocess
 import time
 from pathlib import Path
@@ -24,7 +25,8 @@ EDGE_PUSH_GAP = 0.07
 UNREACHABLE = "Connection timed out during banner exchange"
 UNREACHABLE_ATTEMPTS = 3
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
-TYPED_QCODES = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
+TYPED_KEYS = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
+TILDE = ("shift", "grave_accent")
 LOCKER_COMM = "kscreenlocker_g"
 SCREEN_SAVER = "busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver"
 
@@ -171,18 +173,36 @@ def key(action, *qcodes):
     fedora_vm("key", action, *qcodes)
 
 
-def typed_qcode(char):
-    if "a" <= char <= "z" or "0" <= char <= "9":
+def chord(*qcodes):
+    *held, last = qcodes
+    if held:
+        key("down", *held)
+    key("tap", last)
+    if held:
+        key("up", *reversed(held))
+
+
+def typed_code(char):
+    if char in string.ascii_lowercase + string.digits:
         return char
-    if char in TYPED_QCODES:
-        return TYPED_QCODES[char]
+    if char in TYPED_KEYS:
+        return TYPED_KEYS[char]
     raise ValueError(f"cannot type {char!r}")
 
 
 def type_text(text):
-    codes = [typed_qcode(char) for char in text]
-    if codes:
-        key("tap", *codes)
+    codes = [None if char == "~" else typed_code(char) for char in text]
+    pending = []
+    for code in codes:
+        if code is None:
+            if pending:
+                key("tap", *pending)
+                pending = []
+            chord(*TILDE)
+        else:
+            pending.append(code)
+    if pending:
+        key("tap", *pending)
 
 
 def click(x, y):
