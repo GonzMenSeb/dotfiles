@@ -83,6 +83,15 @@ class Frame(unittest.TestCase):
         self.assertEqual(self.rules["headerbar splitbutton > separator"]["min-height"], "12px")
         self.assertEqual(self.rules["headerbar splitbutton > button"]["background-position"], "6px 50%")
 
+    def test_the_new_tab_button_adds_up_to_the_charts_44_by_22(self):
+        plus, arrow = self.rules["headerbar splitbutton > button"], self.rules["headerbar splitbutton > menubutton > button"]
+        width, divider = SPEC[GC + "newtab-button.width"], SPEC[GC + "newtab-button.divider.x"]
+        self.assertEqual(self.rules["headerbar splitbutton"]["margin-left"], "-5px")
+        self.assertEqual(plus["min-width"], f"{divider}px")
+        self.assertEqual(arrow["min-width"], f"{width - divider - 1}px")
+        for part in (plus, arrow):
+            self.assertEqual((part["min-height"], part["padding"], part["margin"]), (px(GC + "newtab-button.height"), "0", "0"))
+
     def test_right_buttons_split_the_charts_52_px(self):
         for selector in ("headerbar box.end > box > button", "headerbar box.end > box > menubutton > button"):
             self.assertEqual(self.rules[selector]["min-width"], f"{SPEC[GC + 'right-buttons.width'] // 2}px")

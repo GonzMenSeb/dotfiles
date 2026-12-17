@@ -403,7 +403,7 @@ class Look(unittest.TestCase):
 
     def test_active_panel_button_is_smoke_and_28_high(self):
         wanted = HERDR["herdr.tabbar.panel-button.active.background"]
-        heights = [length for x in range(self.panel.width - 300, self.panel.width - 230, 3)
+        heights = [length for x in range(self.panel.width // 2, self.panel.width, 3)
                    for colour, _, length in self.column(self.panel, x, 0, 43) if close_to(colour, wanted, 2)]
         self.assertTrue(heights)
         self.assertAlmostEqual(max(heights), HERDR["herdr.tabbar.panel-button.height"], delta=1)

@@ -187,8 +187,10 @@ def ring_states():
             for name in RING_BUTTONS for state, fill in (("hover", fills[name]), ("active", pressed))]
 
 
+HEADER_START_LEAD = 5
 HIDDEN = {"opacity": "0"}
 HOVER_FILL = {"background-color": "{gs.button-hover.background}", "border-radius": "{gs.button-hover.radius}px"}
+SPLIT_PART = {"min-height": "{gc.newtab-button.height}px", "padding": "0", "margin": "0"}
 RING_INNER = lambda v: number(v("gc.buttons.ring.size") - 2 * v("gc.buttons.ring.border"))
 RIGHT_BUTTON = {"min-height": "{gc.right-buttons.height}px", "min-width": lambda v: f"{number(v('gc.right-buttons.width') / 2)}px"}
 
@@ -214,14 +216,18 @@ RULES = [
     ("window:backdrop windowcontrols > button", {"border-color": "{gc.buttons.unfocused.ring.seam}"}),
     ("headerbar splitbutton", {
         "min-width": "{gc.newtab-button.width}px", "min-height": "{gc.newtab-button.height}px",
-        "border-radius": "{gc.newtab-button.radius}px"}),
-    ("headerbar splitbutton > button", placed("new-tab", "{gc.newtab-button.plus.size}px", lambda v: f"{plus_x()}px 50%")),
+        "border-radius": "{gc.newtab-button.radius}px", "margin-left": f"-{HEADER_START_LEAD}px"}),
+    ("headerbar splitbutton > button", {
+        **placed("new-tab", "{gc.newtab-button.plus.size}px", lambda v: f"{plus_x()}px 50%"), **SPLIT_PART,
+        "min-width": "{gc.newtab-button.divider.x}px"}),
     ("headerbar splitbutton image", HIDDEN),
     ("headerbar splitbutton arrow", HIDDEN),
     ("headerbar splitbutton > separator", {
         "min-width": lambda v: f"{separator_size()[0]}px", "min-height": lambda v: f"{divider_height()}px",
         "background": "{gc.newtab-button.divider.color}"}),
-    ("headerbar splitbutton > menubutton > button", placed("split-arrow", "{gc.newtab-button.arrow.size}px")),
+    ("headerbar splitbutton > menubutton > button", {
+        **placed("split-arrow", "{gc.newtab-button.arrow.size}px"), **SPLIT_PART,
+        "min-width": lambda v: f"{number(v('gc.newtab-button.width') - v('gc.newtab-button.divider.x') - separator_size()[0])}px"}),
     ("headerbar box.end > box > button", {**RIGHT_BUTTON, **placed("overview", "{gc.right-buttons.overview.size}px")}),
     ("headerbar box.end > box > menubutton > button", {**RIGHT_BUTTON, **placed("menu", "{gc.right-buttons.menu.size}px")}),
     ("headerbar box.end > box > button image", HIDDEN),

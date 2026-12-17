@@ -276,9 +276,9 @@ class FetchWithoutRows(Pty):
     @classmethod
     def setUpClass(cls):
         cls.addClassCleanup(lambda: vm.ssh(f"rm -f {ROOT}.stderr"))
-        if vm.ssh("command -v podman", check=False).returncode == 0:
-            vm.ssh("sudo mount --bind /dev/null /usr/bin/podman")
-            cls.addClassCleanup(lambda: vm.ssh("sudo umount /usr/bin/podman"))
+        if vm.ssh("test -e /usr/bin/podman", check=False).returncode == 0:
+            vm.ssh("install -m 644 /dev/null /tmp/ichor-no-podman && sudo mount --bind /tmp/ichor-no-podman /usr/bin/podman")
+            cls.addClassCleanup(lambda: vm.ssh("sudo umount /usr/bin/podman; rm -f /tmp/ichor-no-podman"))
         script = pty_script([{"expect": prompts(1), "timeout": STARTUP_TIMEOUT}], argv=("sh", "-c", f"exec zsh -i 2>{ROOT}.stderr"),
                             env={"TERM_PROGRAM": "ghostty"})
         cls.panel = run_pty(script)
@@ -286,7 +286,7 @@ class FetchWithoutRows(Pty):
         cls.grid = cls.panel["screens"][0]
 
     def test_missing_rows_leave_the_frame_intact(self):
-        self.assertEqual(vm.ssh("test ! -e /data && ! command -v podman && ! command -v tailscale", check=False).returncode, 0)
+        self.assertEqual(vm.ssh("sh -c 'test ! -e /data && ! command -v podman && ! command -v tailscale'", check=False).returncode, 0)
         self.assertEqual(self.stderr, "")
         everything = "\n".join(text(row) for row in self.grid)
         for key in ("/data", "podman", "tailnet"):

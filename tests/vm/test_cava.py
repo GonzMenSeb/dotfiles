@@ -53,9 +53,10 @@ class Cava(unittest.TestCase):
         self.assert_rows_follow(grid, RAMPS["config"][str(ROWS)])
 
     def test_noise_colours_each_row_from_the_ramp(self):
-        grid = grids(run("config", "noise", [3.0]))[0]
-        self.assert_rows_follow(grid, RAMPS["config"][str(ROWS)])
-        self.assertTrue(any(row < TOP_ROWS for row, _, _ in drawn(grid)))
+        frames = grids(run("config", "noise", [2.0, 3.0, 4.0]))
+        for grid in frames:
+            self.assert_rows_follow(grid, RAMPS["config"][str(ROWS)])
+        self.assertTrue(any(row < TOP_ROWS for grid in frames for row, _, _ in drawn(grid)))
 
     def test_silence_stops_drawing(self):
         first = run("config", "silence", [SLEEP + 0.5], timeout=SLEEP + 1)

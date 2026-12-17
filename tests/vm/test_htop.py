@@ -53,6 +53,7 @@ def role_paint(role):
 class Htop(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        vm.ssh("sync && echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null")
         cls.hash_before = file_hash(HTOPRC)
         cls.result = capture(["htop"], COLS, ROWS, snapshots=[3.0], sends=[(3.5, "q")], timeout=10)
         cls.listed = grids(capture(["sh", "-c", LISTED], COLS, ROWS, snapshots=[3.0], sends=[(3.5, "q")], timeout=10))[0]
