@@ -1,4 +1,5 @@
 import re
+import tomllib
 import unittest
 
 from generate.chart import load_surface
@@ -19,6 +20,8 @@ FIRST_ROW = HTOP["htop.screen.procs.first_row"]
 MARKER = HTOP["htop.colheader.sort.marker"]
 PAD = HTOP["htop.screen.pad"]
 HTOPRC = "~/.config/htop/htoprc"
+VERSIONLOCK = "/etc/dnf/versionlock.toml"
+LISTED = 'exec htop -p "$$,$PPID,1,$(pgrep -o -u root sshd)"'
 BRAILLE = range(0x2800, 0x2900)
 CAPTIONS = (("graph", "CPU"), ("tasks", "Tasks: "), ("load", "Load average: "), ("uptime", "Uptime: "),
             ("host", "Hostname: "), ("clock", "Time: "))
@@ -52,13 +55,14 @@ class Htop(unittest.TestCase):
     def setUpClass(cls):
         cls.hash_before = file_hash(HTOPRC)
         cls.result = capture(["htop"], COLS, ROWS, snapshots=[3.0], sends=[(3.5, "q")], timeout=10)
+        cls.listed = grids(capture(["sh", "-c", LISTED], COLS, ROWS, snapshots=[3.0], sends=[(3.5, "q")], timeout=10))[0]
         cls.hash_after = file_hash(HTOPRC)
         cls.grid = grids(cls.result)[0]
         cls.user = vm.ssh("id -un").stdout.strip()
 
-    def assert_role(self, row, columns, role):
+    def assert_role(self, row, columns, role, grid=None):
         for column in columns:
-            cell = self.grid.cell(row, column)
+            cell = (grid or self.grid).cell(row, column)
             self.assertEqual(paint(cell), role_paint(role), f"{role} at row {row} column {column}: {cell!r}")
 
     def test_ghostty_gives_the_htop_palette(self):
@@ -135,25 +139,31 @@ class Htop(unittest.TestCase):
         self.assert_role(row, [track], "BSHD")
 
     def test_process_rows(self):
-        grid, header = self.grid, self.grid.text(HEADER_ROW)
-        self.assert_role(FIRST_ROW, range(COLS), "SEL")
-        rows = range(FIRST_ROW + 1, ROWS - 1)
-        base = next(r for r in rows if re.search(r"(?:\s|─|\+)htop$", grid.text(r).rstrip()))
-        name = grid.text(base).rstrip().rindex("htop")
-        self.assert_role(base, range(name, name + 4), "PBASE")
+        grid, header = self.listed, self.listed.text(HEADER_ROW)
+        self.assert_role(FIRST_ROW, range(COLS), "SEL", grid)
+        rows = [r for r in range(FIRST_ROW + 1, ROWS - 1) if grid.text(r).strip()]
+        base = next(r for r in rows if re.search(r"(?:\s|─|\+)htop -p ", grid.text(r)))
+        name = grid.text(base).index("htop -p ")
+        self.assert_role(base, range(name, name + 4), "PBASE", grid)
         state = header.index(" S ") + 1
         self.assertEqual(grid.text(base)[state], "R")
-        self.assert_role(base, [state], "RUN")
+        self.assert_role(base, [state], "RUN", grid)
         shadowed = next(r for r in rows if grid.text(r).split()[1:2] == ["root"])
         user = header.index("USER")
-        self.assert_role(shadowed, range(user, user + 4), "PSHD")
-        self.assert_role(shadowed, [len(grid.text(shadowed).rstrip()) - 1], "PSHD")
+        self.assert_role(shadowed, range(user, user + 4), "PSHD", grid)
+        self.assert_role(shadowed, [len(grid.text(shadowed).rstrip()) - 1], "PSHD", grid)
         command = header.index("Command")
         owned = [r for r in rows if self.user.startswith(grid.text(r).split()[1].rstrip("+"))]
-        glyphs = [(r, c) for r in owned for c in range(command, command + 16) if grid.cell(r, c).ch in TREE_GLYPHS]
+        glyphs = [(r, c) for r in owned for c in range(command, COLS) if grid.cell(r, c).ch in TREE_GLYPHS]
         self.assertTrue(glyphs)
         for row, column in glyphs:
-            self.assert_role(row, [column], "PTREE")
+            self.assert_role(row, [column], "PTREE", grid)
+
+    def test_the_ichor_build_is_installed_and_held(self):
+        evr = vm.ssh("rpm -q --qf '%{EVR}' htop").stdout
+        self.assertIn(".ichor1.", evr)
+        lock = tomllib.loads(vm.ssh(f"sudo cat {VERSIONLOCK}").stdout)
+        self.assertEqual({entry["name"]: entry["conditions"][0]["value"] for entry in lock["packages"]}.get("htop"), evr)
 
     def test_htop_does_not_rewrite_its_config(self):
         self.assertEqual(self.hash_before, self.hash_after)

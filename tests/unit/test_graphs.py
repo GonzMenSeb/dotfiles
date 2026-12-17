@@ -100,6 +100,12 @@ class ScriptValues(unittest.TestCase):
         self.assertEqual(len(self.values["TORUS_DEPTH_RAMP_STOPS"]), 5)
         self.assertEqual(self.values["MESH_DEPTH_RAMP_STOPS"][0], (104, 95, 100))
 
+    def test_the_latency_surface_reaches_the_scripts_whole(self):
+        keys = [key for key in GR if key.startswith("gr.mesh.lat.")]
+        self.assertEqual(len(keys), 26)
+        for key in keys:
+            self.assertEqual(self.values[key.removeprefix("gr.").replace(".", "_").replace("-", "_").upper()], GR[key], key)
+
     def test_sentences_and_css_are_left_out(self):
         self.assertNotIn("BRAILLE_WINDOW_TITLE", self.values)
         self.assertNotIn("BRAILLE_TORUS_COMMAND", self.values)

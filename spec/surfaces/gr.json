@@ -1195,6 +1195,214 @@
       "snippet": "if(reduce){torus(1.3);mesh(0);}"
     },
     {
+      "key": "gr.mesh.lat.base",
+      "value": 36,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "let v=36+66*Math.exp("
+    },
+    {
+      "key": "gr.mesh.lat.weekend.from-day",
+      "value": 4.6,
+      "unit": "day",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "const wk=d<4.6?1:0.38;"
+    },
+    {
+      "key": "gr.mesh.lat.weekend.factor",
+      "value": 0.38,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "const wk=d<4.6?1:0.38;"
+    },
+    {
+      "key": "gr.mesh.lat.afternoon.amplitude",
+      "value": 66,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "66*Math.exp(-(((h-14.5)/3.4)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.afternoon.hour",
+      "value": 14.5,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "66*Math.exp(-(((h-14.5)/3.4)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.afternoon.hour-width",
+      "value": 3.4,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "66*Math.exp(-(((h-14.5)/3.4)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.morning.amplitude",
+      "value": 40,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "40*Math.exp(-(((h-9.4)/1.5)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.morning.hour",
+      "value": 9.4,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "40*Math.exp(-(((h-9.4)/1.5)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.morning.hour-width",
+      "value": 1.5,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "40*Math.exp(-(((h-9.4)/1.5)**2))*wk"
+    },
+    {
+      "key": "gr.mesh.lat.night.amplitude",
+      "value": 22,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "v+=22*Math.exp(-(((h-3)/1.3)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.night.hour",
+      "value": 3,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "v+=22*Math.exp(-(((h-3)/1.3)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.night.hour-width",
+      "value": 1.3,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1793,
+      "snippet": "v+=22*Math.exp(-(((h-3)/1.3)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.incident.amplitude",
+      "value": 150,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=150*Math.exp(-(((h-10)/1.45)**2)-(((d-2)/0.9)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.incident.hour",
+      "value": 10,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=150*Math.exp(-(((h-10)/1.45)**2)-(((d-2)/0.9)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.incident.hour-width",
+      "value": 1.45,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=150*Math.exp(-(((h-10)/1.45)**2)-(((d-2)/0.9)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.incident.day",
+      "value": 2,
+      "unit": "day",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=150*Math.exp(-(((h-10)/1.45)**2)-(((d-2)/0.9)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.incident.day-width",
+      "value": 0.9,
+      "unit": "day",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=150*Math.exp(-(((h-10)/1.45)**2)-(((d-2)/0.9)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.friday.amplitude",
+      "value": 34,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=34*Math.exp(-(((h-17.5)/1.3)**2)-(((d-4)/0.6)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.friday.hour",
+      "value": 17.5,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=34*Math.exp(-(((h-17.5)/1.3)**2)-(((d-4)/0.6)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.friday.hour-width",
+      "value": 1.3,
+      "unit": "hour",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=34*Math.exp(-(((h-17.5)/1.3)**2)-(((d-4)/0.6)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.friday.day",
+      "value": 4,
+      "unit": "day",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=34*Math.exp(-(((h-17.5)/1.3)**2)-(((d-4)/0.6)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.friday.day-width",
+      "value": 0.6,
+      "unit": "day",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=34*Math.exp(-(((h-17.5)/1.3)**2)-(((d-4)/0.6)**2));"
+    },
+    {
+      "key": "gr.mesh.lat.ripple.amplitude",
+      "value": 4,
+      "unit": "ms",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=4*Math.sin(h*1.7+d*2.3)*Math.cos(h*0.6);"
+    },
+    {
+      "key": "gr.mesh.lat.ripple.hour-rate",
+      "value": 1.7,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=4*Math.sin(h*1.7+d*2.3)*Math.cos(h*0.6);"
+    },
+    {
+      "key": "gr.mesh.lat.ripple.day-rate",
+      "value": 2.3,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=4*Math.sin(h*1.7+d*2.3)*Math.cos(h*0.6);"
+    },
+    {
+      "key": "gr.mesh.lat.ripple.envelope-rate",
+      "value": 0.6,
+      "unit": "ratio",
+      "file": "terminal.html",
+      "line": 1794,
+      "snippet": "v+=4*Math.sin(h*1.7+d*2.3)*Math.cos(h*0.6);"
+    },
+    {
       "key": "gr.anim.frame.interval",
       "value": 40,
       "unit": "ms",

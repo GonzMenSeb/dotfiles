@@ -121,32 +121,27 @@ class Frames(unittest.TestCase):
         self.assertGreaterEqual(agreement(got, CHART["torus"], lambda g, w: g[0] == w[0]), BITS_AGREE)
         self.assertLessEqual(widest_colour_gap(got, CHART["torus"]), 1)
 
-    @unittest.skipUnless(shutil.which("node"), "node is not installed on this host")
-    def test_analytic_mesh_matches_the_chart(self):
-        asked = []
-        mesh.frame(GR["gr.mesh.reduced-motion.t"], COLS, ROWS, lambda h, d: asked.append((h, d)) or 0)
-        lat = termchart.excerpt("const lat=", "function mesh(")
-        program = f"{lat}\nconst at = JSON.parse(require('fs').readFileSync(0, 'utf8'));\nprocess.stdout.write(JSON.stringify(at.map(([h, d]) => lat(h, d))));"
-        answers = iter(json.loads(subprocess.run(["node", "-e", program], input=json.dumps(asked), capture_output=True,
-                                                 text=True, check=True).stdout))
-        got = mesh.frame(GR["gr.mesh.reduced-motion.t"], COLS, ROWS, lambda h, d: next(answers))
+    def test_mesh_matches_the_chart(self):
+        got = mesh.frame(GR["gr.mesh.reduced-motion.t"], COLS, ROWS, mesh.analytic)
         self.assertGreaterEqual(agreement(got, CHART["mesh"], lambda g, w: g[0] == w[0]), BITS_AGREE)
         self.assertLessEqual(widest_colour_gap(got, CHART["mesh"]), 1)
         self.assertEqual(red_cells(got), red_cells(CHART["mesh"]))
 
-    def test_p95_mesh_stays_close(self):
-        got = mesh.frame(GR["gr.mesh.reduced-motion.t"], COLS, ROWS, mesh.catmull_rom(mesh.read_p95(TMP / "p95.dat")))
-        self.assertGreaterEqual(agreement(got, CHART["mesh"], lambda g, w: bool(g[0]) == bool(w[0])), LIT_AGREE)
-        ours, theirs = red_cells(got), red_cells(CHART["mesh"])
-        self.assertLessEqual(abs(len(ours) - len(theirs)), 2)
-        for row, col in ours:
-            self.assertTrue(any((row + dr, col + dc) in theirs for dr in (-1, 0, 1) for dc in (-1, 0, 1)), (row, col))
+    def test_the_surface_is_the_charts_at_every_sampled_hour_and_weekday(self):
+        for hour, row in enumerate(committed()["graphs"]["lat"]):
+            for day, value in enumerate(row):
+                self.assertAlmostEqual(mesh.analytic(float(hour), float(day)), value, places=9)
 
-    def test_catmull_rom_passes_through_the_data(self):
-        grid = mesh.read_p95(TMP / "p95.dat")
-        sample = mesh.catmull_rom(grid)
-        for hour, day in ((0, 0), (10, 2), (23, 6), (5, 4)):
-            self.assertAlmostEqual(sample(float(hour), float(day)), grid[hour][day])
+    @unittest.skipUnless(shutil.which("node"), "node is not installed on this host")
+    def test_the_surface_is_the_charts_at_every_point_the_mesh_draws(self):
+        asked = []
+        mesh.frame(GR["gr.mesh.reduced-motion.t"], COLS, ROWS, lambda h, d: asked.append((h, d)) or 0)
+        lat = termchart.excerpt("const lat=", "function mesh(")
+        program = f"{lat}\nconst at = JSON.parse(require('fs').readFileSync(0, 'utf8'));\nprocess.stdout.write(JSON.stringify(at.map(([h, d]) => lat(h, d))));"
+        answers = json.loads(subprocess.run(["node", "-e", program], input=json.dumps(asked), capture_output=True,
+                                            text=True, check=True).stdout)
+        self.assertGreater(len(answers), 10000)
+        self.assertLess(max(abs(mesh.analytic(h, d) - want) for (h, d), want in zip(asked, answers)), 1e-9)
 
 
 class Status(unittest.TestCase):
@@ -239,6 +234,18 @@ class Commands(unittest.TestCase):
         result = script("torus", "--size", "40x12", timeout=WAIT)
         self.assertEqual(len(result.stdout.splitlines()), 13)
         self.assertIn("80 × 48 dots", result.stdout)
+
+    def test_a_still_frame_that_fills_the_terminal_does_not_scroll_it(self):
+        for name, arguments in (("mesh", ("p95.dat", "--still")), ("torus", ("--still",))):
+            run = Pty(name, *arguments, rows=ROWS + 1, cols=COLS)
+            self.addCleanup(run.close)
+            self.assertEqual(run.read(WAIT).count("\n"), ROWS, name)
+            self.assertEqual(run.process.wait(1), 0)
+
+    def test_a_still_frame_smaller_than_the_terminal_ends_on_a_fresh_line(self):
+        run = Pty("mesh", "p95.dat", "--still", "--size", "40x10", rows=ROWS + 1, cols=COLS)
+        self.addCleanup(run.close)
+        self.assertEqual(run.read(WAIT).count("\n"), 11)
 
     def test_a_small_terminal_gets_a_frame_that_fits_it(self):
         run = Pty("torus", "--still", rows=24, cols=80)
