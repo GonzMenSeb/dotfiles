@@ -42,25 +42,24 @@ def read_p95(path):
     return [[cells[hour, day] for day in range(days)] for hour in range(hours)]
 
 
-def cubic(p0, p1, p2, p3, t):
-    return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t)
+def bell(centre, width, at):
+    return math.exp(-(((at - centre) / width) ** 2))
 
 
-def catmull_rom(grid):
-    hours, days = len(grid), len(grid[0])
-
-    def taps(position, size):
-        base = min(int(position), size - 2)
-        return base, position - base, [min(max(base + offset, 0), size - 1) for offset in (-1, 0, 1, 2)]
-
-    @lru_cache(maxsize=None)
-    def sample(h, d):
-        hour, hour_t, hour_taps = taps(h, hours)
-        day, day_t, day_taps = taps(d, days)
-        columns = [cubic(*(grid[row][column] for column in day_taps), day_t) for row in hour_taps]
-        return cubic(*columns, hour_t)
-
-    return sample
+@lru_cache(maxsize=None)
+def analytic(h, d):
+    weekday = 1 if d < chart.MESH_LAT_WEEKEND_FROM_DAY else chart.MESH_LAT_WEEKEND_FACTOR
+    v = chart.MESH_LAT_BASE
+    v += chart.MESH_LAT_AFTERNOON_AMPLITUDE * bell(chart.MESH_LAT_AFTERNOON_HOUR, chart.MESH_LAT_AFTERNOON_HOUR_WIDTH, h) * weekday
+    v += chart.MESH_LAT_MORNING_AMPLITUDE * bell(chart.MESH_LAT_MORNING_HOUR, chart.MESH_LAT_MORNING_HOUR_WIDTH, h) * weekday
+    v += chart.MESH_LAT_NIGHT_AMPLITUDE * bell(chart.MESH_LAT_NIGHT_HOUR, chart.MESH_LAT_NIGHT_HOUR_WIDTH, h)
+    v += chart.MESH_LAT_INCIDENT_AMPLITUDE * (bell(chart.MESH_LAT_INCIDENT_HOUR, chart.MESH_LAT_INCIDENT_HOUR_WIDTH, h)
+                                              * bell(chart.MESH_LAT_INCIDENT_DAY, chart.MESH_LAT_INCIDENT_DAY_WIDTH, d))
+    v += chart.MESH_LAT_FRIDAY_AMPLITUDE * (bell(chart.MESH_LAT_FRIDAY_HOUR, chart.MESH_LAT_FRIDAY_HOUR_WIDTH, h)
+                                            * bell(chart.MESH_LAT_FRIDAY_DAY, chart.MESH_LAT_FRIDAY_DAY_WIDTH, d))
+    v += (chart.MESH_LAT_RIPPLE_AMPLITUDE * math.sin(h * chart.MESH_LAT_RIPPLE_HOUR_RATE + d * chart.MESH_LAT_RIPPLE_DAY_RATE)
+          * math.cos(h * chart.MESH_LAT_RIPPLE_ENVELOPE_RATE))
+    return v
 
 
 def frame(t, cols, rows, sample):
@@ -163,7 +162,7 @@ def size_argument(text):
 
 def main():
     parser = argparse.ArgumentParser(description="The chart's braille latency mesh")
-    parser.add_argument("path", help="p95.dat: hour, weekday and p95 latency per line")
+    parser.add_argument("path", help="p95.dat: hour, weekday and p95 latency per line, for the status line")
     parser.add_argument("--hidden", action="store_true", help="hidden lines (the only mode)")
     parser.add_argument("--fps", type=int, default=chart.BRAILLE_TORUS_FPS)
     parser.add_argument("--still", action="store_true", help="draw one frame and exit")
@@ -174,8 +173,7 @@ def main():
     except (OSError, ValueError, IndexError) as error:
         sys.exit(f"mesh.py: {error}")
     cols, rows = arguments.size or braille.pane_size((chart.BRAILLE_MESH_COLS, chart.BRAILLE_MESH_ROWS))
-    sample = catmull_rom(grid)
-    braille.run(lambda t: frame(t, cols, rows, sample), status(Path(arguments.path).name, grid), arguments.fps,
+    braille.run(lambda t: frame(t, cols, rows, analytic), status(Path(arguments.path).name, grid), arguments.fps,
                 arguments.still, chart.MESH_REDUCED_MOTION_T, chart.MESH_ANIM_OFFSET)
 
 

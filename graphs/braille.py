@@ -138,7 +138,8 @@ def run(frame, status, fps, still, first, offset):
     cells = frame(first)
     out = sys.stdout
     if still:
-        out.write(f"{encode(cells)}\n{text}\n")
+        ending = "" if size is not None and size[1] <= len(cells) + 1 else "\n"
+        out.write(f"{encode(cells)}\n{text}{ending}")
         out.flush()
         return
     fd = sys.stdin.fileno() if sys.stdin.isatty() else None
