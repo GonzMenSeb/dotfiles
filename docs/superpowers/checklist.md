@@ -11,12 +11,12 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [x] 04b Bar, tray, panorama wallpaper
 - [x] 04c Kickoff and KRunner
 - [x] 04d Overview and Alt+Tab
-- [ ] 05 Lock, SDDM login, splash
-- [ ] 06a Ghostty, zsh and Starship, fastfetch
+- [x] 05 Lock, SDDM login, splash
+- [x] 06a Ghostty, zsh and Starship, fastfetch
 - [ ] 06b htop, btop, graphs, cava
-- [ ] 06c Neovim, Claude Code theme
-- [ ] 07 Herdr, Spotify
-- [ ] Wallpapers: the chart's 19, installed under their chart names (built on ichor-plan08; VM check pending)
+- [x] 06c Neovim, Claude Code theme
+- [x] 07 Herdr, Spotify
+- [x] Wallpapers: the chart's 19, installed under their chart names (built on ichor-plan08; VM check pending)
 - [ ] 08 Upgrade guard, final run from reset
 
 Running: `ichor-lanes-resume` (run wf_4ac59c8e-cd2): 04b-04d checked, lanes merged (af2c6e8); now VM check 05-07 + wallpapers, then merge plan08 and the final full run with Plan 08 Task 6 steps 4-6. Resume with resumeFromRunId.
