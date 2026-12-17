@@ -27,7 +27,7 @@ class Handoff(unittest.TestCase):
         cls.addClassCleanup(cls.restore_bench_units)
         folder = Path(scratch.name) / "handoff"
         folder.mkdir()
-        subprocess.run(["git", "bundle", "create", str(folder / "ichor.bundle"), "HEAD"], cwd=vm.REPO, check=True, capture_output=True)
+        subprocess.run(["git", "clone", "--bare", "--single-branch", f"file://{vm.REPO}", str(folder / "ichor.git")], check=True, capture_output=True)
         vm.push(folder, "handoff")
         user = vm.ssh("id -un").stdout.strip()
         home = vm.ssh("echo $HOME").stdout.strip()
@@ -36,7 +36,7 @@ class Handoff(unittest.TestCase):
             f"127.0.0.1 ansible_port={SSH_PORT} ansible_user={user} "
             f"ansible_ssh_private_key_file={vm.STATE / 'id_ed25519'} ansible_ssh_common_args='{SSH_ARGS}'\n")
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=vm.REPO, check=True, capture_output=True, text=True).stdout.strip()
-        cls.variables = [f"ichor_repo={home}/handoff/ichor.bundle", f"ichor_version={head}", f"ichor_dir={home}/ichor-handoff"]
+        cls.variables = [f"ichor_repo={home}/handoff/ichor.git", f"ichor_version={head}", f"ichor_dir={home}/ichor-handoff"]
 
     @classmethod
     def restore_bench_units(cls):

@@ -17,6 +17,11 @@ class Result(unittest.TextTestResult):
         super().addSkip(test, reason)
         self.skips.append((test.id(), reason))
 
+    def addExpectedFailure(self, test, err):
+        super().addExpectedFailure(test, err)
+        reason = getattr(getattr(test, test._testMethodName), "platform_limit", "no platform_limit reason")
+        self.skips.append((test.id(), f"expected failure: {reason}"))
+
 
 def allowed_skips(path):
     rows = (line.split("\t") for line in Path(path).read_text().splitlines() if line.strip())

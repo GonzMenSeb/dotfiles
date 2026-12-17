@@ -101,6 +101,9 @@ class Gate(unittest.TestCase):
     SKIPS = "import unittest\n\n\nclass Sample(unittest.TestCase):\n    def test_skips(self):\n        self.skipTest(\"no pending upgrade to hold\")\n"
     FAILS = "import unittest\n\n\nclass Sample(unittest.TestCase):\n    def test_fails(self):\n        self.fail(\"broken\")\n"
     ROW = "vmlike.test_sample.Sample.test_*\tno pending upgrade\tknown difference\n"
+    LIMITED = ("import unittest\n\nfrom tests.vm.limits import platform_limit\n\n\nclass Sample(unittest.TestCase):\n"
+               "    @platform_limit(\"the platform cannot draw it\")\n    def test_limited(self):\n        self.fail(\"cannot\")\n")
+    LIMITED_ROW = "vmlike.test_sample.Sample.test_limited\texpected failure: the platform cannot draw it\tknown difference\n"
 
     def run_gate(self, tests, rows=""):
         work = Path(tempfile.mkdtemp(prefix="ichor-gate-"))
@@ -125,6 +128,19 @@ class Gate(unittest.TestCase):
 
     def test_a_listed_row_does_not_cover_another_reason(self):
         result = self.run_gate(self.SKIPS.replace("no pending upgrade to hold", "something else"), self.ROW)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_unlisted_platform_limit_fails_the_gate(self):
+        result = self.run_gate(self.LIMITED)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("gate: unlisted skip vmlike.test_sample.Sample.test_limited: expected failure: the platform cannot draw it", result.stdout)
+
+    def test_listed_platform_limit_passes(self):
+        result = self.run_gate(self.LIMITED, self.LIMITED_ROW)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_platform_limit_that_now_works_fails_the_gate(self):
+        result = self.run_gate(self.LIMITED.replace('self.fail("cannot")', "pass"), self.LIMITED_ROW)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
     def test_failure_fails_the_gate(self):

@@ -80,6 +80,8 @@ def _update_and_baseline():
         BASELINE = perf.measure()
 
 
+NOON = ('sudo timedatectl set-ntp false && sudo timedatectl set-time '
+        '"$(date -d "$([ $(date +%H) -ge 12 ] && echo tomorrow || echo today)" +%F) 12:00:00"')
 USER_FONTCONFIG = '<?xml version="1.0"?>\n<fontconfig><!-- rules the user keeps --></fontconfig>\n'
 USER_ACCENT = "0,170,255"
 HERDR_SETTINGS = {"zoom": 1, "sounds": {"enabled": False}}
@@ -88,7 +90,7 @@ HERDR_SHARED = {"frame.welcomed": "skipped"}
 
 
 def seed_user_state():
-    vm.ssh("sudo timedatectl set-ntp false && sudo timedatectl set-time 12:00:00")
+    vm.ssh(NOON)
     vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
     vm.ssh("rpm -q python3-pyte >/dev/null || sudo dnf install -y -q python3-pyte")
     vm.ssh("rpm -q python3-msgpack >/dev/null || sudo dnf install -y -q python3-msgpack")
