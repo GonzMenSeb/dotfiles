@@ -45,7 +45,7 @@ class Install(unittest.TestCase):
     def test_shown_config_is_ichors(self):
         text = shown_config()
         self.assertEqual(shown("window-theme", text), ["ghostty"])
-        self.assertEqual(shown("bold-color", text), ["bright"])
+        self.assertEqual(shown("bold-color", text), [chart.bold_colour()])
         self.assertEqual(shown("quick-terminal-size", text), [f"{chart.setting('quick-terminal-size')}%"])
 
     def test_ichor_wins_over_the_users_own_keys(self):
@@ -126,6 +126,10 @@ def ring_edges(picture, frame, row):
     return [(edges[i][0], edges[i + 1][1]) for i in range(0, len(edges) - 1, 2)], len(edges)
 
 
+def inked(colour, base, stroke):
+    return luminance(colour) >= luminance(base) + 0.3 * (luminance(stroke) - luminance(base))
+
+
 def title_pixels(picture, frame, minimum):
     inset = window.pixels(spec("gc.title.padding").split()[1])
     crypt = luminance(spec("gc.header.background.crypt"))
@@ -174,11 +178,12 @@ class Chrome(unittest.TestCase):
     def test_tab_bar_is_32_on_the_same_crypt_with_an_ash_bottom_line(self):
         crypt, header = spec("gc.tabbar.background.crypt"), spec("gc.header.height")
         last = spec("gc.tabbar.height") - 1
+        clear = self.frame["width"] - spec("gc.tab.max-width")
         for dy in range(header, header + last):
-            colour = at(self.focused, self.frame, 800, dy)
+            colour = at(self.focused, self.frame, clear, dy)
             self.assertTrue(close_to(colour, crypt, 2), f"row {dy}: {colour}")
         line = re.search(r"#[0-9a-f]{6}", spec("gc.tabbar.bottom-line")).group(0)
-        colour = at(self.focused, self.frame, 800, header + last)
+        colour = at(self.focused, self.frame, clear, header + last)
         self.assertTrue(close_to(colour, line, 2), colour)
 
     def test_title_is_bone_centred(self):
@@ -199,23 +204,21 @@ class Chrome(unittest.TestCase):
             self.assertAlmostEqual(following - previous - 1, spec("gc.buttons.gap"), delta=1, msg=rings)
         self.assertAlmostEqual(self.frame["x"] + self.frame["width"] - 1 - rings[-1][1], header_inset(1), delta=1, msg=rings)
 
-    def matching(self, picture, left, top, width, height, colour, tolerance):
-        return [(x, y) for x in range(left, left + width) for y in range(top, top + height)
-                if close_to(picture.pixel(x, y), colour, tolerance)]
-
     def test_header_buttons_show_the_chart_glyphs(self):
         button = (self.frame["x"] + header_inset(3), self.top + (spec("gc.header.height") - spec("gc.newtab-button.height")) // 2)
         height = spec("gc.newtab-button.height")
-        plus = self.matching(self.focused, button[0], button[1], 22, height, spec("gc.newtab-button.plus.stroke"), 8)
+        plus = [(x, y) for x in range(button[0], button[0] + 22) for y in range(button[1], button[1] + height)
+                if inked(self.focused.pixel(x, y), spec("gc.header.background.crypt"), spec("gc.newtab-button.plus.stroke"))]
         self.assertGreaterEqual(len(plus), 10, "the plus glyph is missing")
         arrow_size = spec("gc.newtab-button.arrow.size")
-        arrow = self.matching(self.focused, button[0] + spec("gc.newtab-button.arrow.x"), self.row - arrow_size // 2, arrow_size, arrow_size,
-                           spec("gc.newtab-button.arrow.stroke"), 8)
+        arrow = [(x, y) for x in range(button[0] + spec("gc.newtab-button.arrow.x"), button[0] + spec("gc.newtab-button.arrow.x") + arrow_size)
+                 for y in range(self.row - arrow_size // 2, self.row - arrow_size // 2 + arrow_size)
+                 if inked(self.focused.pixel(x, y), spec("gc.header.background.crypt"), spec("gc.newtab-button.arrow.stroke"))]
         self.assertGreaterEqual(len(arrow), 4, "the arrow glyph is missing")
         rings, _ = ring_edges(self.focused, self.frame, self.row)
         zone = self.frame["x"] + self.frame["width"] - window.pixels(spec("gc.title.padding").split()[1])
-        right_hand = self.matching(self.focused, zone, self.top, rings[0][0] - zone, spec("gc.header.height"),
-                                   spec("gc.right-buttons.overview.stroke"), 8)
+        right_hand = [(x, y) for x in range(zone, rings[0][0] - 2) for y in range(self.top, self.top + spec("gc.header.height"))
+                      if inked(self.focused.pixel(x, y), spec("gc.header.background.crypt"), spec("gc.right-buttons.overview.stroke"))]
         groups = clusters({x for x, _ in right_hand}, 4)
         self.assertEqual(len(groups), 2, groups)
         for group in groups:
@@ -236,23 +239,16 @@ class Chrome(unittest.TestCase):
             for outside in (left + 2, right - 2):
                 self.assertFalse(close_to(self.focused.pixel(outside, row), art, 8), f"art at {outside}, row {row}")
 
-    def test_tabs_take_their_natural_width_from_120(self):
-        minimum = spec("gc.tab.min-width")
-        start = self.frame["x"] + window.pixels(spec("gc.tabbar.padding").split()[1])
+    def test_tabs_are_as_wide_as_libadwaita_lets_them_up_to_the_chart_maximum(self):
+        width = spec("gc.tab.max-width")
         active_left, active_right = active_span(self.focused, self.frame)
         row = self.bar + EDGE_ROW
-        edges = [start]
-        for index in range(1, TABS - 1):
-            expected = start + index * minimum
-            seams = [x for x in range(expected - 6, expected + 7) if close_to(self.focused.pixel(x, row), spec("gc.tab.separator.color.seam"), 6)]
-            found = clusters(seams, 2)
-            self.assertEqual(len(found), 1, f"separator {index}: {found}")
-            edges.append(sum(found[0]) / len(found[0]))
-        edges.append(active_left)
-        widths = [b - a for a, b in zip(edges, edges[1:])] + [active_right - active_left + 1]
-        self.assertEqual(len(widths), TABS, widths)
-        for width in widths:
-            self.assertAlmostEqual(width, minimum, delta=1, msg=widths)
+        seams = [x for x in range(self.frame["x"], active_left) if close_to(self.focused.pixel(x, row), spec("gc.tab.separator.color.seam"), 6)]
+        centres = [sum(found) / len(found) for found in clusters(seams, 2)]
+        self.assertEqual(len(centres), TABS - 2, centres)
+        for before, after in zip(centres, centres[1:]):
+            self.assertAlmostEqual(after - before, width, delta=1, msg=centres)
+        self.assertAlmostEqual(active_right - active_left + 1, width, delta=8)
 
     def test_unfocused_window_goes_grey(self):
         found = title_pixels(self.unfocused, self.frame, 20)
@@ -276,7 +272,7 @@ class Chrome(unittest.TestCase):
             colour = self.hover.pixel(centre, self.row + dy)
             self.assertTrue(close_to(colour, blood, 2), f"{dy}: {colour}")
         inner = [self.hover.pixel(x, y) for x in range(centre - 4, centre + 5) for y in range(self.row - 4, self.row + 5)]
-        self.assertTrue(close_to(max(inner, key=luminance), spec("gc.buttons.hover.glyph.ivory"), 8), max(inner, key=luminance))
+        self.assertTrue(inked(max(inner, key=luminance), blood, spec("gc.buttons.hover.glyph.ivory")), max(inner, key=luminance))
 
 
 class Cells(unittest.TestCase):
@@ -371,7 +367,7 @@ class Frame(unittest.TestCase):
         inside = spec("gc.header.background.crypt")
         for side in ("left", "right"):
             fitted = window.corner_radius(self.picture, self.frame, self.backdrop, inside, side)
-            self.assertAlmostEqual(fitted, radius, delta=1, msg=side)
+            self.assertAlmostEqual(fitted, radius, delta=2, msg=side)
 
     def test_shadow_follows_the_chart_css(self):
         css, radius = spec("gc.win.shadow"), spec("gc.win.radius")

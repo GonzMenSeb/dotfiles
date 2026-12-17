@@ -44,8 +44,8 @@ class Config(unittest.TestCase):
             self.assertEqual(values(key)[-1], expected, key)
         self.assertEqual(values("theme"), [chrome["gh-chrome.setting.theme"]])
 
-    def test_bold_is_bright_uses_the_canonical_key(self):
-        self.assertEqual(values("bold-color"), ["bright"])
+    def test_bold_is_bright_uses_the_canonical_key_with_the_htop_bold_colour(self):
+        self.assertEqual(values("bold-color"), [load_surface("htop")["htop.term.fg.bold"]])
         self.assertEqual(values("bold-is-bright"), [])
 
     def test_platform_lines(self):

@@ -24,7 +24,7 @@ LAYER_BREAK = re.compile(r",(?![^()]*\))")
 
 F12_KEY = 16777275
 SHORTCUT_KEYS = "busctl --user -j call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel shortcutKeys as 4 ichor-quick-terminal.desktop _launch '' ''"
-SLIDING_POPUPS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s slidingpopups"
+EFFECTS = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects"
 PANE_SETTLE = 0.7
 OVERVIEW_SETTLE = 1.0
 DESKTOP_WAIT = 240
@@ -219,14 +219,6 @@ def shadow_margin(css):
     return max(padding(layer).left for layer in blurred_layers(css))
 
 
-def first_dark(picture, x, y, dx, dy, midpoint, limit=60):
-    for _ in range(limit):
-        if luminance(picture.pixel(x, y)) <= midpoint:
-            return x, y
-        x, y = x + dx, y + dy
-    raise RuntimeError(f"no dark pixel within {limit} px of {(x, y)}")
-
-
 def corner_offset(radius, row):
     if row >= radius:
         return 0
@@ -239,15 +231,18 @@ def fit_radius(seen, candidates=range(4, 21)):
 
 
 def corner_radius(picture, frame, outside, inside, side, candidates=range(4, 21)):
-    midpoint = (brightness(outside) + brightness(inside)) / 2
     direction = 1 if side == "left" else -1
     start = frame["x"] - 6 if side == "left" else frame["x"] + frame["width"] + 5
-    row = frame["y"] + 40
-    edge = first_dark(picture, start, row, direction, 0, midpoint)[0]
-    top = first_dark(picture, frame["x"] + frame["width"] // 2, frame["y"] - 6, 0, 1, midpoint)[1]
+    filled = brightness(inside)
+    limit = filled + 0.45 * (brightness(outside) - filled)
     reach = max(candidates) + 2
-    seen = [abs(first_dark(picture, edge, top + k, direction, 0, midpoint)[0] - edge) for k in range(reach)]
-    return fit_radius(seen, candidates)
+    span = range(start, start + direction * (reach + 12), direction)
+
+    def covered(row):
+        return sum(min(max((limit - luminance(picture.pixel(x, row))) / (limit - filled), 0), 1) for x in span)
+
+    straight = covered(frame["y"] + reach + 4)
+    return fit_radius([straight - covered(frame["y"] + k) for k in range(reach)], candidates)
 
 
 def first_lit(picture, x, y, dx, dy, threshold, limit=60):
@@ -341,8 +336,8 @@ def ctrl_alt_t_is_ghosttys():
     return code in launch_codes(chart.TERMINAL_SERVICE) and code not in launch_codes(chart.KONSOLE_SERVICE)
 
 
-def sliding_popups_loaded():
-    return vm.in_session(SLIDING_POPUPS) == "b true"
+def effect_state(name):
+    return tuple(vm.in_session(f"{EFFECTS} {query} s {name}") == "b true" for query in ("isEffectLoaded", "isEffectSupported"))
 
 
 def desktop_ready():

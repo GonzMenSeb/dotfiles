@@ -34,6 +34,10 @@ def setting(name):
     return spec()[f"gh-chrome.setting.{name}"]
 
 
+def bold_colour():
+    return load_surface("htop")["htop.term.fg.bold"]
+
+
 def flag(value):
     return "true" if value else "false"
 
@@ -68,7 +72,7 @@ def config():
         f"font-family = {setting('font-family')}",
         f"font-size = {setting('font-size')}",
         f"adjust-cell-height = {setting('adjust-cell-height')}",
-        *(["bold-color = bright"] if setting("bold-is-bright") else []),
+        *([f"bold-color = {bold_colour()}"] if setting("bold-is-bright") else []),
         f"background-opacity = {setting('background-opacity')}",
         f"background-blur = {flag(setting('background-blur'))}",
         f"window-padding-x = {setting('window-padding-x')}",
@@ -185,12 +189,13 @@ def ring_states():
 
 HIDDEN = {"opacity": "0"}
 HOVER_FILL = {"background-color": "{gs.button-hover.background}", "border-radius": "{gs.button-hover.radius}px"}
+RING_INNER = lambda v: number(v("gc.buttons.ring.size") - 2 * v("gc.buttons.ring.border"))
 RIGHT_BUTTON = {"min-height": "{gc.right-buttons.height}px", "min-width": lambda v: f"{number(v('gc.right-buttons.width') / 2)}px"}
 
 RULES = [
-    (":root", {"--window-radius": "{gc.win.radius}px"}),
-    ("window.csd", {"box-shadow": "{gc.win.shadow}", "outline": "none"}),
+    ("window.csd", {"--window-radius": "{gc.win.radius}px", "box-shadow": "{gc.win.shadow}", "outline": "none"}),
     ("window.csd:backdrop", {"box-shadow": "{gc.win.unfocused.shadow}"}),
+    ("toolbarview > .top-bar .collapse-spacing", {"padding": "0"}),
     ("toolbarview > .top-bar headerbar", {
         "min-height": "{gc.header.height}px", "padding": "{gc.header.padding}",
         "background": "{gc.header.background.crypt}", "box-shadow": "none"}),
@@ -198,11 +203,13 @@ RULES = [
     ("headerbar .title", {"font": "{gc.title.font-weight} {gc.title.font-size}px {gc.font.ui}", "color": "{gc.title.color.bone}"}),
     ("window:backdrop headerbar .title", {"color": "{gc.title.unfocused.color.mute}"}),
     ("windowcontrols", {"border-spacing": "{gc.buttons.gap}px"}),
+    ("windowcontrols > .icon", {"min-width": "0", "min-height": "0", "margin": "0", "padding": "0", "-gtk-icon-size": "0", **HIDDEN}),
     ("windowcontrols > button", {
-        "min-width": "{gc.buttons.ring.size}px", "min-height": "{gc.buttons.ring.size}px", "padding": "0", "margin": "0",
+        "min-width": lambda v: f"{RING_INNER(v)}px", "min-height": lambda v: f"{RING_INNER(v)}px", "padding": "0",
+        "margin": lambda v: f"{number((v('gc.header.height') - v('gc.buttons.ring.size')) / 2)}px 0",
         "border-radius": "50%", "border": "{gc.buttons.ring.border}px solid {gc.buttons.ring.color.fog}",
         "background": "none", "box-shadow": "none"}),
-    ("windowcontrols > button > image", HIDDEN),
+    ("windowcontrols > button > image", {**HIDDEN, "padding": "0", "min-width": "0", "min-height": "0", "-gtk-icon-size": "0"}),
     *ring_states(),
     ("window:backdrop windowcontrols > button", {"border-color": "{gc.buttons.unfocused.ring.seam}"}),
     ("headerbar splitbutton", {
@@ -210,23 +217,28 @@ RULES = [
         "border-radius": "{gc.newtab-button.radius}px"}),
     ("headerbar splitbutton > button", placed("new-tab", "{gc.newtab-button.plus.size}px", lambda v: f"{plus_x()}px 50%")),
     ("headerbar splitbutton image", HIDDEN),
+    ("headerbar splitbutton arrow", HIDDEN),
     ("headerbar splitbutton > separator", {
         "min-width": lambda v: f"{separator_size()[0]}px", "min-height": lambda v: f"{divider_height()}px",
         "background": "{gc.newtab-button.divider.color}"}),
     ("headerbar splitbutton > menubutton > button", placed("split-arrow", "{gc.newtab-button.arrow.size}px")),
-    ("headerbar box.end > button", {**RIGHT_BUTTON, **placed("overview", "{gc.right-buttons.overview.size}px")}),
-    ("headerbar box.end > menubutton > button", {**RIGHT_BUTTON, **placed("menu", "{gc.right-buttons.menu.size}px")}),
-    ("headerbar box.end > button > image", HIDDEN),
-    ("headerbar box.end > menubutton > button > image", HIDDEN),
+    ("headerbar box.end > box > button", {**RIGHT_BUTTON, **placed("overview", "{gc.right-buttons.overview.size}px")}),
+    ("headerbar box.end > box > menubutton > button", {**RIGHT_BUTTON, **placed("menu", "{gc.right-buttons.menu.size}px")}),
+    ("headerbar box.end > box > button image", HIDDEN),
+    ("headerbar box.end > box > menubutton > button image", HIDDEN),
     ("headerbar splitbutton:hover", HOVER_FILL),
-    ("headerbar box.end > button:hover", HOVER_FILL),
-    ("headerbar box.end > menubutton > button:hover", HOVER_FILL),
+    ("headerbar box.end > box > button:hover", HOVER_FILL),
+    ("headerbar box.end > box > menubutton > button:hover", HOVER_FILL),
     ("window:backdrop headerbar splitbutton", {"opacity": "{gc.unfocused.header-buttons.opacity}"}),
-    ("window:backdrop headerbar box.end", {"opacity": "{gc.unfocused.header-buttons.opacity}"}),
+    ("window:backdrop headerbar box.end > box > button", {"opacity": "{gc.unfocused.header-buttons.opacity}"}),
+    ("window:backdrop headerbar box.end > box > menubutton", {"opacity": "{gc.unfocused.header-buttons.opacity}"}),
     ("toolbarview > .top-bar:backdrop > windowhandle", {"filter": "none"}),
     ("tabbar .box", {
         "min-height": "{gc.tabbar.height}px", "padding": "{gc.tabbar.padding}", "background": "{gc.tabbar.background.crypt}",
         "box-shadow": "{gc.tabbar.bottom-line}"}),
+    ("tabbar tabbox", {"padding": "0", "min-height": "{gc.tabbar.height}px"}),
+    ("toolbarview > .top-bar .collapse-spacing tabbar tabbox", {"padding": "0"}),
+    ("tabbar tabbox > tabboxchild", {"border-radius": "{gc.tab.radius}"}),
     ("tabbar tab", {
         "min-width": "{gc.tab.min-width}px", "padding": "{gc.tab.padding}",
         "font": "{gc.tab.font.weight} {gc.tab.font.size}px {gc.font.ui}", "color": "{gc.tab.color.fog}",
@@ -262,7 +274,7 @@ RULES = [
     ("popover.menu modelbutton accelerator", {
         "color": "{gs.menu.shortcut.color.mute}", "font-size": "{gs.menu.shortcut.font.size}px"}),
     ("popover.menu modelbutton:hover accelerator", {"color": "{gs.menu.item.hover.shortcut.color.fog}"}),
-    ("taboverview", {"background": "{gs.overview.background}"}),
+    ("taboverview > .overview", {"background": "{gs.overview.background}"}),
     ("taboverview searchbar entry", {
         "background": "{gs.overview.search.background.ash}", "border": "1px solid {gs.overview.search.border.seam}",
         "border-radius": "{gs.overview.search.radius}px", "min-height": "{gs.overview.search.height}px",

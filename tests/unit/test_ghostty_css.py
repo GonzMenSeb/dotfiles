@@ -30,7 +30,7 @@ class Frame(unittest.TestCase):
         self.assertEqual(squash(self.rules["window.csd"]["box-shadow"]), squash(SPEC[GC + "win.shadow"]))
         self.assertEqual(self.rules["window.csd"]["outline"], "none")
         self.assertEqual(squash(self.rules["window.csd:backdrop"]["box-shadow"]), squash(SPEC[GC + "win.unfocused.shadow"]))
-        self.assertEqual(self.rules[":root"], {"--window-radius": px(GC + "win.radius")})
+        self.assertEqual(self.rules["window.csd"]["--window-radius"], px(GC + "win.radius"))
 
     def test_header_is_34_px_crypt_with_the_chart_padding(self):
         header = self.rules["toolbarview > .top-bar headerbar"]
@@ -44,7 +44,9 @@ class Frame(unittest.TestCase):
 
     def test_rings(self):
         ring = self.rules["windowcontrols > button"]
-        self.assertEqual((ring["min-width"], ring["min-height"]), (px(GC + "buttons.ring.size"),) * 2)
+        inner = f"{SPEC[GC + 'buttons.ring.size'] - 2 * SPEC[GC + 'buttons.ring.border']:g}px"
+        self.assertEqual((ring["min-width"], ring["min-height"]), (inner,) * 2)
+        self.assertEqual(ring["margin"], f"{(SPEC[GC + 'header.height'] - SPEC[GC + 'buttons.ring.size']) / 2:g}px 0")
         self.assertEqual(ring["border"], f"{px(GC + 'buttons.ring.border')} solid {SPEC[GC + 'buttons.ring.color.fog']}")
         self.assertEqual(self.rules["windowcontrols"]["border-spacing"], px(GC + "buttons.gap"))
         self.assertEqual(self.rules["window:backdrop windowcontrols > button"]["border-color"], SPEC[GC + "buttons.unfocused.ring.seam"])
@@ -82,7 +84,7 @@ class Frame(unittest.TestCase):
         self.assertEqual(self.rules["headerbar splitbutton > button"]["background-position"], "6px 50%")
 
     def test_right_buttons_split_the_charts_52_px(self):
-        for selector in ("headerbar box.end > button", "headerbar box.end > menubutton > button"):
+        for selector in ("headerbar box.end > box > button", "headerbar box.end > box > menubutton > button"):
             self.assertEqual(self.rules[selector]["min-width"], f"{SPEC[GC + 'right-buttons.width'] // 2}px")
             self.assertEqual(self.rules[selector]["min-height"], px(GC + "right-buttons.height"))
 
@@ -110,7 +112,7 @@ class MenuAndOverview(unittest.TestCase):
             "popover.menu modelbutton accelerator": {
                 "color": SPEC[GS + "menu.shortcut.color.mute"], "font-size": px(GS + "menu.shortcut.font.size")},
             "popover.menu modelbutton:hover accelerator": {"color": SPEC[GS + "menu.item.hover.shortcut.color.fog"]},
-            "taboverview": {"background": SPEC[GS + "overview.background"]},
+            "taboverview > .overview": {"background": SPEC[GS + "overview.background"]},
             "taboverview searchbar entry": {
                 "background": SPEC[GS + "overview.search.background.ash"],
                 "border": f"1px solid {SPEC[GS + 'overview.search.border.seam']}",
@@ -184,8 +186,8 @@ class Glyphs(unittest.TestCase):
         self.assertEqual(self.rules["headerbar splitbutton > button"]["background-size"], px(GC + "newtab-button.plus.size"))
         self.assertEqual(self.rules["headerbar splitbutton > menubutton > button"]["background-size"], px(GC + "newtab-button.arrow.size"))
         self.assertEqual(self.rules["tab button.tab-close-button"]["background-size"], px(GC + "tab.close.glyph.size"))
-        self.assertEqual(self.rules["headerbar box.end > button"]["background-size"], px(GC + "right-buttons.overview.size"))
-        self.assertEqual(self.rules["headerbar box.end > menubutton > button"]["background-size"], px(GC + "right-buttons.menu.size"))
+        self.assertEqual(self.rules["headerbar box.end > box > button"]["background-size"], px(GC + "right-buttons.overview.size"))
+        self.assertEqual(self.rules["headerbar box.end > box > menubutton > button"]["background-size"], px(GC + "right-buttons.menu.size"))
 
     def test_no_placeholder_survives(self):
         self.assertNotRegex(self.css, r"\{[\w.:-]+\}")

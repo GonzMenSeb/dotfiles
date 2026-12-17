@@ -38,6 +38,8 @@ class Picture:
 
 
 def channels(colour):
+    if not isinstance(colour, str):
+        return list(colour)
     return [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
 
 
