@@ -19,4 +19,4 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [x] Wallpapers: the chart's 19, installed under their chart names
 - [ ] 08 Upgrade guard, final run from reset
 
-Running (resumed 10:00 Dec 17, task w9g5wg3xh): `ichor-lanes-resume` run wf_4ac59c8e-cd2. Plan 08 merged into ichor (2a29ad9, unit tests green). 06b leftovers fix on ichor-apps in progress (htop patched to caption "CPU" 80071c9, htop rows by pid b50dc34, braille mesh from the analytic surface a073b60); then merge ichor-apps and the final full run (ticks 06b and 08). Resume with resumeFromRunId.
+Running (task w9g5wg3xh, run wf_4ac59c8e-cd2): final full run in its fix loop (agent a29d6f34c19a8b44c). Plan 08 merged (2a29ad9), 06b leftovers merged (8228b07: patched htop "CPU" caption, htop rows by pid, braille mesh from the analytic surface). Fedora pushed Plasma 6.8.4-3 overnight; lock bumped to it (a794b93). First --vm-full pass broke at install level (second-install, handoff, herdr/btop/cava setUpClass errors); being fixed. Resume with resumeFromRunId.
