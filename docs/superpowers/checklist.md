@@ -19,4 +19,4 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [x] Wallpapers: the chart's 19, installed under their chart names
 - [ ] 08 Upgrade guard, final run from reset
 
-Running (task w9g5wg3xh, run wf_4ac59c8e-cd2): final full run in its fix loop (agent a29d6f34c19a8b44c). Plan 08 merged (2a29ad9), 06b leftovers merged (8228b07: patched htop "CPU" caption, htop rows by pid, braille mesh from the analytic surface). Fedora pushed Plasma 6.8.4-3 overnight; lock bumped to it (a794b93). First --vm-full pass broke at install level (second-install, handoff, herdr/btop/cava setUpClass errors); being fixed. Resume with resumeFromRunId.
+Running (task w9tay3vb4, run wf_e2473762-25d `ichor-final-three`): third full run from reset passed 403/406 (vmfull3). No more full VM runs (user). One agent fixes the last three with targeted reruns only: test_screenlock test_22_colon_breathes, test_herdr Installed test_rerun_after_herdr_ran_changes_nothing, test_zz_quick_terminal_reboot; then ticks 06b and 08 and leaves the VM running for the user.
