@@ -35,3 +35,4 @@ spicetify-css-map	1246195f8ea5d3c4d4233643e81422cff7a54c23	https://raw.githubuse
 ichor-krunner-source	6.8.4	https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz	3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
 starship	v1.28.0	https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-musl.tar.gz	fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04
 gnuplot-source	6.0.4	https://downloads.sourceforge.net/gnuplot/gnuplot-6.0.4.tar.gz	458d94769625e73d5f6232500f49cbadcb2b183380d43d2266a0f9701aeb9c5b
+htop-source	3.5.3	https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz	a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65

@@ -1,0 +1,13 @@
+--- a/CPUMeter.c
++++ b/CPUMeter.c
+@@ -51,9 +51,7 @@
+ static void CPUMeter_init(Meter* this) {
+    unsigned int cpu = this->param;
+    const Machine* host = this->host;
+-   if (cpu == 0) {
+-      Meter_setCaption(this, "Avg");
+-   } else if (host->activeCPUs > 1) {
++   if (cpu != 0 && host->activeCPUs > 1) {
+       char caption[10];
+       if (host->settings->showCPUSMTLabels) {
+          int coreID = Machine_getCPUPhysicalCoreID(host, cpu - 1);
