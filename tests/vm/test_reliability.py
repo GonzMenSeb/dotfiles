@@ -2,7 +2,7 @@ import re
 import unittest
 
 from tests.vm import vm
-from tests.vm.bench import exit_code, first_install, run_install
+from tests.vm.bench import exit_code, first_install, run_install, wait_for_session_unit
 
 ICHOR_PACKAGES = ("klassy", "darkly", "darkly-qt6", "kwin-effects-better-blur-dx", "kwin-effect-roundcorners")
 PINNED_ADDONS = {"kwin-effects-better-blur-dx": "2.6.0-1.20261209_133349git811bce8.fc45",
@@ -57,6 +57,7 @@ class Reliability(unittest.TestCase):
 
     def test_5_session_unit_runs_at_login(self):
         vm.reboot()
+        wait_for_session_unit()
         ran = vm.ssh("systemctl --user show ichor-session -p ExecMainStartTimestampMonotonic -p ExecMainStatus").stdout
         self.assertNotIn("ExecMainStartTimestampMonotonic=0\n", ran + "\n", "the login unit never ran")
         self.assertIn("ExecMainStatus=0", ran)

@@ -64,6 +64,7 @@ def frames_p95_ms():
     vm.pointer(first["x"] + first["width"] // 2, first["y"] + first["height"] // 2)
     since = int(vm.in_session("python3 -c 'import time; print(time.monotonic_ns())'"))
     workload()
+    vm.ssh("systemctl --user stop plasma-kwin_wayland.service", check=False)
     files = vm.ssh(f"find ~ -maxdepth 1 -name {shlex.quote(CSV_GLOB)}").stdout.splitlines()
     if not files:
         raise RuntimeError(f"KWin wrote no '{CSV_GLOB}' in the home directory: is {DROPIN} in place before the login?")
@@ -87,6 +88,8 @@ def login_seconds():
 
 
 def measure():
-    frames = frames_p95_ms()
     cpu, rss = shell_idle()
-    return {"frames_p95_ms": frames, "shell_cpu": cpu, "shell_rss_kb": rss, "login_s": login_seconds()}
+    login = login_seconds()
+    frames = frames_p95_ms()
+    vm.reboot()
+    return {"frames_p95_ms": frames, "shell_cpu": cpu, "shell_rss_kb": rss, "login_s": login}
