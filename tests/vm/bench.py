@@ -14,7 +14,12 @@ _halt_at_exit = False
 _hooked = False
 
 
+def wait_for_session_unit(seconds=300):
+    vm.wait_until(lambda: vm.in_session("systemctl --user is-active ichor-session.service") != "activating", seconds)
+
+
 def run_install(extra_env=""):
+    wait_for_session_unit()
     return vm.ssh(f"{extra_env} {INSTALL} 2>&1; echo EXIT=$?", check=False).stdout
 
 
@@ -62,6 +67,7 @@ HERDR_SHARED = {"frame.welcomed": "skipped"}
 
 
 def seed_user_state():
+    vm.ssh("sudo timedatectl set-ntp false && sudo timedatectl set-time 12:00:00")
     vm.ssh("rpm -q python3-pyqt6 >/dev/null || sudo dnf install -y -q python3-pyqt6")
     vm.ssh("rpm -q python3-pyte >/dev/null || sudo dnf install -y -q python3-pyte")
     vm.ssh("rpm -q python3-msgpack >/dev/null || sudo dnf install -y -q python3-msgpack")

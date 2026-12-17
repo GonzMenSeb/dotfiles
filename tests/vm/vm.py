@@ -141,7 +141,11 @@ def pull_cache():
     subprocess.run(["tar", "-C", str(packages), "-xf", "-"], input=archive, check=True)
 
 
+GREETER_OUTPUTS = "/var/lib/sddm/.config/kwinoutputconfig.json"
+
+
 def reboot(login=True):
+    ssh(f"sudo install -D -m 644 -o sddm -g sddm ~/.config/kwinoutputconfig.json {GREETER_OUTPUTS}", check=False)
     ssh("sudo systemctl reboot", check=False)
     if not wait_until(lambda: ssh("true", check=False).returncode != 0, 120):
         raise RuntimeError("the guest did not go down for the reboot")

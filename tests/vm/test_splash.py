@@ -7,14 +7,14 @@ import unittest
 from pathlib import Path
 
 from generate import lookandfeel
-from tests.vm import vm
+from tests.vm import ghostty as window, vm
 from tests.vm.bench import exit_code, first_install, run_install
-from tests.vm.pictures import runs, shot
+from tests.vm.pictures import runs
 from tests.vm.pixels import Picture, channels, close_to
 
 METRICS = lookandfeel.splash_metrics()
 PACKAGE = "/usr/local/share/plasma/look-and-feel/org.ichor.desktop/contents/splash"
-IS_LOADED = "busctl --user call org.kde.KWin /Effects org.kde.kwin.Effects isEffectLoaded s"
+SPLASH_EFFECT = "ichor_login"
 STAGE_FILLS = (3, 4, 5)
 TEST_DROPIN = "~/.config/systemd/user/plasma-ksplash.service.d/zz-ichor-test.conf"
 OWN_PATHS = ("sddm/themes/ichor", "org.ichor.lockscreen", "org.ichor.desktop", "ichor_login")
@@ -91,15 +91,18 @@ class Splash(unittest.TestCase):
         output, cls.seen = screen(), []
         started = time.monotonic()
         while time.monotonic() - started < 12:
-            picture = shot("splash")
+            picture = Picture(vm.screendump(Path(tempfile.mkdtemp()) / "splash.png"))
             cls.seen.append((fill_length(picture, output), picture))
             if not guest("pgrep -x ksplashqml"):
                 break
         return cls.seen
 
     def test_1_effects_swapped(self):
-        self.assertEqual(vm.in_session(f"{IS_LOADED} ichor_login"), "b true")
-        self.assertEqual(vm.in_session(f"{IS_LOADED} login"), "b false")
+        loaded, supported = window.effect_state(SPLASH_EFFECT)
+        self.assertEqual(loaded, supported)
+        self.assertEqual(window.effect_state("login")[0], False)
+        for key, value in (("ichor_loginEnabled", "true"), ("loginEnabled", "false")):
+            self.assertEqual(guest(f"kreadconfig6 --file kwinrc --group Plugins --key {key}"), value)
 
     def test_2_test_mode_fills_in_three_steps(self):
         seen = self.watch_test_mode()

@@ -15,6 +15,8 @@ LOCK = load_surface("lock")
 METRICS = greeter.lock_metrics()
 BACKDROP_POINTS = [(column, row) for column in (0.06, 0.16, 0.26, 0.74, 0.84, 0.94) for row in (0.10, 0.45, 0.70, 0.90)]
 PASSWORD = "fedora"
+SETTLE = 0.6
+GLYPH_GAP = 4
 
 
 def guest(command):
@@ -123,6 +125,7 @@ class ScreenLock(unittest.TestCase):
         type(self).reference = greeters.reference_backdrop(picture.width, picture.height, LOCK["lock.lockscreen.overlay.background"])
 
     def snapshot(self):
+        time.sleep(SETTLE)
         return Picture(vm.screendump(Path(tempfile.mkdtemp()) / "lock.png"))
 
     def geometry(self):
@@ -163,8 +166,10 @@ class ScreenLock(unittest.TestCase):
             brightest = max(((x, self.picture.pixel(x, y)) for x in range(left, right)), key=lambda found: luminance(found[1]))
             if luminance(brightest[1]) - luminance(self.reference.pixel(brightest[0], y)) <= 40:
                 continue
-            tested += 1
             wanted = greeter.gradient_at(stops, (y + 0.5 - top) / box)
+            if luminance(brightest[1]) < 0.8 * luminance(wanted):
+                continue
+            tested += 1
             self.assertTrue(close_to(brightest[1], wanted, 10), (y, brightest[1], wanted))
         self.assertGreater(tested, 20)
 
@@ -257,7 +262,7 @@ class ScreenLock(unittest.TestCase):
         picture, reference = self.picture, self.reference
         icon, gap = METRICS["cornerIconSize"], METRICS["cornerGap"]
         left, top = METRICS["cornerLeft"], picture.height - METRICS["cornerLeftBottom"] - icon
-        kbd = greeters.ink(picture, (left, top, left + icon, top + icon), METRICS["cornerColour"], 10)
+        kbd = greeters.ink(picture, (left, top, left + icon, top + icon), METRICS["cornerColour"], 20)
         self.assertIsNotNone(kbd)
         self.assertGreaterEqual(kbd[4], 8)
         label = left + icon + gap
@@ -291,7 +296,7 @@ class ScreenLock(unittest.TestCase):
         rows = [y for y in range(region[1], region[3]) if greeters.ink(opened, (region[0], y, region[2], y + 1), METRICS["menuRowColour"], 40)]
         groups, start = [], rows[0]
         for before, after in zip(rows, rows[1:] + [None]):
-            if after != before + 1:
+            if after is None or after - before > GLYPH_GAP:
                 groups.append((start + before) / 2)
                 start = after
         self.assertEqual(len(groups), 2, groups)

@@ -40,8 +40,8 @@ def reference_backdrop(width: int, height: int, overlay: str) -> Picture:
 
 
 def text_width(text: str, size: float, weight: int) -> float:
-    command = f"QT_QPA_PLATFORM=offscreen python3 -c {shlex.quote(FONT_PROBE)} {shlex.quote(text)} {int(size)} {int(weight)}"
-    return float(vm.in_session(command, check=True))
+    command = f"QT_QPA_PLATFORM=offscreen python3 -c {shlex.quote(FONT_PROBE)} {shlex.quote(text)} {round(size * 2)} {int(weight)}"
+    return float(vm.in_session(command, check=True)) / 2
 
 
 def hex_colour(rgb) -> str:

@@ -13,7 +13,7 @@ PPM_HEADER = re.compile(rb"P6\s+(\d+)\s+(\d+)\s+255\s")
 
 class Picture:
     def __init__(self, path):
-        data = subprocess.run(["convert", str(path), "ppm:-"], capture_output=True, check=True).stdout
+        data = subprocess.run(["convert", str(path), "-depth", "8", "ppm:-"], capture_output=True, check=True).stdout
         header = PPM_HEADER.match(data)
         self.width, self.height = int(header.group(1)), int(header.group(2))
         self.pixels = data[header.end():]
