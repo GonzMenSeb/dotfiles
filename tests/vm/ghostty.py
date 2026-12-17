@@ -353,13 +353,14 @@ def wait_for_desktop():
 
 
 def toggle_quick_terminal():
-    known = {w["id"] for w in windows("true")}
+    ghostty = 'w.resourceClass.endsWith("ghostty")'
+    known = {w["id"] for w in windows(ghostty)}
     vm.key("tap", "f12")
     fresh = []
 
     def appeared():
         nonlocal fresh
-        fresh = [w for w in windows("true") if w["id"] not in known]
+        fresh = [w for w in windows(ghostty) if w["id"] not in known]
         return bool(fresh)
 
     settle(appeared, "the quick terminal")
