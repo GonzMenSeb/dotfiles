@@ -393,5 +393,77 @@
       }
     ],
     "ruling": "the chart's code governs (D15): the tokenizer's name sets are implemented as written, so those nine names are ivory after a dot and the hero draws as the chart does"
+  },
+  {
+    "topic": "herdr machine dot",
+    "sides": [
+      {
+        "file": "apps.html",
+        "line": 797,
+        "snippet": "a lichen connection dot",
+        "says": "the prose names the machine connection dot lichen, #7f9a6a"
+      },
+      {
+        "file": "apps.html",
+        "line": 607,
+        "snippet": "background:#9fb889",
+        "says": "the CSS paints the machine connection dot #9fb889"
+      }
+    ],
+    "ruling": "the code governs: #9fb889 (ansi10)"
+  },
+  {
+    "topic": "spotify header gradient",
+    "sides": [
+      {
+        "file": "apps.html",
+        "line": 1288,
+        "snippet": "a flat smoke-to-void gradient",
+        "says": "the prose gives the header a smoke-to-void gradient"
+      },
+      {
+        "file": "apps.html",
+        "line": 1345,
+        "snippet": "linear-gradient(#252126, #121014) !important",
+        "says": "the CSS runs the header from smoke #252126 to crypt #121014"
+      }
+    ],
+    "ruling": "the code governs: linear-gradient(#252126, #121014)"
+  },
+  {
+    "topic": "spotify card at rest",
+    "sides": [
+      {
+        "file": "apps.html",
+        "line": 1308,
+        "snippet": "Card at rest: no fill",
+        "says": "the key says a card at rest has no fill"
+      },
+      {
+        "file": "apps.html",
+        "line": 1568,
+        "snippet": "['card','121014','Cards at rest; hovered cards use highlight (approximate)']",
+        "says": "the token row gives cards at rest crypt #121014"
+      }
+    ],
+    "ruling": "the key governs: cards have no fill at rest; hovered cards use highlight"
+  },
+  {
+    "topic": "spotify card cover radius",
+    "sides": [
+      {
+        "file": "apps.html",
+        "line": 1341,
+        "snippet": ".main-card-imageContainer img</span> { <span class=\"k\">border-radius</span>: <span class=\"s\">10px</span>; }",
+        "says": "the CSS rounds card covers 10 px"
+      },
+      {
+        "file": "apps.html",
+        "line": 1552,
+        "snippet": "cov(m,141,8,0,",
+        "says": "the mock draws card covers with an 8 px radius"
+      }
+    ],
+    "ruling": "the CSS governs: 10 px"
   }
 ]
