@@ -125,6 +125,12 @@ def same(evaluated, value):
     return " ".join(str(evaluated).lower().split()) == " ".join(str(value).lower().split())
 
 
+def bindings_stated(bindings, snippet):
+    return bool(bindings) and all(
+        re.search(rf"(?<![\w.]){re.escape(name)}\s*=\s*{re.escape(str(value))}(?![\w.])", snippet)
+        for name, value in bindings.items())
+
+
 def value_grounded(entry):
     page = entry["file"]
     snippet = urllib.parse.unquote(entry["snippet"])
@@ -132,7 +138,7 @@ def value_grounded(entry):
     if "counted" in entry:
         return isinstance(value, int) and snippet.count(entry["counted"]) == value
     expression = entry.get("expression")
-    if expression and expression in snippet and same(evaluate(expression, page, entry.get("bindings", {}), entry["line"]), value):
+    if expression and (expression in snippet or bindings_stated(entry.get("bindings"), snippet)) and same(evaluate(expression, page, entry.get("bindings", {}), entry["line"]), value):
         return True
     resolved = resolve(snippet, page, entry["line"])
     if isinstance(value, bool):

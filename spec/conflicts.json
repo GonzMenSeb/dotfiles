@@ -375,5 +375,23 @@
       }
     ],
     "ruling": "the callout governs: cards are a fixed 200 px and the glass grows with the card count"
+  },
+  {
+    "topic": "go field names in the hero",
+    "sides": [
+      {
+        "file": "terminal.html",
+        "line": 2317,
+        "snippet": "c.Retries  up.Host  http.  time.",
+        "says": "the syntax table paints fields, properties and packages after a dot fog"
+      },
+      {
+        "file": "terminal.html",
+        "line": 2111,
+        "snippet": "types:S('Checker Upstream Duration Client Context Pool RWMutex Time CancelFunc')",
+        "says": "the tokenizer paints these nine names ivory after a dot too (rule at 2152: prev=='.' and C.types.has(t))"
+      }
+    ],
+    "ruling": "the chart's code governs (D15): the tokenizer's name sets are implemented as written, so those nine names are ivory after a dot and the hero draws as the chart does"
   }
 ]
