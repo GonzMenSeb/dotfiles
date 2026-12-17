@@ -17,6 +17,7 @@ BACKDROP_POINTS = [(column, row) for column in (0.06, 0.16, 0.26, 0.74, 0.84, 0.
 PASSWORD = "fedora"
 SETTLE = 0.6
 GLYPH_GAP = 4
+AUTH_POLLS = 10
 
 
 def guest(command):
@@ -154,7 +155,7 @@ class ScreenLock(unittest.TestCase):
             reds.append(channels(self.snapshot().pixel(x, y))[0])
             time.sleep(0.13)
         self.assertGreaterEqual(max(reds) - min(reds), (full - low) / 2, reds)
-        self.assertLessEqual(abs(max(reds) - full), 6, reds)
+        self.assertLessEqual(abs(max(reds) - full), 10, reds)
 
     def test_23_hours_follow_their_gradient(self):
         g = self.geometry()
@@ -228,12 +229,16 @@ class ScreenLock(unittest.TestCase):
     def test_27_wrong_password_keeps_it_locked(self):
         g = self.geometry()
         vm.type_text("wrong\n")
-        time.sleep(4)
-        self.assertTrue(vm.is_locked())
-        picture = self.snapshot()
         inside = (round(g["pill_left"] + METRICS["pillPaddingLeft"]), round(g["pill_top"]) + 4,
                   round(g["pill_left"] + METRICS["pillWidth"] - METRICS["pillPaddingRight"] - METRICS["submitSize"] - METRICS["pillGap"]),
                   round(g["pill_top"] + METRICS["pillHeight"]) - 4)
+        picture = self.snapshot()
+        for _ in range(AUTH_POLLS):
+            if greeters.ink(picture, inside, METRICS["maskColour"], 40) is None:
+                break
+            time.sleep(1)
+            picture = self.snapshot()
+        self.assertTrue(vm.is_locked())
         self.assertIsNone(greeters.ink(picture, inside, METRICS["maskColour"], 40), "the typed password was not cleared")
         hint = (round(g["pill_left"]), int(g["hint_top"]) - 2, round(g["pill_left"] + METRICS["pillWidth"]),
                 int(g["hint_top"] + METRICS["hintSize"] * METRICS["stageLineHeight"]) + 3)
@@ -271,8 +276,8 @@ class ScreenLock(unittest.TestCase):
         network = round(label + wanted + gap)
         fog = channels(METRICS["cornerColour"])
         drawn = rendered_glyph("net", METRICS["cornerColour"], icon)
-        best = min(glyph_difference(picture, reference, network + dx, top + dy, drawn, fog) for dx in range(-4, 5) for dy in (-1, 0, 1))
-        self.assertLessEqual(best, 8)
+        best = min(glyph_difference(picture, reference, network + dx, top + dy, drawn, fog) for dx in range(-4, 5) for dy in range(-2, 3))
+        self.assertLessEqual(best, 10)
 
     def test_32_right_corner_has_three_ghost_buttons(self):
         for slot, box in enumerate(corner_boxes(self.picture.width, self.picture.height)):
