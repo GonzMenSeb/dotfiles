@@ -62,3 +62,30 @@ class ContentHash(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StageDir(unittest.TestCase):
+    def stage(self, fresh, kept):
+        script = f'source "{REPO}/lib/common.sh"; set -eu; stage_dir "{fresh}" "{kept}"'
+        result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def tree(self, text):
+        root = Path(tempfile.mkdtemp()) / "package"
+        (root / "contents").mkdir(parents=True)
+        (root / "contents" / "main.qml").write_text(text)
+        return root
+
+    def test_the_same_content_leaves_the_kept_copy_untouched(self):
+        kept = Path(tempfile.mkdtemp()) / "state" / "package"
+        self.stage(self.tree("a"), kept)
+        os.utime(kept / "contents" / "main.qml", (1, 1))
+        os.utime(kept, (1, 1))
+        self.stage(self.tree("a"), kept)
+        self.assertEqual((os.stat(kept).st_mtime, os.stat(kept / "contents" / "main.qml").st_mtime), (1, 1))
+
+    def test_a_change_replaces_the_kept_copy(self):
+        kept = Path(tempfile.mkdtemp()) / "state" / "package"
+        self.stage(self.tree("a"), kept)
+        self.stage(self.tree("b"), kept)
+        self.assertEqual((kept / "contents" / "main.qml").read_text(), "b")

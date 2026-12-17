@@ -176,6 +176,16 @@ ensure_link() {
   changed "${link/#$HOME/\~}"
 }
 
+stage_dir() {
+  local fresh=$1 kept=$2
+  if [[ -d $kept && $(content_hash "$fresh") == "$(content_hash "$kept")" ]]; then
+    return 0
+  fi
+  mkdir -p "$(dirname "$kept")"
+  rm -rf "$kept"
+  mv "$fresh" "$kept"
+}
+
 content_hash() {
   (
     cd "$1"

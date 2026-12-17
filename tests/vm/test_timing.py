@@ -4,11 +4,11 @@ import unittest
 from tests.vm import perf, vm
 from tests.vm.bench import baseline, exit_code, first_install, run_install
 
-FRAMES_RATIO = None
-SHELL_CPU_RATIO = None
-SHELL_RSS_RATIO = None
-LOGIN_RATIO = None
-NOOP_INSTALL_S = None
+FRAMES_RATIO = 0.76
+SHELL_CPU_RATIO = 0.59
+SHELL_RSS_RATIO = 0.63
+LOGIN_RATIO = 4.1
+NOOP_INSTALL_S = 46
 
 ICHOR_TARGETS = ("/usr/local/share", "/var/lib/ichor", "/etc/dnf/versionlock.toml", "/etc/yum.repos.d/ichor-local.repo",
                  "/etc/sddm.conf.d", "~/.local/state/ichor", "~/.config/systemd/user", "~/.local/share/plasma",

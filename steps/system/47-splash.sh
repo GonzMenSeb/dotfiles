@@ -11,9 +11,11 @@ LOCAL_EFFECTS=${ICHOR_LOCAL_EFFECTS:-/usr/local/share/kwin/effects}
 step_main() {
   local work paths=()
   work=$(mktemp -d)
-  (cd "$ICHOR_REPO" && python3 -m generate.lookandfeel --build "$SPLASH_BUILD/$SPLASH_PACKAGE")
-  render_grain "$SPLASH_BUILD/$SPLASH_PACKAGE/contents/splash/images/grain.png"
-  (cd "$ICHOR_REPO" && python3 -m generate.lookandfeel --login-effect "$SPLASH_BUILD/$SPLASH_EFFECT")
+  (cd "$ICHOR_REPO" && python3 -m generate.lookandfeel --build "$work/$SPLASH_PACKAGE")
+  render_grain "$work/$SPLASH_PACKAGE/contents/splash/images/grain.png"
+  (cd "$ICHOR_REPO" && python3 -m generate.lookandfeel --login-effect "$work/$SPLASH_EFFECT")
+  stage_dir "$work/$SPLASH_PACKAGE" "$SPLASH_BUILD/$SPLASH_PACKAGE"
+  stage_dir "$work/$SPLASH_EFFECT" "$SPLASH_BUILD/$SPLASH_EFFECT"
   (cd "$ICHOR_REPO" && python3 -m generate.lookandfeel --settings) >"$work/splash-settings.tsv"
 
   SYNCED=0
@@ -29,5 +31,5 @@ step_main() {
   apply_settings "$work/splash-settings.tsv"
   { content_hash "$SPLASH_BUILD/$SPLASH_PACKAGE"; content_hash "$SPLASH_BUILD/$SPLASH_EFFECT"; } | sha256sum | cut -d' ' -f1 >"$work/splash.wanted"
   place_file "$work/splash.wanted" "$SPLASH_STATE/splash.wanted"
-  discard_work "$work"
+  rm -rf "$work"
 }

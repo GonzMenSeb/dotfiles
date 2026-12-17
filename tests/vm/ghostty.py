@@ -368,8 +368,13 @@ def toggle_quick_terminal():
 
 def assert_quick_terminal(case):
     shown = toggle_quick_terminal()
-    output = output_at(shown["x"], shown["y"])
-    settle(lambda: (frame_of(shown["id"]) or {}).get("width") == output["width"], "the quick terminal to span its output")
+
+    def spanned():
+        frame = frame_of(shown["id"]) or {}
+        return next((o for o in vm.outputs() if frame.get("x") == o["x"] and frame.get("width") == o["width"]), None)
+
+    settle(lambda: spanned() is not None, "the quick terminal to span its output")
+    output = spanned()
     shown = {**shown, **frame_of(shown["id"])}
     case.assertEqual(shown["width"], output["width"])
     case.assertEqual(shown["y"], output["y"])

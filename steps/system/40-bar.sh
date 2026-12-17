@@ -30,15 +30,15 @@ step_main() {
   done < <(cd "$ICHOR_REPO" && python3 -m generate.plasmoids --sources)
 
   mkdir -p "$BAR_STATE"
-  (cd "$ICHOR_REPO" && python3 -m generate.plasmoids "$BAR_STATE/build" "${tarballs[@]}") >"$work/built"
+  (cd "$ICHOR_REPO" && python3 -m generate.plasmoids "$work/build" "${tarballs[@]}") >"$work/built"
   mapfile -t built <"$work/built"
   for plasmoid in "${built[@]}"; do
-    sync_dir "$BAR_STATE/build/$plasmoid" "$PLASMOID_DIR/$plasmoid" "plasmoid $plasmoid"
+    sync_dir "$work/build/$plasmoid" "$PLASMOID_DIR/$plasmoid" "plasmoid $plasmoid"
   done
 
   {
     for plasmoid in "${built[@]}"; do
-      content_hash "$BAR_STATE/build/$plasmoid"
+      content_hash "$work/build/$plasmoid"
     done
     rpm -q --qf '%{NAME}-%{EVR}\n' ichor-notifications 2>/dev/null || true
   } | sha256sum | cut -d' ' -f1 >"$work/bar.wanted"
@@ -49,5 +49,5 @@ step_main() {
   place_file "$work/screens.wanted" "$BAR_STATE/screens.wanted"
   sed "s|@ICHOR_REPO@|$ICHOR_REPO|" "$ICHOR_REPO/systemd/ichor-screens.service" >"$work/ichor-screens.service"
   place_screens_unit "$work/ichor-screens.service"
-  discard_work "$work"
+  rm -rf "$work"
 }

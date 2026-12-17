@@ -10,8 +10,9 @@ KWIN_DROPINS=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/plasma-kwin_wayland.
 step_main() {
   local work dropin=$KWIN_DROPINS/ichor-lockscreen.conf reload=0
   work=$(mktemp -d)
-  (cd "$ICHOR_REPO" && python3 -m generate.greeter --lockscreen "$LOCK_BUILD" --shell-id "$LOCK_SHELL")
-  render_grain "$LOCK_BUILD/contents/lockscreen/images/grain.png"
+  (cd "$ICHOR_REPO" && python3 -m generate.greeter --lockscreen "$work/lockscreen" --shell-id "$LOCK_SHELL")
+  render_grain "$work/lockscreen/contents/lockscreen/images/grain.png"
+  stage_dir "$work/lockscreen" "$LOCK_BUILD"
   printf '[Service]\nEnvironment=PLASMA_DEFAULT_SHELL=%s\n' "$LOCK_SHELL" >"$work/ichor-lockscreen.conf"
   (cd "$ICHOR_REPO" && python3 -m generate.greeter --lock-settings) >"$work/lock-settings.tsv"
 
@@ -24,5 +25,5 @@ step_main() {
   if ((reload)); then systemctl --user daemon-reload || say "lock screen: the user manager was not reachable; the drop-in applies at the next login"; fi
 
   apply_settings "$work/lock-settings.tsv"
-  discard_work "$work"
+  rm -rf "$work"
 }
