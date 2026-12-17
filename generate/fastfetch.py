@@ -97,6 +97,7 @@ def tailnet():
 
 
 COMMANDS = {"podman": podman, "tailnet": tailnet}
+DISPLAY_KEY = "{name:-8}"
 
 
 def rows():
@@ -111,7 +112,7 @@ def rows():
         "/": ("disk", usage_full(USAGE_PREFIX["/"])),
         "/data": ("disk", usage_full(USAGE_PREFIX["/data"])),
         "plasma": ("de", bone("{pretty-name} {version}")),
-        "{name}": ("display", bone("{width}×{height}") + separator() + bone("{refresh-rate}") + fog(" Hz")
+        DISPLAY_KEY: ("display", bone("{width}×{height}") + separator() + bone("{refresh-rate}") + fog(" Hz")
                    + "{?is-primary}" + separator() + fog("primary") + "{?}"),
         "ghostty": ("terminalfont", bone("{name}") + separator() + bone("{size}") + fog(" pt")),
         "terminal": ("terminal", bone("{pretty-name} {version}")),
@@ -199,7 +200,7 @@ def key_width():
 
 def row_label(icon, key, layout):
     if icon == "display":
-        return "{name}"
+        return DISPLAY_KEY
     if icon == "term" and layout == "text":
         return "terminal"
     return key

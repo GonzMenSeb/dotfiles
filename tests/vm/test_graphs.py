@@ -89,7 +89,7 @@ class Gnuplot(unittest.TestCase):
 
     def test_palette_function_hits_the_stops(self):
         for position, colour in graphs.palette_stops():
-            command = f"load '{ICHOR_GP}'; set terminal dumb; set cbrange [0:1]; print sprintf('%06x', palette({position:g}))"
+            command = f"load '{ICHOR_GP}'; set terminal dumb; set cbrange [0:1]; set print '-'; print sprintf('%06x', palette({position:g}))"
             printed = vm.ssh(f'gnuplot -e "{command}"').stdout.strip()
             self.assertTrue(close_to("#" + printed, colour, 1), (position, printed, colour))
 
