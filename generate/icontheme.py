@@ -62,17 +62,17 @@ def theme_chain(base, roots):
 
 
 def inherited_icons(chain):
+    indexes = {name: read_index(path / "index.theme") for name, path in chain}
     icons = {}
     for name, path in chain:
-        index = read_index(path / "index.theme")
-        for directory in index["Icon Theme"].get("Directories", "").split(","):
+        for directory in indexes[name]["Icon Theme"].get("Directories", "").split(","):
             folder = path / directory
             if not directory or not folder.is_dir():
                 continue
             for file in sorted(folder.iterdir()):
                 if file.suffix in EXTENSIONS and icons.setdefault(file.stem, (name, {}))[0] == name:
                     icons[file.stem][1].setdefault(directory, file)
-    return {stem: (theme, files, read_index(dict(chain)[theme] / "index.theme")) for stem, (theme, files) in icons.items()}
+    return {stem: (theme, files, indexes[theme]) for stem, (theme, files) in icons.items()}
 
 
 def captured(name, shipped):

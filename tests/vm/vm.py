@@ -123,7 +123,7 @@ def push_cache():
         push(HOST_CACHE / part, f"{GUEST_CACHE}/{part}")
     packages = HOST_CACHE / "dnf"
     packages.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.run(["tar", "-C", str(packages), "-cf", "-", "."], check=True, capture_output=True).stdout
+    archive = subprocess.run(["tar", "-C", str(packages), "--exclude=ichor-local-*", "-cf", "-", "."], check=True, capture_output=True).stdout
     subprocess.run([str(FEDORA_VM), "ssh", f"sudo mkdir -p {DNF_CACHE} && sudo tar -C {DNF_CACHE} -xf -"], input=archive, check=True)
 
 
@@ -136,7 +136,7 @@ def pull_cache():
         subprocess.run(["tar", "-C", str(target), "-xf", "-"], input=archive, check=True)
     packages = HOST_CACHE / "dnf"
     packages.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.run([str(FEDORA_VM), "ssh", f"sudo mkdir -p {DNF_CACHE} && sudo tar -C {DNF_CACHE} -cf - ."],
+    archive = subprocess.run([str(FEDORA_VM), "ssh", f"sudo mkdir -p {DNF_CACHE} && sudo tar -C {DNF_CACHE} --exclude=ichor-local-\\* -cf - ."],
                              check=True, capture_output=True).stdout
     subprocess.run(["tar", "-C", str(packages), "-xf", "-"], input=archive, check=True)
 
