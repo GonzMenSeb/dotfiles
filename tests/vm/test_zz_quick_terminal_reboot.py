@@ -14,10 +14,11 @@ class QuickTerminalReboot(unittest.TestCase):
     def setUpClass(cls):
         cls.addClassCleanup(window.close_all)
 
-    def test_f12_survives_a_reboot(self):
+    def test_f12_and_ctrl_alt_t_survive_a_reboot(self):
         vm.reboot()
         window.wait_for_desktop()
         settle(window.f12_registered, "F12 to be registered after the reboot")
+        settle(window.ctrl_alt_t_is_ghosttys, "Ctrl+Alt+T to belong to Ghostty after the reboot")
         window.assert_quick_terminal(self)
 
 

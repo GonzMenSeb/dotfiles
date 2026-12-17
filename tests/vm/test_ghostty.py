@@ -65,6 +65,24 @@ class Install(unittest.TestCase):
             trigger = chart.keybind_trigger(chart.spec()[f"gh-splits.shortcut.{name}"])
             self.assertIn(f"{trigger}={action}", keybinds.replace(" ", ""), name)
 
+    def test_kdeglobals_makes_ghostty_the_desktop_terminal(self):
+        def read(key):
+            return vm.ssh(f"kreadconfig6 --file kdeglobals --group General --key {key}").stdout.strip()
+
+        self.assertEqual(read("TerminalService"), chart.TERMINAL_SERVICE)
+        self.assertEqual(read("TerminalApplication"), chart.TERMINAL_EXEC)
+        entry = vm.ssh(f"grep -x 'Exec=.*' /usr/share/applications/{chart.TERMINAL_SERVICE}").stdout.splitlines()[0]
+        self.assertEqual(entry, f"Exec={chart.TERMINAL_EXEC}")
+
+    def test_ctrl_alt_t_is_bound_to_ghostty_and_not_to_konsole(self):
+        self.assertIn(f"X-KDE-Shortcuts={chart.TERMINAL_SHORTCUT}",
+                      vm.ssh(f"cat /usr/share/applications/{chart.TERMINAL_SERVICE}").stdout.splitlines())
+        stored = vm.ssh(f"kreadconfig6 --file kglobalshortcutsrc --group services --group {chart.KONSOLE_SERVICE} --key _launch").stdout.strip()
+        self.assertEqual(stored, "none")
+        code = chart.terminal_code()
+        self.assertIn(code, window.launch_codes(chart.TERMINAL_SERVICE))
+        self.assertNotIn(code, window.launch_codes(chart.KONSOLE_SERVICE))
+
     def test_second_install_changes_nothing(self):
         again = run_install()
         self.assertEqual(exit_code(again), 0, again)

@@ -4,6 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from generate.chart import load_surface, source
+from generate.launcher import busctl_keys, key_code
 from generate.look import Setting
 
 INCLUDE_LINE = "config-file = ?ichor/config.ghostty"
@@ -18,6 +19,10 @@ RIGHT_BUTTONS_RULE = "[data-page=term] .tb .wb::before"
 TAB_CLOSE_RULE = ".tabs>div.on::before,.tabs>div.hv::before"
 SEPARATOR_RULE = ".tabs>div:not(.on):not(.hv)+div:not(.on):not(.hv)::before"
 RING_BUTTONS = ("minimize", "maximize", "close")
+TERMINAL_SERVICE = "com.mitchellh.ghostty.desktop"
+TERMINAL_EXEC = "ghostty --gtk-single-instance=true"
+TERMINAL_SHORTCUT = "Ctrl+Alt+T"
+KONSOLE_SERVICE = "org.kde.konsole.desktop"
 
 
 @cache
@@ -300,7 +305,20 @@ def desktop_entry():
 
 
 def settings():
-    return [Setting("kwinrc", "Plugins", "slidingpopupsEnabled", "true")]
+    return [
+        Setting("kwinrc", "Plugins", "slidingpopupsEnabled", "true"),
+        Setting("kdeglobals", "General", "TerminalApplication", TERMINAL_EXEC),
+        Setting("kdeglobals", "General", "TerminalService", TERMINAL_SERVICE),
+        Setting("kglobalshortcutsrc", f"services/{KONSOLE_SERVICE}", "_launch", "none"),
+    ]
+
+
+def terminal_code():
+    return key_code(TERMINAL_SHORTCUT)
+
+
+def terminal_keys():
+    return busctl_keys([terminal_code()])
 
 
 def write(target):
@@ -309,7 +327,7 @@ def write(target):
         "ichor/ichor.css": css(),
         "themes/Ichor": theme(),
         "applications/ichor-quick-terminal.desktop": desktop_entry(),
-        "kwin.tsv": "".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in settings()),
+        "settings.tsv": "".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in settings()),
     }
     for relative, text in files.items():
         path = target / relative
@@ -319,8 +337,17 @@ def write(target):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", required=True, metavar="DIR", type=Path)
-    write(parser.parse_args().write)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--write", metavar="DIR", type=Path)
+    choice.add_argument("--terminal-code", action="store_true")
+    choice.add_argument("--terminal-keys", action="store_true")
+    args = parser.parse_args()
+    if args.write:
+        write(args.write)
+    elif args.terminal_code:
+        print(terminal_code())
+    else:
+        print(terminal_keys())
 
 
 if __name__ == "__main__":

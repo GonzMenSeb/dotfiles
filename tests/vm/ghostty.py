@@ -331,6 +331,16 @@ def f12_registered():
     return str(F12_KEY) in vm.in_session(SHORTCUT_KEYS)
 
 
+def launch_codes(service):
+    reply = json.loads(vm.in_session(f"busctl --user -j call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel shortcutKeys as 4 {service} _launch '' ''"))
+    return {code for struct in reply["data"][0] for keys in struct for code in keys}
+
+
+def ctrl_alt_t_is_ghosttys():
+    code = chart.terminal_code()
+    return code in launch_codes(chart.TERMINAL_SERVICE) and code not in launch_codes(chart.KONSOLE_SERVICE)
+
+
 def sliding_popups_loaded():
     return vm.in_session(SLIDING_POPUPS) == "b true"
 

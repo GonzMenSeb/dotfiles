@@ -18,7 +18,19 @@ BUSCTL = """#!/bin/sh
 echo "busctl $*" >> "$FAKES/calls"
 case "$*" in
   *" status "*) [ -e "$FAKES/ghostty-running" ] ;;
-  *shortcutKeys*) cat "$FAKES/shortcut-keys" ;;
+  *shortcutKeys*)
+    while [ "$1" != shortcutKeys ]; do shift; done
+    cat "$FAKES/keys/$4" 2>/dev/null || echo '{"type":"a(ai)","data":[[]]}'
+    ;;
+  *setForeignShortcutKeys*)
+    while [ "$1" != setForeignShortcutKeys ]; do shift; done
+    [ -e "$FAKES/keys/$4" ] || exit 0
+    if [ "$8" = 0 ]; then
+      echo '{"type":"a(ai)","data":[[]]}' > "$FAKES/keys/$4"
+    else
+      echo "{\\"type\\":\\"a(ai)\\",\\"data\\":[[[[${10}]]]]}" > "$FAKES/keys/$4"
+    fi
+    ;;
   *isEffectLoaded*) cat "$FAKES/effect-loaded" ;;
 esac
 """
@@ -29,8 +41,13 @@ RPM = """#!/bin/sh
 [ -e "$FAKES/no-ghostty" ] && exit 1
 exit 0
 """
-REGISTERED = '{"type":"a(ai)","data":[[[[16777275]]]]}'
-UNREGISTERED = '{"type":"a(ai)","data":[[]]}'
+QUICK_TERMINAL = "ichor-quick-terminal.desktop"
+F12 = 16777275
+CTRL_ALT_T = ghostty.terminal_code()
+
+
+def keys_json(code):
+    return '{"type":"a(ai)","data":[[[[%d]]]]}' % code if code else '{"type":"a(ai)","data":[[]]}'
 
 
 class Bench(unittest.TestCase):
@@ -49,12 +66,22 @@ class Bench(unittest.TestCase):
         (self.fakes / "python3").symlink_to(sys.executable)
         (self.fakes / "calls").touch()
         (self.fakes / "ghostty-version").write_text("1.4.0\n")
-        (self.fakes / "shortcut-keys").write_text(REGISTERED)
+        (self.fakes / "keys").mkdir()
+        self.bind(QUICK_TERMINAL, F12)
+        self.bind(ghostty.TERMINAL_SERVICE, CTRL_ALT_T)
+        self.bind(ghostty.KONSOLE_SERVICE, CTRL_ALT_T)
         (self.fakes / "effect-loaded").write_text("b true\n")
         self.home = self.root / "home"
         self.home.mkdir()
         self.config = self.home / ".config/ghostty"
         self.state = self.home / ".local/state/ichor"
+
+    def bind(self, component, code):
+        (self.fakes / "keys" / component).write_text(keys_json(code) + "\n")
+
+    def bound(self, component):
+        path = self.fakes / "keys" / component
+        return path.exists() and path.read_text().strip() != keys_json(0)
 
     def run_step(self, part, name="61-ghostty", **extra):
         script = (f'source "{REPO}/lib/common.sh"; source "{REPO}/steps/{part}/{name}.sh"; set -e; '
@@ -105,8 +132,32 @@ class SystemStep(Bench):
         for relative in ("ichor/config.ghostty", "ichor/ichor.css", "themes/Ichor"):
             self.assertTrue((self.config / relative).is_file(), relative)
         self.assertEqual((self.home / ".local/share/applications/ichor-quick-terminal.desktop").read_text(), ghostty.desktop_entry())
-        self.assertEqual(json.loads((self.fakes / "kconfig.json").read_text()), {"kwinrc|Plugins|slidingpopupsEnabled": "true"})
+        self.assertEqual(json.loads((self.fakes / "kconfig.json").read_text()), {
+            "kwinrc|Plugins|slidingpopupsEnabled": "true",
+            "kdeglobals|General|TerminalApplication": ghostty.TERMINAL_EXEC,
+            "kdeglobals|General|TerminalService": ghostty.TERMINAL_SERVICE,
+            f"kglobalshortcutsrc|services|{ghostty.KONSOLE_SERVICE}|_launch": "none",
+        })
         self.assertRegex((self.state / "ghostty.wanted").read_text(), r"^[0-9a-f]{64}\n$")
+
+    def test_settings_are_written_with_a_notification_once(self):
+        self.succeed("system")
+        writes = (self.fakes / "writes").read_text().splitlines()
+        self.assertEqual(len(writes), 4)
+        self.assertTrue(all(line.endswith(" notify") for line in writes), writes)
+        self.succeed("system")
+        self.assertEqual((self.fakes / "writes").read_text().splitlines(), writes)
+
+    def test_a_user_terminal_choice_is_replaced_by_ghostty(self):
+        self.succeed("system")
+        data = json.loads((self.fakes / "kconfig.json").read_text())
+        data["kdeglobals|General|TerminalService"] = "org.kde.konsole.desktop"
+        data["kdeglobals|General|TerminalApplication"] = "konsole"
+        (self.fakes / "kconfig.json").write_text(json.dumps(data))
+        self.assertIn("changed=1", self.succeed("system"))
+        data = json.loads((self.fakes / "kconfig.json").read_text())
+        self.assertEqual(data["kdeglobals|General|TerminalService"], ghostty.TERMINAL_SERVICE)
+        self.assertEqual(data["kdeglobals|General|TerminalApplication"], ghostty.TERMINAL_EXEC)
 
     def test_second_system_run_is_all_ok(self):
         self.succeed("system")
@@ -157,9 +208,9 @@ class SessionStep(Bench):
         self.assertTrue((self.state / "ghostty.applied").exists())
 
     def test_session_keeps_the_stamp_when_f12_is_not_registered(self):
-        (self.fakes / "shortcut-keys").write_text(UNREGISTERED)
+        self.bind(QUICK_TERMINAL, 0)
         output = self.succeed("session", ICHOR_SHORTCUT_WAIT="0")
-        self.assertIn("F12 waits for the next login", output)
+        self.assertIn("wait for the next login", output)
         self.assertFalse((self.state / "ghostty.applied").exists())
         self.assertEqual(len(self.calls("kbuildsycoca6")), 1)
 
@@ -173,8 +224,35 @@ class SessionStep(Bench):
 
     def test_the_shortcut_probe_asks_for_the_quick_terminal_launcher(self):
         self.succeed("session")
-        probe = self.calls("busctl --user -j call org.kde.kglobalaccel")[0]
-        self.assertTrue(re.search(r"shortcutKeys as 4 ichor-quick-terminal\.desktop _launch\s*$", probe), probe)
+        probes = self.calls("busctl --user -j call org.kde.kglobalaccel")
+        self.assertTrue(any(re.search(r"shortcutKeys as 4 ichor-quick-terminal\.desktop _launch\s*$", probe) for probe in probes), probes)
+
+    def test_konsole_gives_up_ctrl_alt_t_and_ghostty_keeps_it(self):
+        self.succeed("session")
+        self.assertFalse(self.bound(ghostty.KONSOLE_SERVICE))
+        self.assertIn(str(CTRL_ALT_T), (self.fakes / "keys" / ghostty.TERMINAL_SERVICE).read_text())
+        sets = self.calls("busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel setForeignShortcutKeys")
+        self.assertEqual(len(sets), 1, sets)
+        self.assertRegex(sets[0], rf"setForeignShortcutKeys asa\(ai\) 4 {re.escape(ghostty.KONSOLE_SERVICE)} _launch\s+0$")
+
+    def test_ghostty_is_rebound_when_it_does_not_hold_ctrl_alt_t(self):
+        self.bind(ghostty.TERMINAL_SERVICE, 12345)
+        self.succeed("session")
+        self.assertIn(str(CTRL_ALT_T), (self.fakes / "keys" / ghostty.TERMINAL_SERVICE).read_text())
+        self.assertFalse(self.bound(ghostty.KONSOLE_SERVICE))
+        sets = self.calls("busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel setForeignShortcutKeys")
+        self.assertRegex(sets[-1], rf"setForeignShortcutKeys asa\(ai\) 4 {re.escape(ghostty.TERMINAL_SERVICE)} _launch\s+{re.escape(ghostty.terminal_keys())}$")
+
+    def test_nothing_is_set_when_ghostty_already_owns_ctrl_alt_t(self):
+        self.bind(ghostty.KONSOLE_SERVICE, 0)
+        self.succeed("session")
+        self.assertEqual(self.calls("busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel setForeignShortcutKeys"), [])
+
+    def test_session_keeps_the_stamp_while_ghostty_is_not_registered(self):
+        (self.fakes / "keys" / ghostty.TERMINAL_SERVICE).unlink()
+        output = self.succeed("session", ICHOR_SHORTCUT_WAIT="0")
+        self.assertIn("Ctrl+Alt+T wait for the next login", output)
+        self.assertFalse((self.state / "ghostty.applied").exists())
 
     def test_nothing_is_done_before_the_system_part_ran(self):
         (self.state / "ghostty.wanted").unlink()

@@ -39,7 +39,7 @@ step_main() {
     kbuildsycoca6 >/dev/null 2>&1 || true
   fi
 
-  apply_settings "$work/kwin.tsv"
+  KCONFIG_NOTIFY=1 apply_settings "$work/settings.tsv"
 
   stamp=$(content_hash "$work")
   printf '%s\n' "$stamp" >"$work/ghostty.wanted"

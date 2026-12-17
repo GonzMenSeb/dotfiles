@@ -96,9 +96,25 @@ class Platform(unittest.TestCase):
         self.assertEqual(entry["Exec"], "ghostty +toggle-quick-terminal")
         self.assertTrue(ghostty.desktop_entry().startswith("[Desktop Entry]\n"))
 
-    def test_slidingpopups_setting(self):
-        self.assertEqual([(s.file, s.group, s.key, s.value) for s in ghostty.settings()],
-                         [("kwinrc", "Plugins", "slidingpopupsEnabled", "true")])
+    def test_settings(self):
+        self.assertEqual([(s.file, s.group, s.key, s.value) for s in ghostty.settings()], [
+            ("kwinrc", "Plugins", "slidingpopupsEnabled", "true"),
+            ("kdeglobals", "General", "TerminalApplication", "ghostty --gtk-single-instance=true"),
+            ("kdeglobals", "General", "TerminalService", "com.mitchellh.ghostty.desktop"),
+            ("kglobalshortcutsrc", "services/org.kde.konsole.desktop", "_launch", "none"),
+        ])
+
+    def test_ghostty_launch_shortcut_is_left_to_its_desktop_file_default(self):
+        self.assertNotIn(ghostty.TERMINAL_SERVICE, "".join(s.group for s in ghostty.settings()))
+
+    def test_terminal_shortcut_is_ctrl_alt_t_as_a_qt_key_code(self):
+        self.assertEqual(ghostty.terminal_code(), 0x04000000 | 0x08000000 | 0x54)
+        self.assertEqual(ghostty.terminal_keys(), "1 4 201326676 0 0 0")
+
+    def test_cli_prints_the_terminal_key(self):
+        for flag, expected in (("--terminal-code", "201326676"), ("--terminal-keys", "1 4 201326676 0 0 0")):
+            result = subprocess.run([sys.executable, "-m", "generate.ghostty", flag], cwd=REPO, check=True, capture_output=True, text=True)
+            self.assertEqual(result.stdout, expected + "\n")
 
     def test_trigger_spelling(self):
         self.assertEqual(ghostty.keybind_trigger("Ctrl+Shift+A"), "ctrl+shift+a")
@@ -111,7 +127,7 @@ class Platform(unittest.TestCase):
             self.assertEqual((root / "ichor/ichor.css").read_text(), ghostty.css())
             self.assertEqual((root / "themes/Ichor").read_text(), ghostty.theme())
             self.assertEqual((root / "applications/ichor-quick-terminal.desktop").read_text(), ghostty.desktop_entry())
-            self.assertEqual((root / "kwin.tsv").read_text(), "kwinrc\tPlugins\tslidingpopupsEnabled\ttrue\n")
+            self.assertEqual((root / "settings.tsv").read_text(), "".join(f"{s.file}\t{s.group}\t{s.key}\t{s.value}\n" for s in ghostty.settings()))
 
 
 class Source(unittest.TestCase):
