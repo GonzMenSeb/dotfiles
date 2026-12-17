@@ -17,7 +17,8 @@ class Command(unittest.TestCase):
 
 
 class Sections(unittest.TestCase):
-    OUTPUT = "ichor: system part\n61-ghostty\n  ok       a\n68-monitors\n  ok       b\n  changed  c\n69-graphs\n  ok       d\nichor: system changed=1 ok=3\n"
+    OUTPUT = ("ichor: system part\n61-ghostty\n  ok       a\n  took     12 ms\n68-monitors\n  ok       b\n  changed  c\n  took     340 ms\n"
+              "69-graphs\n  ok       d\n  took     5 ms\nichor: system changed=1 ok=3 in 0.4s\n")
 
     def test_only_the_named_steps_lines(self):
         self.assertEqual(terminal.section(self.OUTPUT, "68-monitors"), ["  ok       b", "  changed  c"])

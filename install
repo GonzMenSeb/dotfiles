@@ -8,14 +8,20 @@ source "$ICHOR_REPO/lib/preflight.sh"
 source "$ICHOR_REPO/lib/session.sh"
 
 usage() {
-  error "usage: install [--system | --session | --preflight-only]"
+  error "usage: install [--system | --session | --preflight-only | --check]"
   exit 2
 }
 
 main() {
   (($# <= 1)) || usage
   local mode=${1:-all}
-  case $mode in all | --system | --session | --preflight-only) ;; *) usage ;; esac
+  case $mode in all | --system | --session | --preflight-only | --check) ;; *) usage ;; esac
+
+  if [[ $mode == --check ]]; then
+    session_env || { say "ichor: guard skipped (no Plasma session)"; return 0; }
+    cd "$ICHOR_REPO"
+    exec python3 -m generate.guard --notify
+  fi
 
   preflight || exit 3
   [[ $mode == --preflight-only ]] && return 0

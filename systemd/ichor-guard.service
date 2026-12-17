@@ -1,0 +1,12 @@
+[Unit]
+Description=Tell when the desktop is off Ichor's tested state
+After=ichor-session.service plasma-plasmashell.service
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=@ICHOR_REPO@/install --check
+SuccessExitStatus=1
+
+[Install]
+WantedBy=plasma-workspace.target

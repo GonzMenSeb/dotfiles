@@ -28,6 +28,32 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class KWinMove(unittest.TestCase):
+    def run_session(self, running, installed="6.8.4"):
+        fakes = Path(tempfile.mkdtemp())
+        reply = f"s \"Version\\n=======\\nKWin version: {running}\\nQt Version: 6.9.0\\n\"" if running else ""
+        tools = {"pgrep": "exit 0", "busctl": f"printf '%s\\n' '{reply}'", "rpm": f"echo {installed}"}
+        for name, body in tools.items():
+            (fakes / name).write_text(f"#!/bin/sh\n{body}\n")
+            (fakes / name).chmod(0o755)
+        env = {"PATH": f"{fakes}:{os.environ['PATH']}", "WAYLAND_DISPLAY": "wayland-0", "DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent"}
+        return run_install("--session", steps={"session/10-a.sh": 'step_main(){ changed "ran"; }'}, env=env)
+
+    def test_session_part_waits_for_a_relogin_after_a_kwin_move(self):
+        r = self.run_session("6.8.3")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("ichor: session skipped (log out and back in to load KWin 6.8.4)", r.stdout)
+        self.assertNotIn("ran", r.stdout)
+
+    def test_session_part_runs_when_the_running_kwin_is_the_installed_one(self):
+        r = self.run_session("6.8.4")
+        self.assertIn("ichor: session changed=1 ok=0", r.stdout)
+
+    def test_session_part_runs_when_the_running_kwin_cannot_be_read(self):
+        r = self.run_session("")
+        self.assertIn("ichor: session changed=1 ok=0", r.stdout)
+
+
 class SessionUnit(unittest.TestCase):
     def run_step(self, home):
         step = (REPO / "steps/system/90-session-unit.sh").read_text()
@@ -41,9 +67,9 @@ class SessionUnit(unittest.TestCase):
         user_units = Path(home) / ".config/systemd/user"
         self.assertIn(f"ExecStart={REPO}/install --session", (user_units / "ichor-session.service").read_text())
         self.assertTrue((user_units / "plasma-workspace.target.wants/ichor-session.service").is_symlink())
-        self.assertIn("ichor: system changed=1 ok=0", first.stdout)
+        self.assertIn("ichor: system changed=2 ok=0", first.stdout)
         second = self.run_step(home)
-        self.assertIn("ichor: system changed=0 ok=1", second.stdout)
+        self.assertIn("ichor: system changed=0 ok=2", second.stdout)
 
 
 class CallerSession(unittest.TestCase):

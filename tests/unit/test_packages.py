@@ -358,7 +358,7 @@ class SddmInstall(unittest.TestCase):
         (bench.fakes / "dnf").write_text('#!/bin/sh\necho "dnf $*" >> "$FAKES/order"\n')
         (bench.fakes / "dnf").chmod(0o755)
         stubs = "; ".join(f'{name}() {{ echo {name} >> "$FAKES/order"; }}' for name in (
-            "hold_plasma_release", "build_package", "fetch_pinned", "publish_local_repo", "install_local_rpms", "apply_versionlock"))
+            "follow_tested_release", "hold_plasma_release", "build_package", "fetch_pinned", "publish_local_repo", "install_local_rpms", "apply_versionlock"))
         result = bench.run(f'source "{REPO}/steps/system/20-packages.sh"; {stubs}; step_main', ICHOR_REPO=str(REPO))
         self.assertEqual(result.returncode, 0, result.stderr)
         order = (bench.fakes / "order").read_text().splitlines()
@@ -415,6 +415,7 @@ class PackagesStep(unittest.TestCase):
         (bench.fakes / "installed").write_text("".join(f"{name}\n" for name in installed))
         script = f'''source "{REPO}/lib/common.sh"; source "{REPO}/steps/system/20-packages.sh"
         ensure_rpms() {{ echo "ensure $*"; }}
+        follow_tested_release() {{ :; }}
         hold_plasma_release() {{ :; }}
         build_package() {{ BUILT_DIR={work}/$1; }}
         fetch_pinned() {{ echo "{work}/$1.rpm"; }}

@@ -39,6 +39,42 @@ class Launch(unittest.TestCase):
             self.launch([{"layout": "ichor", "overlays": ["layout"]}])
 
 
+class Strip:
+    def __init__(self, colours):
+        self.colours = colours
+
+    def pixel(self, x, y):
+        return self.colours[x] if 0 <= x < len(self.colours) else "#000000"
+
+
+class Pixels(unittest.TestCase):
+    def test_blend_rounds_each_channel_half_up(self):
+        self.assertEqual(herdr.blend("#ffffff", 0.5, "#000000"), "#808080")
+        self.assertEqual(herdr.blend("#ff0000", 0, "#121014"), "#121014")
+
+    def test_runs_merge_colours_within_the_tolerance(self):
+        strip = Strip(["#121014", "#131014", "#1a171b", "#060506", "#060506"])
+        self.assertEqual(herdr.runs(strip, 0, 0, 1, 0, 5), [("#121014", 2), ("#1a171b", 1), ("#060506", 2)])
+
+    def test_runs_walk_backwards_too(self):
+        strip = Strip(["#060506", "#1a171b", "#1a171b"])
+        self.assertEqual(herdr.runs(strip, 2, 0, -1, 0, 3), [("#1a171b", 2), ("#060506", 1)])
+
+    def test_the_ink_box_wraps_what_differs_from_the_background(self):
+        strip = Strip(["#000000", "#000000", "#ffffff", "#ffffff", "#000000"])
+        self.assertEqual(herdr.box_of_ink(strip, (0, 0, 5, 1), "#000000", 2), (2, 0, 4, 1))
+        self.assertIsNone(herdr.box_of_ink(strip, (0, 0, 2, 1), "#000000", 2))
+
+
+class Seeds(unittest.TestCase):
+    def test_a_done_agent_works_first_and_the_others_report_once(self):
+        self.assertEqual(herdr.agent_script("blocked").count("7501"), 1)
+        done = herdr.agent_script("done")
+        self.assertEqual(done.count("7501"), 2)
+        self.assertLess(done.index("state=working"), done.index("state=done"))
+        self.assertTrue(herdr.agent_script("idle").endswith("sleep 3600"))
+
+
 class Report(unittest.TestCase):
     def test_a_frame_needs_a_layout_name(self):
         self.assertFalse(herdr.drawn(None))

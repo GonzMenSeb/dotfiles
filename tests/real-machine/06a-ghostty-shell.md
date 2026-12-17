@@ -1,0 +1,8 @@
+- [ ] F12 after a cold boot on the real outputs: "gh-splits.shortcut.quick-terminal"
+- [ ] The quick terminal over the revealed bar, stacking order: "gh-chrome.setting.quick-terminal-position"
+- [ ] The blur band under a real GPU: "gh-chrome.setting.background-blur"
+- [ ] Window buttons after a Klassy layout change: "gh-chrome.chrome.buttons.ring.size"
+- [ ] Mark sharpness at the real scale factor: "fffetch.mark.full.render.width"
+- [ ] ssh-terminfo to a real host: "gh-chrome.setting.shell-integration-features"
+- [ ] Tailscale up and down colours: "fffetch.alert.trigger.tailscale"
+- [ ] /data past 85%: "fffetch.group.hardware.disk.data.hot_when"

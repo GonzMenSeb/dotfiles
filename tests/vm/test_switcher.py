@@ -7,7 +7,8 @@ import string
 import unittest
 
 from generate import switcher
-from generate.look import channels as css_channels
+from generate.chart import load_surface
+from generate.look import channels as css_channels, css_shadow
 from tests.vm import vm
 from tests.vm.bench import first_install
 from tests.vm.pictures import box_of, channels, close_to, luminance, runs, settle, shot
@@ -15,14 +16,17 @@ from tests.vm.pictures import box_of, channels, close_to, luminance, runs, settl
 OUTPUTS = 3
 TABBOX = "~/.local/share/kwin/tabbox"
 KWIN_JOURNAL = "journalctl --user -b -t kwin_wayland --no-pager"
-METRICS = switcher.metrics()
-RING = METRICS["selectedRingColor"]
-THUMB = METRICS["thumbBackground"]
-BLOOD, BLOOD_ALPHA = css_channels(METRICS["selectedBackground"])
-ABYSS = channels(METRICS["backdropColor"])
-PITCH = METRICS["cardWidth"] + METRICS["glassGap"]
-CHROME = METRICS["glassPadding"] + METRICS["glassBorder"]
-THUMB_WIDTH = METRICS["cardWidth"] - 2 * METRICS["cardPadding"]
+SWITCHER = load_surface("switcher")
+GEOMETRY = load_surface("geometry")
+THUMB_OUTLINE = css_shadow(SWITCHER["switcher.thumb.outline"])["spread"]
+BACKDROP_ALPHA = 1 - SWITCHER["switcher.wallpaper.dim"]
+RING = SWITCHER["switcher.card.selected.ring_color"]
+THUMB = SWITCHER["switcher.thumb.background"]
+BLOOD, BLOOD_ALPHA = css_channels(SWITCHER["switcher.card.selected.background"])
+ABYSS = channels(GEOMETRY["geometry.wallpaper.backing_fill"])
+PITCH = SWITCHER["switcher.card.width"] + SWITCHER["switcher.glass.gap"]
+CHROME = SWITCHER["switcher.glass.padding"] + SWITCHER["switcher.glass.border_width"]
+THUMB_WIDTH = SWITCHER["switcher.card.width"] - 2 * SWITCHER["switcher.card.padding"]
 TOLERANCE = 4
 SWATCH_TOLERANCE = 6
 CORNER_REACHES = (12, 8, 4, 2)
@@ -115,7 +119,7 @@ def find_card(picture, output):
     card = None
     for reach in CORNER_REACHES:
         card = box_of(picture, band(output), RING, RING_TOLERANCE, reach=reach)
-        if card and abs(card[2] - card[0] - METRICS["cardWidth"]) <= 2:
+        if card and abs(card[2] - card[0] - SWITCHER["switcher.card.width"]) <= 2:
             break
     return card
 
@@ -133,7 +137,7 @@ def capture(output):
 
 
 def thumb_row(card):
-    return card[1] + METRICS["cardPadding"] + METRICS["thumbHeight"] // 2
+    return card[1] + SWITCHER["switcher.card.padding"] + SWITCHER["switcher.thumb.height"] // 2
 
 
 def thumb_starts(picture, output, row, count):
@@ -163,12 +167,12 @@ class Grid(unittest.TestCase):
 
     def test_cards_are_200_wide_16_apart_with_a_2px_inner_ring(self):
         left, top, right, bottom = self.card
-        self.assertAlmostEqual(right - left, METRICS["cardWidth"], delta=1)
+        self.assertAlmostEqual(right - left, SWITCHER["switcher.card.width"], delta=1)
         row = thumb_row(self.card)
         edges = runs(self.picture, [(x, row) for x in range(left - 3, right + 3)], lambda pixel: close_to(pixel, RING, TOLERANCE))
         self.assertEqual(len(edges), 2)
         for _, width in edges:
-            self.assertAlmostEqual(width, METRICS["selectedRingWidth"], delta=1)
+            self.assertAlmostEqual(width, SWITCHER["switcher.card.selected.ring_width"], delta=1)
         starts = thumb_starts(self.picture, self.output, row, self.COUNT)
         self.assertEqual(len(starts), self.COUNT)
         for before, after in zip(starts, starts[1:]):
@@ -178,8 +182,8 @@ class Grid(unittest.TestCase):
         left, top, _, _ = self.card
         row = thumb_row(self.card)
         starts = thumb_starts(self.picture, self.output, row, self.COUNT)
-        other = next(start for start in starts if abs(start - (left + METRICS["cardPadding"])) > PITCH // 2) - METRICS["cardPadding"]
-        inset = METRICS["cardPadding"] // 2 + METRICS["selectedRingWidth"]
+        other = next(start for start in starts if abs(start - (left + SWITCHER["switcher.card.padding"])) > PITCH // 2) - SWITCHER["switcher.card.padding"]
+        inset = SWITCHER["switcher.card.padding"] // 2 + SWITCHER["switcher.card.selected.ring_width"]
         glass = channels(self.picture.pixel(other + inset, row))
         expected = [BLOOD_ALPHA * BLOOD[i] + (1 - BLOOD_ALPHA) * glass[i] for i in range(3)]
         measured = channels(self.picture.pixel(left + inset, row))
@@ -188,14 +192,14 @@ class Grid(unittest.TestCase):
 
     def test_thumb_box_is_130_with_a_radius_8_corner(self):
         left, top, _, bottom = self.card
-        box_left = left + METRICS["cardPadding"]
+        box_left = left + SWITCHER["switcher.card.padding"]
         column = box_left + THUMB_WIDTH // 2
         dark = lambda x, y: luminance(self.picture.pixel(x, y)) < DARK
         inside = lambda x, y: luminance(self.picture.pixel(x, y)) < EDGE_SHARE * luminance(self.picture.pixel(box_left - 4, y))
         first = next(y for y in range(top, bottom) if dark(column, y))
         last = next(y for y in range(bottom - 1, top, -1) if dark(column, y))
-        self.assertAlmostEqual(last - first + 1, METRICS["thumbHeight"] + 2 * METRICS["thumbOutline"], delta=1.5)
-        radius, outline = METRICS["thumbRadius"], METRICS["thumbOutline"]
+        self.assertAlmostEqual(last - first + 1, SWITCHER["switcher.thumb.height"] + 2 * THUMB_OUTLINE, delta=1.5)
+        radius, outline = SWITCHER["switcher.thumb.radius"], THUMB_OUTLINE
         outer = radius + outline
         for depth in range(radius - 1):
             want = radius - math.sqrt(outer ** 2 - (outer - depth - 0.5) ** 2)
@@ -204,28 +208,28 @@ class Grid(unittest.TestCase):
 
     def test_label_icon_is_20_and_text_colours_follow_selection(self):
         left, top, _, _ = self.card
-        row_top = top + METRICS["cardPadding"] + METRICS["thumbHeight"] + METRICS["labelMarginTop"]
-        icon_size = METRICS["labelIconSize"]
-        text_left = METRICS["cardPadding"] + icon_size + METRICS["labelGap"]
+        row_top = top + SWITCHER["switcher.card.padding"] + SWITCHER["switcher.thumb.height"] + SWITCHER["switcher.label.margin_top"]
+        icon_size = SWITCHER["switcher.label.icon.size"]
+        text_left = SWITCHER["switcher.card.padding"] + icon_size + SWITCHER["switcher.label.gap"]
         starts = thumb_starts(self.picture, self.output, thumb_row(self.card), self.COUNT)
-        rest_left = next(start for start in starts if abs(start - left - METRICS["cardPadding"]) > PITCH // 2) - METRICS["cardPadding"]
-        for card_left, colour in ((left, METRICS["labelColorSelected"]), (rest_left, METRICS["labelColorRest"])):
+        rest_left = next(start for start in starts if abs(start - left - SWITCHER["switcher.card.padding"]) > PITCH // 2) - SWITCHER["switcher.card.padding"]
+        for card_left, colour in ((left, SWITCHER["switcher.label.color.selected"]), (rest_left, SWITCHER["switcher.label.color.rest"])):
             pixels = [self.picture.pixel(x, y) for x in range(card_left + text_left, card_left + text_left + 60)
                       for y in range(row_top, row_top + icon_size)]
             self.assertTrue(close_to(max(pixels, key=luminance), colour, 12), colour)
-        reference = lambda y: luminance(self.picture.pixel(left + METRICS["selectedRingWidth"] + 1, y))
+        reference = lambda y: luminance(self.picture.pixel(left + SWITCHER["switcher.card.selected.ring_width"] + 1, y))
         rows = [y for y in range(row_top - 4, row_top + icon_size + 4)
-                if any(abs(luminance(self.picture.pixel(left + METRICS["cardPadding"] + dx, y)) - reference(y)) > 20 for dx in range(icon_size))]
+                if any(abs(luminance(self.picture.pixel(left + SWITCHER["switcher.card.padding"] + dx, y)) - reference(y)) > 20 for dx in range(icon_size))]
         self.assertAlmostEqual(max(rows) - min(rows) + 1, icon_size, delta=ICON_TOLERANCE)
 
     def test_there_is_no_close_button(self):
         _, top, right, _ = self.card
-        corner = [(x, y) for x in range(right - 30, right) for y in range(top + METRICS["selectedRingWidth"], top + 30)]
+        corner = [(x, y) for x in range(right - 30, right) for y in range(top + SWITCHER["switcher.card.selected.ring_width"], top + 30)]
         added = [point for point in corner if luminance(self.hovered.pixel(*point)) - luminance(self.picture.pixel(*point)) > 20]
         self.assertEqual(added, [])
 
     def test_backdrop_dims_the_active_monitor_only(self):
-        dim = METRICS["backdropAlpha"]
+        dim = BACKDROP_ALPHA
         for output in [self.output, *self.others]:
             probes = [(output["x"] + 10, output["y"] + output["height"] - 30),
                       (output["x"] + output["width"] - 30, output["y"] + output["height"] - 30)]
@@ -274,9 +278,9 @@ class ManyWindows(unittest.TestCase):
             picture, card = capture(self.output)
         row = thumb_row(card)
         starts = thumb_starts(picture, self.output, row, self.COUNT)
-        glass = starts[-1] + THUMB_WIDTH + METRICS["cardPadding"] - (starts[0] - METRICS["cardPadding"]) + 2 * CHROME
-        self.assertLessEqual(glass, self.output["width"] * METRICS["maxWidthShare"])
-        column = card[0] + METRICS["cardPadding"] + THUMB_WIDTH // 2
+        glass = starts[-1] + THUMB_WIDTH + SWITCHER["switcher.card.padding"] - (starts[0] - SWITCHER["switcher.card.padding"]) + 2 * CHROME
+        self.assertLessEqual(glass, self.output["width"] * switcher.MAX_WIDTH_SHARE)
+        column = card[0] + SWITCHER["switcher.card.padding"] + THUMB_WIDTH // 2
         rows = runs(picture, [(column, y) for y in range(band(self.output)[1], band(self.output)[3])],
                     lambda pixel: any(close_to(pixel, swatch(index), SWATCH_TOLERANCE) for index in range(self.COUNT)))
         self.assertEqual(len(rows), 2)

@@ -51,6 +51,14 @@ class Merge(unittest.TestCase):
         result = merge("", [("plasma-workspace", "6.8.4-2.fc45"), ("kwin", "6.8.4-2.fc45")])
         self.assertEqual([e["name"] for e in entries(result)], ["kwin", "plasma-workspace"])
 
+    def test_release_all_keeps_foreign_entries(self):
+        path = Path(tempfile.mkdtemp()) / "versionlock.toml"
+        path.write_text(merge(FOREIGN, [("kwin", "6.8.4-2.fc45"), ("klassy", "6.7.4-1.ichor1.fc45")]))
+        r = subprocess.run([sys.executable, "-m", "generate.versionlock", "--merge", str(path), "--release-all"], cwd=REPO,
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(entries(r.stdout), entries(FOREIGN))
+
     def test_cli_reads_name_evr_lines_and_a_missing_file(self):
         missing = Path(tempfile.mkdtemp()) / "versionlock.toml"
         r = subprocess.run([sys.executable, "-m", "generate.versionlock", "--merge", str(missing)], cwd=REPO,

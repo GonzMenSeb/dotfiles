@@ -1,0 +1,2 @@
+tests.vm.test_reliability.Reliability.test_7_*	no pending upgrade to hold	known difference
+tests.vm.test_guard.*.test_packagekit_*	no pending upgrade to hold	known difference

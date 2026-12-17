@@ -36,7 +36,7 @@ def section(output, step):
     for line in output.splitlines():
         if re.fullmatch(r"\d\d-[\w-]+", line) or line.startswith("ichor:"):
             inside = line == step
-        elif inside:
+        elif inside and not line.startswith("  took "):
             found.append(line)
     return found
 

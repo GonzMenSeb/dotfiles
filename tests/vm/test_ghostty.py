@@ -9,6 +9,7 @@ from tests.vm.bench import exit_code, first_install, run_install
 from tests.vm.ghostty import ansi, blend, clusters, near, spec
 from tests.vm.pictures import close_to, luminance, runs, settle, shot
 
+GH_CHROME = load_surface("gh-chrome")
 CONFIG = "~/.config/ghostty/config.ghostty"
 SHORTCUTS = {
     "new-tab": "new_tab",
@@ -25,6 +26,10 @@ def shown_config():
 
 def shown(key, text):
     return re.findall(rf"^{re.escape(key)} = (.*)$", text, re.MULTILINE)
+
+
+def printed(value):
+    return str(value).lower() if isinstance(value, bool) else str(value)
 
 
 class Install(unittest.TestCase):
@@ -46,7 +51,21 @@ class Install(unittest.TestCase):
         text = shown_config()
         self.assertEqual(shown("window-theme", text), ["ghostty"])
         self.assertEqual(shown("bold-color", text), [chart.bold_colour()])
-        self.assertEqual(shown("quick-terminal-size", text), [f"{chart.setting('quick-terminal-size')}%"])
+        self.assertEqual(shown("quick-terminal-size", text), [f"{GH_CHROME['gh-chrome.setting.quick-terminal-size']}%"])
+
+    def test_every_chart_setting_is_what_ghostty_loads(self):
+        text = shown_config()
+        for name in ("theme", "font-size", "adjust-cell-height", "background-opacity", "background-blur", "window-padding-x",
+                     "window-padding-y", "window-padding-balance", "cursor-style-blink", "window-decoration", "gtk-toolbar-style",
+                     "gtk-wide-tabs", "unfocused-split-opacity"):
+            with self.subTest(setting=name):
+                self.assertEqual(shown(name, text), [printed(GH_CHROME[f"gh-chrome.setting.{name}"])])
+        self.assertEqual(shown("font-family", text)[-1], GH_CHROME["gh-chrome.setting.font-family"])
+        self.assertEqual(shown("window-titlebar-background", text), [GH_CHROME["gh-chrome.setting.window-titlebar-background.crypt"]])
+        self.assertEqual(shown("split-divider-color", text), [GH_CHROME["gh-chrome.setting.split-divider-color.seam"]])
+        self.assertTrue(shown("gtk-custom-css", text)[0].endswith("/" + GH_CHROME["gh-chrome.setting.gtk-custom-css"]))
+        self.assertTrue(GH_CHROME["gh-chrome.setting.bold-is-bright"])
+        self.assertEqual(shown("bold-color", text), [chart.bold_colour()])
 
     def test_ichor_wins_over_the_users_own_keys(self):
         vm.ssh(f"cp {CONFIG} /tmp/ichor-config.saved")
@@ -55,9 +74,9 @@ class Install(unittest.TestCase):
             text = shown_config()
         finally:
             vm.ssh(f"cp /tmp/ichor-config.saved {CONFIG}")
-        self.assertEqual(shown("font-family", text)[0], chart.setting("font-family"))
-        self.assertEqual(shown("background", text), [chart.spec()[chart.CHROME + "win.background.void"]])
-        self.assertEqual(shown("font-size", text), [str(chart.setting("font-size"))])
+        self.assertEqual(shown("font-family", text)[0], GH_CHROME["gh-chrome.setting.font-family"])
+        self.assertEqual(shown("background", text), [GH_CHROME["gh-chrome.chrome.win.background.void"]])
+        self.assertEqual(shown("font-size", text), [str(GH_CHROME["gh-chrome.setting.font-size"])])
 
     def test_chart_shortcuts_are_ghostty_defaults(self):
         keybinds = vm.ssh("ghostty +list-keybinds --plain").stdout
@@ -170,14 +189,14 @@ class Chrome(unittest.TestCase):
         cls.unfocused = shot("unfocused")
 
     def test_header_is_34_crypt(self):
-        crypt = spec("gc.header.background.crypt")
-        for dy in range(spec("gc.header.height")):
+        crypt = GH_CHROME["gh-chrome.header.surface"]
+        for dy in range(GH_CHROME["gh-chrome.header.height"]):
             colour = at(self.focused, self.frame, 200, dy)
             self.assertTrue(close_to(colour, crypt, 2), f"row {dy}: {colour}")
 
     def test_tab_bar_is_32_on_the_same_crypt_with_an_ash_bottom_line(self):
-        crypt, header = spec("gc.tabbar.background.crypt"), spec("gc.header.height")
-        last = spec("gc.tabbar.height") - 1
+        crypt, header = GH_CHROME["gh-chrome.tabbar.surface"], GH_CHROME["gh-chrome.header.height"]
+        last = GH_CHROME["gh-chrome.tabbar.height"] - 1
         clear = self.frame["width"] - spec("gc.tab.max-width")
         for dy in range(header, header + last):
             colour = at(self.focused, self.frame, clear, dy)
@@ -197,7 +216,7 @@ class Chrome(unittest.TestCase):
 
     def test_three_rings_14_px_9_apart_fog(self):
         rings, edges = ring_edges(self.focused, self.frame, self.row)
-        self.assertEqual(edges, 6, rings)
+        self.assertEqual(edges, 2 * GH_CHROME["gh-chrome.header.buttons.count"], rings)
         for left, right in rings:
             self.assertAlmostEqual(right - left + 1, spec("gc.buttons.ring.size"), delta=1, msg=rings)
         for (_, previous), (following, _) in zip(rings, rings[1:]):
@@ -229,7 +248,7 @@ class Chrome(unittest.TestCase):
         void, art = spec("gc.tab.active.background.void"), spec("gc.tab.active.line.color.art")
         fill = self.focused.pixel(left + 60, self.bar + 10)
         self.assertTrue(close_to(fill, void, 2), fill)
-        for row in range(self.bar, self.bar + spec("gc.tab.active.line.height")):
+        for row in range(self.bar, self.bar + GH_CHROME["gh-chrome.tabbar.active-line.height"]):
             points = [(x, row) for x in range(left, right + 1)]
             inked = runs(self.focused, points, lambda colour: close_to(colour, art, 4))
             self.assertTrue(inked, f"no arterial line on row {row}")
@@ -355,7 +374,7 @@ class Cells(unittest.TestCase):
     def test_background_is_void_at_94(self):
         x, y = self.cell_at(60, 20)
         seen = self.picture.mean(x, y, 2 * self.cell[0], self.cell[1])
-        want = blend(spec("gc.win.background.void"), chart.setting("background-opacity"), self.backdrop)
+        want = blend(GH_CHROME["gh-chrome.chrome.win.background.void"], GH_CHROME["gh-chrome.setting.background-opacity"], self.backdrop)
         self.assertTrue(near(seen, want, 3), f"{seen} against {want}")
 
 

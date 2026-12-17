@@ -158,7 +158,7 @@ Ghostty blur misalignment (KDE bug 529559, fixed in KWin 6.8.5, due about 2027-0
     - They follow the chart's own rules: a 24 px grid, a 1.5 px stroke, the state colours, nothing filled except status dots.
     - Papirus' symbolic icons are filled, which would break the "one line" rule.
     - They are listed in `docs/` as extensions beyond the chart, with screenshots for review.
-22. **The chart and wallpapers become public when pushed**, because the dotfiles repo is public on GitHub. Nothing is pushed without the user's go-ahead.
+22. **The chart and wallpapers are public in the dotfiles repo**, which is public on GitHub. The user approved this on 2026-12-16.
 
 ## How it works
 

@@ -4,7 +4,7 @@ import os
 import re
 import shlex
 
-from tests.vm import vm
+from tests.vm import perf, vm
 
 INSTALL = "~/dotfiles/install"
 OUTPUTS = 2
@@ -12,6 +12,7 @@ _first = None
 _outputs = None
 _halt_at_exit = False
 _hooked = False
+BASELINE = None
 
 
 def wait_for_session_unit(seconds=300):
@@ -53,10 +54,30 @@ def _boot_and_install(outputs):
     vm.reset()
     vm.boot(outputs)
     vm.session()
+    _update_and_baseline()
     vm.push(vm.REPO, "dotfiles")
     vm.push_cache()
     seed_user_state()
     return run_install()
+
+
+def baseline():
+    return BASELINE
+
+
+def _update_and_baseline():
+    global BASELINE
+    update = os.environ.get("ICHOR_VM_UPDATE")
+    record = os.environ.get("ICHOR_VM_BASELINE")
+    if update:
+        testing = " --enablerepo=updates-testing" if update == "testing" else ""
+        vm.ssh(f"sudo dnf5 upgrade -y --refresh{testing}")
+    if record:
+        perf.install_dropin()
+    if update or record:
+        vm.reboot()
+    if record:
+        BASELINE = perf.measure()
 
 
 USER_FONTCONFIG = '<?xml version="1.0"?>\n<fontconfig><!-- rules the user keeps --></fontconfig>\n'
