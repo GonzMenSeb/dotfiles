@@ -13,7 +13,6 @@ Item {
     property real cssLetterSpacing: 0
 
     readonly property real lineBox: cssSize * cssLineHeight
-    readonly property real baseline: label.y + label.baselineOffset
 
     implicitWidth: label.implicitWidth
     implicitHeight: lineBox
