@@ -12,6 +12,7 @@ SURFACES = CHART.parent / "spec" / "surfaces"
 COLOUR_ALIASES = {"arterial": "art", "oxblood": "ox", "deletion": "del"}
 NUMBER_WORDS = {word: n for n, word in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split())}
+NUMBER_WORDS |= {"once": 1, "twice": 2}
 HEX = re.compile(r"#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?")
 FONT_SHORTHAND = re.compile(r"^(?:(\d{3})\s+)?(\d+(?:\.\d+)?)px(?:/([\d.]+)(px)?)?")
 

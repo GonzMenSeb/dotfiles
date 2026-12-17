@@ -73,6 +73,14 @@ class Slice(unittest.TestCase):
                          (str(SPEC["monitors.wallpaper.image.width"]), str(SPEC["monitors.wallpaper.image.height"])))
         self.assertEqual(picture.get("preserveAspectRatio"), "none")
 
+    def test_slice_dim_defaults_to_the_04b_output(self):
+        screen = CHART["primary"]
+        self.assertEqual(slice_svg(screen, screen, IMAGE, 1.0), slice_svg(screen, screen, IMAGE))
+        dimmed = slice_svg(screen, screen, IMAGE, 0.6)
+        image = document(dimmed).find(f"{SVG}image")
+        self.assertEqual(image.get("opacity"), "0.6")
+        self.assertEqual(dimmed.replace('opacity="0.6"', f'opacity="{SPEC["monitors.wallpaper.opacity"]}"'), slice_svg(screen, screen, IMAGE))
+
     def test_grain_follows_the_chart_recipe(self):
         root = document(slice_svg(CHART["right"], CHART["primary"], IMAGE))
         noise = root.find(f".//{SVG}feTurbulence")

@@ -2351,6 +2351,14 @@
       "line": 2602,
       "snippet": "<span style=\"color:#6e6469\">7d</span> <span class=\"cc-fill\" style=\"color:#6e0f17\"><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i><i class=\"cc-g cc-g-on\"></i></span><span style=\"color:#3c353d\"><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i><i class=\"cc-g cc-g-off\"></i></span>",
       "counted": "<i class=\"cc-g cc-g-"
+    },
+    {
+      "key": "cc-sl.heartbeat.max_rate",
+      "value": 1,
+      "unit": "s",
+      "file": "terminal.html",
+      "line": 2630,
+      "snippet": "Claude Code reruns the script at most once a second"
     }
   ],
   "behaviours": [
@@ -2653,14 +2661,6 @@
       "file": "terminal.html",
       "line": 2544,
       "snippet": ".cc-mrow b{display:block;font:500 13px var(--mono);color:var(--ivory)}"
-    },
-    {
-      "key": "cc-sl.heartbeat.max_rate",
-      "value": 1,
-      "unit": "s",
-      "file": "terminal.html",
-      "line": 2630,
-      "snippet": "Claude Code reruns the script at most once a second"
     },
     {
       "key": "cc-sl.heartbeat.glint_index",

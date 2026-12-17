@@ -85,7 +85,7 @@ ensure_rpms() {
 SYNCED=0
 sync_dir_with() {
   local run=$1 source=$2 target=$3 label=$4
-  if diff -rq "$source" "$target" >/dev/null 2>&1; then
+  if diff -rq --no-dereference "$source" "$target" >/dev/null 2>&1; then
     ok "$label"
     return 0
   fi
@@ -108,6 +108,24 @@ place_file() {
   fi
   install -D -m 644 "$source" "$target"
   changed "${target/#$HOME/\~}"
+}
+
+PLACED=0
+place_file_as_root() {
+  local source=$1 target=$2 mode=${3:-644}
+  if cmp -s "$source" "$target" && [[ $(stat -c %a "$target") == "$mode" ]]; then
+    ok "$target"
+    return 0
+  fi
+  as_root install -D -m "$mode" "$source" "$target"
+  PLACED=1
+  changed "$target"
+}
+
+restore_labels() {
+  if command -v restorecon >/dev/null; then
+    as_root restorecon -R "$@"
+  fi
 }
 
 content_hash() {
