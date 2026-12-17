@@ -16,7 +16,7 @@ Done when `vm/fedora-vm reset` + `./install` gives the chart v5 desktop. Plans i
 - [ ] 06b htop, btop, graphs, cava
 - [x] 06c Neovim, Claude Code theme
 - [x] 07 Herdr, Spotify
-- [x] Wallpapers: the chart's 19, installed under their chart names (built on ichor-plan08; VM check pending)
+- [x] Wallpapers: the chart's 19, installed under their chart names
 - [ ] 08 Upgrade guard, final run from reset
 
-Running: `ichor-lanes-resume` (run wf_4ac59c8e-cd2): 04b-04d checked, lanes merged (af2c6e8); now VM check 05-07 + wallpapers, then merge plan08 and the final full run with Plan 08 Task 6 steps 4-6. Resume with resumeFromRunId.
+Paused 09:25 Dec 17 (user moving PCs): `ichor-lanes-resume` stopped during "combine: plan 08 into ichor" (merge aborted, tree clean at ad4e2ea). Resume with resumeFromRunId wf_4ac59c8e-cd2: it redoes the plan08 merge (conflicts in tests/vm/test_ghostty.py, test_overview.py, test_switcher.py), then the final full run. 06b open: htop "Avg" label hardcoded in htop 3.5, htop process-row test misses on ~120 tasks, braille mesh 0.88 vs 0.98 (interpolated data, not the analytic surface). Not rerun after fixes: test_launcher kickoff, test_overview card shadow.
