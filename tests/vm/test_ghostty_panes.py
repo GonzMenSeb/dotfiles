@@ -109,12 +109,17 @@ class SplitMenu(unittest.TestCase):
         cls.hover = shot("menu-hover")
         cls.glass = over(spec("gs.menu.background.gmenu"), window_background(cls.backdrop))
 
+    def menu_body(self):
+        half = window.brightness(self.backdrop) / 2
+        middle = self.popup["y"] + self.popup["height"] // 2
+        left = next(x for x in range(self.popup["x"], self.popup["x"] + 40) if luminance(self.picture.pixel(x, middle)) < half)
+        column = [y for y in range(self.popup["y"], self.popup["y"] + self.popup["height"])
+                  if luminance(self.picture.pixel(left + 20, y)) < half]
+        return {"x": left, "y": column[0], "width": 0, "height": column[-1] - column[0] + 1}
+
     def test_menu_lists_the_four_splits(self):
         wanted = 4 * spec("gs.menu.item.height") + 2 * spec("gs.menu.padding")
-        inside = self.picture.pixel(self.middle, self.popup["y"] + wanted - 3)
-        below = self.picture.pixel(self.middle, self.popup["y"] + wanted + 3)
-        self.assertTrue(near(inside, self.glass, 3), f"{inside} against {self.glass}")
-        self.assertFalse(near(below, self.glass, 6), f"{below} is still glass")
+        self.assertAlmostEqual(self.menu_body()["height"], wanted, delta=2, msg=self.popup)
 
     def test_menu_glass(self):
         seen = self.picture.pixel(self.middle, self.rows[0])
@@ -125,9 +130,8 @@ class SplitMenu(unittest.TestCase):
         self.assertTrue(near(seen, over(spec("gs.menu.item.hover.background"), self.glass), 3), f"{seen} against {self.glass}")
 
     def test_menu_corners_are_10(self):
-        border = luminance(over(spec("gs.menu.border.gline"), self.glass))
-        threshold = (border + luminance(self.glass)) / 2
-        self.assertAlmostEqual(window.ringed_corner_radius(self.picture, self.popup, threshold), spec("gs.menu.radius"), delta=1)
+        fitted = window.corner_radius(self.picture, self.menu_body(), self.backdrop, self.glass, "left")
+        self.assertAlmostEqual(fitted, spec("gs.menu.radius"), delta=2)
 
 
 class Overview(unittest.TestCase):

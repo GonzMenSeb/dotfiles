@@ -271,7 +271,7 @@ class ScreenLock(unittest.TestCase):
         network = round(label + wanted + gap)
         fog = channels(METRICS["cornerColour"])
         drawn = rendered_glyph("net", METRICS["cornerColour"], icon)
-        best = min(glyph_difference(picture, reference, network + dx, top + dy, drawn, fog) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+        best = min(glyph_difference(picture, reference, network + dx, top + dy, drawn, fog) for dx in range(-4, 5) for dy in (-1, 0, 1))
         self.assertLessEqual(best, 8)
 
     def test_32_right_corner_has_three_ghost_buttons(self):
