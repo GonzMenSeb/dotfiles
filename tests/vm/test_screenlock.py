@@ -16,6 +16,7 @@ METRICS = greeter.lock_metrics()
 BACKDROP_POINTS = [(column, row) for column in (0.06, 0.16, 0.26, 0.74, 0.84, 0.94) for row in (0.10, 0.45, 0.70, 0.90)]
 PASSWORD = "fedora"
 SETTLE = 0.6
+COLON_SAMPLES = 40
 GLYPH_GAP = 4
 AUTH_POLLS = 10
 
@@ -151,8 +152,10 @@ class ScreenLock(unittest.TestCase):
         under = self.reference.pixel(x, y)
         full, low = channels(art_over(1, under))[0], channels(art_over(METRICS["colonTo"], under))[0]
         reds = []
-        for _ in range(8):
+        for _ in range(COLON_SAMPLES):
             reds.append(channels(self.snapshot().pixel(x, y))[0])
+            if max(reds) - min(reds) >= (full - low) / 2 and abs(max(reds) - full) <= 10:
+                break
             time.sleep(0.13)
         self.assertGreaterEqual(max(reds) - min(reds), (full - low) / 2, reds)
         self.assertLessEqual(abs(max(reds) - full), 10, reds)

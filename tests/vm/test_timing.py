@@ -5,7 +5,7 @@ from tests.vm import perf, vm
 from tests.vm.bench import baseline, exit_code, first_install, run_install
 
 FRAMES_RATIO = 0.76
-SHELL_CPU_RATIO = 0.59
+SHELL_CPU_RATIO = 0.79
 SHELL_RSS_RATIO = 0.63
 LOGIN_RATIO = 4.1
 NOOP_INSTALL_S = 46

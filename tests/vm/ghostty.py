@@ -373,7 +373,8 @@ def assert_quick_terminal(case):
         frame = frame_of(shown["id"]) or {}
         return next((o for o in vm.outputs() if frame.get("x") == o["x"] and frame.get("width") == o["width"]), None)
 
-    settle(lambda: spanned() is not None, "the quick terminal to span its output")
+    if not vm.wait_until(lambda: spanned() is not None, 30):
+        raise RuntimeError(f"the quick terminal does not span an output: {frame_of(shown['id'])} on {vm.outputs()}")
     output = spanned()
     shown = {**shown, **frame_of(shown["id"])}
     case.assertEqual(shown["width"], output["width"])

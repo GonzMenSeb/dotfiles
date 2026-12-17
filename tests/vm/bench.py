@@ -8,6 +8,7 @@ from tests.vm import perf, vm
 
 INSTALL = "~/dotfiles/install"
 OUTPUTS = 2
+LOCK_WAIT = 300
 _first = None
 _outputs = None
 _halt_at_exit = False
@@ -21,7 +22,7 @@ def wait_for_session_unit(seconds=300):
 
 def run_install(extra_env=""):
     wait_for_session_unit()
-    return vm.ssh(f"{extra_env} {INSTALL} 2>&1; echo EXIT=$?", check=False).stdout
+    return vm.ssh(f"ICHOR_LOCK_WAIT={LOCK_WAIT} {extra_env} {INSTALL} 2>&1; echo EXIT=$?", check=False).stdout
 
 
 def exit_code(output):
