@@ -52,7 +52,8 @@ class LatencyGp(unittest.TestCase):
         self.assertAlmostEqual(low + GR["gr.latency.palette.blood.position"] * (high - low), GR["gr.latency.image.red-threshold"], delta=0.5)
 
     def test_view_follows_the_mesh(self):
-        self.assertEqual(setting(self.text, "set view"), "set view 60, 34")
+        self.assertEqual(setting(self.text, "set view"), "set view 60, 326")
+        self.assertIn("set pm3d interpolate 4,4", self.text)
 
     def test_the_peak_is_labelled_where_the_data_has_it(self):
         label = setting(self.text, "set label 3")

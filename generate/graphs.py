@@ -100,7 +100,8 @@ def latency_gp() -> str:
     hour, day, value = peak()
     label = f"{WEEKDAYS[day]} {hour:02d}:00  {round(value)} ms"
     lines = [
-        f"set view {surface['gr.mesh.rotation.x']}, {surface['gr.mesh.rotation.z.base']}",
+        f"set view {surface['gr.mesh.rotation.x']}, {360 - surface['gr.mesh.rotation.z.base']}",
+        "set pm3d interpolate 4,4",
         f"set zrange [{Z_RANGE[0]}:{Z_RANGE[1]}]",
         f"set cbrange [{CB_RANGE[0]}:{CB_RANGE[1]}]",
         f"set xtics {HOUR_TICS} format \"%02.0f\"",
