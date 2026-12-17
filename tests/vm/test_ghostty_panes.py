@@ -65,7 +65,7 @@ class Splits(unittest.TestCase):
 
     def test_unfocused_cursor_is_hollow(self):
         ffterm = load_surface("ffterm")
-        cell = (ffterm["ffterm.session.cell.width"], ffterm["ffterm.session.cell.height"])
+        cell = (ffterm["ffterm.session.cell.width"], ffterm["ffterm.session.cell.height"] - chart.setting("adjust-cell-height"))
         ring = blend(spec("gc.win.background.void"), 1 - spec("gs.unfocused-pane.opacity.css"), spec("gc.cursor.background.art"))
         left, reach = self.divider[0] + CURSOR_SEARCH[0], CURSOR_SEARCH[1]
         found = window.find_hollow_cell(self.picture, left, self.top, self.frame["x"] + self.frame["width"] - left, reach,

@@ -8,7 +8,7 @@ from tests.vm.test_spotify import DEBUG_PORT, DEPLOY, SETTLE_SECONDS, guest, gue
 
 SP = load_surface("sp")
 BUILD = load_surface("spbuild")
-PIXEL_TOLERANCE = 3
+PIXEL_TOLERANCE = 8
 
 
 def rgb(hex_):

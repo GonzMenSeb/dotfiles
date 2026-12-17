@@ -260,6 +260,7 @@ RULES = [
         "min-width": "{gc.tab.close.size}px", "min-height": "{gc.tab.close.size}px", "margin-right": "{gc.tab.close.right}px",
         "border-radius": "50%", **placed("tab-close", "{gc.tab.close.glyph.size}px")}),
     ("tab button.tab-close-button > image", HIDDEN),
+    ("popover.menu > contents > stack > box, popover.menu > contents > scrolledwindow > viewport > stack > box", {"padding": "0"}),
     ("popover.menu > contents", {
         "background": "{gs.menu.background.gmenu}", "border-radius": "{gs.menu.radius}px", "padding": "{gs.menu.padding}px",
         "border": "{gs.menu.border}", "box-shadow": "{gs.menu.shadow}",

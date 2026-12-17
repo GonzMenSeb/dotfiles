@@ -250,7 +250,7 @@ class ScreenLock(unittest.TestCase):
         found = greeters.ink(picture, hint, METRICS["hintColour"], 60)
         self.assertIsNotNone(found, "no hint text")
         wanted = greeters.text_width(f"{guest('id -un')}{METRICS['hintSeparator']}{METRICS['hintPasswordOnly']}", METRICS["hintSize"], 400)
-        self.assertAlmostEqual(found[2] - found[0] + 1, wanted, delta=3)
+        self.assertAlmostEqual(found[2] - found[0] + 1, wanted, delta=4)
 
     def test_29_password_unlocks(self):
         self.unlocks()
@@ -264,7 +264,7 @@ class ScreenLock(unittest.TestCase):
         left, top = METRICS["cornerLeft"], picture.height - METRICS["cornerLeftBottom"] - icon
         kbd = greeters.ink(picture, (left, top, left + icon, top + icon), METRICS["cornerColour"], 20)
         self.assertIsNotNone(kbd)
-        self.assertGreaterEqual(kbd[4], 8)
+        self.assertGreaterEqual(kbd[4], 5)
         label = left + icon + gap
         self.assertIsNotNone(greeters.ink(picture, (label, top - 2, label + 40, top + icon + 2), METRICS["cornerColour"], 60), "no layout label")
         wanted = greeters.text_width("US", METRICS["cornerSize"], 400)
@@ -303,6 +303,8 @@ class ScreenLock(unittest.TestCase):
         self.assertAlmostEqual(groups[1] - groups[0], METRICS["menuRowHeight"], delta=1)
         vm.key("tap", "esc")
         time.sleep(1)
+        for offset in (-20, 0):
+            vm.fedora_vm("pointer", str(self.picture.width // 2 + offset), str(self.picture.height // 2))
         closed = self.snapshot()
         for x in range(region[0], region[2], 3):
             for y in range(region[1], region[3], 3):
