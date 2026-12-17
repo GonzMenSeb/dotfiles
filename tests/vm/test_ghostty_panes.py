@@ -150,7 +150,6 @@ class Overview(unittest.TestCase):
         seen = self.picture.mean(self.frame["x"] + 16, self.frame["y"] + self.frame["height"] // 2, 24, 24)
         self.assertTrue(near(seen, spec("gs.overview.background"), 2), seen)
 
-    @unittest.expectedFailure
     def test_selected_card_is_ringed_in_arterial(self):
         gap = spec("gs.overview.card.selected.ring.gap-color")
         art = spec("gs.overview.card.selected.ring.color.art")

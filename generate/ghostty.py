@@ -289,13 +289,13 @@ RULES = [
     ("taboverview tabthumbnail .card", {
         "border-radius": "{gs.overview.card.thumb.radius}px", "background": "{gs.overview.card.thumb.background}",
         "box-shadow": "{gs.overview.card.thumb.shadow}"}),
-    ("taboverview tabthumbnail:selected .card", {
-        "box-shadow": lambda v: (f"0 0 0 2px {v('gs.overview.card.selected.ring.gap-color')}, "
+    ("taboverview tabgridchild:focus .card", {
+        "outline": "none", "box-shadow": lambda v: (f"{last_layer(v('gs.overview.card.thumb.shadow'))}, "
                                  f"0 0 0 4px {v('gs.overview.card.selected.ring.color.art')}, "
-                                 f"{last_layer(v('gs.overview.card.thumb.shadow'))}")}),
+                                 f"0 0 0 2px {v('gs.overview.card.selected.ring.gap-color')}")}),
     ("taboverview tabthumbnail .tab-title", {
         "font-size": "{gs.overview.card.title.font-size}px", "color": "{gs.overview.card.title.color.fog}"}),
-    ("taboverview tabthumbnail:selected .tab-title", {
+    ("taboverview tabgridchild:focus .tab-title", {
         "color": "{gs.overview.card.selected.title.color.ivory}", "font-weight": "{gs.overview.card.selected.title.font-weight}"}),
     ("taboverview .new-tab-button", {
         "min-height": "{gs.overview.new-tab.height}px", "padding": "{gs.overview.new-tab.padding}",

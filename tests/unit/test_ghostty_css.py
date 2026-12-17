@@ -132,7 +132,7 @@ class MenuAndOverview(unittest.TestCase):
                 "box-shadow": SPEC[GS + "overview.card.thumb.shadow"]},
             "taboverview tabthumbnail .tab-title": {
                 "font-size": px(GS + "overview.card.title.font-size"), "color": SPEC[GS + "overview.card.title.color.fog"]},
-            "taboverview tabthumbnail:selected .tab-title": {
+            "taboverview tabgridchild:focus .tab-title": {
                 "color": SPEC[GS + "overview.card.selected.title.color.ivory"],
                 "font-weight": str(SPEC[GS + "overview.card.selected.title.font-weight"])},
             "taboverview .new-tab-button": {
@@ -146,11 +146,11 @@ class MenuAndOverview(unittest.TestCase):
             for name, value in properties.items():
                 self.assertEqual(table[selector][name], value, f"{selector} {name}")
 
-    def test_selected_card_ring_keeps_the_thumb_shadow_last_layer(self):
-        shadow = rules(ghostty.css())["taboverview tabthumbnail:selected .card"]["box-shadow"]
+    def test_selected_card_ring_lists_its_layers_bottom_up_as_gtk_paints_them(self):
+        shadow = rules(ghostty.css())["taboverview tabgridchild:focus .card"]["box-shadow"]
         gap, art = SPEC[GS + "overview.card.selected.ring.gap-color"], SPEC[GS + "overview.card.selected.ring.color.art"]
-        self.assertTrue(shadow.startswith(f"0 0 0 2px {gap}, 0 0 0 4px {art}, "))
-        self.assertTrue(shadow.endswith("rgba(0,0,0,.8)"))
+        self.assertTrue(shadow.startswith("0 10px 28px -10px rgba(0,0,0,.8), "))
+        self.assertTrue(shadow.endswith(f"0 0 0 4px {art}, 0 0 0 2px {gap}"))
         self.assertEqual(ghostty.last_layer("0 0 0 1px #1d191e,0 10px 28px -10px rgba(0,0,0,.8)"), "0 10px 28px -10px rgba(0,0,0,.8)")
 
 

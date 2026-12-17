@@ -7,6 +7,7 @@ from generate.chart import load_surface
 from tests.vm import ghostty as window, vm
 from tests.vm.bench import exit_code, first_install, run_install
 from tests.vm.ghostty import ansi, blend, clusters, near, spec
+from tests.vm.limits import platform_limit
 from tests.vm.pictures import close_to, luminance, runs, settle, shot
 
 GH_CHROME = load_surface("gh-chrome")
@@ -258,7 +259,7 @@ class Chrome(unittest.TestCase):
             for outside in (left + 2, right - 2):
                 self.assertFalse(close_to(self.focused.pixel(outside, row), art, 8), f"art at {outside}, row {row}")
 
-    @unittest.expectedFailure
+    @platform_limit("libadwaita gives every tab an equal share of the tab bar up to 220 px and never sizes one by its title")
     def test_tabs_take_their_natural_width_from_120(self):
         minimum = spec("gc.tab.min-width")
         start = self.frame["x"] + window.pixels(spec("gc.tabbar.padding").split()[1])

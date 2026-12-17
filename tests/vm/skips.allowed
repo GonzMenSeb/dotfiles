@@ -1,2 +1,3 @@
 tests.vm.test_reliability.Reliability.test_7_*	no pending upgrade to hold	known difference
 tests.vm.test_guard.*.test_packagekit_*	no pending upgrade to hold	known difference
+tests.vm.test_ghostty.Chrome.test_tabs_take_their_natural_width_from_120	expected failure: libadwaita gives every tab an equal share of the tab bar up to 220 px and never sizes one by its title	known difference
