@@ -87,7 +87,7 @@ step_main() {
   fi
 
   if [[ -e $BAR_STATE/bar.wanted ]] && ! cmp -s "$BAR_STATE/bar.wanted" "$BAR_STATE/bar.applied"; then
-    systemctl --user restart plasma-plasmashell.service
+    restart_plasmashell
     if ! wait_for_shell "$BAR_WAIT" "$state"; then
       error "bar: plasmashell did not come back within $BAR_WAIT s of its restart"
       return 1

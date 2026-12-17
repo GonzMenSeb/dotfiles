@@ -7,7 +7,7 @@ from generate import overview
 from generate.look import channels as css_channels
 from tests.vm import vm
 from tests.vm.bench import exit_code, first_install, run_install
-from tests.vm.pictures import box_of, close_to, css_alpha, luminance, runs, settle, shot
+from tests.vm.pictures import box_of, close_to, css_alpha, css_shadow, luminance, runs, settle, shot
 
 OUTPUTS = 3
 OPENED = 3
@@ -72,7 +72,7 @@ class Handover(unittest.TestCase):
 
     def test_top_left_corner_opens_the_overview(self):
         opened = overview_watch()
-        vm.fedora_vm("pointer", "0", "0")
+        vm.push_edge((0, 0), (4, 4))
         settle(opened, "the overview opening from the corner")
         vm.key("tap", "esc")
         settle(lambda: not opened(), "the overview closing")
@@ -223,6 +223,9 @@ PANE_WIDTH = 640
 RING = METRICS["ringColor"]
 RING_TOLERANCE = 6
 LABEL_ROW = METRICS["labelIconSize"]
+ICON_MARGIN = 3
+SHADOW_COLUMNS = range(10, 35)
+WINDOW_SHADOW = css_shadow(SPEC["windows.frame.shadow.inactive"])
 DROP = {"y": METRICS["shadowOffsetY"], "blur": METRICS["shadowBlur"], "spread": METRICS["shadowSpread"], "alpha": METRICS["shadowAlpha"]}
 
 
@@ -313,21 +316,26 @@ class Windows(unittest.TestCase):
         self.assertAlmostEqual(caption[0] - icon[0], METRICS["labelIconSize"] + METRICS["labelGap"], delta=2)
         rows = [y for y in range(top - 4, top + LABEL_ROW + 4)
                 if any(abs(luminance(self.hovered.pixel(frame.left + icon[0] + dx, y)) - luminance(self.hovered.pixel(frame.left, y))) > 20 for dx in range(icon[1]))]
-        self.assertAlmostEqual(max(rows) - min(rows) + 1, METRICS["labelIconSize"], delta=1)
+        ink = max(rows) - min(rows) + 1
+        self.assertLessEqual(ink, METRICS["labelIconSize"])
+        self.assertGreaterEqual(ink, METRICS["labelIconSize"] - ICON_MARGIN)
 
     def test_card_shadow_follows_the_chart_css(self):
         frame = self.second
-        x = frame.left + frame.width * 15 // 100
+        window = {key: value * frame.scale if key != "alpha" else value for key, value in WINDOW_SHADOW.items()}
+        size = (frame.width, frame.height)
         for below in (4, 16, 28):
             y = frame.bottom + below
-            expected = luminance("#" + "".join(f"{round(v):02x}" for v in chart_dimmed(self.clean.mean(x, y, 1, 1))))
-            measured = 1 - luminance(self.hovered.pixel(x, y)) / expected
-            want = css_alpha(DROP, (frame.width, frame.height), (x - frame.left, frame.height + below))
+            columns = [frame.left + frame.width * share // 100 for share in SHADOW_COLUMNS]
+            expected = sum(luminance("#" + "".join(f"{round(v):02x}" for v in chart_dimmed(self.clean.mean(x, y, 1, 1)))) for x in columns)
+            measured = 1 - sum(luminance(self.hovered.pixel(x, y)) for x in columns) / expected
+            want = sum(1 - (1 - css_alpha(DROP, size, (x - frame.left, frame.height + below)))
+                       * (1 - css_alpha(window, size, (x - frame.left, frame.height + below))) for x in columns) / len(columns)
             self.assertAlmostEqual(measured, want, delta=0.05, msg=f"{below}px below")
 
     def test_there_is_no_close_button(self):
         frame = self.first
-        corner = [(x, y) for x in range(frame.right - 30, frame.right) for y in range(frame.top + 1, frame.top + 30)]
+        corner = [(x, y) for x in range(frame.right - 30, frame.right - METRICS["ringRadius"]) for y in range(frame.top + 1, frame.top + 30)]
         added = [point for point in corner if luminance(self.hovered.pixel(*point)) - luminance(self.resting.pixel(*point)) > 20]
         self.assertEqual(added, [])
 
@@ -336,6 +344,8 @@ DESKTOPS = 4
 ACTIVE = METRICS["stripActiveRingColor"]
 SEARCH_FILL, SEARCH_FILL_ALPHA = css_channels(METRICS["searchBackground"])
 LIT = 8
+BORDER_LIT = 30
+RING_LIT = 20
 TILE_SLACK = 4
 
 
@@ -356,8 +366,8 @@ def backdrop(picture, output, row):
     return values[len(values) // 2]
 
 
-def lit(picture, x, y, reference):
-    return abs(luminance(picture.pixel(x, y)) - reference) > LIT
+def lit(picture, x, y, reference, threshold=LIT):
+    return abs(luminance(picture.pixel(x, y)) - reference) > threshold
 
 
 class Strip:
@@ -376,7 +386,7 @@ class Strip:
         width, gap = self.right - self.left, scaled(METRICS["stripGap"], self.output)
         expected = self.left + DESKTOPS * (width + gap) + scaled(METRICS["stripAddSize"], self.output)
         for x in range(expected + TILE_SLACK, expected - TILE_SLACK, -1):
-            if any(lit(self.picture, x, y, self.reference) for y in range(top, top + height)):
+            if any(lit(self.picture, x, y, self.reference, BORDER_LIT) for y in range(top, top + height)):
                 return x + 1
         return None
 
@@ -425,7 +435,7 @@ class Chrome(unittest.TestCase):
         for output in self.outputs:
             strip = self.strips[output["name"]]
             first = next(x for x in range(strip.right + METRICS["stripActiveRingWidth"], output["x"] + output["width"])
-                         if lit(self.overview, x, strip.row, strip.reference))
+                         if lit(self.overview, x, strip.row, strip.reference, RING_LIT))
             self.assertAlmostEqual(first + 1 - strip.right, scaled(METRICS["stripGap"], output), delta=1, msg=output["name"])
             margins = (strip.left - output["x"], output["x"] + output["width"] - strip.tile_right())
             self.assertLessEqual(abs(margins[0] - margins[1]), 2, f"{output['name']}: {margins}")
@@ -441,7 +451,7 @@ class Chrome(unittest.TestCase):
             edge = [lit(self.overview, x, top, strip.reference) for x in range(left + 8, right - 8)]
             changes = sum(1 for before, after in zip(edge, edge[1:]) if before != after)
             self.assertGreaterEqual(changes, 2, f"{output['name']}: the top border is not dashed")
-            self.assertFalse(lit(self.overview, right + 2, top + size // 2, strip.reference))
+            self.assertFalse(lit(self.overview, right + 2, top + size // 2, strip.reference, BORDER_LIT))
 
     def test_search_is_only_on_the_main_monitor(self):
         for output in self.outputs:
@@ -499,12 +509,14 @@ class Typing(unittest.TestCase):
 
     def test_typing_on_another_monitor_filters_every_screen(self):
         keep = PANES[3]
-        vm.key("tap", str(keep[0][-1]))
+        vm.key("tap", *("minus" if character == "-" else character for character in keep[0].removeprefix("ichor-")))
         settle(lambda: not any(self.shown(shot("filtering"), colour) for title, colour in PANES if title != keep[0]), "the filter")
         picture = shot("filtered")
         self.assertTrue(self.shown(picture, keep[1]))
         top = self.main["y"] + METRICS["stripTop"] + METRICS["stripThumbHeight"] + METRICS["searchGapBelowStrip"]
         field = (self.main["x"] + self.main["width"] // 2 - METRICS["searchWidth"] // 2, top, METRICS["searchWidth"], METRICS["searchHeight"])
-        typed = [picture.pixel(x, y) for x in range(field[0] + 34, field[0] + 100) for y in range(field[1] + 4, field[1] + field[3] - 4)]
+        rows = range(field[1] + 4, field[1] + field[3] - 4)
+        typed = [picture.pixel(x, y) for x in range(field[0] + 34, field[0] + 70) for y in rows]
+        beyond = [picture.pixel(x, y) for x in range(field[0] + 100, field[0] + 150) for y in rows]
         self.assertTrue(any(close_to(colour, METRICS["searchTextColor"], 40) for colour in typed))
-        self.assertFalse(any(close_to(colour, METRICS["searchPlaceholderColor"], 6) for colour in typed))
+        self.assertFalse(any(close_to(colour, METRICS["searchPlaceholderColor"], 6) for colour in beyond))

@@ -105,6 +105,32 @@ class Pointer(unittest.TestCase):
                 vm.pointer(1000, 300)
 
 
+class PushEdge(unittest.TestCase):
+    OUTPUTS = [{"name": "Virtual-1", "x": 0, "y": 0, "width": 1920, "height": 1080},
+               {"name": "Virtual-2", "x": 1920, "y": 0, "width": 1920, "height": 1080}]
+
+    def sent(self, edge, inside):
+        qmp = mock.MagicMock()
+        with mock.patch.object(vm, "outputs", return_value=self.OUTPUTS), mock.patch.object(vm.socket, "socket") as sock, \
+                mock.patch.object(vm.time, "sleep"):
+            sock.return_value.__enter__.return_value = qmp
+            vm.push_edge(edge, inside)
+        lines = [line for call in qmp.sendall.call_args_list for line in call.args[0].decode().splitlines()]
+        events = [json.loads(line)["arguments"]["events"][0]["data"] for line in lines[1:]]
+        return lines[0], [(x["value"], y["value"]) for x, y in zip(events[0::2], events[1::2])]
+
+    def test_tablet_value_rounds_up_like_fedora_vm(self):
+        self.assertEqual(vm.tablet_value(0, 3840), 0)
+        self.assertEqual(vm.tablet_value(1920, 3840), 16384)
+        self.assertEqual(vm.tablet_value(1, 3840), 9)
+
+    def test_the_pointer_alternates_between_the_edge_and_a_point_inside_it(self):
+        greeting, moves = self.sent((0, 0), (4, 4))
+        self.assertEqual(json.loads(greeting), {"execute": "qmp_capabilities"})
+        edge, inside = (0, 0), (vm.tablet_value(4, 3840), vm.tablet_value(4, 1080))
+        self.assertEqual(moves, [edge, inside, edge, inside, edge])
+
+
 class PlasmaEval(unittest.TestCase):
     def test_returns_the_script_result_with_the_script_quoted(self):
         reply = json.dumps({"type": "s", "data": ["panel 1"]})

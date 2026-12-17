@@ -5,6 +5,7 @@ ColumnLayout {
     id: root
 
     property int current: -1
+    property int installedCount: 0
 
     signal showAll
     signal hovered(int index)
@@ -18,6 +19,17 @@ ColumnLayout {
             }
         }
         return found;
+    }
+
+    function recount() {
+        let count = 0;
+        for (let slot = 0; slot < repeater.count; ++slot) {
+            const cell = repeater.itemAt(slot);
+            if (cell && cell.installed) {
+                ++count;
+            }
+        }
+        installedCount = count;
     }
 
     function enter(first) {
@@ -80,6 +92,20 @@ ColumnLayout {
                 current: root.current === index
                 onHovered: root.hovered(index)
                 onLaunched: root.triggered()
+                onInstalledChanged: root.recount()
+                Component.onCompleted: root.recount()
+            }
+        }
+
+        Repeater {
+            model: Chart.columns - 1
+
+            delegate: Item {
+                required property int index
+
+                visible: index < (Chart.columns - root.installedCount % Chart.columns) % Chart.columns
+                Layout.fillWidth: true
+                Layout.preferredHeight: 0
             }
         }
     }

@@ -81,7 +81,7 @@ apply_krunner() {
 
 apply_launcher_part() {
   case $1 in
-    plasmoid) systemctl --user restart plasma-plasmashell.service ;;
+    plasmoid) restart_plasmashell ;;
     krunner) apply_krunner ;;
   esac
 }

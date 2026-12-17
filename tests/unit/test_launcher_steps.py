@@ -38,6 +38,8 @@ LAUNCHER_ACTION = "plasmashell|activate application launcher||"
 KRUNNER_ACTION = "org.kde.krunner.desktop|_launch||"
 META, ALT_F1, ALT_SPACE, ALT_F2 = 16777250, 150994992, 134217760, 150994993
 GLOBALACCEL = "busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel"
+RESET = "systemctl --user reset-failed plasma-plasmashell.service"
+RESTART = "systemctl --user restart plasma-plasmashell.service"
 SET_LAUNCHER = f"{GLOBALACCEL} setForeignShortcutKeys 'asa(ai)' 4 plasmashell 'activate application launcher' '' '' 1 4 {ALT_F1} 0 0 0"
 SET_KRUNNER = (f"{GLOBALACCEL} setForeignShortcutKeys 'asa(ai)' 4 org.kde.krunner.desktop _launch '' '' "
                f"2 4 {META} 0 0 0 4 {ALT_SPACE} 0 0 0")
@@ -167,24 +169,24 @@ class SessionStep(unittest.TestCase):
     def test_plasmashell_restarts_only_when_the_plasmoid_changed(self):
         self.want("plasmoid old\n", "plasmoid new\n")
         output = run_session_step(self.home, self.fakes)
-        self.assertEqual(calls(self.fakes), ["systemctl --user restart plasma-plasmashell.service"])
+        self.assertEqual(calls(self.fakes), [RESET, RESTART])
         self.assertIn("changed  launcher applied to this session", output)
         self.assertEqual((self.state / "launcher.applied").read_text(), "plasmoid new\n")
         run_session_step(self.home, self.fakes)
-        self.assertEqual(len(calls(self.fakes)), 1)
+        self.assertEqual(len(calls(self.fakes)), 2)
 
     def test_a_first_login_applies_the_plasmoid_before_the_shortcuts(self):
         self.want("", "plasmoid new\nkrunner new\n")
         run_session_step(self.home, self.fakes)
         log = calls(self.fakes)
-        self.assertEqual(log[0], "systemctl --user restart plasma-plasmashell.service")
+        self.assertEqual(log[:2], [RESET, RESTART])
         self.assertEqual(self.sets(), [SET_LAUNCHER, SET_KRUNNER])
         self.assertEqual((self.state / "launcher.applied").read_text(), "plasmoid new\nkrunner new\n")
 
     def test_a_krunner_change_alone_does_not_restart_plasmashell(self):
         self.want("plasmoid same\n")
         run_session_step(self.home, self.fakes)
-        self.assertNotIn("systemctl --user restart plasma-plasmashell.service", calls(self.fakes))
+        self.assertNotIn(RESTART, calls(self.fakes))
         self.assertEqual(calls(self.fakes)[:2], [
             "systemctl --user daemon-reload",
             "busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig"])

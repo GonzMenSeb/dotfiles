@@ -2,6 +2,7 @@ import fcntl
 import json
 import os
 import shlex
+import socket
 import subprocess
 import time
 from pathlib import Path
@@ -17,6 +18,9 @@ CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
 HEAVY_LOCK = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "ichor-heavy.lock"
 MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
+QMP_SOCKET = STATE / "qmp.sock"
+TABLET_STEPS = 32768
+EDGE_PUSH_GAP = 0.07
 UNREACHABLE = "Connection timed out during banner exchange"
 UNREACHABLE_ATTEMPTS = 3
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
@@ -152,6 +156,28 @@ def pointer(x, y, click=False, seconds=10):
     fedora_vm("pointer", str(x), str(y), *(["click"] if click else []))
     if not wait_until(lambda: cursor() == (x, y), seconds):
         raise RuntimeError(f"the pointer did not reach {(x, y)}; it is at {cursor()}")
+
+
+def tablet_value(position, extent):
+    return (position * TABLET_STEPS + extent - 1) // extent
+
+
+def push_edge(edge, inside):
+    found = outputs()
+    width = max(o["x"] + o["width"] for o in found) - min(o["x"] for o in found)
+    height = max(o["y"] + o["height"] for o in found) - min(o["y"] for o in found)
+
+    def move(point):
+        events = [{"type": "abs", "data": {"axis": axis, "value": tablet_value(position, extent)}}
+                  for axis, position, extent in (("x", point[0], width), ("y", point[1], height))]
+        return "".join(json.dumps({"execute": "input-send-event", "arguments": {"events": [event]}}) + "\n" for event in events)
+
+    with socket.socket(socket.AF_UNIX) as qmp:
+        qmp.connect(str(QMP_SOCKET))
+        qmp.sendall(b'{"execute":"qmp_capabilities"}\n')
+        for point in (edge, inside, edge, inside, edge):
+            qmp.sendall(move(point).encode())
+            time.sleep(EDGE_PUSH_GAP)
 
 
 def halt():

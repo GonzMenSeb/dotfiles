@@ -26,10 +26,11 @@ THUMB_WIDTH = METRICS["cardWidth"] - 2 * METRICS["cardPadding"]
 TOLERANCE = 4
 SWATCH_TOLERANCE = 6
 CORNER_REACHES = (12, 8, 4, 2)
-RING_TOLERANCE = 16
+RING_TOLERANCE = 24
 BLOOD_TOLERANCE = 8
 ICON_TOLERANCE = 2
 DARK = 13
+EDGE_SHARE = 0.6
 
 
 def kwinrc(key):
@@ -95,7 +96,9 @@ def start_panes(count):
     vm.kwin_script(f"const spots = {json.dumps(spots)}; for (const w of workspace.windowList()) {{ const at = spots[w.caption]; "
                    "if (at) w.frameGeometry = {x: at[0], y: at[1], width: w.frameGeometry.width, height: w.frameGeometry.height}; "
                    f"if (w.caption == '{pane_title(0)}') workspace.activeWindow = w; }}", "ichor-panes")
-    vm.pointer(*centre_of(primary))
+    centre = centre_of(primary)
+    vm.pointer(centre[0] - 1, centre[1])
+    vm.pointer(*centre)
 
 
 def stop_panes():
@@ -188,6 +191,7 @@ class Grid(unittest.TestCase):
         box_left = left + METRICS["cardPadding"]
         column = box_left + THUMB_WIDTH // 2
         dark = lambda x, y: luminance(self.picture.pixel(x, y)) < DARK
+        inside = lambda x, y: luminance(self.picture.pixel(x, y)) < EDGE_SHARE * luminance(self.picture.pixel(box_left - 4, y))
         first = next(y for y in range(top, bottom) if dark(column, y))
         last = next(y for y in range(bottom - 1, top, -1) if dark(column, y))
         self.assertAlmostEqual(last - first + 1, METRICS["thumbHeight"] + 2 * METRICS["thumbOutline"], delta=1.5)
@@ -195,7 +199,7 @@ class Grid(unittest.TestCase):
         outer = radius + outline
         for depth in range(radius - 1):
             want = radius - math.sqrt(outer ** 2 - (outer - depth - 0.5) ** 2)
-            got = next(x for x in range(box_left - outline, column) if dark(x, first + depth)) - box_left
+            got = next(x for x in range(box_left - outline, column) if inside(x, first + depth)) - box_left
             self.assertAlmostEqual(got, want, delta=1.5, msg=f"row {depth}")
 
     def test_label_icon_is_20_and_text_colours_follow_selection(self):

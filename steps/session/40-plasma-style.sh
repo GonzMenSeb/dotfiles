@@ -30,7 +30,7 @@ step_main() {
   KCONFIG_NOTIFY=1 apply_settings "$night_color" >/dev/null
   rm -f "$night_color"
 
-  systemctl --user restart plasma-plasmashell.service
+  restart_plasmashell
   wait_for_plasmashell
 
   cp "$STYLE_STATE/style.wanted" "$STYLE_STATE/style.applied"

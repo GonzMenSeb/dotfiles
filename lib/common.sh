@@ -22,6 +22,11 @@ hold_install_lock() {
   flock "${wait[@]}" 9 || { error "another install is running"; return 1; }
 }
 
+restart_plasmashell() {
+  systemctl --user reset-failed plasma-plasmashell.service
+  systemctl --user restart plasma-plasmashell.service
+}
+
 discard_work() {
   rm -f "$1"/*
   rmdir "$1"

@@ -22,6 +22,7 @@ fi
 """
 
 PING = "busctl --user call org.kde.plasmashell /PlasmaShell org.freedesktop.DBus.Peer Ping"
+RESET = "systemctl --user reset-failed plasma-plasmashell.service"
 RESTART = "systemctl --user restart plasma-plasmashell.service"
 
 
@@ -64,14 +65,14 @@ class SessionStyle(unittest.TestCase):
         output = self.run_step()
         self.assertEqual(self.writes(), ["kwinrc|NightColor|Active notify", "kwinrc|NightColor|Mode notify",
                                          "kwinrc|NightColor|NightTemperature notify"])
-        self.assertEqual(self.calls(), [RESTART, PING])
+        self.assertEqual(self.calls(), [RESET, RESTART, PING])
         self.assertIn("changed  plasma style applied to this session", output)
         self.assertEqual((self.state / "style.applied").read_text(), "new\n")
 
     def test_the_stamp_waits_until_plasmashell_answers(self):
         (self.fakes / "silent-pings").write_text("2\n")
         self.run_step()
-        self.assertEqual(self.calls(), [RESTART, PING, PING, PING])
+        self.assertEqual(self.calls(), [RESET, RESTART, PING, PING, PING])
         self.assertTrue((self.state / "style.applied").exists())
 
 

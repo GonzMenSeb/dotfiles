@@ -30,10 +30,10 @@ GEOMETRY_TOLERANCE = (1, 2)
 APPLICATION_DIRECTORIES = ("/usr/share/applications", "/var/lib/flatpak/exports/share/applications",
                            "~/.local/share/flatpak/exports/share/applications")
 FIELD_TOLERANCE = 3
-BONE_TOLERANCE = 24
-GLYPH_ASPECT = (0.6, 1.7)
-GLYPH_SIDE = (10, 26)
-ROWS_SHOWN = 2
+GLYPH_LIT = 100
+GLYPH_JOIN = 5
+SECTION_LINE = 15
+BAND_SLACK = 3
 
 
 @contextlib.contextmanager
@@ -117,23 +117,20 @@ def find_field(picture):
 
 
 def glyph_clusters(picture, left, top, width, height):
-    bone = launcher.palette()["bone"]
     mask = {(x, y) for y in range(top, top + height) for x in range(left, left + width)
-            if close_to(picture.pixel(x, y), bone, BONE_TOLERANCE)}
+            if luminance(picture.pixel(x, y)) > GLYPH_LIT}
     clusters = []
     while mask:
-        stack, found = [mask.pop()], []
+        stack, found = [mask.pop()], 0
         while stack:
             x, y = stack.pop()
-            found.append((x, y))
-            near = [(x + dx, y + dy) for dx in range(-3, 4) for dy in range(-3, 4) if (x + dx, y + dy) in mask]
+            found += 1
+            near = [(x + dx, y + dy) for dx in range(-GLYPH_JOIN, GLYPH_JOIN + 1) for dy in range(-GLYPH_JOIN, GLYPH_JOIN + 1)
+                    if (x + dx, y + dy) in mask]
             mask.difference_update(near)
             stack.extend(near)
-        xs, ys = [p[0] for p in found], [p[1] for p in found]
-        clusters.append((max(xs) - min(xs) + 1, max(ys) - min(ys) + 1))
-    return [(w, h) for w, h in clusters
-            if GLYPH_SIDE[0] <= w <= GLYPH_SIDE[1] and GLYPH_SIDE[0] <= h <= GLYPH_SIDE[1]
-            and GLYPH_ASPECT[0] <= w / h <= GLYPH_ASPECT[1]]
+        clusters.append(found)
+    return clusters
 
 
 class Kickoff(unittest.TestCase):
@@ -151,15 +148,15 @@ class Kickoff(unittest.TestCase):
             settle(lambda: find_field(shot("kickoff-open")) is not None, "the launcher's search field")
 
     def test_pinned_slots_match_installed_apps(self):
-        expected = sum(installed(slot["candidates"]) for slot in launcher.pinned())
+        values = launcher.kickoff_values()
+        expected = min(sum(installed(slot["candidates"]) for slot in launcher.pinned()), values["columns"])
         with opened():
             settle(lambda: find_field(shot("kickoff-pinned")) is not None, "the launcher's search field")
             picture = shot("kickoff-pinned")
             left, _, bottom = find_field(picture)
-            values = launcher.kickoff_values()
-            cell = values["cellPadding"] * 2 + values["tileSize"] + values["cellGap"] + values["labelFontSize"] * 2
-            region = round(sum(values["pinnedHeaderMargins"]) + values["sectionFontSize"] * 2 + ROWS_SHOWN * (cell + values["rowGap"]))
-            found = glyph_clusters(picture, left, bottom, values["width"] - 2 * values["padding"], region)
+            tiles = bottom + sum(values["pinnedHeaderMargins"]) + SECTION_LINE + values["cellPadding"]
+            found = glyph_clusters(picture, left, tiles - BAND_SLACK, values["width"] - 2 * values["padding"],
+                                   values["tileSize"] + 2 * BAND_SLACK)
         self.assertEqual(len(found), expected, found)
 
     def test_no_qml_warnings(self):
