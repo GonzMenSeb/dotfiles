@@ -56,6 +56,14 @@ class Pictures(unittest.TestCase):
         self.assertEqual(picture.height, 3)
 
 
+    def test_drift_is_the_mean_luminance_change_over_a_grid(self):
+        before = ppm(2, ["#000000", "#101010", "#202020", "#303030"])
+        after = ppm(2, ["#000000", "#101010", "#202020", "#303030"])
+        self.assertEqual(before.drift(after, step=1), 0)
+        brighter = ppm(2, ["#040404", "#141414", "#242424", "#343434"])
+        self.assertEqual(before.drift(brighter, step=1), 4)
+
+
 class Aliases(unittest.TestCase):
     def test_pixels_is_the_name_later_plans_import(self):
         from tests.vm import pictures, pixels

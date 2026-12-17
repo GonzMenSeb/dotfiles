@@ -1,3 +1,4 @@
+import fcntl
 import json
 import os
 import shlex
@@ -15,10 +16,39 @@ HOST_CACHE = Path(os.environ.get("ICHOR_HOST_CACHE",
 GUEST_CACHE = ".cache/ichor"
 CACHED = ("downloads", "rpms")
 DNF_CACHE = "/var/cache/libdnf5"
+HEAVY_LOCK = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "ichor-heavy.lock"
 MODIFIER_BITS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10000000}
+UNREACHABLE = "Connection timed out during banner exchange"
+UNREACHABLE_ATTEMPTS = 3
 NAMED_KEYS = {"Esc": 0x01000000, "Tab": 0x01000001, "Backtab": 0x01000002, "Return": 0x01000004, "Space": 0x20}
 TYPED_KEYS = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "\n": "ret"}
 TILDE = ("shift", "grave_accent")
+
+_claims = {}
+
+
+def _open_fd_to(path):
+    for fd in os.listdir("/proc/self/fd"):
+        try:
+            if os.readlink(f"/proc/self/fd/{fd}") == path:
+                return int(fd)
+        except OSError:
+            pass
+    return None
+
+
+def claim(lock=HEAVY_LOCK):
+    lock = str(lock)
+    if lock in _claims:
+        return
+    fd = _open_fd_to(lock)
+    if fd is None:
+        fd = os.open(lock, os.O_RDONLY | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise RuntimeError(f"another run is using the VM ({lock}); go through tests/run --vm or flock {lock}") from None
+    _claims[lock] = fd
 
 
 def guard_paused(guard_log=STATE / "guard.log"):
@@ -41,7 +71,10 @@ def wait_until(predicate, seconds, guard_log=STATE / "guard.log", poll=1.0):
 
 
 def fedora_vm(*args, check=True, env=None):
-    result = subprocess.run([str(FEDORA_VM), *args], capture_output=True, text=True, env={**os.environ, **(env or {})})
+    for attempt in range(UNREACHABLE_ATTEMPTS):
+        result = subprocess.run([str(FEDORA_VM), *args], capture_output=True, text=True, env={**os.environ, **(env or {})})
+        if UNREACHABLE not in result.stderr:
+            break
     if check and result.returncode != 0:
         raise RuntimeError(f"fedora-vm {' '.join(args)} exited {result.returncode}: {result.stderr.strip()}")
     return result

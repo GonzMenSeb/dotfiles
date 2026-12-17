@@ -59,7 +59,7 @@ Item {
                 width: root.tileSize + Chart.tileMargin
                 height: width
                 sourceSize: Qt.size(width, height)
-                source: Qt.resolvedUrl("images/tile-" + root.tileGlyph + "-" + root.tileSize + ".svg")
+                source: root.tileGlyph === "" ? "" : Qt.resolvedUrl("images/tile-" + root.tileGlyph + "-" + root.tileSize + ".svg")
             }
         }
 

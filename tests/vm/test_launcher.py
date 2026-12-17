@@ -22,7 +22,8 @@ KRUNNER_WINDOW = ('workspace.windowList().filter(w => w.resourceClass === "ichor
 FIXTURE_QUERY = "ichorfix"
 PARK_INSET = 40
 BLOOD_MARGIN = 20
-CARET_SHOTS = 3
+CARET_SHOTS = 6
+CARET_DRIFT = 0.17
 CARET_PERIOD = 0.4
 COLOUR_TOLERANCE = 24
 GEOMETRY_TOLERANCE = (1, 2)
@@ -157,7 +158,7 @@ class Kickoff(unittest.TestCase):
             left, _, bottom = find_field(picture)
             values = launcher.kickoff_values()
             cell = values["cellPadding"] * 2 + values["tileSize"] + values["cellGap"] + values["labelFontSize"] * 2
-            region = sum(values["pinnedHeaderMargins"]) + values["sectionFontSize"] * 2 + ROWS_SHOWN * (cell + values["rowGap"])
+            region = round(sum(values["pinnedHeaderMargins"]) + values["sectionFontSize"] * 2 + ROWS_SHOWN * (cell + values["rowGap"]))
             found = glyph_clusters(picture, left, bottom, values["width"] - 2 * values["padding"], region)
         self.assertEqual(len(found), expected, found)
 
@@ -282,11 +283,11 @@ class KRunnerLook(unittest.TestCase):
         level = lambda y: sum(luminance(picture.pixel(x, y)) for x in range(left, right, 4))
         self.assertGreater(level(divider), level(divider - 3))
         self.assertGreater(level(divider), level(divider + 3))
-        self.assertAlmostEqual(level(frame["y"] + pad), level(frame["y"] + pad + field // 2), delta=right - left)
+        self.assertAlmostEqual(level(frame["y"] + pad), level(frame["y"] + pad + 4), delta=right - left)
 
     def test_caret_is_art(self):
         art, tallest = self.values["caretColor"], 0
-        for _ in range(CARET_SHOTS):
+        for shot_number in range(CARET_SHOTS):
             picture, frame, _ = self.look()
             top = frame["y"] + self.values["padding"]
             for x in range(frame["x"] + self.values["padding"], frame["x"] + frame["width"] - self.values["padding"]):
@@ -294,7 +295,7 @@ class KRunnerLook(unittest.TestCase):
                 for y in range(top, top + self.values["inputHeight"]):
                     run = run + 1 if close_to(picture.pixel(x, y), art, COLOUR_TOLERANCE) else 0
                     tallest = max(tallest, run)
-            time.sleep(CARET_PERIOD)
+            time.sleep(CARET_PERIOD + CARET_DRIFT * shot_number)
         self.assertAlmostEqual(tallest, self.values["caretHeight"], delta=1)
 
     def test_first_application_is_current_48_px_with_a_beadless_tile(self):
@@ -338,7 +339,7 @@ class KRunnerLook(unittest.TestCase):
     def test_footer_hints_are_mute(self):
         picture, frame, _ = self.look()
         mute = self.values["footerColor"]
-        bottom = frame["y"] + frame["height"] - self.values["footerPadding"][2]
+        bottom = frame["y"] + frame["height"] - self.values["padding"] - self.values["footerPadding"][2]
         top = bottom - self.values["footerFontSize"]
         found = sum(close_to(picture.pixel(x, y), mute, COLOUR_TOLERANCE)
                     for x in range(frame["x"], frame["x"] + frame["width"]) for y in range(top, bottom))

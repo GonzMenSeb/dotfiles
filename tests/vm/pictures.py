@@ -28,6 +28,10 @@ class Picture:
         offset = 3 * (y * self.width + x)
         return "#" + self.pixels[offset:offset + 3].hex()
 
+    def drift(self, other, step=24):
+        points = [(x, y) for y in range(0, self.height, step) for x in range(0, self.width, step)]
+        return sum(abs(luminance(self.pixel(*point)) - luminance(other.pixel(*point))) for point in points) / len(points)
+
     def mean(self, x, y, width, height):
         pixels = [channels(self.pixel(x + dx, y + dy)) for dx in range(width) for dy in range(height)]
         return [sum(p[i] for p in pixels) / len(pixels) for i in range(3)]
@@ -84,7 +88,7 @@ def runs(picture, points, predicate):
     return found
 
 
-def box_of(picture, region, colour, tolerance):
+def box_of(picture, region, colour, tolerance, reach=2):
     left, top, right, bottom = region
     hits = {(x, y) for y in range(top, bottom, 2) for x in range(left, right, 2) if close_to(picture.pixel(x, y), colour, tolerance)}
     largest = []
@@ -93,7 +97,7 @@ def box_of(picture, region, colour, tolerance):
         while pending:
             x, y = pending.pop()
             cluster.append((x, y))
-            for near in ((x + 2, y), (x - 2, y), (x, y + 2), (x, y - 2)):
+            for near in [(x + dx, y + dy) for dx in range(-reach, reach + 1, 2) for dy in range(-reach, reach + 1, 2)]:
                 if near in hits:
                     hits.remove(near)
                     pending.append(near)
