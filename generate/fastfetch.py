@@ -97,7 +97,6 @@ def tailnet():
 
 
 COMMANDS = {"podman": podman, "tailnet": tailnet}
-DISPLAY_KEY = "{name:-8}"
 
 
 def rows():
@@ -112,7 +111,7 @@ def rows():
         "/": ("disk", usage_full(USAGE_PREFIX["/"])),
         "/data": ("disk", usage_full(USAGE_PREFIX["/data"])),
         "plasma": ("de", bone("{pretty-name} {version}")),
-        DISPLAY_KEY: ("display", bone("{width}×{height}") + separator() + bone("{refresh-rate}") + fog(" Hz")
+        display_key(): ("display", bone("{width}×{height}") + separator() + bone("{refresh-rate}") + fog(" Hz")
                    + "{?is-primary}" + separator() + fog("primary") + "{?}"),
         "ghostty": ("terminalfont", bone("{name}") + separator() + bone("{size}") + fog(" pt")),
         "terminal": ("terminal", bone("{pretty-name} {version}")),
@@ -198,9 +197,13 @@ def key_width():
     return columns_before_value + 1
 
 
+def display_key():
+    return f"{{name:-{spec()['fffetch.panel.key.width'] - 1}}}"
+
+
 def row_label(icon, key, layout):
     if icon == "display":
-        return DISPLAY_KEY
+        return display_key()
     if icon == "term" and layout == "text":
         return "terminal"
     return key

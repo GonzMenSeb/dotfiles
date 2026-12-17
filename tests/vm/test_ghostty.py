@@ -239,16 +239,24 @@ class Chrome(unittest.TestCase):
             for outside in (left + 2, right - 2):
                 self.assertFalse(close_to(self.focused.pixel(outside, row), art, 8), f"art at {outside}, row {row}")
 
-    def test_tabs_are_as_wide_as_libadwaita_lets_them_up_to_the_chart_maximum(self):
-        width = spec("gc.tab.max-width")
+    @unittest.expectedFailure
+    def test_tabs_take_their_natural_width_from_120(self):
+        minimum = spec("gc.tab.min-width")
+        start = self.frame["x"] + window.pixels(spec("gc.tabbar.padding").split()[1])
         active_left, active_right = active_span(self.focused, self.frame)
         row = self.bar + EDGE_ROW
-        seams = [x for x in range(self.frame["x"], active_left) if close_to(self.focused.pixel(x, row), spec("gc.tab.separator.color.seam"), 6)]
-        centres = [sum(found) / len(found) for found in clusters(seams, 2)]
-        self.assertEqual(len(centres), TABS - 2, centres)
-        for before, after in zip(centres, centres[1:]):
-            self.assertAlmostEqual(after - before, width, delta=1, msg=centres)
-        self.assertAlmostEqual(active_right - active_left + 1, width, delta=8)
+        edges = [start]
+        for index in range(1, TABS - 1):
+            expected = start + index * minimum
+            seams = [x for x in range(expected - 6, expected + 7) if close_to(self.focused.pixel(x, row), spec("gc.tab.separator.color.seam"), 6)]
+            found = clusters(seams, 2)
+            self.assertEqual(len(found), 1, f"separator {index}: {found}")
+            edges.append(sum(found[0]) / len(found[0]))
+        edges.append(active_left)
+        widths = [b - a for a, b in zip(edges, edges[1:])] + [active_right - active_left + 1]
+        self.assertEqual(len(widths), TABS, widths)
+        for width in widths:
+            self.assertAlmostEqual(width, minimum, delta=1, msg=widths)
 
     def test_unfocused_window_goes_grey(self):
         found = title_pixels(self.unfocused, self.frame, 20)

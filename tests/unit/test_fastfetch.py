@@ -95,7 +95,7 @@ class Layouts(unittest.TestCase):
             keys = [COLOUR_CODE.sub("", m["key"]) for m in panel_rows(layout)]
             for group in DATA["groups"].values():
                 for icon, key in group:
-                    wanted = fastfetch.DISPLAY_KEY if icon == "display" else key
+                    wanted = fastfetch.display_key() if icon == "display" else key
                     if layout == "text" and icon == "term":
                         wanted = "terminal"
                     self.assertTrue(any(k.endswith(wanted) for k in keys), (layout, wanted))
